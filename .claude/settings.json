@@ -19,11 +19,22 @@
       "Bash(git ls-files:*)",
       "Bash(git remote:*)",
       "Bash(gh:*)",
+      "Bash(az repos:*)",
+      "Bash(az devops:*)",
+      "Bash(glab:*)",
       "Bash(npm:*)",
       "Bash(pnpm:*)",
       "Bash(yarn:*)",
       "Bash(bun:*)",
-      "Bash(npx:*)"
+      "Bash(npx:*)",
+      "Bash(dotnet:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip:*)",
+      "Bash(poetry:*)",
+      "Bash(uv:*)",
+      "Bash(cargo:*)",
+      "Bash(go:*)"
     ],
     "deny": [
       "Bash(rm -rf /*)",
