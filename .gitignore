@@ -11,3 +11,11 @@
 
 # OS
 Thumbs.db
+
+# Claude kit source (already installed to .claude/)
+claude-kit/
+
+# Claude local session state
+.claude/settings.local.json
+.claude/cache/
+.claude/.session
