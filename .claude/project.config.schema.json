@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Claude Kit Project Config",
+  "description": "Single source of project-specific values for the .claude/ kit. Skills, hooks, and the SessionStart context-injection script all read this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "git"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "description": "Project name (used in context injection)" },
+    "description": { "type": "string" },
+
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseBranch"],
+      "properties": {
+        "baseBranch": { "type": "string", "default": "main" },
+        "protectedBranches": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["main", "master", "develop", "production"]
+        },
+        "issueKeyPattern": {
+          "type": ["string", "null"],
+          "description": "Regex matching issue keys in branches and PR bodies. Example: '[A-Z]{2,5}-[0-9]+' matches PRJ-123, AB-4567. Null disables issue-tracker awareness."
+        }
+      }
+    },
+
+    "pr": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "type": ["string", "null"],
+          "enum": ["github", "azuredevops", "gitlab", "bitbucket", null]
+        },
+        "org": { "type": "string" },
+        "repo": { "type": "string" },
+        "azureProject": { "type": "string" },
+        "issueTracker": {
+          "type": ["string", "null"],
+          "enum": ["linear", "jira", "github", "azuredevops", "gitlab", "shortcut", "trello", null]
+        }
+      }
+    },
+
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "frameworks": { "type": "array", "items": { "type": "string" } },
+        "packageManagers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frontend":   { "type": ["string", "null"] },
+        "backend":    { "type": ["string", "null"] },
+        "migrations": { "type": ["string", "null"] },
+        "i18n":       { "type": ["string", "null"] },
+        "ui":         { "type": ["string", "null"] },
+        "tests":      { "type": ["string", "null"] },
+        "docs":       { "type": ["string", "null"], "default": "docs" }
+      }
+    },
+
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "install":   { "type": ["string", "null"] },
+        "build":     { "type": ["string", "null"] },
+        "lint":      { "type": ["string", "null"] },
+        "typecheck": { "type": ["string", "null"] },
+        "test":      { "type": ["string", "null"] },
+        "format":    { "type": ["string", "null"] }
+      }
+    },
+
+    "qualityTools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "sonarqube", "eslint", "stylelint", "tsc",
+          "pylint", "ruff", "mypy", "bandit",
+          "clippy", "rustfmt",
+          "golangci-lint", "go-vet",
+          "rubocop",
+          "detekt", "ktlint",
+          "spotbugs", "pmd", "checkstyle",
+          "phpstan", "psalm",
+          "swiftlint"
+        ]
+      }
+    },
+
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "i18n": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "languages": { "type": "array", "items": { "type": "string" }, "default": ["en"] }
+          }
+        },
+        "rtl": { "type": "boolean", "default": false },
+        "designSystem": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "tokensFile": { "type": ["string", "null"] }
+          }
+        },
+        "structuredErrorCodes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "format": { "type": "string", "default": "{DOMAIN}-{NNN}" },
+            "domains": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "migrations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "tool": {
+              "type": ["string", "null"],
+              "enum": ["ef-core", "prisma", "django", "rails", "alembic", "flyway", "liquibase", "knex", "sequelize", "typeorm", "drizzle", null]
+            }
+          }
+        },
+        "humanTasks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "file": { "type": "string", "default": "HUMAN-TASKS.md" }
+          }
+        },
+        "lifecycleDocs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "expected": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "complexity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cognitivePerMethod": { "type": "integer", "default": 15 },
+            "cyclomaticPerMethod": { "type": "integer", "default": 10 },
+            "methodLines": { "type": "integer", "default": 80 },
+            "fileLines": { "type": "integer", "default": 500 },
+            "parameters": { "type": "integer", "default": 7 },
+            "nesting": { "type": "integer", "default": 4 }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "newCodeMinPercent": { "type": "integer", "default": 80 }
+          }
+        }
+      }
+    },
+
+    "secrets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "extraPatterns": { "type": "array", "items": { "type": "string" } },
+        "allowedFiles": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

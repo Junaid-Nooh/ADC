@@ -1,0 +1,101 @@
+{
+  "$schema": "./project.config.schema.json",
+  "name": "ADC",
+  "description": "ADCCI website redesign — Abu Dhabi Chamber of Commerce & Industry",
+
+  "git": {
+    "baseBranch": "main",
+    "protectedBranches": ["main"],
+    "issueKeyPattern": null
+  },
+
+  "pr": {
+    "platform": "github",
+    "org": "emmanuel-ugbotor-ai",
+    "repo": "ADC",
+    "azureProject": "",
+    "issueTracker": null
+  },
+
+  "stack": {
+    "languages": ["HTML", "CSS", "JavaScript"],
+    "frameworks": ["Tailwind CSS"],
+    "packageManagers": []
+  },
+
+  "paths": {
+    "frontend": "docs/wireframes",
+    "backend": null,
+    "migrations": null,
+    "i18n": null,
+    "ui": null,
+    "tests": null,
+    "docs": "docs"
+  },
+
+  "commands": {
+    "install": null,
+    "build": null,
+    "lint": null,
+    "typecheck": null,
+    "test": null,
+    "format": null
+  },
+
+  "qualityTools": [],
+
+  "features": {
+    "i18n": {
+      "enabled": true,
+      "languages": ["en", "ar"]
+    },
+    "rtl": true,
+    "designSystem": {
+      "enabled": false,
+      "tokensFile": null
+    },
+    "structuredErrorCodes": {
+      "enabled": false,
+      "format": "{DOMAIN}-{NNN}",
+      "domains": []
+    },
+    "migrations": {
+      "enabled": false,
+      "tool": null
+    },
+    "humanTasks": {
+      "enabled": true,
+      "file": "HUMAN-TASKS.md"
+    },
+    "lifecycleDocs": {
+      "enabled": true,
+      "expected": [
+        "PROJECT-BRIEF.md",
+        "TECH-STACK.md",
+        "DESIGN-SYSTEM.md",
+        "ARCHITECTURE.md",
+        "DEPLOYMENT.md",
+        "RUNBOOK.md"
+      ]
+    }
+  },
+
+  "gates": {
+    "complexity": {
+      "cognitivePerMethod": 15,
+      "cyclomaticPerMethod": 10,
+      "methodLines": 80,
+      "fileLines": 500,
+      "parameters": 7,
+      "nesting": 4
+    },
+    "coverage": {
+      "newCodeMinPercent": 80
+    }
+  },
+
+  "secrets": {
+    "extraPatterns": [],
+    "allowedFiles": []
+  }
+}
