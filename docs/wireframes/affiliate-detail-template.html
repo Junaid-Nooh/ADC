@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>arbitrateAD — Affiliate Detail Template (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph {
+      background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px);
+    }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .badge-opt { background:rgba(255,220,100,.9);border:1px solid #ccaa00;color:#886600; }
+    html { scroll-behavior: smooth; }
+    .tab-panel { display: none !important; }
+    .tab-panel.active { display: grid !important; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!--
+  ═══════════════════════════════════════════════════════════════
+  AFFILIATE DETAIL PAGE — TEMPLATE
+  Example: arbitrateAD (Abu Dhabi International Arbitration Centre)
+  Reuse for: SKEA · ADYBC · ADBWC · EFA · ADSM/UAE Academy · ADFBC
+
+  SECTION MAP (15 sections):
+  01 · Navbar
+  02 · Breadcrumb
+  03 · Full-Bleed Hero
+  04 · About — 2-col split
+  05 · Vision & Mission
+  06 · Core Offerings — Tab section
+  07 · How to Start / Process Steps  [OPTIONAL — include for process-based affiliates]
+  08 · Key Strengths / Differentiators
+  09 · Stats Bar — brand blue
+  10 · Events & News — 4-col card grid
+  11 · Leadership — 3-col person cards
+  12 · Role within ADCCI Ecosystem
+  13 · CTA Banner
+  14 · Other Affiliates Strip
+  15 · Footer
+
+  YELLOW BADGES = optional sections (include if affiliate has this content)
+  ═══════════════════════════════════════════════════════════════
+-->
+
+<!-- ░░ 01 — NAVBAR ░░ -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white font-semibold text-[12px] no-underline border-b border-white/60 pb-px">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ░░ 02 — BREADCRUMB ░░ -->
+<div class="relative pt-28 pb-4 px-[120px] border-b border-black/8">
+  <span class="badge" style="top:72px;">02 · Breadcrumb</span>
+  <nav class="flex items-center gap-2 text-[12px] text-black/40">
+    <a href="home.html" class="hover:text-black transition-colors no-underline text-black/40">Home</a>
+    <span class="text-black/20">/</span>
+    <a href="affiliates-hub.html" class="hover:text-black transition-colors no-underline text-black/40">Our Network</a>
+    <span class="text-black/20">/</span>
+    <span class="text-black font-medium">arbitrateAD</span>
+  </nav>
+</div>
+
+<!-- ░░ 03 — HERO · full-bleed, text bottom-left ░░ -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">03 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph flex items-center justify-center">
+    <span class="text-[12px] text-black/20 uppercase tracking-widest">Hero Image — Hearing Room / Abu Dhabi Skyline</span>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/65 to-transparent pointer-events-none"></div>
+  <div class="relative z-10 px-[120px] max-w-[760px]">
+    <div class="w-36 h-10 bg-white/15 border border-white/25 backdrop-blur-sm rounded-lg flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest mb-5">arbitrateAD Logo</div>
+    <p class="text-[13px] uppercase tracking-[.14em] text-white/60 mb-3">Dispute Resolution · Est. February 2024</p>
+    <h1 class="text-[56px] font-medium leading-[1.05] text-white mb-3">arbitrateAD</h1>
+    <p class="text-[19px] font-light text-white/65 mb-8 max-w-[600px]">Abu Dhabi's premier neutral and impartial dispute avoidance and resolution forum for national and international businesses.</p>
+    <div class="flex items-center gap-5">
+      <button class="border border-white/40 text-white text-[15px] px-7 py-3 rounded-lg backdrop-blur-sm">Visit arbitrateAD →</button>
+      <span class="text-[14px] text-white/50">arbitratead.ae ↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 04 — ABOUT · 2-col split, image left / text right ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">04 · About — 2-Col Split (Image Left)</span>
+  <div class="grid grid-cols-2 gap-20 items-start">
+    <div class="space-y-5">
+      <div class="w-44 h-14 bg-black/8 border border-black/10 rounded-lg flex items-center justify-center text-[11px] text-black/30 uppercase tracking-widest">arbitrateAD Logo</div>
+      <div class="h-[500px] img-ph rounded-lg flex items-center justify-center">
+        <span class="text-[11px] text-black/25 uppercase tracking-widest">Hearing Room / Institutional Building</span>
+      </div>
+    </div>
+    <div class="pt-2">
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">About arbitrateAD</p>
+      <h2 class="text-[40px] font-medium leading-tight mb-5">A Neutral Forum for Commercial Dispute Resolution</h2>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-4">Established as an independent organisation in February 2024, the Abu Dhabi International Arbitration Centre (arbitrateAD) acts as a neutral and impartial dispute avoidance and resolution forum for national and international businesses.</p>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-8">Led by international and regional arbitration experts, arbitrateAD was established to be a global leader in international dispute settlement — creating an ideal environment for businesses to resolve commercial disputes professionally and efficiently, both onshore and offshore.</p>
+      <!-- Quick-stat pills from source doc -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3 font-medium">Est. February 2024</span>
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3">International Arbitrators</span>
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3">Onshore &amp; Offshore</span>
+      </div>
+      <div class="flex gap-4 items-center">
+        <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Visit arbitratead.ae →</button>
+        <a href="#" class="text-[13px] text-black/40 no-underline hover:text-black transition-colors">Register a Case ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 05 — VISION & MISSION ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">05 · Vision &amp; Mission</span>
+  <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-10">Our Direction</p>
+  <div class="grid grid-cols-2 gap-16">
+    <!-- Vision -->
+    <div class="border border-black/10 rounded-xl p-10 bg-white">
+      <p class="text-[11px] uppercase tracking-[.18em] text-black/35 mb-4 font-semibold">Vision</p>
+      <h3 class="text-[28px] font-medium leading-snug mb-5">To be the global leader in international dispute settlement for commercial matters.</h3>
+      <p class="text-[15px] font-light text-black/55 leading-relaxed">Creating an ideal environment where businesses can resolve commercial disputes professionally, efficiently, and with international recognition — onshore and offshore from Abu Dhabi.</p>
+    </div>
+    <!-- Mission -->
+    <div class="border border-black/10 rounded-xl p-10 bg-white">
+      <p class="text-[11px] uppercase tracking-[.18em] text-black/35 mb-4 font-semibold">Mission</p>
+      <h3 class="text-[28px] font-medium leading-snug mb-5">To provide neutral, impartial, and expert-led dispute resolution services for businesses of all scales.</h3>
+      <p class="text-[15px] font-light text-black/55 leading-relaxed">Offering institutional arbitration, ad-hoc arbitration, mediation, and hearing facilities that meet international standards — helping businesses resolve disputes without litigation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 06 — CORE OFFERINGS · Tab section ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">06 · Core Offerings — Tab / Switch Section</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">What We Offer</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[520px]">Four Pathways to Resolution</h2>
+  </div>
+  <!-- Tab bar -->
+  <div class="flex border-b border-black/10 mb-10">
+    <button onclick="switchTab(0)" id="tab-0" class="text-[14px] font-medium text-black/80 px-6 py-3 border-b-2 border-black -mb-px transition-colors">Institutional Arbitration</button>
+    <button onclick="switchTab(1)" id="tab-1" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Ad-hoc Arbitration</button>
+    <button onclick="switchTab(2)" id="tab-2" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Mediation (Sharaka)</button>
+    <button onclick="switchTab(3)" id="tab-3" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Hearing Room Rental</button>
+  </div>
+  <!-- Tab panels -->
+  <div id="panel-0" class="tab-panel active grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Arbitration Panel / Boardroom</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Service 01</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Institutional Arbitration</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Arbitration administered through arbitrateAD's standard rules — providing binding resolution by appointed arbitrators. Suitable for commercial disputes of all scales, with full institutional support throughout proceedings.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3">
+          <div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div>
+          <span class="text-[14px] text-black/55">Binding resolution under arbitrateAD standard rules</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div>
+          <span class="text-[14px] text-black/55">Appointed arbitrators from international panel</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div>
+          <span class="text-[14px] text-black/55">Full administrative support throughout proceedings</span>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Register New Case →</button>
+        <button class="text-black/40 text-[14px] px-4 py-2.5">Learn More</button>
+      </div>
+    </div>
+  </div>
+  <div id="panel-1" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Cross-Border Dispute Meeting</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Service 02</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Ad-hoc Arbitration</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Parties set their own arbitration rules — offering maximum flexibility for complex or cross-border disputes. arbitrateAD provides administrative support without imposing a fixed procedural framework.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Party-defined procedural rules</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Ideal for complex cross-border cases</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Administrative support available on request</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Learn More →</button>
+    </div>
+  </div>
+  <div id="panel-2" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Mediation Room / Dialogue Setting</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Service 03</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Mediation — Sharaka</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Structured commercial mediation for faster, lower-cost dispute resolution. The Sharaka programme brings parties to a mutually agreed outcome without the formality and cost of full arbitration proceedings.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Faster resolution than arbitration</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Confidential, non-adversarial process</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Certified commercial mediators</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Register Mediation Case →</button>
+    </div>
+  </div>
+  <div id="panel-3" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Professional Hearing Facilities</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Service 04</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Hearing Room Rental</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Professional hearing facilities available to the international arbitration community — in-person and virtual. State-of-the-art rooms equipped for multi-party proceedings, with full secretariat and technical support.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">In-person and virtual hearing capabilities</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Multi-party room configurations</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Secretariat and technical support included</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Book a Room →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 07 — HOW TO START / PROCESS STEPS [OPTIONAL] ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge badge-opt">07 · Process Steps — Optional (include for process-based affiliates)</span>
+  <div class="mb-14">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">How to Start</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[520px]">Initiating a Dispute Resolution Case</h2>
+  </div>
+  <!-- 4-step horizontal flow -->
+  <div class="grid grid-cols-4 gap-0">
+    <!-- Step 1 -->
+    <div class="relative pr-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">1</div>
+        <!-- Connector line -->
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Submit a Request</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">File your arbitration or mediation request through the arbitrateAD online portal. Include case details, parties involved, and the nature of the dispute.</p>
+      <p class="text-[12px] text-black/35 mt-3 italic">arbitrateAD — Register New Case ↗</p>
+    </div>
+    <!-- Step 2 -->
+    <div class="relative px-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">2</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Case Review &amp; Assignment</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">The arbitrateAD team reviews the submission, confirms jurisdiction and admissibility, and assigns a qualified arbitrator or mediator from its international panel.</p>
+    </div>
+    <!-- Step 3 -->
+    <div class="relative px-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">3</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Proceedings</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">The dispute resolution process takes place — in-person at arbitrateAD's hearing facilities, virtually, or hybrid. Both parties present evidence and arguments.</p>
+    </div>
+    <!-- Step 4 -->
+    <div class="relative pl-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full bg-black/8 border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">4</div>
+        <div class="flex-1 h-px bg-transparent"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Resolution</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">A binding award or agreed settlement is issued. Awards are internationally enforceable under the New York Convention in 172 countries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 08 — KEY STRENGTHS / DIFFERENTIATORS ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">08 · Key Strengths / Differentiators</span>
+  <div class="mb-12">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Why arbitrateAD</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[560px]">Why Choose Arbitration Over Court Proceedings</h2>
+  </div>
+  <!-- 3-col + 2-col strength cards (5 strengths from source doc) -->
+  <div class="grid grid-cols-3 gap-5 mb-5">
+    <!-- Strength 1 -->
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Speed</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Arbitration timelines are significantly shorter than commercial court proceedings — structured schedules keep cases moving efficiently.</p>
+    </div>
+    <!-- Strength 2 -->
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Confidentiality</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">All proceedings are strictly confidential — protecting commercially sensitive information, trade secrets, and reputations throughout the process.</p>
+    </div>
+    <!-- Strength 3 -->
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Specialist Panels</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Disputes are heard by arbitrators with deep expertise in the relevant commercial sector — not generalist judges unfamiliar with industry nuances.</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-5">
+    <!-- Strength 4 -->
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Cost-Effectiveness</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Faster resolution and predictable fee structures reduce the total cost of dispute management compared to prolonged court litigation.</p>
+    </div>
+    <!-- Strength 5 -->
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">International Enforceability</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Awards issued under arbitrateAD are enforceable in 172 countries under the New York Convention — providing genuine cross-border resolution.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 09 — STATS BAR · brand blue ░░ -->
+<section class="relative bg-[#0082F0] text-white px-[120px] py-16">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">09 · Stats Bar — Brand Blue</span>
+  <div class="grid grid-cols-4 divide-x divide-white/20">
+    <div class="px-8 first:pl-0">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Established</p>
+      <p class="text-[48px] font-medium leading-none mb-2">2024</p>
+      <p class="text-[14px] text-white/60">February · Independent institution</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Dispute Services</p>
+      <p class="text-[48px] font-medium leading-none mb-2">4</p>
+      <p class="text-[14px] text-white/60">Pathways to resolution</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Enforcement</p>
+      <p class="text-[48px] font-medium leading-none mb-2">172</p>
+      <p class="text-[14px] text-white/60">Countries — New York Convention</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Jurisdiction</p>
+      <p class="text-[36px] font-medium leading-none mb-2">Onshore<br/>&amp; Offshore</p>
+      <p class="text-[14px] text-white/60">Abu Dhabi · International</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 10 — EVENTS & NEWS · 4-col card grid ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">10 · Events &amp; News — 4-Col Card Grid</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">From arbitrateAD</p>
+      <h2 class="text-[42px] font-medium leading-tight">Latest Events &amp; News</h2>
+    </div>
+    <a href="#" class="text-[14px] text-black/40 hover:text-black transition-colors no-underline pb-1 border-b border-black/20">View All →</a>
+  </div>
+  <div class="grid grid-cols-4 divide-x divide-black/10">
+    <!-- Card 1 -->
+    <div class="pr-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Conference</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">12 Jun 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">arbitrateAD Annual International Arbitration Conference</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="px-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Workshop</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">24 May 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">Sharaka Mediation Practitioner Workshop — Cohort 3</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Hybrid</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="px-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Open Day</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">08 May 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">Hearing Centre Open Day — Facilities &amp; Booking Tour</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="pl-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">News</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">01 Apr 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">arbitrateAD Joins International Arbitration Council as Member</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Press Release</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 11 — LEADERSHIP · 3-col person card grid ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">11 · Leadership — 3-Col Person Card Grid</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Leadership</p>
+    <h2 class="text-[42px] font-medium leading-tight">The Team Behind arbitrateAD</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-6">
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">Director General</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Leads arbitrateAD's strategic direction and institutional positioning within the global arbitration community.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">Head of Arbitration</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Oversees institutional and ad-hoc arbitration proceedings, managing the panel of international arbitrators.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">Head of Mediation</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Directs the Sharaka commercial mediation programme and manages the certified mediator network.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 12 — ROLE WITHIN ADCCI ECOSYSTEM · full-bleed + overlay panel ░░ -->
+<section class="relative min-h-[520px] flex items-center overflow-hidden border-b border-black/8">
+  <span class="badge">12 · Role within ADCCI Ecosystem — Full-Bleed + Overlay Panel</span>
+  <!-- Background image -->
+  <div class="absolute inset-0 img-ph flex items-center justify-center">
+    <span class="text-[12px] text-black/20 uppercase tracking-widest">ADCCI / Abu Dhabi Institutional Image</span>
+  </div>
+  <!-- Semi-transparent overlay panel — right side, ~40% width -->
+  <div class="relative z-10 ml-auto mr-[120px] w-[480px] bg-white/72 backdrop-blur-[22px] rounded-xl p-10 border border-white/60">
+    <p class="text-[11px] uppercase tracking-[.18em] text-black/40 mb-4 font-semibold">Part of the ADCCI Network</p>
+    <h3 class="text-[28px] font-medium leading-snug mb-5">arbitrateAD's Role Within Abu Dhabi Chamber</h3>
+    <p class="text-[15px] font-light text-black/60 leading-relaxed mb-5">arbitrateAD serves as the dispute resolution arm of Abu Dhabi Chamber's network of affiliated institutions — extending the Chamber's mandate into commercial justice and enabling businesses to resolve disputes without resorting to national court proceedings.</p>
+    <p class="text-[15px] font-light text-black/60 leading-relaxed mb-6">For ADCCI members, arbitrateAD provides direct access to world-class dispute resolution services as part of a broader ecosystem designed to support every dimension of business life in Abu Dhabi — from inception to expansion to conflict resolution.</p>
+    <div class="flex items-center gap-2">
+      <a href="affiliates-hub.html" class="text-[13px] text-black/50 no-underline hover:text-black transition-colors border-b border-black/20 pb-px">Explore Our Full Network →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 13 — CTA BANNER · contained, left-aligned ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">13 · CTA Banner</span>
+  <div class="max-w-[640px]">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">Get Started</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] mb-6">Ready to Resolve a Dispute?</h2>
+    <p class="text-[17px] font-light text-black/60 leading-relaxed mb-8">Contact arbitrateAD directly to discuss your case, file a claim, or book a consultation. Their team of international arbitration experts is ready to support you — whether you need formal arbitration, mediation, or simply a hearing room.</p>
+    <div class="flex gap-4 items-center flex-wrap">
+      <button class="border border-black/20 text-black text-[15px] px-7 py-3 rounded-lg">Visit arbitratead.ae →</button>
+      <a href="affiliates-hub.html" class="border border-black/15 text-black/55 text-[15px] px-7 py-3 rounded-lg no-underline hover:border-black/30 hover:text-black transition-colors">← Back to Our Network</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 14 — OTHER AFFILIATES STRIP ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">14 · Other Affiliates Strip</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Our Network</p>
+    <h2 class="text-[42px] font-medium leading-tight">Explore the Other Affiliates</h2>
+  </div>
+  <div class="grid grid-cols-6 divide-x divide-black/10 border border-black/10 rounded-lg overflow-hidden">
+    <a href="affiliates-hub.html#skea" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">SKEA</p>
+        <p class="text-[11px] text-black/40 leading-snug">Business Excellence Award</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="affiliates-hub.html#adybc" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADYBC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Youth Business Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="affiliates-hub.html#adbwc" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADBWC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Businesswomen Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="affiliates-hub.html#efa" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">EFA</p>
+        <p class="text-[11px] text-black/40 leading-snug">Emirates Franchise Association</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="affiliates-hub.html#adsm" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADSM &amp; UAE Academy</p>
+        <p class="text-[11px] text-black/40 leading-snug">Education &amp; Training</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="affiliates-hub.html#adfbc" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADFBC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Family Business Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ░░ 15 — FOOTER · brand blue full-bleed ░░ -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">15 · Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Our Network</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="affiliates-hub.html#arbitratead" class="text-white no-underline font-medium">arbitrateAD</a></div>
+        <div><a href="affiliates-hub.html#skea" class="text-white/80 no-underline hover:text-white transition-colors">SKEA</a></div>
+        <div><a href="affiliates-hub.html#adybc" class="text-white/80 no-underline hover:text-white transition-colors">ADYBC</a></div>
+        <div><a href="affiliates-hub.html#adbwc" class="text-white/80 no-underline hover:text-white transition-colors">ADBWC</a></div>
+        <div><a href="affiliates-hub.html#efa" class="text-white/80 no-underline hover:text-white transition-colors">EFA</a></div>
+        <div><a href="affiliates-hub.html#adsm" class="text-white/80 no-underline hover:text-white transition-colors">ADSM &amp; UAE Academy</a></div>
+        <div><a href="affiliates-hub.html#adfbc" class="text-white/80 no-underline hover:text-white transition-colors">ADFBC</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(index) {
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById('tab-' + i);
+      const panel = document.getElementById('panel-' + i);
+      if (i === index) {
+        btn.style.borderBottomColor = '#000';
+        btn.style.color = 'rgba(0,0,0,0.8)';
+        btn.style.fontWeight = '500';
+        panel.classList.add('active');
+      } else {
+        btn.style.borderBottomColor = 'transparent';
+        btn.style.color = 'rgba(0,0,0,0.4)';
+        btn.style.fontWeight = '400';
+        panel.classList.remove('active');
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

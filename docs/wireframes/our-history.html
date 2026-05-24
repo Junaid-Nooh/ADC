@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Our History (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+
+    /* Timeline styles */
+    .timeline-line {
+      position: absolute;
+      left: 55px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #0082F0, #e5e7eb);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 46px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0082F0;
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px #0082F0;
+      z-index: 10;
+    }
+    .timeline-dot-gray {
+      background: #d1d5db;
+      box-shadow: 0 0 0 2px #d1d5db;
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 100px;
+      padding-bottom: 52px;
+    }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white font-semibold text-[12px] no-underline">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- SECTION 01: HERO -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] pt-32 pb-20 px-[120px] flex items-end">
+  <span class="badge badge-dark">01 · Timeline Hero</span>
+
+  <!-- Subtle grid overlay -->
+  <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+  <div class="relative z-10 w-full flex items-end justify-between">
+    <div class="max-w-2xl">
+      <p class="text-white/40 text-[13px] uppercase tracking-[0.25em] mb-5">Our History</p>
+      <h1 class="text-white text-[54px] font-medium leading-[1.08] mb-6">Serving Abu Dhabi's Business Community Since 1969</h1>
+      <p class="text-white/50 text-[18px] leading-relaxed">From a founding decree by Sheikh Zayed to a network of 173,000+ businesses — five decades of growth, institution-building, and private sector leadership.</p>
+    </div>
+
+    <!-- Key stat -->
+    <div class="flex-shrink-0 text-right">
+      <p class="text-white/20 text-[120px] font-bold leading-none">56</p>
+      <p class="text-white/40 text-[14px] uppercase tracking-widest -mt-4">Years of Service</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex">
+    <a href="about.html" class="text-[13px] text-black/40 hover:text-black pr-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">About</a>
+    <a href="chairmans-message.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Chairman's Message</a>
+    <a href="vision-and-mission.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Vision &amp; Mission</a>
+    <a href="our-history.html" class="text-[13px] text-black font-medium px-6 py-3.5 border-b-2 border-black no-underline">Our History</a>
+    <a href="leadership.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Leadership</a>
+    <a href="partners.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Partners</a>
+  </div>
+</div>
+
+<!-- SECTION 02: Timeline -->
+<section class="relative bg-white px-[120px] py-24">
+  <span class="badge">02 · Timeline</span>
+
+  <div class="mb-16">
+    <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-3">A 56-Year Journey</p>
+    <h2 class="text-[42px] font-medium leading-[1.1]">Milestones That Shaped a Nation's Business Community</h2>
+  </div>
+
+  <!-- Timeline container -->
+  <div class="relative max-w-4xl" style="padding-left: 0;">
+    <div class="timeline-line"></div>
+
+    <!-- 1969 -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[28px] font-bold text-[#0082F0] leading-none">1969</span>
+        </div>
+        <div class="flex-1 bg-[#0082F0]/5 border border-[#0082F0]/15 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">Foundation</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Abu Dhabi Chamber of Commerce &amp; Industry established by Emiri decree issued by the late Sheikh Zayed bin Sultan Al Nahyan, in his capacity as Ruler of the Emirate of Abu Dhabi — founded to support, promote, and protect the interests of businesses in the emirate.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <div class="img-ph w-16 h-10 rounded flex-shrink-0 opacity-60"></div>
+            <p class="text-[12px] text-black/30 italic">Archival photo placeholder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1970s–1980s -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[22px] font-bold text-black/40 leading-none">1970s–1980s</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">Rapid Growth</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Rapid membership growth as Abu Dhabi's economy expanded following the oil boom. The Chamber established core services including trade documentation, business registration, and commercial support, becoming the primary institutional home for the private sector.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1990s -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[22px] font-bold text-black/40 leading-none">1990s</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">International Partnerships &amp; Dispute Resolution</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Deepening of international partnerships and bilateral business council relationships. In 1993, the Abu Dhabi Commercial Conciliation and Arbitration Centre (ADCCAC) was established by the Chamber — the first institutional dispute resolution body of its kind in the emirate. In 1999, the Sheikh Khalifa Excellence Award (SKEA) was launched by ADCCI, setting the benchmark for institutional excellence and business quality in Abu Dhabi.</p>
+          <div class="mt-4 flex gap-3">
+            <div class="px-3 py-1 bg-black/5 rounded-full text-[12px] text-black/50">ADCCAC Founded 1993</div>
+            <div class="px-3 py-1 bg-black/5 rounded-full text-[12px] text-black/50">SKEA Launched 1999</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2001 -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[28px] font-bold text-black/40 leading-none">2001</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">Abu Dhabi Businesswomen Council</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Abu Dhabi Businesswomen Council (ADBWC) established under ADCCI Board of Directors' Decision No. 62 of 2001, under the Honorary Chairmanship of Her Highness Sheikha Fatima bint Mubarak — championing women's entrepreneurship and innovation in Abu Dhabi's private sector.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2011 -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[28px] font-bold text-black/40 leading-none">2011</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">Abu Dhabi School of Management</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Abu Dhabi School of Management (ADSM) established by the Chamber — a higher education institution focused on entrepreneurship, innovation, and leadership.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2014 -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[28px] font-bold text-black/40 leading-none">2014</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">Emirates Franchise Association</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Emirates Franchise Association (EFA) founded by ADCCI as an independent entity — the UAE's national platform for developing the franchise sector. In 2017, EFA joined the World Franchise Council, the first franchise association in the Gulf region to do so.</p>
+          <div class="mt-4 flex gap-3">
+            <div class="px-3 py-1 bg-black/5 rounded-full text-[12px] text-black/50">EFA Founded 2014</div>
+            <div class="px-3 py-1 bg-black/5 rounded-full text-[12px] text-black/50">World Franchise Council 2017</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2010s -->
+    <div class="timeline-item">
+      <div class="timeline-dot timeline-dot-gray" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[22px] font-bold text-black/40 leading-none">2010s</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">Digital Transformation &amp; SME Growth</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Progressive digital transformation of member services. Expansion of SME support and market intelligence programmes. Membership steadily grows toward 100,000.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2020–2023 -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[20px] font-bold text-black/40 leading-none">2020–2023</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">COVID Response &amp; Full Digitalisation</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">Chamber navigates the private sector through COVID-19 with rapid-response support programmes. Services fully digitalised via the TAMM platform, achieving 90%+ customer satisfaction. Membership surpasses 150,000.</p>
+          <div class="mt-4 flex gap-3">
+            <div class="px-3 py-1 bg-green-50 border border-green-100 rounded-full text-[12px] text-green-700">90%+ Customer Satisfaction</div>
+            <div class="px-3 py-1 bg-black/5 rounded-full text-[12px] text-black/50">150,000+ Members</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px; background: #0082F0; box-shadow: 0 0 0 3px rgba(0,130,240,0.25);"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[28px] font-bold text-[#0082F0] leading-none">2024</span>
+        </div>
+        <div class="flex-1 bg-[#0082F0]/5 border border-[#0082F0]/20 rounded-2xl p-6">
+          <div class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[11px] font-semibold px-3 py-1 rounded-full mb-3">Landmark Year</div>
+          <h3 class="text-[17px] font-semibold mb-3">Institutional Renewal</h3>
+          <ul class="space-y-3 text-[14px] text-black/65">
+            <li class="flex items-start gap-2">
+              <span class="text-[#0082F0] font-bold mt-0.5">→</span>
+              <span><strong>arbitrateAD launched</strong> (February 2024) — replacing ADCCAC as a world-class independent arbitration centre.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#0082F0] font-bold mt-0.5">→</span>
+              <span><strong>Abu Dhabi Youth Business Council (ADYBC)</strong> inaugurated (July 2024) — empowering the next generation of Emirati entrepreneurs.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#0082F0] font-bold mt-0.5">→</span>
+              <span><strong>Abu Dhabi Family Business Council (ADFBC)</strong> launched (December 2024) during the inaugural Abu Dhabi Business Week.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#0082F0] font-bold mt-0.5">→</span>
+              <span>Board of Directors restructured by resolution of H.H. Sheikh Khaled bin Mohamed bin Zayed Al Nahyan, Crown Prince of Abu Dhabi.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#0082F0] font-bold mt-0.5">→</span>
+              <span>First overseas representative office opened in Poland.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2025 -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="top: 4px;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[28px] font-bold text-black/40 leading-none">2025</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6">
+          <h3 class="text-[17px] font-semibold mb-2">2025–2028 Roadmap Activated</h3>
+          <p class="text-[14px] text-black/65 leading-relaxed">ADCCI 2025–2028 Roadmap activated across five strategic pillars — setting the agenda for the next phase of institutional growth and private sector leadership.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026 onwards -->
+    <div class="timeline-item" style="padding-bottom: 0;">
+      <div class="timeline-dot timeline-dot-gray" style="top: 4px; background: #9ca3af; box-shadow: 0 0 0 2px #9ca3af;"></div>
+      <div class="flex items-start gap-6">
+        <div class="flex-shrink-0">
+          <span class="text-[20px] font-bold text-black/30 leading-none">2026 onwards</span>
+        </div>
+        <div class="flex-1 border border-black/8 rounded-2xl p-6 bg-gray-50">
+          <h3 class="text-[17px] font-semibold mb-2 text-black/60">The Future is Now</h3>
+          <p class="text-[14px] text-black/45 leading-relaxed">Membership exceeds 173,000 businesses and continues to grow. Abu Dhabi Chamber leads the next chapter of the emirate's economic story.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 03: Legacy & Impact -->
+<section class="relative bg-[#0A0A0A] px-[120px] py-24">
+  <span class="badge badge-dark">03 · Legacy &amp; Impact</span>
+
+  <div class="grid grid-cols-[1fr_1fr] gap-16 items-center">
+
+    <!-- Left: Text -->
+    <div>
+      <p class="text-white/40 text-[13px] uppercase tracking-[0.2em] mb-5">Our Legacy</p>
+      <h2 class="text-white text-[42px] font-medium leading-[1.1] mb-8">Built Over Decades.<br/>Built for the Future.</h2>
+
+      <div class="space-y-5 text-[16px] leading-[1.75] text-white/65">
+        <p>When Abu Dhabi Chamber was founded in 1969, its task was straightforward: create a formal home for the emirate's emerging business community. What followed was anything but ordinary.</p>
+        <p>Over five decades, the Chamber grew alongside Abu Dhabi — tracking every phase of economic diversification, every wave of global investment, and every generation of entrepreneurs who chose this emirate as the place to build their future.</p>
+        <p>Today, we represent more than 173,000 businesses, operate across eight affiliated institutions, and run programmes that shape policy, accelerate innovation, and open global markets for Abu Dhabi companies.</p>
+        <p>The Chamber is not just keeping pace with Abu Dhabi's economic transformation — we are helping lead it. By staying close to our business community, investing in what matters, and championing the private sector on the global stage, we are shaping a more connected, competitive, and confident future.</p>
+        <p class="text-white/40 text-[18px] font-medium italic">Together, we grow. Together, we lead. Welcome to the Chamber of the Future.</p>
+      </div>
+
+      <div class="mt-10 flex items-center gap-4">
+        <a href="join.html" class="inline-flex items-center gap-2 bg-white text-black text-[15px] font-semibold px-8 py-4 rounded-xl no-underline hover:bg-white/90 transition-colors">
+          Join the Chamber →
+        </a>
+        <a href="leadership.html" class="inline-flex items-center gap-2 border border-white/20 text-white text-[15px] font-medium px-8 py-4 rounded-xl no-underline hover:border-white/40 transition-colors">
+          Meet Our Leadership
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Impact stats -->
+    <div class="grid grid-cols-2 gap-4">
+      <div class="border border-white/10 rounded-2xl p-7 bg-white/5">
+        <p class="text-[48px] font-bold text-white leading-none mb-2">173K+</p>
+        <p class="text-[14px] text-white/50 leading-snug">Member businesses across Abu Dhabi</p>
+      </div>
+      <div class="border border-white/10 rounded-2xl p-7 bg-white/5">
+        <p class="text-[48px] font-bold text-white leading-none mb-2">56</p>
+        <p class="text-[14px] text-white/50 leading-snug">Years serving the private sector</p>
+      </div>
+      <div class="border border-white/10 rounded-2xl p-7 bg-white/5">
+        <p class="text-[48px] font-bold text-white leading-none mb-2">8</p>
+        <p class="text-[14px] text-white/50 leading-snug">Affiliated institutions</p>
+      </div>
+      <div class="border border-white/10 rounded-2xl p-7 bg-white/5">
+        <p class="text-[48px] font-bold text-white leading-none mb-2">23</p>
+        <p class="text-[14px] text-white/50 leading-snug">Active bilateral Business Councils</p>
+      </div>
+      <div class="border border-white/10 rounded-2xl p-7 bg-[#0082F0]/20 border-[#0082F0]/30 col-span-2">
+        <p class="text-[32px] font-bold text-white leading-none mb-2">90%+</p>
+        <p class="text-[14px] text-white/50 leading-snug">Customer satisfaction via TAMM digital platform</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

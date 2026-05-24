@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Search Results (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- SEARCH HEADER BAR -->
+<div class="bg-black pt-28 pb-8 px-[120px]">
+  <div class="max-w-3xl">
+    <div class="text-[11px] uppercase tracking-widest text-white/35 font-semibold mb-4">Search</div>
+    <div class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-xl px-5 py-4 mb-4">
+      <span class="text-white/50 text-[20px]"><svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10" y1="10" x2="14" y2="14"/></svg></span>
+      <span class="text-[20px] text-white font-medium flex-1">[Search Query]</span>
+      <button class="bg-[#0082F0] text-white text-[13px] font-semibold px-5 py-2 rounded-lg">Search</button>
+      <button class="text-white/40 hover:text-white text-[18px] px-2">✕</button>
+    </div>
+    <p class="text-[14px] text-white/40">24 results for <strong class="text-white">"[Search Query]"</strong> — searched across all content</p>
+  </div>
+</div>
+
+<!-- SECTION 01: FILTER BAR -->
+<section class="relative bg-white border-b border-black/8 px-[120px] py-5 sticky top-0 z-30">
+  <span class="badge">01 · Filter Bar</span>
+  <div class="flex items-center gap-2 flex-wrap">
+    <span class="text-[12px] text-black/40 font-medium mr-2">Filter:</span>
+    <button class="bg-black text-white text-[12px] font-semibold px-4 py-2 rounded-full flex items-center gap-1.5">All <span class="bg-white/30 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">24</span></button>
+    <button class="border border-black/15 text-black/60 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5 flex items-center gap-1.5">Events <span class="text-black/30 text-[10px]">8</span></button>
+    <button class="border border-black/15 text-black/60 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5 flex items-center gap-1.5">News <span class="text-black/30 text-[10px]">7</span></button>
+    <button class="border border-black/15 text-black/60 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5 flex items-center gap-1.5">Services <span class="text-black/30 text-[10px]">4</span></button>
+    <button class="border border-black/15 text-black/60 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5 flex items-center gap-1.5">Members <span class="text-black/30 text-[10px]">3</span></button>
+    <button class="border border-black/15 text-black/60 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5 flex items-center gap-1.5">Documents <span class="text-black/30 text-[10px]">2</span></button>
+  </div>
+</section>
+
+<!-- SECTION 02: RESULTS LIST -->
+<section class="relative px-[120px] py-16 bg-[#F6F6F3]">
+  <span class="badge">02 · Results List</span>
+  <div class="max-w-3xl space-y-2">
+    <!-- Result 1 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6 hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">Event</span>
+            <span class="text-[11px] text-black/30">15–16 Jan 2026</span>
+          </div>
+          <h3 class="text-[17px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Search Result Title — Event Name Placeholder]</h3>
+          <p class="text-[13px] text-black/50 leading-relaxed">Excerpt showing how the search query matches this content — the relevant passage is highlighted in context so the user can judge relevance before clicking through to the full page.</p>
+          <div class="text-[11px] text-[#0082F0] mt-2">adcci.gov.ae/whats-on/events/…</div>
+        </div>
+        <a href="#" class="text-[#0082F0] text-[20px] no-underline hover:text-blue-700 flex-shrink-0 mt-1">→</a>
+      </div>
+    </div>
+    <!-- Result 2 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6 hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-[#0082F0] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">News</span>
+            <span class="text-[11px] text-black/30">10 May 2026</span>
+          </div>
+          <h3 class="text-[17px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Search Result Title — News Article Headline Placeholder]</h3>
+          <p class="text-[13px] text-black/50 leading-relaxed">Excerpt showing how the search query matches this content — the relevant passage is highlighted in context so the user can judge relevance before clicking through to the full article.</p>
+          <div class="text-[11px] text-[#0082F0] mt-2">adcci.gov.ae/whats-on/news/…</div>
+        </div>
+        <a href="#" class="text-[#0082F0] text-[20px] no-underline hover:text-blue-700 flex-shrink-0 mt-1">→</a>
+      </div>
+    </div>
+    <!-- Result 3 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6 hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Service</span>
+          </div>
+          <h3 class="text-[17px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Search Result Title — Service Name Placeholder]</h3>
+          <p class="text-[13px] text-black/50 leading-relaxed">Excerpt showing how the search query matches this content — a description of the service and how it supports Abu Dhabi businesses.</p>
+          <div class="text-[11px] text-[#0082F0] mt-2">adcci.gov.ae/services/…</div>
+        </div>
+        <a href="#" class="text-[#0082F0] text-[20px] no-underline hover:text-blue-700 flex-shrink-0 mt-1">→</a>
+      </div>
+    </div>
+    <!-- Result 4 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6 hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Member</span>
+          </div>
+          <h3 class="text-[17px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Search Result Title — Member Company Name Placeholder]</h3>
+          <p class="text-[13px] text-black/50 leading-relaxed">Excerpt from the member's directory listing — sector, services provided, and location in Abu Dhabi.</p>
+          <div class="text-[11px] text-[#0082F0] mt-2">adcci.gov.ae/directory/…</div>
+        </div>
+        <a href="#" class="text-[#0082F0] text-[20px] no-underline hover:text-blue-700 flex-shrink-0 mt-1">→</a>
+      </div>
+    </div>
+    <!-- Result 5 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6 hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-purple-600 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">Document</span>
+            <span class="text-[11px] text-black/30">PDF · 2.4 MB</span>
+          </div>
+          <h3 class="text-[17px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Search Result Title — Document / Report Title Placeholder]</h3>
+          <p class="text-[13px] text-black/50 leading-relaxed">Excerpt from the document abstract or description — relevant section of the report that matches the search query.</p>
+          <div class="text-[11px] text-[#0082F0] mt-2">adcci.gov.ae/whats-on/reports/…</div>
+        </div>
+        <a href="#" class="text-[#0082F0] text-[20px] no-underline hover:text-blue-700 flex-shrink-0 mt-1">→</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex items-center gap-3 mt-8 max-w-3xl">
+    <button class="border border-black/15 text-black/50 text-[13px] px-3 py-2 rounded-lg hover:bg-black/5">‹ Prev</button>
+    <button class="bg-black text-white text-[13px] px-3 py-2 rounded-lg font-semibold">1</button>
+    <button class="border border-black/15 text-black/50 text-[13px] px-3 py-2 rounded-lg hover:bg-black/5">2</button>
+    <button class="border border-black/15 text-black/50 text-[13px] px-3 py-2 rounded-lg hover:bg-black/5">3</button>
+    <span class="text-black/30 text-[13px]">…</span>
+    <button class="border border-black/15 text-black/50 text-[13px] px-3 py-2 rounded-lg hover:bg-black/5">5</button>
+    <button class="border border-black/15 text-black/50 text-[13px] px-3 py-2 rounded-lg hover:bg-black/5">Next ›</button>
+    <span class="text-[12px] text-black/35 ml-2">Page 1 of 5 · 24 results</span>
+  </div>
+</section>
+
+<!-- SECTION 03: SUGGESTED SEARCHES -->
+<section class="relative px-[120px] py-14 bg-white">
+  <span class="badge">03 · Suggested Searches</span>
+  <div class="max-w-3xl">
+    <p class="text-[14px] text-black/50 font-medium mb-5">People also searched for:</p>
+    <div class="flex flex-wrap gap-3">
+      <button class="border border-black/15 text-black/65 text-[13px] px-4 py-2.5 rounded-full hover:bg-black/5 hover:border-black/30 transition-colors">Abu Dhabi membership</button>
+      <button class="border border-black/15 text-black/65 text-[13px] px-4 py-2.5 rounded-full hover:bg-black/5 hover:border-black/30 transition-colors">SKEA award ceremony</button>
+      <button class="border border-black/15 text-black/65 text-[13px] px-4 py-2.5 rounded-full hover:bg-black/5 hover:border-black/30 transition-colors">trade mission 2026</button>
+      <button class="border border-black/15 text-black/65 text-[13px] px-4 py-2.5 rounded-full hover:bg-black/5 hover:border-black/30 transition-colors">SME support</button>
+      <button class="border border-black/15 text-black/65 text-[13px] px-4 py-2.5 rounded-full hover:bg-black/5 hover:border-black/30 transition-colors">economic report 2025</button>
+      <button class="border border-black/15 text-black/65 text-[13px] px-4 py-2.5 rounded-full hover:bg-black/5 hover:border-black/30 transition-colors">networking events Abu Dhabi</button>
+    </div>
+    <div class="mt-8 p-5 bg-[#F6F6F3] border border-black/8 rounded-xl flex items-center justify-between">
+      <div>
+        <div class="text-[14px] font-semibold text-black mb-1">Can't find what you're looking for?</div>
+        <div class="text-[13px] text-black/50">Contact our team — we're here to help you navigate what ADCCI offers.</div>
+      </div>
+      <a href="contact.html" class="bg-black text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl no-underline hover:bg-black/80 transition-colors whitespace-nowrap">Contact Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

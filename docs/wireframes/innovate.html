@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Innovate Overview (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white font-semibold text-[12px] no-underline">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- SECTION 1 · HERO -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] pt-32 pb-20 px-[120px]">
+  <span class="badge badge-dark">01 · Hero</span>
+  <div class="max-w-[760px]">
+    <div class="inline-flex items-center gap-2 mb-6">
+      <span class="text-[11px] uppercase tracking-widest text-white/40 font-semibold">Grow Your Business</span>
+      <span class="text-white/20">›</span>
+      <span class="text-[11px] uppercase tracking-widest text-[#0082F0] font-semibold">Innovate</span>
+    </div>
+    <h1 class="text-[64px] font-medium leading-[1.05] text-white mb-8">
+      Future-Proofing<br/>Your Business.
+    </h1>
+    <p class="text-[18px] text-white/60 leading-relaxed mb-5 max-w-[620px]">
+      Abu Dhabi Chamber's Innovate programme supports businesses in adopting the technologies, practices, and capabilities they need to stay competitive in a rapidly changing economy.
+    </p>
+    <p class="text-[16px] text-white/45 leading-relaxed mb-5 max-w-[600px]">
+      We focus on the transitions that matter most — digital transformation, ESG alignment, AI adoption, and green economy readiness. Through a blended model of training, advisory, benchmarking, and strategic partnerships, we deliver structured upskilling, access to certifications, and practical tools for sustainable growth.
+    </p>
+    <p class="text-[16px] text-white/60 font-medium italic">This isn't about keeping up. It's about staying ahead.</p>
+  </div>
+  <!-- Hero visual placeholder -->
+  <div class="absolute right-[120px] top-32 bottom-20 w-[340px] img-ph rounded-2xl opacity-30"></div>
+</section>
+
+<!-- INNOVATE SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex items-center">
+    <span class="text-[11px] uppercase tracking-widest text-black/25 font-semibold pr-6 py-3.5 flex items-center border-r border-black/10 mr-4">Innovate</span>
+    <a href="innovate.html" class="text-[13px] text-black font-medium px-5 py-3.5 border-b-2 border-black no-underline">Overview</a>
+    <a href="sustainability-label.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Sustainability Label</a>
+    <a href="chamber-boost.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Chamber Boost</a>
+    <a href="upskilling.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Upskilling Programme</a>
+  </div>
+</div>
+
+<!-- SECTION 2 · WHAT WE OFFER -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">02 · What We Offer</span>
+  <div class="mb-12">
+    <h2 class="text-[42px] font-medium leading-[1.1] mb-4">Tools and Support for Business Innovation</h2>
+  </div>
+  <div class="grid grid-cols-2 gap-6">
+
+    <!-- Card: Sustainability Label -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-4 hover:border-black/20 transition-colors">
+      <div class="w-10 h-10 bg-[#0082F0]/10 rounded-xl flex items-center justify-center">
+        <div class="w-5 h-5 rounded-full border-2 border-[#0082F0]"></div>
+      </div>
+      <h3 class="text-[22px] font-semibold">Sustainability Label</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">
+        A business-driven certification programme that helps companies adopt practical ESG practices, strengthen supply chain positioning, and unlock access to new commercial and financing opportunities.
+      </p>
+      <a href="sustainability-label.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+        Learn More <span>→</span>
+      </a>
+    </div>
+
+    <!-- Card: Chamber Boost -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-4 hover:border-black/20 transition-colors">
+      <div class="w-10 h-10 bg-[#0082F0]/10 rounded-xl flex items-center justify-center">
+        <div class="w-5 h-5 bg-[#0082F0] rounded-sm"></div>
+      </div>
+      <h3 class="text-[22px] font-semibold">Chamber Boost</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">
+        Exclusive offers, services, and solutions from strategic partner organisations — covering AI tools, digital platforms, logistics solutions, financial services, and more. Available to ADCCI members.
+      </p>
+      <a href="chamber-boost.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+        Learn More <span>→</span>
+      </a>
+    </div>
+
+    <!-- Card: Upskilling & Training -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-4 hover:border-black/20 transition-colors">
+      <div class="w-10 h-10 bg-[#0082F0]/10 rounded-xl flex items-center justify-center">
+        <div class="w-5 h-3 border-t-2 border-b-2 border-[#0082F0]"></div>
+      </div>
+      <h3 class="text-[22px] font-semibold">Upskilling Programme</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">
+        Build capabilities across AI, digital transformation, and sustainability. Structured certification programme open to all UAE-registered businesses — equipping teams to meet the demands of Abu Dhabi's evolving economy.
+      </p>
+      <a href="upskilling.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+        Learn More <span>→</span>
+      </a>
+    </div>
+
+    <!-- Card: Advisory Services -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-4 hover:border-black/20 transition-colors">
+      <div class="w-10 h-10 bg-black/5 rounded-xl flex items-center justify-center">
+        <div class="w-5 h-5 border-2 border-black/40 rounded-full flex items-center justify-center">
+          <div class="w-1.5 h-1.5 bg-black/40 rounded-full"></div>
+        </div>
+      </div>
+      <h3 class="text-[22px] font-semibold">Advisory Services</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">
+        One-to-one advisory support on innovation and ESG topics — from technology adoption to green transition planning — delivered through the Chamber's expert network.
+      </p>
+      <span class="inline-flex items-center gap-2 text-black/30 text-[13px] font-medium">Coming Soon</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 3 · WHY INNOVATION MATTERS -->
+<section class="relative px-[120px] py-20 bg-[#F7F7F7]">
+  <span class="badge">03 · Why Innovation Matters Now</span>
+  <div class="grid grid-cols-[1fr_1fr] gap-16 items-start">
+    <div>
+      <h2 class="text-[42px] font-medium leading-[1.1] mb-6">The Business Case for Innovation</h2>
+      <p class="text-[16px] text-black/55 leading-relaxed mb-4">
+        Abu Dhabi's economy is diversifying faster than ever. Businesses that adopt digital tools, align with sustainability standards, and build future-ready operations will access better contracts, attract stronger partners, and compete in a wider set of markets.
+      </p>
+      <p class="text-[16px] text-black/55 leading-relaxed">
+        Abu Dhabi Chamber's Innovate programme is designed to make that transition practical and achievable — regardless of company size, sector, or starting point.
+      </p>
+    </div>
+    <div class="space-y-4">
+      <!-- Outcome 1 -->
+      <div class="bg-white border border-black/8 rounded-xl p-6 flex gap-5 items-start">
+        <div class="w-10 h-10 bg-[#0082F0]/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+          <span class="text-[#0082F0] font-bold text-[14px]">01</span>
+        </div>
+        <div>
+          <h4 class="text-[17px] font-semibold mb-1">Meet Supply Chain Requirements</h4>
+          <p class="text-[14px] text-black/50 leading-relaxed">Large buyers and government entities increasingly require ESG compliance and digital capability from their suppliers.</p>
+        </div>
+      </div>
+      <!-- Outcome 2 -->
+      <div class="bg-white border border-black/8 rounded-xl p-6 flex gap-5 items-start">
+        <div class="w-10 h-10 bg-[#0082F0]/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+          <span class="text-[#0082F0] font-bold text-[14px]">02</span>
+        </div>
+        <div>
+          <h4 class="text-[17px] font-semibold mb-1">Access New Financing</h4>
+          <p class="text-[14px] text-black/50 leading-relaxed">Banks and investors are integrating ESG performance into risk and lending decisions.</p>
+        </div>
+      </div>
+      <!-- Outcome 3 -->
+      <div class="bg-white border border-black/8 rounded-xl p-6 flex gap-5 items-start">
+        <div class="w-10 h-10 bg-[#0082F0]/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+          <span class="text-[#0082F0] font-bold text-[14px]">03</span>
+        </div>
+        <div>
+          <h4 class="text-[17px] font-semibold mb-1">Compete in Priority Sectors</h4>
+          <p class="text-[14px] text-black/50 leading-relaxed">Abu Dhabi's growth sectors — clean energy, technology, advanced manufacturing — reward businesses that invest in innovation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 · HOW TO GET STARTED -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">04 · How to Get Started</span>
+  <h2 class="text-[42px] font-medium leading-[1.1] mb-12">Three Ways to Engage</h2>
+  <div class="grid grid-cols-3 gap-8">
+
+    <!-- Step 1 -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-5">
+      <div class="flex items-center gap-3 mb-1">
+        <span class="text-[48px] font-bold text-[#0082F0]/20 leading-none">1</span>
+      </div>
+      <h3 class="text-[20px] font-semibold">Get Certified</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">
+        Apply for the Sustainability Label to assess your ESG performance, receive an action plan, and earn recognition that opens commercial doors.
+      </p>
+      <a href="sustainability-label.html" class="inline-flex items-center justify-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-5 py-3 rounded-xl no-underline hover:bg-[#0070d4] transition-colors">
+        Apply Now →
+      </a>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-5">
+      <div class="flex items-center gap-3 mb-1">
+        <span class="text-[48px] font-bold text-[#0082F0]/20 leading-none">2</span>
+      </div>
+      <h3 class="text-[20px] font-semibold">Access Partner Offers</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">
+        Browse Chamber Boost to find exclusive tools, platforms, and services from ADCCI's strategic partners — available to members at preferential rates.
+      </p>
+      <a href="chamber-boost.html" class="inline-flex items-center justify-center gap-2 border border-black/20 text-black text-[14px] font-semibold px-5 py-3 rounded-xl no-underline hover:border-black/40 transition-colors">
+        Explore Chamber Boost →
+      </a>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-5">
+      <div class="flex items-center gap-3 mb-1">
+        <span class="text-[48px] font-bold text-[#0082F0]/20 leading-none">3</span>
+      </div>
+      <h3 class="text-[20px] font-semibold">Join a Training Programme</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">
+        Register for upcoming upskilling sessions covering AI, digital transformation, sustainability, and more.
+      </p>
+      <a href="events-calendar.html" class="inline-flex items-center justify-center gap-2 border border-black/20 text-black text-[14px] font-semibold px-5 py-3 rounded-xl no-underline hover:border-black/40 transition-colors">
+        View Upcoming Programmes →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 5 · PROGRAMME CONTACT -->
+<section class="relative px-[120px] py-20 bg-[#0082F0]">
+  <span class="badge badge-dark">05 · Programme Contact</span>
+  <div class="max-w-[640px]">
+    <h2 class="text-[42px] font-medium leading-[1.1] text-white mb-6">Speak to the Innovate Team</h2>
+    <p class="text-[18px] text-white/70 leading-relaxed mb-10">
+      ADCCI's Business Connect &amp; Services team can guide you to the right innovation support for your business — whether that's a certification programme, a training track, or an advisory session.
+    </p>
+    <div class="flex items-center gap-6 flex-wrap">
+      <a href="contact.html" class="inline-flex items-center gap-2 bg-white text-black text-[15px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-white/90 transition-colors">
+        Get in Touch →
+      </a>
+      <div class="text-white/60 text-[14px]">
+        <span class="block font-medium text-white/80">Muna Ali Al Ghafri</span>
+        <span>m.alshain@adcci.gov.ae</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

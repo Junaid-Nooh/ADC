@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADCCI Website Sitemap — Q1 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --paper:   #FAF8F5;
+      --ink:     #1A1A18;
+      --muted:   #6B6960;
+      --rule:    #DDD9D2;
+      --card-bg: #FFFFFF;
+    }
+
+    html, body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    /* ── STICKY HEADER ───────────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 20px;
+      z-index: 100;
+      font-size: 0.72rem;
+    }
+
+    .site-header h1 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-meta {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-meta::before { content: '·'; margin-right: 6px; opacity: 0.4; }
+
+    .toc {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      align-items: center;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .zoom-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .zoom-bar button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--rule);
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s;
+    }
+    .zoom-bar button:hover { background: #f0ede8; }
+
+    .zoom-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      min-width: 34px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    #z-fit {
+      width: auto;
+      padding: 0 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    /* ── CANVAS SCROLLER ─────────────────────────────────────── */
+    .canvas-scroller {
+      position: fixed;
+      top: 56px; left: 0; right: 0; bottom: 0;
+      overflow: auto;
+    }
+
+    .canvas-sizer {
+      position: relative;
+    }
+
+    .canvas {
+      position: absolute;
+      top: 0; left: 0;
+      padding: 48px 56px 100px;
+      width: max-content;
+      transform-origin: top left;
+    }
+
+    .lines {
+      position: absolute;
+      top: 0; left: 0;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── ROOT TIER (Homepage) ────────────────────────────────── */
+    .root-tier {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 76px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .root-page-card {
+      width: 220px;
+    }
+
+    /* ── NAV GROUPS ROW ──────────────────────────────────────── */
+    .nav-groups-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── GROUP NODE (header chip) ────────────────────────────── */
+    .group-node {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px 7px 12px;
+      background: color-mix(in srgb, var(--col-color) 8%, #FFFFFF);
+      border: 1px solid color-mix(in srgb, var(--col-color) 25%, var(--rule));
+      border-left: 4px solid var(--col-color);
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .group-num {
+      font-size: 0.60rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--col-color);
+    }
+
+    .group-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .group-count {
+      font-size: 0.60rem;
+      font-weight: 500;
+      color: var(--muted);
+      opacity: 0.65;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SUB-ROW (sub-sections spread HORIZONTALLY) ──────────── */
+    .sub-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 20px;
+      padding-top: 44px;
+    }
+
+    .sub-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sub-node {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      background: color-mix(in srgb, var(--col-color) 10%, #FFF);
+      border: 1px solid color-mix(in srgb, var(--col-color) 30%, var(--rule));
+      border-radius: 4px;
+      font-size: 0.59rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--col-color);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── CARDS ROW: VERTICAL stacking ───────────────────────── */
+    .cards-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      padding-top: 44px;
+    }
+
+    /* ── PAGE CARD ───────────────────────────────────────────── */
+    .page-card {
+      width: 178px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      break-inside: avoid;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      background: #EDEBE7;
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      min-height: 26px;
+    }
+
+    .card-title svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      width: 11px;
+      height: 11px;
+      opacity: 0.5;
+    }
+
+    .card-body {
+      background: var(--card-bg);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 6px 8px;
+      flex: 1;
+    }
+
+    .section-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .section-list li {
+      font-size: 0.63rem;
+      font-weight: 400;
+      color: var(--ink);
+      padding: 2px 0 2px 2px;
+      border-top: 1px solid var(--rule);
+      line-height: 1.3;
+    }
+
+    .section-list li:first-child { border-top: none; }
+
+    .section-list li.desc {
+      color: var(--muted);
+      font-size: 0.58rem;
+      font-style: italic;
+      border-top: none;
+      padding: 0 0 3px 2px;
+      line-height: 1.35;
+    }
+
+    /* ── PRINT ───────────────────────────────────────────────── */
+    @media print {
+      @page { size: A4 landscape; margin: 8mm 10mm; }
+
+      html, body { overflow: visible; }
+
+      .site-header {
+        position: relative;
+        height: auto;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .zoom-bar { display: none; }
+
+      .canvas-scroller {
+        position: relative;
+        top: 0;
+        overflow: visible;
+      }
+
+      .canvas-sizer {
+        width: auto !important;
+        height: auto !important;
+      }
+
+      .canvas {
+        position: relative;
+        transform: none !important;
+        padding: 12px;
+        zoom: 0.28;
+      }
+
+      .nav-groups-row {
+        flex-wrap: wrap;
+        gap: 28px;
+      }
+
+      .section-list li.desc { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Abu Dhabi Chamber of Commerce &amp; Industry — Website Sitemap</h1>
+  <span class="header-meta">Q1 2026 · 38 pages · 10 groups</span>
+
+  <nav class="toc" aria-label="Section index">
+    <div class="toc-item"><div class="toc-dot" style="background:#1B3F6B"></div>Home</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#2A6496"></div>Explore</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#1A6B45"></div>Grow</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#6B3D7A"></div>Offer</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#B54B1C"></div>What's On</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#1A5C78"></div>Join</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#785A1A"></div>Network</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#3A6B1A"></div>Find</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#6B1A5C"></div>Contact</div>
+    <div class="toc-item"><div class="toc-dot" style="background:#3A3A6B"></div>FAQs</div>
+  </nav>
+
+  <div class="zoom-bar">
+    <button id="z-out" title="Zoom out">−</button>
+    <span class="zoom-label" id="z-label">—</span>
+    <button id="z-in" title="Zoom in">+</button>
+    <button id="z-fit">Fit</button>
+  </div>
+</header>
+
+<div class="canvas-scroller" id="scroller">
+  <div class="canvas-sizer" id="sizer">
+    <div class="canvas" id="canvas">
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+
+      <!-- ROOT: Homepage sits at the top of the tree -->
+      <div class="root-tier">
+        <article class="page-card root-page-card" id="root-node">
+          <div class="card-title" style="background: color-mix(in srgb, #1B3F6B 12%, #EDEBE7)">
+            <svg viewBox="0 0 12 12" fill="none"><path d="M1 5L6 1.5L11 5V11H8V8H4v3H1V5z" stroke="currentColor" stroke-width="1.1"/></svg>
+            Homepage
+          </div>
+          <div class="card-body">
+            <ul class="section-list">
+              <li>Navbar</li>
+              <li>Hero Banner</li>
+              <li class="desc">Full-width hero — ADCCI as Abu Dhabi's voice of business</li>
+              <li>Stats Strip</li>
+              <li class="desc">173,000+ members · 55+ years · 8 affiliates</li>
+              <li>Featured Highlights</li>
+              <li>News &amp; Events</li>
+              <li>Members Spotlight</li>
+              <li>CTA Section</li>
+              <li>Footer</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- LEVEL 2: Nav sections hanging off Homepage -->
+      <div class="nav-groups-row" id="nav-groups-row">
+
+        <!-- 02 EXPLORE -->
+        <div class="nav-col" style="--col-color: #2A6496">
+          <div class="group-node">
+            <span class="group-num">02</span>
+            <span class="group-name">Explore</span>
+            <span class="group-count">6 PAGES</span>
+          </div>
+          <div class="cards-row">
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                About
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">ADCCI as Abu Dhabi's private-sector voice since 1969</li>
+                  <li>Stats Section</li>
+                  <li>Feature Section</li>
+                  <li>Features List</li>
+                  <li>Timeline Section</li>
+                  <li>Testimonial</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Chairman's Message
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Foreword from the Chairman on ADCCI's vision</li>
+                  <li>Feature Section</li>
+                  <li>Features List</li>
+                  <li>Testimonial</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Vision &amp; Mission
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li>Feature — Vision</li>
+                  <li>Feature — Mission</li>
+                  <li>Features List</li>
+                  <li>Testimonial</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Our History
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li>Timeline Section</li>
+                  <li>Feature Section</li>
+                  <li>Stats Section</li>
+                  <li>Gallery</li>
+                  <li>FAQ</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Leadership
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li>Team Section</li>
+                  <li>Stats Section</li>
+                  <li>Feature Section</li>
+                  <li>Testimonial</li>
+                  <li>FAQ</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Partners
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li>Stats Section</li>
+                  <li>Features List</li>
+                  <li>Logo List</li>
+                  <li>Feature Section</li>
+                  <li>FAQ</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 03 GROW YOUR BUSINESS -->
+        <div class="nav-col" style="--col-color: #1A6B45">
+          <div class="group-node">
+            <span class="group-num">03</span>
+            <span class="group-name">Grow Your Business</span>
+            <span class="group-count">10 PAGES</span>
+          </div>
+          <div class="sub-row">
+
+            <div class="sub-col">
+              <div class="sub-node">Shape Policy</div>
+              <div class="cards-row">
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Advocacy Overview / Business Councils / Working Groups
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Shaping a pro-business environment through policy dialogue</li>
+                      <li>Feature Section</li>
+                      <li>Features List</li>
+                      <li>Testimonial</li>
+                      <li>Timeline</li>
+                      <li>How It Works</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Policy Agenda
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Active regulatory priorities for Abu Dhabi's private sector</li>
+                      <li>Policy Overview</li>
+                      <li>Key Agenda Items</li>
+                      <li>Timeline</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="sub-col">
+              <div class="sub-node">Access Market Insights</div>
+              <div class="cards-row">
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Market Intelligence Overview
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Actionable data to navigate complexity and make smarter decisions</li>
+                      <li>Feature Section ×3</li>
+                      <li>Features List</li>
+                      <li>Testimonial</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="sub-col">
+              <div class="sub-node">Innovate</div>
+              <div class="cards-row">
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Overview
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Digital transformation and green economy alignment support</li>
+                      <li>Feature Section</li>
+                      <li>Features List</li>
+                      <li>Testimonial</li>
+                      <li>Gallery</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="sub-col">
+              <div class="sub-node">Connect &amp; Grow</div>
+              <div class="cards-row">
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Overview
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Embedding local businesses into priority value chains</li>
+                      <li>Feature Section ×2</li>
+                      <li>Features List</li>
+                      <li>Testimonial</li>
+                      <li>FAQ</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="sub-col">
+              <div class="sub-node">Go Global</div>
+              <div class="cards-row">
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Market Expansion Overview
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Trade missions, matchmaking, global tenders, export readiness</li>
+                      <li>Feature Section ×2</li>
+                      <li>Features List</li>
+                      <li>Stats Section</li>
+                      <li>Testimonial</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Business Matchmaking
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">AI-assisted B2B matching with global partners</li>
+                      <li>How It Works</li>
+                      <li>Match Criteria</li>
+                      <li>Stats Section</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Chamber Corridors — Trade Missions
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Organised trade missions to target markets</li>
+                      <li>Mission Overview</li>
+                      <li>Upcoming Missions</li>
+                      <li>Past Missions</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    International Opportunities
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li class="desc">Global tenders, RFPs, and partnership opportunities</li>
+                      <li>Opportunities List</li>
+                      <li>How to Apply</li>
+                      <li>Features</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 04 WHAT WE OFFER -->
+        <div class="nav-col" style="--col-color: #6B3D7A">
+          <div class="group-node">
+            <span class="group-num">04</span>
+            <span class="group-name">What We Offer</span>
+            <span class="group-count">1 PAGE</span>
+          </div>
+          <div class="cards-row">
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Services / TAMM Services (incl. ESG)
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">TAMM-integrated government services and ESG support catalogue</li>
+                  <li>Features List</li>
+                  <li>Services Section</li>
+                  <li>Benefits</li>
+                  <li>Testimonial</li>
+                  <li>CTA Section</li>
+                  <li>FAQ</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 05 WHAT'S ON -->
+        <div class="nav-col" style="--col-color: #B54B1C">
+          <div class="group-node">
+            <span class="group-num">05</span>
+            <span class="group-name">What's On</span>
+            <span class="group-count">8 PAGES</span>
+          </div>
+          <div class="sub-row">
+
+            <div class="sub-col">
+              <div class="sub-node">Events</div>
+              <div class="cards-row">
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Events Calendar
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Event Schedule</li>
+                      <li>Events List</li>
+                      <li>Feature Section</li>
+                      <li>Testimonial</li>
+                      <li>FAQ</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Upcoming Events
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Events Filter</li>
+                      <li>Events List</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Past Events
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Events Archive</li>
+                      <li>Highlights Gallery</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="sub-col">
+              <div class="sub-node">Media</div>
+              <div class="cards-row">
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    News and Insights
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Blog List</li>
+                      <li>Testimonial</li>
+                      <li>CTA Section</li>
+                      <li>Newsletter Sign-up</li>
+                      <li>FAQ</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Gallery
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Gallery Grid</li>
+                      <li>Categories Filter</li>
+                      <li>CTA Section</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Publications
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Publications List</li>
+                      <li>Filter</li>
+                      <li>Featured Publication</li>
+                      <li>Download CTA</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Resources
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Resources List</li>
+                      <li>Categories</li>
+                      <li>Download CTA</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+                <article class="page-card">
+                  <div class="card-title">
+                    <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                    Reports
+                  </div>
+                  <div class="card-body">
+                    <ul class="section-list">
+                      <li>Navbar</li>
+                      <li>Header Section</li>
+                      <li>Reports List</li>
+                      <li>Year Filter</li>
+                      <li>Featured Report</li>
+                      <li>Subscribe</li>
+                      <li>Footer</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 06 JOIN THE CHAMBER -->
+        <div class="nav-col" style="--col-color: #1A5C78">
+          <div class="group-node">
+            <span class="group-num">06</span>
+            <span class="group-name">Join the Chamber</span>
+            <span class="group-count">2 PAGES</span>
+          </div>
+          <div class="cards-row">
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Membership Overview
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li>Features List</li>
+                  <li>Benefits</li>
+                  <li>How It Works</li>
+                  <li>Pricing</li>
+                  <li>FAQ</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Join / Apply
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li>Eligibility Criteria</li>
+                  <li>Application Form</li>
+                  <li>Documents Required</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 07 OUR NETWORK -->
+        <div class="nav-col" style="--col-color: #785A1A">
+          <div class="group-node">
+            <span class="group-num">07</span>
+            <span class="group-name">Our Network</span>
+            <span class="group-count">8 PAGES</span>
+          </div>
+          <div class="cards-row">
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Affiliates Overview
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">8 specialised affiliate organisations</li>
+                  <li>Stats Section</li>
+                  <li>Affiliate Cards ×8</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                ArbitrateAD
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">International arbitration and dispute resolution</li>
+                  <li>About ArbitrateAD</li>
+                  <li>Services</li>
+                  <li>Stats Section</li>
+                  <li>Contact CTA</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                ADSM &amp; UAE Academy
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Executive education and professional development</li>
+                  <li>About ADSM</li>
+                  <li>Programmes</li>
+                  <li>Stats Section</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Flagship Ceremony — SKEA
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Sheikh Khalifa Excellence Award</li>
+                  <li>About SKEA</li>
+                  <li>Award Categories</li>
+                  <li>Past Winners</li>
+                  <li>Nominate CTA</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Abu Dhabi Youth Business Council
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Empowering next-generation entrepreneurs</li>
+                  <li>About ADYBC</li>
+                  <li>Programmes</li>
+                  <li>Board Members</li>
+                  <li>Join CTA</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Abu Dhabi Businesswomen Council
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Championing women in Abu Dhabi's private sector</li>
+                  <li>About ADBWC</li>
+                  <li>Initiatives</li>
+                  <li>Board</li>
+                  <li>Join CTA</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Family Business
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Abu Dhabi Family Business Council</li>
+                  <li>About ADFBC</li>
+                  <li>Services</li>
+                  <li>Board</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Emirates Franchise Association (EFA)
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">UAE's official franchise industry body</li>
+                  <li>About EFA</li>
+                  <li>Member Benefits</li>
+                  <li>Services</li>
+                  <li>Join CTA</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 08 FIND A BUSINESS -->
+        <div class="nav-col" style="--col-color: #3A6B1A">
+          <div class="group-node">
+            <span class="group-num">08</span>
+            <span class="group-name">Find a Business</span>
+            <span class="group-count">1 PAGE</span>
+          </div>
+          <div class="cards-row">
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Commercial Directory
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Searchable directory of ADCCI member businesses</li>
+                  <li>Directory Search</li>
+                  <li>Filter</li>
+                  <li>Business Listings</li>
+                  <li>FAQ</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 09 GET IN TOUCH -->
+        <div class="nav-col" style="--col-color: #6B1A5C">
+          <div class="group-node">
+            <span class="group-num">09</span>
+            <span class="group-name">Get in Touch</span>
+            <span class="group-count">1 PAGE</span>
+          </div>
+          <div class="cards-row">
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Contact Us
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li>Contact Info</li>
+                  <li class="desc">Phone, email, offices in Abu Dhabi, Al Ain &amp; Al Dhafra</li>
+                  <li>Contact Form</li>
+                  <li>Locations</li>
+                  <li>FAQ</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 10 FAQs -->
+        <div class="nav-col" style="--col-color: #3A3A6B">
+          <div class="group-node">
+            <span class="group-num">10</span>
+            <span class="group-name">FAQs</span>
+            <span class="group-count">1 PAGE</span>
+          </div>
+          <div class="cards-row">
+            <article class="page-card">
+              <div class="card-title">
+                <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.5h5M3.5 6h5M3.5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                FAQ
+              </div>
+              <div class="card-body">
+                <ul class="section-list">
+                  <li>Navbar</li>
+                  <li>Header Section</li>
+                  <li class="desc">Common questions about ADCCI, membership and services</li>
+                  <li>FAQ Section</li>
+                  <li>Features List</li>
+                  <li>CTA Section</li>
+                  <li>Footer</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentZoom = 1;
+  const canvas  = document.getElementById('canvas');
+  const sizer   = document.getElementById('sizer');
+  const svgEl   = document.getElementById('lines');
+
+  const scroller = document.getElementById('scroller');
+
+  function setZoom(z) {
+    currentZoom = Math.min(2, Math.max(0.1, z));
+    canvas.style.transform = `scale(${currentZoom})`;
+    document.getElementById('z-label').textContent = Math.round(currentZoom * 100) + '%';
+    const cw = canvas.offsetWidth  * currentZoom;
+    const ch = canvas.offsetHeight * currentZoom;
+    sizer.style.width  = Math.max(cw, scroller.clientWidth)  + 'px';
+    sizer.style.height = Math.max(ch, scroller.clientHeight) + 'px';
+    requestAnimationFrame(drawConnectors);
+  }
+
+  function fitZoom() {
+    // Remove transform first, then wait for two animation frames so the browser
+    // has fully reflowed the un-scaled canvas before we read offsetWidth.
+    canvas.style.transform = 'none';
+    canvas.style.width = '';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const nw = canvas.offsetWidth;
+      const availW = scroller.clientWidth;
+      setZoom(availW / nw);
+    }));
+  }
+
+  document.getElementById('z-in').onclick  = () => setZoom(currentZoom + 0.1);
+  document.getElementById('z-out').onclick = () => setZoom(currentZoom - 0.1);
+  document.getElementById('z-fit').onclick = fitZoom;
+
+  scroller.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      setZoom(currentZoom - e.deltaY * 0.001);
+    }
+  }, { passive: false });
+
+  function pos(el) {
+    const cr = canvas.getBoundingClientRect();
+    const er = el.getBoundingClientRect();
+    const z  = currentZoom;
+    return {
+      cx:  (er.left + er.width  / 2 - cr.left) / z,
+      top: (er.top    - cr.top)  / z,
+      bot: (er.bottom - cr.top)  / z,
+    };
+  }
+
+  function addLine(x1, y1, x2, y2, color) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    el.setAttribute('x1', x1); el.setAttribute('y1', y1);
+    el.setAttribute('x2', x2); el.setAttribute('y2', y2);
+    el.setAttribute('stroke', color);
+    el.setAttribute('stroke-width', (1.5 / currentZoom).toFixed(2));
+    el.setAttribute('opacity', '0.45');
+    svgEl.appendChild(el);
+  }
+
+  // Draw T-bar connector: parent → children spread across the same horizontal level
+  function connectToChildren(parent, children, color) {
+    if (!children.length) return;
+    const pp = pos(parent);
+    const fc = pos(children[0]);
+    const lc = pos(children[children.length - 1]);
+    const midY = fc.top - 14;
+    // Stem from parent down to the horizontal bar
+    addLine(pp.cx, pp.bot, pp.cx, midY, color);
+    // Horizontal bar spanning all children (no-op when all children share same cx)
+    if (Math.abs(fc.cx - lc.cx) > 2) addLine(fc.cx, midY, lc.cx, midY, color);
+    // Drop to each child
+    children.forEach(c => {
+      const cp = pos(c);
+      addLine(cp.cx, midY, cp.cx, cp.top, color);
+    });
+  }
+
+  // For a column of vertically stacked cards: draw spine + right-angle stubs
+  function connectToChildrenVertical(parent, children, color) {
+    if (!children.length) return;
+    const pp = pos(parent);
+    const lc = pos(children[children.length - 1]);
+    const spineX = pp.cx - 10; // spine sits slightly left of center
+    const stemBottom = lc.bot - (lc.bot - lc.top) * 0.5;
+
+    // Stem from parent center down to spine level
+    addLine(pp.cx, pp.bot, pp.cx, pos(children[0]).top - 14, color);
+    // Elbow to spine
+    addLine(pp.cx, pos(children[0]).top - 14, spineX, pos(children[0]).top - 14, color);
+    // Spine runs from first to last child
+    addLine(spineX, pos(children[0]).top - 14, spineX, stemBottom, color);
+    // Horizontal stubs from spine to each card
+    children.forEach(c => {
+      const cp = pos(c);
+      const stubY = cp.top + (cp.bot - cp.top) * 0.18;
+      addLine(spineX, stubY, cp.cx - cp.cx + spineX + 10, stubY, color); // tiny rightward stub
+    });
+  }
+
+  function drawConnectors() {
+    svgEl.innerHTML = '';
+    svgEl.setAttribute('width',  canvas.scrollWidth);
+    svgEl.setAttribute('height', canvas.scrollHeight);
+
+    // Root (Homepage) → all nav section group-nodes
+    const rootEl     = document.getElementById('root-node');
+    const groupNodes = [...document.querySelectorAll('.group-node')];
+    connectToChildren(rootEl, groupNodes, '#9A948B');
+
+    // Each nav section → its sub-sections or page cards
+    document.querySelectorAll('.nav-col').forEach(col => {
+      const color    = col.style.getPropertyValue('--col-color').trim();
+      const groupNode = col.querySelector('.group-node');
+      const subRow    = col.querySelector(':scope > .sub-row');
+      const cardsRow  = col.querySelector(':scope > .cards-row');
+
+      if (subRow) {
+        // Section → sub-section nodes (horizontal, use T-bar)
+        const subNodes = [...subRow.querySelectorAll(':scope > .sub-col > .sub-node')];
+        connectToChildren(groupNode, subNodes, color);
+        // Each sub-section → its page cards (vertical, use spine)
+        subRow.querySelectorAll(':scope > .sub-col').forEach(subCol => {
+          const subNode = subCol.querySelector('.sub-node');
+          const cards   = [...subCol.querySelectorAll(':scope > .cards-row > .page-card > .card-title')];
+          if (cards.length === 1) {
+            connectToChildren(subNode, cards, color);
+          } else {
+            connectToChildren(subNode, cards, color);
+          }
+        });
+      } else if (cardsRow) {
+        // Section → page cards (vertical stack — T-bar handles same-cx case gracefully)
+        const cards = [...cardsRow.querySelectorAll(':scope > .page-card > .card-title')];
+        connectToChildren(groupNode, cards, color);
+      }
+    });
+  }
+
+  // Re-fit whenever viewport size changes — ResizeObserver fires once on
+  // initial observe (covers page load) and again on every window resize.
+  new ResizeObserver(fitZoom).observe(scroller);
+
+  // Also re-fit after fonts have fully loaded (text widths can shift layout).
+  document.fonts.ready.then(fitZoom);
+
+  window.addEventListener('resize', fitZoom);
+</script>
+</body>
+</html>

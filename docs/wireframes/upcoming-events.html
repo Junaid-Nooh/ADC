@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Upcoming Events (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white font-semibold text-[12px] no-underline">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- EVENTS SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex items-center">
+    <span class="text-[11px] uppercase tracking-widest text-black/25 font-semibold pr-6 py-3.5 flex items-center border-r border-black/10 mr-4">Events</span>
+    <a href="events-calendar.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Calendar</a>
+    <a href="upcoming-events.html" class="text-[13px] text-black font-medium px-5 py-3.5 border-b-2 border-black no-underline">Upcoming</a>
+    <a href="past-events.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Past Events</a>
+  </div>
+</div>
+
+<!-- SECTION 01: HERO + FILTERS -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] px-[120px] pt-32 pb-20">
+  <span class="badge badge-dark">01 · Hero / Filter</span>
+  <div class="max-w-3xl mb-10">
+    <div class="inline-block text-[11px] uppercase tracking-widest text-white/40 font-semibold mb-6 border border-white/15 rounded px-3 py-1">Forward Calendar</div>
+    <h1 class="text-[56px] font-medium leading-[1.1] text-white mb-5">What's Coming Up</h1>
+    <p class="text-[18px] text-white/60 leading-relaxed">All upcoming ADCCI events in one place — filter by type, sector, or location to find the events most relevant to your business.</p>
+  </div>
+  <!-- Filters -->
+  <div class="flex flex-wrap gap-3 mb-5">
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Event Type</span><span class="text-white/30">▾</span>
+    </div>
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Month</span><span class="text-white/30">▾</span>
+    </div>
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Sector</span><span class="text-white/30">▾</span>
+    </div>
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Location</span><span class="text-white/30">▾</span>
+    </div>
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Organiser / Affiliate</span><span class="text-white/30">▾</span>
+    </div>
+  </div>
+  <!-- Sort -->
+  <div class="flex items-center gap-2 text-[13px] text-white/50">
+    <span>Sort:</span>
+    <button class="text-white font-medium">Soonest first</button>
+    <span>|</span>
+    <button class="hover:text-white/80">Alphabetical</button>
+    <span>|</span>
+    <button class="hover:text-white/80">Most popular</button>
+  </div>
+</section>
+
+<!-- SECTION 02: EVENTS LISTING -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">02 · Events Listing</span>
+  <div class="flex items-center justify-between mb-8">
+    <p class="text-[14px] text-black/40">Showing <strong class="text-black">24 events</strong> — January to June 2026</p>
+    <div class="flex items-center gap-2">
+      <button class="border border-black/10 rounded-lg px-3 py-1.5 text-[12px] text-black/50 hover:bg-black/5">Grid</button>
+      <button class="bg-black text-white rounded-lg px-3 py-1.5 text-[12px]">List</button>
+    </div>
+  </div>
+
+  <!-- Event cards grid -->
+  <div class="grid grid-cols-3 gap-6 mb-10">
+    <!-- Event 1 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="img-ph h-44 w-full relative">
+        <div class="absolute top-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Conference</div>
+        <div class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-semibold px-3 py-1 rounded-full">12 seats left</div>
+      </div>
+      <div class="p-5">
+        <div class="text-[11px] text-black/35 mb-1 flex items-center gap-2">
+          <span>15–16 Jan 2026</span> <span>·</span> <span>ADNEC, Abu Dhabi</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">[Upcoming Event Name Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4">Annual business forum convening sector leaders and policymakers to shape Abu Dhabi's economic roadmap.</p>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">ADCCI</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">Register →</a>
+          <a href="#" class="text-black/40 text-[12px] no-underline hover:text-black">Learn More →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Event 2 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="img-ph h-44 w-full relative">
+        <div class="absolute top-3 left-3 bg-amber-400 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Training</div>
+        <div class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-semibold px-3 py-1 rounded-full">Open</div>
+      </div>
+      <div class="p-5">
+        <div class="text-[11px] text-black/35 mb-1 flex items-center gap-2">
+          <span>21 Jan 2026</span> <span>·</span> <span>ADCCI HQ, Abu Dhabi</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">[Upcoming Event Name Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4">Practical workshop on digital transformation readiness for SMEs operating in regulated sectors.</p>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">ADCCI</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">Register →</a>
+          <a href="#" class="text-black/40 text-[12px] no-underline hover:text-black">Learn More →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Event 3 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="img-ph h-44 w-full relative">
+        <div class="absolute top-3 left-3 bg-purple-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Networking</div>
+        <div class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-semibold px-3 py-1 rounded-full">Members Only</div>
+      </div>
+      <div class="p-5">
+        <div class="text-[11px] text-black/35 mb-1 flex items-center gap-2">
+          <span>29 Jan 2026</span> <span>·</span> <span>Emirates Palace, Abu Dhabi</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">[Upcoming Event Name Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4">Exclusive member mixer connecting ADCCI members from across the manufacturing and logistics sectors.</p>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">ADCCI</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">Register →</a>
+          <a href="#" class="text-black/40 text-[12px] no-underline hover:text-black">Learn More →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Event 4 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="img-ph h-44 w-full relative">
+        <div class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Award</div>
+        <div class="absolute bottom-3 left-3 bg-red-600 text-white text-[11px] font-semibold px-3 py-1 rounded-full">Fully Booked</div>
+      </div>
+      <div class="p-5">
+        <div class="text-[11px] text-black/35 mb-1 flex items-center gap-2">
+          <span>28 Feb 2026</span> <span>·</span> <span>Jumeirah at Saadiyat</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">[Upcoming Event Name Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4">Annual SKEA awards gala recognising organisations achieving international quality and excellence benchmarks.</p>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">SKEA</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="bg-black/10 text-black/40 text-[12px] font-semibold px-4 py-2 rounded-lg cursor-not-allowed">Fully Booked</button>
+          <a href="#" class="text-black/40 text-[12px] no-underline hover:text-black">Learn More →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Event 5 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="img-ph h-44 w-full relative">
+        <div class="absolute top-3 left-3 bg-green-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Trade Mission</div>
+        <div class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-semibold px-3 py-1 rounded-full">8 seats left</div>
+      </div>
+      <div class="p-5">
+        <div class="text-[11px] text-black/35 mb-1 flex items-center gap-2">
+          <span>10–14 Mar 2026</span> <span>·</span> <span>International</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">[Upcoming Event Name Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4">Outbound SME trade mission to [destination market] with hosted B2B meetings and sector tours.</p>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">ADCCI</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">Register →</a>
+          <a href="#" class="text-black/40 text-[12px] no-underline hover:text-black">Learn More →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Event 6 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="img-ph h-44 w-full relative">
+        <div class="absolute top-3 left-3 bg-sky-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Workshop</div>
+        <div class="absolute bottom-3 left-3 bg-black/70 text-white text-[11px] font-semibold px-3 py-1 rounded-full">Open</div>
+      </div>
+      <div class="p-5">
+        <div class="text-[11px] text-black/35 mb-1 flex items-center gap-2">
+          <span>2 Apr 2026</span> <span>·</span> <span>Al Ain, Abu Dhabi</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">[Upcoming Event Name Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4">ESG compliance readiness workshop for SMEs targeting export markets and international procurement.</p>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">EFA</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">Register →</a>
+          <a href="#" class="text-black/40 text-[12px] no-underline hover:text-black">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination / Load More -->
+  <div class="flex items-center justify-center gap-4 pt-6 border-t border-black/8">
+    <span class="text-[13px] text-black/40">Showing 6 of 24 events</span>
+    <button class="border border-black/15 text-[13px] font-semibold text-black px-6 py-2.5 rounded-xl hover:bg-black/5 transition-colors">Load More Events</button>
+  </div>
+  <p class="text-[12px] text-black/30 mt-4 italic text-center">Populated dynamically from CMS. Pagination: 12 events per view.</p>
+</section>
+
+<!-- SECTION 03: FLAGSHIP EVENTS SPOTLIGHT -->
+<section class="relative px-[120px] py-20 bg-[#F6F6F3]">
+  <span class="badge">03 · Spotlight: Flagship Events</span>
+  <div class="mb-10">
+    <div class="text-[11px] uppercase tracking-widest text-black/35 font-semibold mb-3">Season Highlights</div>
+    <h2 class="text-[40px] font-medium leading-tight">Key Events This Season</h2>
+    <p class="text-[16px] text-black/50 mt-2">ADCCI's highest-profile events — forums, ceremonies, and delegation programmes that set the agenda for Abu Dhabi's business community.</p>
+  </div>
+  <div class="grid grid-cols-2 gap-8">
+    <!-- Flagship 1 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow">
+      <div class="img-ph h-64 w-full relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-5 left-6 text-white">
+          <div class="text-[11px] uppercase tracking-widest text-white/60 font-semibold mb-1">Annual Forum</div>
+          <div class="text-[20px] font-bold">[Flagship Event 1]</div>
+          <div class="text-[13px] text-white/70 mt-1">15–16 January 2026 · ADNEC</div>
+        </div>
+      </div>
+      <div class="p-7">
+        <p class="text-[14px] text-black/55 leading-relaxed mb-6">Abu Dhabi Chamber's premier annual business forum — bringing together government leaders, CEOs, and sector experts to define the economic agenda. Expected attendance: 1,500+ delegates.</p>
+        <a href="#" class="inline-block bg-[#0082F0] text-white text-[13px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-blue-700 transition-colors">Reserve Your Place →</a>
+      </div>
+    </div>
+    <!-- Flagship 2 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow">
+      <div class="img-ph h-64 w-full relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-5 left-6 text-white">
+          <div class="text-[11px] uppercase tracking-widest text-white/60 font-semibold mb-1">Award Ceremony</div>
+          <div class="text-[20px] font-bold">[Flagship Event 2]</div>
+          <div class="text-[13px] text-white/70 mt-1">28 February 2026 · Jumeirah at Saadiyat</div>
+        </div>
+      </div>
+      <div class="p-7">
+        <p class="text-[14px] text-black/55 leading-relaxed mb-6">The Sheikh Khalifa Excellence Award gala — the UAE's most prestigious recognition programme for organisational excellence. Members benefit from preferential nomination access and reserved seating.</p>
+        <a href="#" class="inline-block bg-[#0082F0] text-white text-[13px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-blue-700 transition-colors">Reserve Your Place →</a>
+      </div>
+    </div>
+  </div>
+  <p class="text-[12px] text-black/30 mt-6 italic">Populated dynamically from events flagged as "flagship" in CMS.</p>
+</section>
+
+<!-- SECTION 04: EVENT ALERTS CTA -->
+<section class="relative px-[120px] py-20 bg-[#0A0A0A]">
+  <span class="badge badge-dark">04 · Event Alerts CTA</span>
+  <div class="grid grid-cols-2 gap-16 items-center">
+    <div>
+      <h2 class="text-[44px] font-medium text-white leading-tight mb-5">Be First to Know</h2>
+      <p class="text-[17px] text-white/60 leading-relaxed mb-8">Register to receive tailored event alerts — matched to your industry, interests, and the programmes that matter most to your business.</p>
+      <div class="flex items-center gap-3">
+        <a href="#" class="bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3.5 rounded-xl no-underline hover:bg-blue-700 transition-colors">Set Up Event Alerts →</a>
+        <a href="events-calendar.html" class="border border-white/25 text-white text-[14px] font-semibold px-6 py-3.5 rounded-xl no-underline hover:bg-white/10 transition-colors">View Full Calendar →</a>
+      </div>
+    </div>
+    <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
+      <h4 class="text-[16px] font-semibold text-white mb-5">Customise Your Alerts</h4>
+      <div class="space-y-3">
+        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white/60">
+          <div class="w-4 h-4 rounded border border-white/30 bg-[#0082F0] flex items-center justify-center flex-shrink-0">
+            <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          Conferences &amp; Forums
+        </div>
+        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white/60">
+          <div class="w-4 h-4 rounded border border-white/30 bg-[#0082F0] flex items-center justify-center flex-shrink-0">
+            <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          Networking Events
+        </div>
+        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white/40">
+          <div class="w-4 h-4 rounded border border-white/20 flex-shrink-0"></div>
+          Training &amp; Workshops
+        </div>
+        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[13px] text-white/40">
+          <div class="w-4 h-4 rounded border border-white/20 flex-shrink-0"></div>
+          Trade Missions
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
