@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — ADSM & UAE Academy (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph {
+      background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px);
+    }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .badge-opt { background:rgba(255,220,100,.9);border:1px solid #ccaa00;color:#886600; }
+    html { scroll-behavior: smooth; }
+    .tab-panel { display: none !important; }
+    .tab-panel.active { display: grid !important; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- ░░ 01 — NAVBAR ░░ -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white font-semibold text-[12px] no-underline border-b border-white/60 pb-px">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ░░ 02 — BREADCRUMB ░░ -->
+<div class="relative pt-28 pb-4 px-[120px] border-b border-black/8">
+  <span class="badge" style="top:72px;">02 · Breadcrumb</span>
+  <nav class="flex items-center gap-2 text-[12px] text-black/40">
+    <a href="home.html" class="hover:text-black transition-colors no-underline text-black/40">Home</a>
+    <span class="text-black/20">/</span>
+    <a href="affiliates-hub.html" class="hover:text-black transition-colors no-underline text-black/40">Our Network</a>
+    <span class="text-black/20">/</span>
+    <span class="text-black font-medium">ADSM &amp; UAE Academy</span>
+  </nav>
+</div>
+
+<!-- ░░ 03 — HERO · full-bleed, text bottom-left ░░ -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">03 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph flex items-center justify-center">
+    <span class="text-[12px] text-black/20 uppercase tracking-widest">Hero Image — Campus / Training / Graduation</span>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/65 to-transparent pointer-events-none"></div>
+  <div class="relative z-10 px-[120px] max-w-[760px]">
+    <!-- TWO logo placeholders side by side in hero -->
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-32 h-10 bg-white/15 border border-white/25 backdrop-blur-sm rounded-lg flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">ADSM Logo</div>
+      <div class="w-px h-6 bg-white/20"></div>
+      <div class="w-36 h-10 bg-white/15 border border-white/25 backdrop-blur-sm rounded-lg flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">UAE Academy Logo</div>
+    </div>
+    <p class="text-[13px] uppercase tracking-[.14em] text-white/60 mb-3">Education &amp; Training</p>
+    <h1 class="text-[56px] font-medium leading-[1.05] text-white mb-3">ADSM &amp; UAE Academy</h1>
+    <p class="text-[19px] font-light text-white/65 mb-8 max-w-[600px]">Executive education, professional development, and vocational training aligned to Abu Dhabi's economic priorities — from MBA programmes to hands-on trade skills.</p>
+    <div class="flex items-center gap-5">
+      <button class="border border-white/40 text-white text-[15px] px-7 py-3 rounded-lg backdrop-blur-sm">Visit ADSM →</button>
+      <span class="text-[14px] text-white/50">adsm.ac.ae ↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 04 — ABOUT · 2-col split — TWO logos side by side ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">04 · About — 2-Col Split (Image Left) — Dual Institution</span>
+  <div class="grid grid-cols-2 gap-20 items-start">
+    <div class="space-y-5">
+      <!-- TWO logo placeholders side by side -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-14 bg-black/8 border border-black/10 rounded-lg flex items-center justify-center text-[11px] text-black/30 uppercase tracking-widest">ADSM Logo</div>
+        <div class="flex-1 h-14 bg-black/8 border border-black/10 rounded-lg flex items-center justify-center text-[11px] text-black/30 uppercase tracking-widest">UAE Academy Logo</div>
+      </div>
+      <div class="h-[500px] img-ph rounded-lg flex items-center justify-center">
+        <span class="text-[11px] text-black/25 uppercase tracking-widest">Campus / Classroom / Training Facility</span>
+      </div>
+    </div>
+    <div class="pt-2">
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">About ADSM &amp; UAE Academy</p>
+      <h2 class="text-[40px] font-medium leading-tight mb-5">Two Institutions, One Mission: Building Abu Dhabi's Human Capital</h2>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-4">The Abu Dhabi School of Management (ADSM) provides executive and MBA education for business leaders and senior professionals. UAE Academy provides vocational and skills-based training for technical and trade roles. Together, they form ADCCI's dedicated education and training arm.</p>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-8">Both institutions are aligned to Abu Dhabi's economic priorities — ensuring that every programme builds capabilities that the emirate's businesses and workforce actually need, from C-suite strategy through to trade skills on the ground.</p>
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3 font-medium">2 Institutions</span>
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3">Executive Education</span>
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3">Vocational Training</span>
+      </div>
+      <div class="flex gap-4 items-center">
+        <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Visit adsm.ac.ae →</button>
+        <a href="#" class="text-[13px] text-black/40 no-underline hover:text-black transition-colors">Explore Programmes ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 05 — VISION & MISSION ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">05 · Vision &amp; Mission</span>
+  <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-10">Our Direction</p>
+  <div class="grid grid-cols-2 gap-16">
+    <div class="border border-black/10 rounded-xl p-10 bg-white">
+      <p class="text-[11px] uppercase tracking-[.18em] text-black/35 mb-4 font-semibold">Vision</p>
+      <h3 class="text-[28px] font-medium leading-snug mb-5">To be Abu Dhabi's leading provider of business education and vocational training — equipping the workforce for the emirate's future economy.</h3>
+      <p class="text-[15px] font-light text-black/55 leading-relaxed">Becoming the institution of first choice for Abu Dhabi's businesses and professionals — delivering education and training that is economically relevant, practically grounded, and globally recognised.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-10 bg-white">
+      <p class="text-[11px] uppercase tracking-[.18em] text-black/35 mb-4 font-semibold">Mission</p>
+      <h3 class="text-[28px] font-medium leading-snug mb-5">To deliver world-class business education and practical vocational training that enables Abu Dhabi's businesses and professionals to build needed capabilities.</h3>
+      <p class="text-[15px] font-light text-black/55 leading-relaxed">Through ADSM's executive and MBA programmes and UAE Academy's vocational tracks, equipping individuals and organisations across Abu Dhabi to thrive in a rapidly changing economy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 06 — CORE OFFERINGS · Tab section ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">06 · Core Offerings — Tab / Switch Section</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">What We Offer</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[520px]">Education &amp; Training Across Four Tracks</h2>
+  </div>
+  <div class="flex border-b border-black/10 mb-10">
+    <button onclick="switchTab(0)" id="tab-0" class="text-[14px] font-medium text-black/80 px-6 py-3 border-b-2 border-black -mb-px transition-colors">Executive Education (ADSM)</button>
+    <button onclick="switchTab(1)" id="tab-1" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">MBA Programmes (ADSM)</button>
+    <button onclick="switchTab(2)" id="tab-2" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Vocational Training (UAE Academy)</button>
+    <button onclick="switchTab(3)" id="tab-3" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Corporate Training Solutions</button>
+  </div>
+  <div id="panel-0" class="tab-panel active grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Executive Workshop / Leadership Programme</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">ADSM — Track 01</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Executive Education</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Tailored executive development programmes for senior leaders — covering strategy, leadership, digital transformation, and innovation management. Designed to be immediately applicable within Abu Dhabi's business environment.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Senior leadership and strategy programmes</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Digital transformation and innovation management</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Flexible formats for working executives</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Explore Executive Programmes →</button>
+    </div>
+  </div>
+  <div id="panel-1" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">MBA Graduation / Business School</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">ADSM — Track 02</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">MBA Programmes</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Accredited MBA programmes aligned to Abu Dhabi's key economic sectors, with a focus on practical business application. Designed for professionals seeking to advance into senior management and leadership roles.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Accredited full and part-time MBA programmes</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Sector-aligned specialisations</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Practical business application focus</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">MBA Open Day →</button>
+    </div>
+  </div>
+  <div id="panel-2" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Vocational Training / Skills Workshop</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">UAE Academy — Track 03</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Vocational Training</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Hands-on skills training for trade and technical professions across construction, logistics, hospitality, and technology tracks — building a practical, job-ready workforce aligned to Abu Dhabi's infrastructure and service economy needs.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Construction, logistics, and hospitality tracks</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Technology and digital skills programmes</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Practical, job-ready certifications</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Explore Vocational Tracks →</button>
+    </div>
+  </div>
+  <div id="panel-3" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Corporate Training / On-Site Workshop</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Both Institutions — Track 04</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Corporate Training Solutions</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Bespoke corporate training programmes designed for ADCCI member companies — delivered on-site at your organisation or at ADSM facilities. Content is co-designed with your HR and leadership teams to address specific capability gaps.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Bespoke content co-designed with your team</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">On-site delivery or ADSM facilities</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Priority access for ADCCI member companies</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Request a Proposal →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 07 — HOW TO START / PROCESS STEPS [OPTIONAL] ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge badge-opt">07 · Process Steps — Optional</span>
+  <div class="mb-14">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">How to Enrol</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[520px]">Enrolling in ADSM or UAE Academy</h2>
+  </div>
+  <div class="grid grid-cols-4 gap-0">
+    <div class="relative pr-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">1</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Browse Programmes</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Explore ADSM's executive and MBA offerings or UAE Academy's vocational tracks to identify the right programme for your career stage, role, and learning objectives.</p>
+      <p class="text-[12px] text-black/35 mt-3 italic">ADSM — View All Programmes ↗</p>
+    </div>
+    <div class="relative px-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">2</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Submit Application</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Complete the ADSM or UAE Academy application form. ADCCI members benefit from priority application review and may be eligible for preferential enrolment terms.</p>
+    </div>
+    <div class="relative px-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">3</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Admissions Review</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">The admissions team reviews applications, conducts any required intake assessments, and confirms your place on your chosen programme — providing a full programme induction and start-date confirmation.</p>
+    </div>
+    <div class="relative pl-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full bg-black/8 border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">4</div>
+        <div class="flex-1 h-px bg-transparent"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Begin &amp; Graduate</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Start your programme and benefit from ADSM or UAE Academy's full support — faculty, facilities, peer network, and career development resources through to graduation and certification.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 08 — KEY STRENGTHS / DIFFERENTIATORS ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">08 · Key Strengths / Differentiators</span>
+  <div class="mb-12">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Why ADSM &amp; UAE Academy</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[560px]">What Sets ADSM and UAE Academy Apart</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-5 mb-5">
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Dual Institution Capability</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">ADSM and UAE Academy together cover the full spectrum of education and training — from executive MBA to vocational trade skills — making them a single destination for all workforce development needs.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Academic Accreditation</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">ADSM's MBA and executive programmes carry recognised accreditation — ensuring that qualifications hold value in Abu Dhabi, the UAE, and internationally for graduates and their employers.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Private Sector Alignment</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Programmes are developed in close collaboration with Abu Dhabi's private sector — ensuring that skills taught are skills actually demanded by employers, reducing the gap between education and employment.</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-5">
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Corporate Training Expertise</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">ADSM and UAE Academy's corporate training capability allows businesses to deploy tailored, high-quality development programmes for their entire workforce — without leaving Abu Dhabi.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Abu Dhabi Economic Relevance</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Both institutions are anchored in Abu Dhabi's economic context — every programme reflects the emirate's development priorities, sector needs, and the capabilities required for Vision 2030 success.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 09 — STATS BAR · brand blue ░░ -->
+<section class="relative bg-[#0082F0] text-white px-[120px] py-16">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">09 · Stats Bar — Brand Blue</span>
+  <div class="grid grid-cols-4 divide-x divide-white/20">
+    <div class="px-8 first:pl-0">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Institutions</p>
+      <p class="text-[48px] font-medium leading-none mb-2">2</p>
+      <p class="text-[14px] text-white/60">ADSM + UAE Academy</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Education Type</p>
+      <p class="text-[36px] font-medium leading-none mb-2">Executive<br/>Education</p>
+      <p class="text-[14px] text-white/60">MBA and senior leader programmes</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">MBA Programmes</p>
+      <p class="text-[36px] font-medium leading-none mb-2">MBA<br/>Programmes</p>
+      <p class="text-[14px] text-white/60">Accredited business degrees</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Skills Training</p>
+      <p class="text-[36px] font-medium leading-none mb-2">Vocational<br/>Tracks</p>
+      <p class="text-[14px] text-white/60">UAE Academy practical programmes</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 10 — EVENTS & NEWS · 4-col card grid ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">10 · Events &amp; News — 4-Col Card Grid</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">From ADSM &amp; UAE Academy</p>
+      <h2 class="text-[42px] font-medium leading-tight">Latest Events &amp; News</h2>
+    </div>
+    <a href="#" class="text-[14px] text-black/40 hover:text-black transition-colors no-underline pb-1 border-b border-black/20">View All →</a>
+  </div>
+  <div class="grid grid-cols-4 divide-x divide-black/10">
+    <div class="pr-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Forum</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">May 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">ADSM Executive Leadership Forum 2025</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <div class="px-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Open Day</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">19 Apr 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">MBA Open Day — Explore ADSM's Business Programmes</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <div class="px-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Showcase</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">Jun 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">Corporate Training Solutions Showcase — For ADCCI Members</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Hybrid</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <div class="pl-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Event</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">Oct 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">UAE Academy Skills Day — Vocational Training Demonstrations</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 11 — LEADERSHIP · 3-col person card grid ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">11 · Leadership — 3-Col Person Card Grid</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Leadership</p>
+    <h2 class="text-[42px] font-medium leading-tight">The Teams Behind ADSM &amp; UAE Academy</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-6">
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">ADSM Dean</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Leads ADSM's academic direction, faculty, and programme portfolio — ensuring alignment to Abu Dhabi's business sector needs and international accreditation standards.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">UAE Academy Director</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Oversees UAE Academy's vocational training tracks — developing skills programmes in partnership with Abu Dhabi's private sector employers and government entities.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">Head of Corporate Programmes</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Manages corporate training relationships with ADCCI member companies — designing bespoke training solutions and managing delivery across both institutions.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 12 — ROLE WITHIN ADCCI ECOSYSTEM · full-bleed + overlay panel ░░ -->
+<section class="relative min-h-[520px] flex items-center overflow-hidden border-b border-black/8">
+  <span class="badge">12 · Role within ADCCI Ecosystem — Full-Bleed + Overlay Panel</span>
+  <div class="absolute inset-0 img-ph flex items-center justify-center">
+    <span class="text-[12px] text-black/20 uppercase tracking-widest">ADCCI / Abu Dhabi Institutional Image</span>
+  </div>
+  <div class="relative z-10 ml-auto mr-[120px] w-[480px] bg-white/72 backdrop-blur-[22px] rounded-xl p-10 border border-white/60">
+    <p class="text-[11px] uppercase tracking-[.18em] text-black/40 mb-4 font-semibold">Part of the ADCCI Network</p>
+    <h3 class="text-[28px] font-medium leading-snug mb-5">ADSM &amp; UAE Academy's Role Within Abu Dhabi Chamber</h3>
+    <p class="text-[15px] font-light text-black/60 leading-relaxed mb-5">ADSM and UAE Academy are ADCCI's education and training affiliates — building the human capital that powers Abu Dhabi's businesses. They extend the Chamber's mandate into workforce development, ensuring that ADCCI members have access to the education and training needed to compete and grow.</p>
+    <p class="text-[15px] font-light text-black/60 leading-relaxed mb-6">ADCCI members have access to priority enrolment and corporate training packages through the Chamber — making ADSM and UAE Academy's capabilities directly available to the entire ADCCI member community.</p>
+    <div class="flex items-center gap-2">
+      <a href="affiliates-hub.html" class="text-[13px] text-black/50 no-underline hover:text-black transition-colors border-b border-black/20 pb-px">Explore Our Full Network →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 13 — CTA BANNER · contained, left-aligned ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">13 · CTA Banner</span>
+  <div class="max-w-[640px]">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">Get Started</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] mb-6">Invest in Your Team's Future</h2>
+    <p class="text-[17px] font-light text-black/60 leading-relaxed mb-8">ADSM and UAE Academy offer education and training aligned to Abu Dhabi's economic priorities — from MBA programmes for your future leaders to vocational skills for your frontline team. Contact us to explore the right programme for your organisation.</p>
+    <div class="flex gap-4 items-center flex-wrap">
+      <button class="border border-black/20 text-black text-[15px] px-7 py-3 rounded-lg">Visit adsm.ac.ae →</button>
+      <a href="affiliates-hub.html" class="border border-black/15 text-black/55 text-[15px] px-7 py-3 rounded-lg no-underline hover:border-black/30 hover:text-black transition-colors">← Back to Our Network</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 14 — OTHER AFFILIATES STRIP ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">14 · Other Affiliates Strip</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Our Network</p>
+    <h2 class="text-[42px] font-medium leading-tight">Explore the Other Affiliates</h2>
+  </div>
+  <div class="grid grid-cols-6 divide-x divide-black/10 border border-black/10 rounded-lg overflow-hidden">
+    <a href="arbitratead.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">arbitrateAD</p>
+        <p class="text-[11px] text-black/40 leading-snug">International Arbitration Centre</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="skea.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">SKEA</p>
+        <p class="text-[11px] text-black/40 leading-snug">Business Excellence Award</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="adybc.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADYBC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Youth Business Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="adbwc.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADBWC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Businesswomen Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="efa.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">EFA</p>
+        <p class="text-[11px] text-black/40 leading-snug">Emirates Franchise Association</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="adfbc.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADFBC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Family Business Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ░░ 15 — FOOTER · brand blue full-bleed ░░ -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">15 · Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Our Network</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="arbitratead.html" class="text-white/80 no-underline hover:text-white transition-colors">arbitrateAD</a></div>
+        <div><a href="skea.html" class="text-white/80 no-underline hover:text-white transition-colors">SKEA</a></div>
+        <div><a href="adybc.html" class="text-white/80 no-underline hover:text-white transition-colors">ADYBC</a></div>
+        <div><a href="adbwc.html" class="text-white/80 no-underline hover:text-white transition-colors">ADBWC</a></div>
+        <div><a href="efa.html" class="text-white/80 no-underline hover:text-white transition-colors">EFA</a></div>
+        <div><a href="adsm-uae-academy.html" class="text-white no-underline font-medium">ADSM &amp; UAE Academy</a></div>
+        <div><a href="adfbc.html" class="text-white/80 no-underline hover:text-white transition-colors">ADFBC</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(index) {
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById('tab-' + i);
+      const panel = document.getElementById('panel-' + i);
+      if (i === index) {
+        btn.style.borderBottomColor = '#000';
+        btn.style.color = 'rgba(0,0,0,0.8)';
+        btn.style.fontWeight = '500';
+        panel.classList.add('active');
+      } else {
+        btn.style.borderBottomColor = 'transparent';
+        btn.style.color = 'rgba(0,0,0,0.4)';
+        btn.style.fontWeight = '400';
+        panel.classList.remove('active');
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

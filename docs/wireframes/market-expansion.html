@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Market Expansion Overview (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white font-semibold text-[12px] no-underline">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- SECTION 1 · HERO -->
+<section class="relative bg-[#0A0A0A] min-h-[540px] pt-32 pb-20 px-[120px]">
+  <span class="badge badge-dark">01 · Hero</span>
+  <div class="max-w-[800px]">
+    <div class="inline-flex items-center gap-2 mb-6">
+      <span class="text-[11px] uppercase tracking-widest text-white/40 font-semibold">Grow Your Business</span>
+      <span class="text-white/20">›</span>
+      <span class="text-[11px] uppercase tracking-widest text-[#0082F0] font-semibold">Go Global</span>
+    </div>
+    <h1 class="text-[62px] font-medium leading-[1.05] text-white mb-8">
+      Helping Abu Dhabi Businesses<br/>Expand Into Regional<br/>and Global Markets.
+    </h1>
+    <p class="text-[18px] text-white/60 leading-relaxed mb-5 max-w-[660px]">
+      Abu Dhabi Chamber supports businesses at every stage of market expansion — from export readiness and market access to international partnerships and global opportunities.
+    </p>
+    <p class="text-[16px] text-white/40 leading-relaxed max-w-[640px]">
+      Through a structured set of services, we help companies identify the right markets, connect with qualified partners, and pursue sustainable growth locally and internationally. Whether you are exploring your first export market or scaling an established international presence, the Chamber's Go Global programme provides the infrastructure, intelligence, and introductions to make it happen.
+    </p>
+  </div>
+  <!-- Globe/map visual placeholder -->
+  <div class="absolute right-0 top-0 bottom-0 w-[420px] img-ph opacity-15"></div>
+</section>
+
+<!-- GO GLOBAL SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex items-center">
+    <span class="text-[11px] uppercase tracking-widest text-black/25 font-semibold pr-6 py-3.5 flex items-center border-r border-black/10 mr-4">Go Global</span>
+    <a href="market-expansion.html" class="text-[13px] text-black font-medium px-5 py-3.5 border-b-2 border-black no-underline">Overview</a>
+    <a href="business-matchmaking.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Business Matchmaking</a>
+    <a href="chamber-corridors.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Chamber Corridors</a>
+    <a href="trade-missions.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Trade Missions</a>
+    <a href="international-opportunities.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Int'l Opportunities</a>
+    <a href="global-tenders-hub.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Global Tenders Hub</a>
+  </div>
+</div>
+
+<!-- SECTION 2 · EXPORT READINESS -->
+<section class="relative px-[120px] py-20 bg-[#F7F7F7]">
+  <span class="badge">02 · Export Readiness</span>
+  <div class="grid grid-cols-[1fr_1fr] gap-20 items-center">
+    <div>
+      <h2 class="text-[42px] font-medium leading-[1.1] mb-6">Are You Ready to Go Global?</h2>
+      <p class="text-[17px] text-black/55 leading-relaxed mb-4">
+        Before expanding into new markets, businesses need clarity on their readiness and positioning.
+      </p>
+      <p class="text-[17px] text-black/55 leading-relaxed mb-4">
+        Abu Dhabi Chamber supports members in assessing export readiness by addressing key considerations: target market selection, regulatory requirements, partner models, product fit, and operational capacity.
+      </p>
+      <p class="text-[17px] text-black/55 leading-relaxed mb-10">
+        Members can access advisory support, market intelligence, and capability-building resources to reduce risks and prepare for successful expansion.
+      </p>
+      <a href="contact.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[15px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-[#0070d4] transition-colors">
+        Speak to Our Team →
+      </a>
+    </div>
+    <!-- Export readiness checklist visual -->
+    <div class="space-y-3">
+      <div class="text-[13px] uppercase tracking-widest text-black/30 font-semibold mb-5">Key Considerations</div>
+      <div class="bg-white border border-black/8 rounded-xl px-5 py-4 flex items-center gap-4">
+        <div class="w-2 h-2 bg-[#0082F0] rounded-full flex-shrink-0"></div>
+        <span class="text-[15px] text-black/70">Target market selection</span>
+      </div>
+      <div class="bg-white border border-black/8 rounded-xl px-5 py-4 flex items-center gap-4">
+        <div class="w-2 h-2 bg-[#0082F0] rounded-full flex-shrink-0"></div>
+        <span class="text-[15px] text-black/70">Regulatory requirements</span>
+      </div>
+      <div class="bg-white border border-black/8 rounded-xl px-5 py-4 flex items-center gap-4">
+        <div class="w-2 h-2 bg-[#0082F0] rounded-full flex-shrink-0"></div>
+        <span class="text-[15px] text-black/70">Partner models</span>
+      </div>
+      <div class="bg-white border border-black/8 rounded-xl px-5 py-4 flex items-center gap-4">
+        <div class="w-2 h-2 bg-[#0082F0] rounded-full flex-shrink-0"></div>
+        <span class="text-[15px] text-black/70">Product fit</span>
+      </div>
+      <div class="bg-white border border-black/8 rounded-xl px-5 py-4 flex items-center gap-4">
+        <div class="w-2 h-2 bg-[#0082F0] rounded-full flex-shrink-0"></div>
+        <span class="text-[15px] text-black/70">Operational capacity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 · MARKET EXPANSION SERVICES -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">03 · Market Expansion Services</span>
+  <div class="mb-12">
+    <h2 class="text-[42px] font-medium leading-[1.1] mb-4">Five Ways We Support Your Global Growth</h2>
+  </div>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-5 mb-5">
+
+    <!-- Card 1: Business Matchmaking -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-4 hover:border-black/20 transition-colors">
+      <div class="w-11 h-11 bg-[#0082F0]/8 rounded-xl flex items-center justify-center">
+        <!-- Icon: two overlapping circles -->
+        <div class="relative w-5 h-5">
+          <div class="absolute left-0 top-0 w-3.5 h-3.5 rounded-full border-2 border-[#0082F0]"></div>
+          <div class="absolute right-0 bottom-0 w-3.5 h-3.5 rounded-full border-2 border-[#0082F0]"></div>
+        </div>
+      </div>
+      <h3 class="text-[19px] font-semibold">Business Matchmaking</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed flex-1">Connecting Abu Dhabi businesses with verified strategic partners in target markets — curated introductions designed to deliver outcomes.</p>
+      <a href="business-matchmaking.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+        Learn More →
+      </a>
+    </div>
+
+    <!-- Card 2: Chamber Corridors -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-4 hover:border-black/20 transition-colors">
+      <div class="w-11 h-11 bg-[#0082F0]/8 rounded-xl flex items-center justify-center">
+        <!-- Icon: pathway arrow -->
+        <div class="w-5 h-2 bg-[#0082F0] rounded-full"></div>
+      </div>
+      <h3 class="text-[19px] font-semibold">Chamber Corridors</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed flex-1">Dedicated market access channels established through chamber-to-chamber partnerships worldwide — structured pathways into priority international markets.</p>
+      <a href="chamber-corridors.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+        Learn More →
+      </a>
+    </div>
+
+    <!-- Card 3: International Opportunities -->
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col gap-4 hover:border-black/20 transition-colors">
+      <div class="w-11 h-11 bg-[#0082F0]/8 rounded-xl flex items-center justify-center">
+        <!-- Icon: globe -->
+        <div class="w-5 h-5 rounded-full border-2 border-[#0082F0]"></div>
+      </div>
+      <h3 class="text-[19px] font-semibold">International Opportunities</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed flex-1">A curated pipeline of partnership proposals, joint ventures, market entry invitations, and project-linked engagements sourced through ADCCI's global network.</p>
+      <a href="international-opportunities.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+        Learn More →
+      </a>
+    </div>
+
+  </div>
+  <div class="grid grid-cols-2 gap-5">
+
+    <!-- Card 4: Global Tenders Hub -->
+    <div class="border border-black/10 rounded-2xl p-8 flex gap-6 items-start hover:border-black/20 transition-colors">
+      <div class="w-11 h-11 bg-[#0082F0]/8 rounded-xl flex items-center justify-center flex-shrink-0">
+        <div class="w-4 h-5 border-2 border-[#0082F0] rounded-sm"></div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h3 class="text-[19px] font-semibold">Global Tenders Hub</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed">Access to regional and international tender opportunities from a single trusted gateway — aggregated and updated regularly.</p>
+        <a href="global-tenders-hub.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+          Learn More →
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 5: Trade Missions -->
+    <div class="border border-black/10 rounded-2xl p-8 flex gap-6 items-start hover:border-black/20 transition-colors">
+      <div class="w-11 h-11 bg-[#0082F0]/8 rounded-xl flex items-center justify-center flex-shrink-0">
+        <!-- Icon: plane / direction -->
+        <div class="w-5 h-3 border-t-2 border-r-2 border-[#0082F0] rotate-45 rounded-sm"></div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h3 class="text-[19px] font-semibold">Trade Missions</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed">Structured outbound and inbound business delegations with clear sector focus and pre-identified counterpart interest — enabling meaningful market entry engagements.</p>
+        <a href="trade-missions.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:gap-3 transition-all">
+          Learn More →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 4 · KEY MARKETS -->
+<section class="relative px-[120px] py-20 bg-[#0A0A0A]">
+  <span class="badge badge-dark">04 · Key Markets</span>
+  <div class="mb-10">
+    <h2 class="text-[42px] font-medium leading-[1.1] text-white mb-4">Priority Markets for Abu Dhabi Businesses</h2>
+    <p class="text-[17px] text-white/50 max-w-[560px]">
+      Abu Dhabi Chamber actively supports market expansion across priority regions aligned with Abu Dhabi's economic and sectoral strengths.
+    </p>
+  </div>
+
+  <!-- Map placeholder -->
+  <div class="relative mb-10">
+    <div class="img-ph rounded-2xl h-[300px] opacity-20 w-full"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <span class="text-[13px] uppercase tracking-widest text-white/30 font-semibold">World Map — Priority Markets Highlighted</span>
+    </div>
+  </div>
+
+  <!-- Market icon grid -->
+  <div class="grid grid-cols-7 gap-4 mb-10">
+    <div class="border border-white/10 rounded-xl py-4 px-3 flex flex-col items-center gap-2">
+      <div class="w-8 h-8 bg-white/8 rounded-lg"></div>
+      <span class="text-[13px] font-semibold text-white/80 text-center">GCC</span>
+    </div>
+    <div class="border border-white/10 rounded-xl py-4 px-3 flex flex-col items-center gap-2">
+      <div class="w-8 h-8 bg-white/8 rounded-lg"></div>
+      <span class="text-[13px] font-semibold text-white/80 text-center">Middle East</span>
+    </div>
+    <div class="border border-white/10 rounded-xl py-4 px-3 flex flex-col items-center gap-2">
+      <div class="w-8 h-8 bg-white/8 rounded-lg"></div>
+      <span class="text-[13px] font-semibold text-white/80 text-center">India</span>
+    </div>
+    <div class="border border-[#0082F0]/40 bg-[#0082F0]/10 rounded-xl py-4 px-3 flex flex-col items-center gap-2">
+      <div class="w-8 h-8 bg-[#0082F0]/20 rounded-lg"></div>
+      <span class="text-[13px] font-semibold text-white text-center">China</span>
+    </div>
+    <div class="border border-white/10 rounded-xl py-4 px-3 flex flex-col items-center gap-2">
+      <div class="w-8 h-8 bg-white/8 rounded-lg"></div>
+      <span class="text-[13px] font-semibold text-white/80 text-center">Europe</span>
+    </div>
+    <div class="border border-white/10 rounded-xl py-4 px-3 flex flex-col items-center gap-2">
+      <div class="w-8 h-8 bg-white/8 rounded-lg"></div>
+      <span class="text-[13px] font-semibold text-white/80 text-center">Africa</span>
+    </div>
+    <div class="border border-white/10 rounded-xl py-4 px-3 flex flex-col items-center gap-2">
+      <div class="w-8 h-8 bg-white/8 rounded-lg"></div>
+      <span class="text-[13px] font-semibold text-white/80 text-center">United States</span>
+    </div>
+  </div>
+
+  <p class="text-[15px] text-white/35 max-w-[620px]">
+    Market prioritisation is guided by sector relevance, trade potential, ecosystem maturity, and alignment with member demand and economic objectives.
+  </p>
+</section>
+
+<!-- SECTION 5 · GET EXPORT SUPPORT -->
+<section class="relative px-[120px] py-20 bg-[#0082F0]">
+  <span class="badge badge-dark">05 · Get Export Support</span>
+  <div class="grid grid-cols-[1fr_1fr] gap-20 items-center">
+    <div>
+      <h2 class="text-[48px] font-medium leading-[1.1] text-white mb-6">Start Your Global Journey With the Chamber</h2>
+      <p class="text-[18px] text-white/70 leading-relaxed mb-10">
+        Businesses interested in expanding into new markets can engage with Abu Dhabi Chamber to request tailored support — including market briefings, partner introductions, or participation in upcoming trade missions.
+      </p>
+      <div class="flex items-center gap-4 flex-wrap">
+        <a href="contact.html" class="inline-flex items-center gap-2 bg-white text-black text-[15px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-white/90 transition-colors">
+          Request Export Support →
+        </a>
+        <a href="trade-missions.html" class="inline-flex items-center gap-2 border border-white/30 text-white text-[15px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:border-white/50 transition-colors">
+          View Upcoming Trade Missions
+        </a>
+      </div>
+      <div class="mt-8 text-white/55 text-[14px]">
+        <span class="block font-medium text-white/70 mb-0.5">Business Connect &amp; Services</span>
+        <span>aa.alkhoori@adcci.gov.ae</span>
+      </div>
+    </div>
+    <!-- Visual placeholder -->
+    <div class="relative">
+      <div class="img-ph rounded-2xl h-[320px] opacity-20"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <span class="text-[12px] uppercase tracking-widest text-white/30 font-semibold">Trade Mission / Export Visual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

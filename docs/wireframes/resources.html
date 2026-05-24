@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Resources (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white font-semibold text-[12px] no-underline">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- MEDIA SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex items-center">
+    <span class="text-[11px] uppercase tracking-widest text-black/25 font-semibold pr-6 py-3.5 flex items-center border-r border-black/10 mr-4">Media</span>
+    <a href="news-and-insights.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">News &amp; Insights</a>
+    <a href="gallery.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Gallery</a>
+    <a href="publications.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Publications</a>
+    <a href="resources.html" class="text-[13px] text-black font-medium px-5 py-3.5 border-b-2 border-black no-underline">Resources</a>
+    <a href="reports.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Reports</a>
+  </div>
+</div>
+
+<!-- SECTION 01: HERO + FILTERS -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] px-[120px] pt-32 pb-20">
+  <span class="badge badge-dark">01 · Hero / Introduction</span>
+  <div class="max-w-3xl mb-10">
+    <div class="inline-block text-[11px] uppercase tracking-widest text-white/40 font-semibold mb-6 border border-white/15 rounded px-3 py-1">Utility Library</div>
+    <h1 class="text-[52px] font-medium leading-[1.1] text-white mb-5">Business Resources for ADCCI Members</h1>
+    <p class="text-[18px] text-white/60 leading-relaxed">A practical library of guides, templates, toolkits, and reference materials — curated to support Abu Dhabi businesses across compliance, operations, market access, and growth.</p>
+  </div>
+  <!-- Search -->
+  <div class="mb-5">
+    <div class="flex items-center gap-3 bg-white/10 backdrop-blur border border-white/15 rounded-xl px-4 py-3 max-w-2xl">
+      <span class="text-white/40 text-[18px]"><svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10" y1="10" x2="14" y2="14"/></svg></span>
+      <span class="text-[15px] text-white/40 flex-1">Search guides, templates, toolkits…</span>
+      <button class="bg-[#0082F0] text-white text-[13px] font-semibold px-5 py-1.5 rounded-lg">Search</button>
+    </div>
+  </div>
+  <!-- Filters -->
+  <div class="flex flex-wrap gap-3">
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Resource Type</span><span class="text-white/30">▾</span>
+    </div>
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Topic</span><span class="text-white/30">▾</span>
+    </div>
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Format</span><span class="text-white/30">▾</span>
+    </div>
+    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-lg px-4 py-2 text-[13px] text-white/70">
+      <span>Access</span><span class="text-white/30">▾</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: FEATURED RESOURCES -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">02 · Featured Resources</span>
+  <div class="mb-10">
+    <div class="text-[11px] uppercase tracking-widest text-black/35 font-semibold mb-3">Curated for Members</div>
+    <h2 class="text-[40px] font-medium leading-tight">Recommended for Members</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-6">
+    <!-- Resource 1 -->
+    <div class="border border-black/10 rounded-2xl p-7 hover:shadow-lg hover:border-[#0082F0] transition-all group">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-12 h-12 bg-[#0082F0]/10 rounded-xl flex items-center justify-center text-[24px]"><div class="w-4 h-4 img-ph rounded"></div></div>
+        <div class="flex-1">
+          <div class="text-[10px] uppercase tracking-widest font-bold text-[#0082F0] mb-1">Guide</div>
+          <div class="text-[10px] text-black/40 font-medium uppercase tracking-wide">Compliance</div>
+        </div>
+        <div class="bg-green-50 text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full border border-green-200">Free</div>
+      </div>
+      <h3 class="text-[16px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</h3>
+      <p class="text-[12px] text-black/50 leading-relaxed mb-5">Practical compliance readiness guide covering regulatory requirements for Abu Dhabi businesses in [sector].</p>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-[11px] text-black/30">PDF · 1.2 MB</span>
+      </div>
+      <a href="#" class="inline-block bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">⬇ Download →</a>
+    </div>
+    <!-- Resource 2 (Members Only) -->
+    <div class="border border-black/10 rounded-2xl p-7 hover:shadow-lg hover:border-[#0082F0] transition-all group relative">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-[24px]"><div class="w-4 h-4 img-ph rounded"></div></div>
+        <div class="flex-1">
+          <div class="text-[10px] uppercase tracking-widest font-bold text-amber-600 mb-1">Toolkit</div>
+          <div class="text-[10px] text-black/40 font-medium uppercase tracking-wide">Export</div>
+        </div>
+        <div class="bg-amber-50 text-amber-700 text-[10px] font-bold px-2.5 py-1 rounded-full border border-amber-200 flex items-center gap-1">Members Only</div>
+      </div>
+      <h3 class="text-[16px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</h3>
+      <p class="text-[12px] text-black/50 leading-relaxed mb-5">Export readiness toolkit for SMEs — market entry templates, documentation checklists, and compliance summaries for key markets.</p>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-[11px] text-black/30">Excel + PDF · 2.8 MB</span>
+      </div>
+      <a href="join.html" class="inline-block border border-[#0082F0] text-[#0082F0] text-[12px] font-semibold px-4 py-2 rounded-lg no-underline hover:bg-[#0082F0] hover:text-white transition-colors">Sign In to Access →</a>
+    </div>
+    <!-- Resource 3 -->
+    <div class="border border-black/10 rounded-2xl p-7 hover:shadow-lg hover:border-[#0082F0] transition-all group">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-[24px]"><div class="w-4 h-4 img-ph rounded"></div></div>
+        <div class="flex-1">
+          <div class="text-[10px] uppercase tracking-widest font-bold text-emerald-600 mb-1">Checklist</div>
+          <div class="text-[10px] text-black/40 font-medium uppercase tracking-wide">Business Setup</div>
+        </div>
+        <div class="bg-green-50 text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full border border-green-200">Free</div>
+      </div>
+      <h3 class="text-[16px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</h3>
+      <p class="text-[12px] text-black/50 leading-relaxed mb-5">Step-by-step business setup checklist for new entrants to Abu Dhabi's commercial market — licences, registration, and regulatory steps.</p>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-[11px] text-black/30">PDF · 0.4 MB</span>
+      </div>
+      <a href="#" class="inline-block bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">⬇ Download →</a>
+    </div>
+  </div>
+  <p class="text-[12px] text-black/30 mt-6 italic">Populated from CMS — editor flags resources as "Featured" to surface here.</p>
+</section>
+
+<!-- SECTION 03: RESOURCE LIBRARY -->
+<section class="relative px-[120px] py-20 bg-[#F6F6F3]">
+  <span class="badge">03 · Resource Library</span>
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-[28px] font-semibold">Browse All Resources</h2>
+    <p class="text-[14px] text-black/40"><strong class="text-black">54 resources</strong></p>
+  </div>
+
+  <div class="space-y-3 mb-10">
+    <!-- Resource row 1 -->
+    <div class="bg-white border border-black/8 rounded-xl flex items-center gap-5 p-5 hover:shadow-md transition-shadow group">
+      <div class="w-10 h-10 bg-[#0082F0]/10 rounded-xl flex items-center justify-center text-[18px] flex-shrink-0"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-1 flex-wrap">
+          <span class="bg-[#0082F0]/10 text-[#0082F0] text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">Guide</span>
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase px-2 py-0.5 rounded">Compliance</span>
+          <span class="text-[11px] text-black/30">PDF · 1.2 MB</span>
+          <span class="bg-green-50 text-green-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-green-200">Free</span>
+        </div>
+        <div class="text-[15px] font-semibold text-black group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">⬇ Download</a>
+      </div>
+    </div>
+    <!-- Resource row 2 (locked) -->
+    <div class="bg-white border border-black/8 rounded-xl flex items-center gap-5 p-5 hover:shadow-md transition-shadow group">
+      <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center text-[18px] flex-shrink-0"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-1 flex-wrap">
+          <span class="bg-amber-50 text-amber-700 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-amber-200">Toolkit</span>
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase px-2 py-0.5 rounded">Export</span>
+          <span class="text-[11px] text-black/30">Excel + PDF · 2.8 MB</span>
+          <span class="bg-amber-50 text-amber-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-amber-200 flex items-center gap-1">Members Only</span>
+        </div>
+        <div class="text-[15px] font-semibold text-black group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="join.html" class="border border-black/15 text-black/50 text-[12px] font-semibold px-4 py-2 rounded-lg no-underline hover:bg-black/5">Sign In</a>
+      </div>
+    </div>
+    <!-- Resource row 3 -->
+    <div class="bg-white border border-black/8 rounded-xl flex items-center gap-5 p-5 hover:shadow-md transition-shadow group">
+      <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center text-[18px] flex-shrink-0"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-1 flex-wrap">
+          <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-emerald-200">Checklist</span>
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase px-2 py-0.5 rounded">Business Setup</span>
+          <span class="text-[11px] text-black/30">PDF · 0.4 MB</span>
+          <span class="bg-green-50 text-green-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-green-200">Free</span>
+        </div>
+        <div class="text-[15px] font-semibold text-black group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">⬇ Download</a>
+      </div>
+    </div>
+    <!-- Resource row 4 (locked) -->
+    <div class="bg-white border border-black/8 rounded-xl flex items-center gap-5 p-5 hover:shadow-md transition-shadow group">
+      <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-[18px] flex-shrink-0"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-1 flex-wrap">
+          <span class="bg-purple-50 text-purple-700 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-purple-200">Template</span>
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase px-2 py-0.5 rounded">Tendering</span>
+          <span class="text-[11px] text-black/30">Word · 0.2 MB</span>
+          <span class="bg-amber-50 text-amber-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-amber-200 flex items-center gap-1">Members Only</span>
+        </div>
+        <div class="text-[15px] font-semibold text-black group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="join.html" class="border border-black/15 text-black/50 text-[12px] font-semibold px-4 py-2 rounded-lg no-underline hover:bg-black/5">Sign In</a>
+      </div>
+    </div>
+    <!-- Resource row 5 -->
+    <div class="bg-white border border-black/8 rounded-xl flex items-center gap-5 p-5 hover:shadow-md transition-shadow group">
+      <div class="w-10 h-10 bg-sky-100 rounded-xl flex items-center justify-center text-[18px] flex-shrink-0"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 mb-1 flex-wrap">
+          <span class="bg-sky-50 text-sky-700 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-sky-200">Legal Summary</span>
+          <span class="bg-black/5 text-black/50 text-[10px] font-semibold uppercase px-2 py-0.5 rounded">Finance</span>
+          <span class="text-[11px] text-black/30">PDF · 0.7 MB</span>
+          <span class="bg-green-50 text-green-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-green-200">Free</span>
+        </div>
+        <div class="text-[15px] font-semibold text-black group-hover:text-[#0082F0] transition-colors">[Resource Title Placeholder]</div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="#" class="bg-[#0082F0] text-white text-[12px] font-semibold px-4 py-2 rounded-lg no-underline">⬇ Download</a>
+      </div>
+    </div>
+  </div>
+  <!-- Members-only prompt note -->
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-[13px] text-amber-800 flex items-center gap-3 mb-6">
+    <span class="text-[20px]"><svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="10" height="7" rx="1.5"/><path d="M4.5 6V4.5a2.5 2.5 0 015 0V6"/></svg></span>
+    <span>Members-only resources display a lock icon. <a href="join.html" class="font-semibold text-[#0082F0] no-underline">Sign in to your Member Portal</a> or <a href="join.html" class="font-semibold text-[#0082F0] no-underline">Become a Member</a> to access all resources.</span>
+  </div>
+  <!-- Load More -->
+  <div class="flex items-center justify-center gap-4 pt-4 border-t border-black/8">
+    <span class="text-[13px] text-black/40">Showing 5 of 54 resources</span>
+    <button class="border border-black/15 text-[13px] font-semibold text-black px-6 py-2.5 rounded-xl hover:bg-black/5 transition-colors">Load More</button>
+  </div>
+  <p class="text-[12px] text-black/30 mt-4 italic text-center">Populated from CMS. All documents served from ADCCI's document management system. 12 per page.</p>
+</section>
+
+<!-- SECTION 04: REQUEST A RESOURCE -->
+<section class="relative px-[120px] py-20 bg-[#0A0A0A]">
+  <span class="badge badge-dark">04 · Request a Resource / Suggest a Topic</span>
+  <div class="grid grid-cols-2 gap-16 items-start">
+    <div>
+      <h2 class="text-[40px] font-medium text-white leading-tight mb-5">Can't Find What You Need?</h2>
+      <p class="text-[17px] text-white/60 leading-relaxed mb-8">If there's a specific guide, template, or reference document your business needs, let us know. ADCCI's Business Intelligence team reviews member requests and adds resources regularly.</p>
+      <a href="contact.html" class="inline-block bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3.5 rounded-xl no-underline hover:bg-blue-700 transition-colors mr-4">Submit a Resource Request →</a>
+      <a href="reports.html" class="inline-block border border-white/25 text-white text-[14px] font-semibold px-6 py-3.5 rounded-xl no-underline hover:bg-white/10 transition-colors mt-3">Explore Reports and Market Intelligence →</a>
+    </div>
+    <!-- Request form placeholder -->
+    <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
+      <h4 class="text-[16px] font-semibold text-white mb-5">Quick Request Form</h4>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wide text-white/40 font-semibold mb-2">Resource Type Needed</label>
+          <div class="h-11 bg-white/5 border border-white/15 rounded-xl flex items-center justify-between px-4">
+            <span class="text-[13px] text-white/30">Guide / Template / Toolkit / Other</span>
+            <span class="text-white/30">▾</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wide text-white/40 font-semibold mb-2">Topic / Subject</label>
+          <div class="h-11 bg-white/5 border border-white/15 rounded-xl flex items-center px-4">
+            <span class="text-[13px] text-white/30">Describe the resource you need…</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wide text-white/40 font-semibold mb-2">Your Email</label>
+          <div class="h-11 bg-white/5 border border-white/15 rounded-xl flex items-center px-4">
+            <span class="text-[13px] text-white/30">business@company.ae</span>
+          </div>
+        </div>
+        <button class="w-full bg-[#0082F0] text-white text-[14px] font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors">Submit Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

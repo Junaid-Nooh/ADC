@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Vision &amp; Mission (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white font-semibold text-[12px] no-underline">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- SECTION 01: HERO — Vision Statement -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] pt-32 pb-20 px-[120px] flex items-end">
+  <span class="badge badge-dark">01 · Vision Statement</span>
+
+  <!-- Subtle texture -->
+  <div class="absolute inset-0 opacity-10" style="background: repeating-linear-gradient(135deg,#1a1a1a,#1a1a1a 1px,#222 1px,#222 18px);"></div>
+
+  <div class="relative z-10 max-w-4xl">
+    <p class="text-white/40 text-[13px] uppercase tracking-[0.25em] mb-6">Our Vision</p>
+    <blockquote class="text-white text-[44px] font-medium leading-[1.15] mb-8 border-l-4 border-[#0082F0] pl-10">
+      "To be the leading force advocating and cultivating a thriving and connected business community."
+    </blockquote>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-px bg-white/30"></div>
+      <p class="text-white/40 text-[13px] uppercase tracking-widest">Abu Dhabi Chamber of Commerce &amp; Industry</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex">
+    <a href="about.html" class="text-[13px] text-black/40 hover:text-black pr-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">About</a>
+    <a href="chairmans-message.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Chairman's Message</a>
+    <a href="vision-and-mission.html" class="text-[13px] text-black font-medium px-6 py-3.5 border-b-2 border-black no-underline">Vision &amp; Mission</a>
+    <a href="our-history.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Our History</a>
+    <a href="leadership.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Leadership</a>
+    <a href="partners.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Partners</a>
+  </div>
+</div>
+
+<!-- SECTION 02: Mission Statement -->
+<section class="relative bg-[#0082F0] px-[120px] py-24">
+  <span class="badge badge-dark">02 · Mission Statement</span>
+
+  <div class="max-w-4xl">
+    <p class="text-white/60 text-[13px] uppercase tracking-[0.25em] mb-6">Our Mission</p>
+    <h2 class="text-white text-[22px] font-light leading-[1.2] mb-2 uppercase tracking-widest">Our Mission</h2>
+    <blockquote class="text-white text-[32px] font-medium leading-[1.35] mt-6">
+      "Facilitate business growth, by acting as a voice of business challenges, involving companies in policymaking discussions and enabling access to wider markets and best-in-class capabilities."
+    </blockquote>
+  </div>
+</section>
+
+<!-- SECTION 03: Strategic Objectives -->
+<section class="relative bg-white px-[120px] py-24">
+  <span class="badge">03 · Strategic Objectives</span>
+
+  <div class="mb-14">
+    <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-3">What We Set Out to Achieve</p>
+    <h2 class="text-[42px] font-medium leading-[1.1]">Five Objectives. One Direction.</h2>
+  </div>
+
+  <div class="grid grid-cols-[1fr_1fr] gap-5">
+
+    <!-- Objective 1 -->
+    <div class="relative border border-black/10 rounded-2xl p-8 bg-white hover:border-black/20 transition-colors">
+      <div class="flex items-start gap-5 mb-5">
+        <div class="w-10 h-10 bg-[#0082F0] rounded-lg flex items-center justify-center text-white text-[15px] font-bold flex-shrink-0">01</div>
+        <h3 class="text-[20px] font-semibold leading-tight pt-1">Represent &amp; Influence</h3>
+      </div>
+      <p class="text-[15px] text-black/60 leading-relaxed">The institutional voice of the private sector, engaged in policymaking processes that shape Abu Dhabi's business environment.</p>
+    </div>
+
+    <!-- Objective 2 -->
+    <div class="relative border border-black/10 rounded-2xl p-8 bg-white hover:border-black/20 transition-colors">
+      <div class="flex items-start gap-5 mb-5">
+        <div class="w-10 h-10 bg-[#0082F0] rounded-lg flex items-center justify-center text-white text-[15px] font-bold flex-shrink-0">02</div>
+        <h3 class="text-[20px] font-semibold leading-tight pt-1">Connect &amp; Promote</h3>
+      </div>
+      <p class="text-[15px] text-black/60 leading-relaxed">Building bridges that take Abu Dhabi businesses to new partners, markets, and opportunities at home and internationally.</p>
+    </div>
+
+    <!-- Objective 3 -->
+    <div class="relative border border-black/10 rounded-2xl p-8 bg-white hover:border-black/20 transition-colors">
+      <div class="flex items-start gap-5 mb-5">
+        <div class="w-10 h-10 bg-[#0082F0] rounded-lg flex items-center justify-center text-white text-[15px] font-bold flex-shrink-0">03</div>
+        <h3 class="text-[20px] font-semibold leading-tight pt-1">Drive Operational Excellence</h3>
+      </div>
+      <p class="text-[15px] text-black/60 leading-relaxed">Empowering businesses to raise performance, adopt best practices, and build capabilities that keep them competitive.</p>
+    </div>
+
+    <!-- Objective 4 -->
+    <div class="relative border border-black/10 rounded-2xl p-8 bg-white hover:border-black/20 transition-colors">
+      <div class="flex items-start gap-5 mb-5">
+        <div class="w-10 h-10 bg-[#0082F0] rounded-lg flex items-center justify-center text-white text-[15px] font-bold flex-shrink-0">04</div>
+        <h3 class="text-[20px] font-semibold leading-tight pt-1">Enable Innovation &amp; Sustainability</h3>
+      </div>
+      <p class="text-[15px] text-black/60 leading-relaxed">Supporting businesses to future-proof their operations through digital transformation, green economy alignment, and innovation adoption.</p>
+    </div>
+
+    <!-- Objective 5 — full width -->
+    <div class="relative border border-black/10 rounded-2xl p-8 bg-gray-50 hover:border-black/20 transition-colors col-span-2">
+      <div class="flex items-start gap-5 mb-5">
+        <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center text-white text-[15px] font-bold flex-shrink-0">05</div>
+        <h3 class="text-[20px] font-semibold leading-tight pt-1">Deliver Member Value</h3>
+      </div>
+      <p class="text-[15px] text-black/60 leading-relaxed max-w-2xl">Ensuring every touchpoint, programme, and service creates measurable value for the 173,000+ businesses we serve.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 04: Values -->
+<section class="relative bg-gray-50 px-[120px] py-24">
+  <span class="badge">04 · Our Values</span>
+
+  <div class="mb-14">
+    <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-3">What Guides Us</p>
+    <h2 class="text-[42px] font-medium leading-[1.1] mb-4">Rooted in Purpose. Driven by Impact.</h2>
+    <p class="text-[18px] text-black/55 max-w-2xl leading-relaxed">Our values are more than principles — they are the foundation for how we serve, support, and elevate the business community.</p>
+  </div>
+
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-5">
+
+    <!-- Value 1 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl p-8 hover:shadow-sm transition-shadow">
+      <div class="w-10 h-10 bg-black/5 rounded-lg flex items-center justify-center mb-5">
+        <span class="text-black/30 text-[18px]">◎</span>
+      </div>
+      <p class="text-[11px] text-black/30 uppercase tracking-widest mb-2">Teamwork</p>
+      <h3 class="text-[18px] font-semibold mb-3">We Start With You</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Collaboration is at the heart of everything we do. By working together across teams, sectors, and borders, we bring you closer to the support, resources, and partnerships that fuel success.</p>
+    </div>
+
+    <!-- Value 2 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl p-8 hover:shadow-sm transition-shadow">
+      <div class="w-10 h-10 bg-black/5 rounded-lg flex items-center justify-center mb-5">
+        <span class="text-black/30 text-[18px]">⬡</span>
+      </div>
+      <p class="text-[11px] text-black/30 uppercase tracking-widest mb-2">Empowerment</p>
+      <h3 class="text-[18px] font-semibold mb-3">We Connect the Ecosystem</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">We empower you by linking you to the right networks, enablers, and opportunities — turning ambition into action by removing barriers and unlocking access.</p>
+    </div>
+
+    <!-- Value 3 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl p-8 hover:shadow-sm transition-shadow">
+      <div class="w-10 h-10 bg-black/5 rounded-lg flex items-center justify-center mb-5">
+        <span class="text-black/30 text-[18px]">◈</span>
+      </div>
+      <p class="text-[11px] text-black/30 uppercase tracking-widest mb-2">Customer-Centric Excellence</p>
+      <h3 class="text-[18px] font-semibold mb-3">We Raise the Bar</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Your success is our standard. Every touchpoint, every service, and every engagement is designed to deliver exceptional value — we don't just meet expectations, we exceed them.</p>
+    </div>
+
+    <!-- Value 4 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl p-8 hover:shadow-sm transition-shadow">
+      <div class="w-10 h-10 bg-black/5 rounded-lg flex items-center justify-center mb-5">
+        <span class="text-black/30 text-[18px]">◇</span>
+      </div>
+      <p class="text-[11px] text-black/30 uppercase tracking-widest mb-2">Innovation &amp; Intelligence</p>
+      <h3 class="text-[18px] font-semibold mb-3">We Unlock Actionable Insight</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">We stay ahead so you can too. We embrace innovation and deliver insights that are timely, practical, and transformative.</p>
+    </div>
+
+    <!-- Value 5 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl p-8 hover:shadow-sm transition-shadow">
+      <div class="w-10 h-10 bg-black/5 rounded-lg flex items-center justify-center mb-5">
+        <span class="text-black/30 text-[18px]">△</span>
+      </div>
+      <p class="text-[11px] text-black/30 uppercase tracking-widest mb-2">Creativity &amp; Vision</p>
+      <h3 class="text-[18px] font-semibold mb-3">We Empower You to Soar</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">We believe every business has the potential to do more. We nurture creativity and bold thinking, enabling you to lead with imagination and purpose.</p>
+    </div>
+
+    <!-- CTA Card -->
+    <div class="relative bg-[#0082F0] rounded-2xl p-8 flex flex-col justify-between">
+      <div>
+        <h3 class="text-white text-[22px] font-semibold mb-3">Ready to join 173,000+ businesses?</h3>
+        <p class="text-white/70 text-[14px] leading-relaxed">Become a member of Abu Dhabi's leading business community today.</p>
+      </div>
+      <a href="join.html" class="mt-8 inline-flex items-center gap-2 bg-white text-black text-[14px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-white/90 transition-colors self-start">
+        Join the Chamber →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

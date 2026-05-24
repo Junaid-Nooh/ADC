@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Leadership (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .img-ph-dark { background: repeating-linear-gradient(135deg,#2a2a2a,#2a2a2a 1px,#333 1px,#333 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white font-semibold text-[12px] no-underline">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- SECTION 01: HERO -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] pt-32 pb-20 px-[120px] flex items-end">
+  <span class="badge badge-dark">01 · Leadership Hero</span>
+
+  <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+  <div class="relative z-10 max-w-2xl">
+    <p class="text-white/40 text-[13px] uppercase tracking-[0.25em] mb-5">Our Leadership</p>
+    <h1 class="text-white text-[54px] font-medium leading-[1.08] mb-6">Guided by Vision.<br/>Driven by Purpose.</h1>
+    <p class="text-white/55 text-[18px] leading-relaxed max-w-xl">Guided by the vision of His Highness Sheikh Mohamed bin Zayed Al Nahyan, the Chamber's Board is driving forward a private sector agenda aligned with national priorities — ensuring Abu Dhabi remains a key global contributor to the economy of tomorrow.</p>
+  </div>
+</section>
+
+<!-- EXPLORE SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex">
+    <a href="about.html" class="text-[13px] text-black/40 hover:text-black pr-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">About</a>
+    <a href="chairmans-message.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Chairman's Message</a>
+    <a href="vision-and-mission.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Vision &amp; Mission</a>
+    <a href="our-history.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Our History</a>
+    <a href="leadership.html" class="text-[13px] text-black font-medium px-6 py-3.5 border-b-2 border-black no-underline">Leadership</a>
+    <a href="partners.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Partners</a>
+  </div>
+</div>
+
+<!-- SECTION 02: Board of Directors -->
+<section class="relative bg-white px-[120px] py-24">
+  <span class="badge">02 · Board of Directors</span>
+
+  <div class="mb-12">
+    <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-3">Board of Directors</p>
+    <h2 class="text-[42px] font-medium leading-[1.1] mb-4">Guided by Vision. Driven by Purpose.</h2>
+    <p class="text-[17px] text-black/55 max-w-2xl leading-relaxed">Guided by the vision of His Highness Sheikh Mohamed bin Zayed Al Nahyan, the Chamber's Board is driving forward a private sector agenda aligned with national priorities — ensuring Abu Dhabi remains a key global contributor to the economy of tomorrow.</p>
+  </div>
+
+  <!-- Data pending notice -->
+  <div class="border-2 border-dashed border-black/15 rounded-2xl p-6 mb-10 flex items-center gap-4 bg-black/[0.02]">
+    <div class="w-8 h-8 bg-black/10 rounded-lg flex items-center justify-center text-black/30 text-[14px] flex-shrink-0">i</div>
+    <p class="text-[14px] text-black/45 italic">Board member names, photos, and official titles pending delivery from Abdullah Babakir (Board Affairs). Placeholder grid shown below.</p>
+  </div>
+
+  <!-- Board grid — Chairman featured -->
+  <div class="mb-6">
+    <!-- Chairman: Ahmed Jasim Al Zaabi — featured card -->
+    <div class="border border-black/10 rounded-2xl p-8 mb-5 flex items-center gap-8 bg-gray-50">
+      <div class="img-ph w-28 h-28 rounded-xl flex-shrink-0"></div>
+      <div>
+        <div class="inline-flex items-center gap-2 bg-black text-white text-[11px] font-semibold px-3 py-1 rounded-full mb-3">Chairman</div>
+        <h3 class="text-[22px] font-semibold mb-1">Ahmed Jasim Al Zaabi</h3>
+        <p class="text-[15px] text-black/50">Chairman, Abu Dhabi Chamber of Commerce &amp; Industry</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Board member placeholder grid -->
+  <div class="grid grid-cols-[1fr_1fr_1fr_1fr] gap-5">
+
+    <!-- Board member placeholders (×8) -->
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+    <div class="border border-black/8 rounded-2xl p-5 text-center">
+      <div class="img-ph w-full h-44 rounded-xl mb-4"></div>
+      <div class="h-4 bg-black/8 rounded mb-2 mx-4"></div>
+      <div class="h-3 bg-black/5 rounded mx-8"></div>
+      <p class="text-[11px] text-black/25 mt-3 uppercase tracking-widest">Board Member</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 03: Executive Leadership -->
+<section class="relative bg-gray-50 px-[120px] py-24">
+  <span class="badge">03 · Executive Leadership</span>
+
+  <div class="mb-12">
+    <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-3">Executive Team</p>
+    <h2 class="text-[42px] font-medium leading-[1.1] mb-4">The Team Leading the Chamber</h2>
+    <p class="text-[17px] text-black/55 max-w-2xl leading-relaxed">Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.</p>
+  </div>
+
+  <!-- Data pending notice -->
+  <div class="border-2 border-dashed border-black/15 rounded-2xl p-6 mb-10 flex items-center gap-4 bg-white">
+    <div class="w-8 h-8 bg-black/10 rounded-lg flex items-center justify-center text-black/30 text-[14px] flex-shrink-0">i</div>
+    <p class="text-[14px] text-black/45 italic">Director General and department director names, confirmed titles, photos, and approved role descriptions pending from HR / Corporate Communications.</p>
+  </div>
+
+  <!-- Director General — featured -->
+  <div class="bg-white border border-black/10 rounded-2xl p-8 mb-6 flex items-center gap-8">
+    <div class="img-ph w-28 h-28 rounded-xl flex-shrink-0"></div>
+    <div class="flex-1">
+      <div class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[11px] font-semibold px-3 py-1 rounded-full mb-3">Director General</div>
+      <div class="h-5 bg-black/10 rounded mb-2 w-56"></div>
+      <div class="h-4 bg-black/5 rounded w-72 mb-4"></div>
+      <div class="space-y-2">
+        <div class="h-3 bg-black/5 rounded w-full"></div>
+        <div class="h-3 bg-black/5 rounded w-4/5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Department directors grid -->
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-5">
+
+    <!-- Director placeholder 1 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6">
+      <div class="flex items-start gap-4 mb-4">
+        <div class="img-ph w-16 h-16 rounded-xl flex-shrink-0"></div>
+        <div class="flex-1 pt-1">
+          <div class="h-4 bg-black/10 rounded mb-2 w-3/4"></div>
+          <div class="h-3 bg-black/5 rounded w-full mb-1"></div>
+          <div class="h-3 bg-black/5 rounded w-2/3"></div>
+        </div>
+      </div>
+      <div class="space-y-2 pt-4 border-t border-black/5">
+        <div class="h-3 bg-black/5 rounded w-full"></div>
+        <div class="h-3 bg-black/5 rounded w-4/5"></div>
+        <div class="h-3 bg-black/5 rounded w-3/4"></div>
+      </div>
+      <p class="text-[11px] text-black/25 mt-4 uppercase tracking-widest">Department Director — [Title pending]</p>
+    </div>
+
+    <!-- Director placeholder 2 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6">
+      <div class="flex items-start gap-4 mb-4">
+        <div class="img-ph w-16 h-16 rounded-xl flex-shrink-0"></div>
+        <div class="flex-1 pt-1">
+          <div class="h-4 bg-black/10 rounded mb-2 w-3/4"></div>
+          <div class="h-3 bg-black/5 rounded w-full mb-1"></div>
+          <div class="h-3 bg-black/5 rounded w-2/3"></div>
+        </div>
+      </div>
+      <div class="space-y-2 pt-4 border-t border-black/5">
+        <div class="h-3 bg-black/5 rounded w-full"></div>
+        <div class="h-3 bg-black/5 rounded w-4/5"></div>
+        <div class="h-3 bg-black/5 rounded w-3/4"></div>
+      </div>
+      <p class="text-[11px] text-black/25 mt-4 uppercase tracking-widest">Department Director — [Title pending]</p>
+    </div>
+
+    <!-- Director placeholder 3 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6">
+      <div class="flex items-start gap-4 mb-4">
+        <div class="img-ph w-16 h-16 rounded-xl flex-shrink-0"></div>
+        <div class="flex-1 pt-1">
+          <div class="h-4 bg-black/10 rounded mb-2 w-3/4"></div>
+          <div class="h-3 bg-black/5 rounded w-full mb-1"></div>
+          <div class="h-3 bg-black/5 rounded w-2/3"></div>
+        </div>
+      </div>
+      <div class="space-y-2 pt-4 border-t border-black/5">
+        <div class="h-3 bg-black/5 rounded w-full"></div>
+        <div class="h-3 bg-black/5 rounded w-4/5"></div>
+        <div class="h-3 bg-black/5 rounded w-3/4"></div>
+      </div>
+      <p class="text-[11px] text-black/25 mt-4 uppercase tracking-widest">Department Director — [Title pending]</p>
+    </div>
+
+    <!-- Director placeholder 4 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6">
+      <div class="flex items-start gap-4 mb-4">
+        <div class="img-ph w-16 h-16 rounded-xl flex-shrink-0"></div>
+        <div class="flex-1 pt-1">
+          <div class="h-4 bg-black/10 rounded mb-2 w-3/4"></div>
+          <div class="h-3 bg-black/5 rounded w-full mb-1"></div>
+          <div class="h-3 bg-black/5 rounded w-2/3"></div>
+        </div>
+      </div>
+      <div class="space-y-2 pt-4 border-t border-black/5">
+        <div class="h-3 bg-black/5 rounded w-full"></div>
+        <div class="h-3 bg-black/5 rounded w-4/5"></div>
+        <div class="h-3 bg-black/5 rounded w-3/4"></div>
+      </div>
+      <p class="text-[11px] text-black/25 mt-4 uppercase tracking-widest">Department Director — [Title pending]</p>
+    </div>
+
+    <!-- Director placeholder 5 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6">
+      <div class="flex items-start gap-4 mb-4">
+        <div class="img-ph w-16 h-16 rounded-xl flex-shrink-0"></div>
+        <div class="flex-1 pt-1">
+          <div class="h-4 bg-black/10 rounded mb-2 w-3/4"></div>
+          <div class="h-3 bg-black/5 rounded w-full mb-1"></div>
+          <div class="h-3 bg-black/5 rounded w-2/3"></div>
+        </div>
+      </div>
+      <div class="space-y-2 pt-4 border-t border-black/5">
+        <div class="h-3 bg-black/5 rounded w-full"></div>
+        <div class="h-3 bg-black/5 rounded w-4/5"></div>
+        <div class="h-3 bg-black/5 rounded w-3/4"></div>
+      </div>
+      <p class="text-[11px] text-black/25 mt-4 uppercase tracking-widest">Department Director — [Title pending]</p>
+    </div>
+
+    <!-- Director placeholder 6 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-6">
+      <div class="flex items-start gap-4 mb-4">
+        <div class="img-ph w-16 h-16 rounded-xl flex-shrink-0"></div>
+        <div class="flex-1 pt-1">
+          <div class="h-4 bg-black/10 rounded mb-2 w-3/4"></div>
+          <div class="h-3 bg-black/5 rounded w-full mb-1"></div>
+          <div class="h-3 bg-black/5 rounded w-2/3"></div>
+        </div>
+      </div>
+      <div class="space-y-2 pt-4 border-t border-black/5">
+        <div class="h-3 bg-black/5 rounded w-full"></div>
+        <div class="h-3 bg-black/5 rounded w-4/5"></div>
+        <div class="h-3 bg-black/5 rounded w-3/4"></div>
+      </div>
+      <p class="text-[11px] text-black/25 mt-4 uppercase tracking-widest">Department Director — [Title pending]</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 04: Governance -->
+<section class="relative bg-white px-[120px] py-24">
+  <span class="badge">04 · Governance</span>
+
+  <div class="grid grid-cols-[1fr_1fr] gap-16">
+
+    <!-- Left: Intro -->
+    <div>
+      <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-3">Governance</p>
+      <h2 class="text-[42px] font-medium leading-[1.1] mb-6">How We Are Governed</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed mb-6">Abu Dhabi Chamber operates under a governance framework designed to ensure accountability, transparency, and strategic focus. The Board of Directors sets the overall direction and policy, while the Executive Leadership team manages day-to-day operations and programme delivery.</p>
+      <p class="text-[15px] text-black/50 leading-relaxed">Board committees provide oversight across key governance areas:</p>
+    </div>
+
+    <!-- Right: Committee cards -->
+    <div class="space-y-4">
+
+      <div class="border border-black/8 rounded-xl px-6 py-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+          <span class="text-[#0082F0] text-[14px] font-bold">A</span>
+        </div>
+        <div>
+          <h3 class="text-[16px] font-semibold mb-1">Audit &amp; Compliance Committee</h3>
+          <p class="text-[14px] text-black/55 leading-relaxed">Ensures the integrity of financial reporting and regulatory compliance.</p>
+        </div>
+      </div>
+
+      <div class="border border-black/8 rounded-xl px-6 py-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+          <span class="text-[#0082F0] text-[14px] font-bold">I</span>
+        </div>
+        <div>
+          <h3 class="text-[16px] font-semibold mb-1">Investment Committee</h3>
+          <p class="text-[14px] text-black/55 leading-relaxed">Oversees the Chamber's financial assets and investment strategy.</p>
+        </div>
+      </div>
+
+      <div class="border border-black/8 rounded-xl px-6 py-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+          <span class="text-[#0082F0] text-[14px] font-bold">T</span>
+        </div>
+        <div>
+          <h3 class="text-[16px] font-semibold mb-1">Transformation Committee</h3>
+          <p class="text-[14px] text-black/55 leading-relaxed">Guides implementation of the ADCCI 2025–2028 roadmap and institutional modernisation.</p>
+        </div>
+      </div>
+
+      <div class="border border-black/8 rounded-xl px-6 py-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+          <span class="text-[#0082F0] text-[14px] font-bold">H</span>
+        </div>
+        <div>
+          <h3 class="text-[16px] font-semibold mb-1">Human Resources Committee</h3>
+          <p class="text-[14px] text-black/55 leading-relaxed">Oversees talent strategy, performance management, and organisational culture.</p>
+        </div>
+      </div>
+
+      <div class="border border-black/8 rounded-xl px-6 py-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+          <span class="text-[#0082F0] text-[14px] font-bold">R</span>
+        </div>
+        <div>
+          <h3 class="text-[16px] font-semibold mb-1">Risk Committee</h3>
+          <p class="text-[14px] text-black/55 leading-relaxed">Identifies and manages institutional and operational risks.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA row -->
+  <div class="mt-14 pt-10 border-t border-black/8 flex items-center gap-4">
+    <a href="join.html" class="inline-flex items-center gap-2 bg-black text-white text-[15px] font-semibold px-8 py-4 rounded-xl no-underline hover:bg-black/80 transition-colors">
+      Join the Chamber →
+    </a>
+    <a href="vision-and-mission.html" class="inline-flex items-center gap-2 border border-black/15 text-black text-[15px] font-medium px-8 py-4 rounded-xl no-underline hover:border-black/30 transition-colors">
+      View Our Vision &amp; Mission
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

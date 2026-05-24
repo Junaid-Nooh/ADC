@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Market Intelligence (Wireframe)</title>
+  <script src="./tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white font-semibold text-[12px] no-underline">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- MARKET INTELLIGENCE SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex items-center">
+    <span class="text-[11px] uppercase tracking-widest text-black/25 font-semibold pr-6 py-3.5 flex items-center border-r border-black/10 mr-4">Access Market Insights</span>
+    <a href="market-intelligence.html" class="text-[13px] text-black font-medium px-5 py-3.5 border-b-2 border-black no-underline">Market Intelligence Overview</a>
+  </div>
+</div>
+
+<!-- SECTION 01: HERO -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] pt-32 pb-20 px-[120px] flex flex-col justify-end">
+  <span class="badge badge-dark">01 · Hero</span>
+  <div class="max-w-[720px]">
+    <div class="text-[11px] uppercase tracking-widest text-white/30 font-semibold mb-5">Access Market Insights</div>
+    <h1 class="text-[64px] font-medium leading-[1.05] text-white mb-6">Market Intelligence —<br>Data-Driven Business<br>Decisions</h1>
+    <p class="text-[18px] text-white/60 leading-relaxed max-w-[560px]">ADCCI's Market Intelligence unit produces authoritative economic analysis, sector reports, and trade statistics that help Abu Dhabi businesses understand market conditions and make confident strategic decisions.</p>
+    <div class="flex gap-4 mt-10">
+      <a href="#reports" class="bg-white text-black text-[14px] font-semibold px-7 py-3.5 rounded-lg no-underline">Access Latest Reports</a>
+      <a href="#subscribe" class="border border-white/25 text-white text-[14px] px-7 py-3.5 rounded-lg no-underline hover:bg-white/10 transition-colors">Subscribe to Updates</a>
+    </div>
+  </div>
+  <div class="absolute inset-0 img-ph opacity-10 pointer-events-none"></div>
+</section>
+
+<!-- SECTION 02: WHAT WE PUBLISH -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">02 · What We Publish</span>
+  <div class="mb-12">
+    <p class="text-[11px] uppercase tracking-widest text-black/30 font-semibold mb-3">Our Publications</p>
+    <h2 class="text-[42px] font-medium leading-[1.1] mb-4">What We Publish</h2>
+    <p class="text-[17px] text-black/55 max-w-[580px] leading-relaxed">Four publication types covering the full spectrum of Abu Dhabi market analysis — from macro-economic trends to sector-specific intelligence and trade flows.</p>
+  </div>
+
+  <div class="grid grid-cols-4 gap-5">
+
+    <!-- Tile 1: Economic Outlook Reports -->
+    <div class="border border-black/10 rounded-2xl p-7 hover:border-[#0082F0]/40 hover:shadow-sm transition-all">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/8 flex items-center justify-center mb-6">
+        <div class="w-6 h-6 rounded bg-[#0082F0]/30"></div>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3 leading-snug">Economic Outlook Reports</h3>
+      <p class="text-[13px] text-black/45 leading-relaxed mb-5">Quarterly and annual assessments of Abu Dhabi's economic performance, GDP forecasts, sectoral growth drivers, and macroeconomic risk factors.</p>
+      <div class="text-[12px] text-[#0082F0] font-semibold">Quarterly publication</div>
+    </div>
+
+    <!-- Tile 2: Sector Profiles -->
+    <div class="border border-black/10 rounded-2xl p-7 hover:border-[#0082F0]/40 hover:shadow-sm transition-all">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/8 flex items-center justify-center mb-6">
+        <div class="w-6 h-6 rounded bg-[#0082F0]/30"></div>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3 leading-snug">Sector Profiles</h3>
+      <p class="text-[13px] text-black/45 leading-relaxed mb-5">In-depth analysis of key sectors including energy, financial services, real estate, technology, healthcare, and tourism — covering market size, key players, and growth outlook.</p>
+      <div class="text-[12px] text-[#0082F0] font-semibold">Published per sector</div>
+    </div>
+
+    <!-- Tile 3: Trade Statistics -->
+    <div class="border border-black/10 rounded-2xl p-7 hover:border-[#0082F0]/40 hover:shadow-sm transition-all">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/8 flex items-center justify-center mb-6">
+        <div class="w-6 h-6 rounded bg-[#0082F0]/30"></div>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3 leading-snug">Trade Statistics</h3>
+      <p class="text-[13px] text-black/45 leading-relaxed mb-5">Abu Dhabi's import, export, and re-export data broken down by country, commodity, and free zone — essential for businesses tracking trade flows and identifying market opportunities.</p>
+      <div class="text-[12px] text-[#0082F0] font-semibold">Annual &amp; bi-annual</div>
+    </div>
+
+    <!-- Tile 4: Business Surveys -->
+    <div class="border border-black/10 rounded-2xl p-7 hover:border-[#0082F0]/40 hover:shadow-sm transition-all">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/8 flex items-center justify-center mb-6">
+        <div class="w-6 h-6 rounded bg-[#0082F0]/30"></div>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3 leading-snug">Business Surveys</h3>
+      <p class="text-[13px] text-black/45 leading-relaxed mb-5">Member sentiment surveys and business climate indices capturing private sector confidence, operational challenges, and forward-looking expectations across Abu Dhabi industries.</p>
+      <div class="text-[12px] text-[#0082F0] font-semibold">Quarterly survey</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 03: LATEST REPORTS -->
+<section id="reports" class="relative px-[120px] py-20 bg-[#F7F7F7]">
+  <span class="badge">03 · Latest Reports</span>
+  <div class="flex items-end justify-between mb-12">
+    <div>
+      <p class="text-[11px] uppercase tracking-widest text-black/30 font-semibold mb-3">Recently Published</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">Latest Reports</h2>
+    </div>
+    <a href="publications.html" class="text-[14px] text-[#0082F0] font-semibold no-underline hover:underline">View All Publications →</a>
+  </div>
+
+  <div class="grid grid-cols-3 gap-6">
+
+    <!-- Report Card 1 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 transition-colors">
+      <div class="img-ph h-44 relative">
+        <span class="absolute bottom-3 left-3 text-[11px] bg-white/90 text-black/50 font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Economic Outlook</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[12px] text-black/30 font-medium">Q3 2024</span>
+          <div class="w-8 h-8 border border-black/10 rounded-lg flex items-center justify-center text-black/30 text-[14px] cursor-pointer hover:bg-black/5 transition-colors">↓</div>
+        </div>
+        <h4 class="text-[17px] font-semibold leading-snug mb-3">Abu Dhabi Economic Outlook Q3 2024</h4>
+        <p class="text-[13px] text-black/40 leading-relaxed mb-5">GDP performance, sectoral growth analysis, and forward projections for Abu Dhabi's economy through Q4 2024 and into 2025.</p>
+        <a href="#" class="text-[13px] text-[#0082F0] font-semibold no-underline hover:underline">Download Report →</a>
+      </div>
+    </div>
+
+    <!-- Report Card 2 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 transition-colors">
+      <div class="img-ph h-44 relative">
+        <span class="absolute bottom-3 left-3 text-[11px] bg-white/90 text-black/50 font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Sector Profile</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[12px] text-black/30 font-medium">August 2024</span>
+          <div class="w-8 h-8 border border-black/10 rounded-lg flex items-center justify-center text-black/30 text-[14px] cursor-pointer hover:bg-black/5 transition-colors">↓</div>
+        </div>
+        <h4 class="text-[17px] font-semibold leading-snug mb-3">Abu Dhabi Technology &amp; Innovation Sector Profile 2024</h4>
+        <p class="text-[13px] text-black/40 leading-relaxed mb-5">Comprehensive overview of Abu Dhabi's technology ecosystem — covering AI, fintech, digital infrastructure, and startup activity.</p>
+        <a href="#" class="text-[13px] text-[#0082F0] font-semibold no-underline hover:underline">Download Report →</a>
+      </div>
+    </div>
+
+    <!-- Report Card 3 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 transition-colors">
+      <div class="img-ph h-44 relative">
+        <span class="absolute bottom-3 left-3 text-[11px] bg-white/90 text-black/50 font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Trade Statistics</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[12px] text-black/30 font-medium">June 2024</span>
+          <div class="w-8 h-8 border border-black/10 rounded-lg flex items-center justify-center text-black/30 text-[14px] cursor-pointer hover:bg-black/5 transition-colors">↓</div>
+        </div>
+        <h4 class="text-[17px] font-semibold leading-snug mb-3">Abu Dhabi Trade Statistics Annual Report 2023</h4>
+        <p class="text-[13px] text-black/40 leading-relaxed mb-5">Full-year import, export, and re-export data with breakdowns by trading partner, commodity category, and free zone performance.</p>
+        <a href="#" class="text-[13px] text-[#0082F0] font-semibold no-underline hover:underline">Download Report →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 04: SUBSCRIBE TO REPORTS -->
+<section id="subscribe" class="relative px-[120px] py-20 bg-white">
+  <span class="badge">04 · Subscribe to Reports</span>
+  <div class="grid grid-cols-[1.2fr_1fr] gap-20 items-center">
+    <div>
+      <p class="text-[11px] uppercase tracking-widest text-black/30 font-semibold mb-4">Stay Informed</p>
+      <h2 class="text-[46px] font-medium leading-[1.1] mb-5">Get Reports Delivered to Your Inbox</h2>
+      <p class="text-[17px] text-black/55 leading-relaxed mb-6">Subscribe to receive ADCCI's Market Intelligence publications as soon as they are released — economic outlooks, sector profiles, trade data, and survey findings.</p>
+      <div class="space-y-3 text-[15px] text-black/50">
+        <div class="flex items-center gap-3">
+          <div class="w-5 h-5 rounded-full bg-[#0082F0]/15 flex items-center justify-center flex-shrink-0">
+            <div class="w-2 h-2 rounded-full bg-[#0082F0]"></div>
+          </div>
+          No cost to ADCCI members
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-5 h-5 rounded-full bg-[#0082F0]/15 flex items-center justify-center flex-shrink-0">
+            <div class="w-2 h-2 rounded-full bg-[#0082F0]"></div>
+          </div>
+          Choose specific publication types
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-5 h-5 rounded-full bg-[#0082F0]/15 flex items-center justify-center flex-shrink-0">
+            <div class="w-2 h-2 rounded-full bg-[#0082F0]"></div>
+          </div>
+          Unsubscribe at any time
+        </div>
+      </div>
+    </div>
+    <div class="bg-[#F7F7F7] rounded-2xl p-8">
+      <h4 class="text-[18px] font-semibold mb-6">Subscribe to Market Intelligence</h4>
+      <div class="space-y-4">
+        <div>
+          <label class="text-[12px] text-black/40 uppercase tracking-widest font-semibold block mb-1.5">Business Email</label>
+          <div class="border border-black/15 rounded-lg px-4 py-3 text-[14px] text-black/25 bg-white">your@company.com</div>
+        </div>
+        <div>
+          <label class="text-[12px] text-black/40 uppercase tracking-widest font-semibold block mb-3">I am interested in</label>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3 text-[14px] text-black/60">
+              <div class="w-4 h-4 border border-black/20 rounded bg-[#0082F0] flex items-center justify-center flex-shrink-0">
+                <div class="w-2 h-2 bg-white rounded-sm"></div>
+              </div>
+              Economic Outlook Reports
+            </div>
+            <div class="flex items-center gap-3 text-[14px] text-black/60">
+              <div class="w-4 h-4 border border-black/20 rounded bg-[#0082F0] flex items-center justify-center flex-shrink-0">
+                <div class="w-2 h-2 bg-white rounded-sm"></div>
+              </div>
+              Sector Profiles
+            </div>
+            <div class="flex items-center gap-3 text-[14px] text-black/60">
+              <div class="w-4 h-4 border border-black/20 rounded flex-shrink-0"></div>
+              Trade Statistics
+            </div>
+            <div class="flex items-center gap-3 text-[14px] text-black/60">
+              <div class="w-4 h-4 border border-black/20 rounded flex-shrink-0"></div>
+              Business Surveys
+            </div>
+          </div>
+        </div>
+        <div class="bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3.5 rounded-lg text-center cursor-pointer mt-2">Subscribe Now</div>
+        <p class="text-[11px] text-black/30 text-center">ADCCI members receive all publications at no charge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: CTA TO REPORTS -->
+<section class="relative px-[120px] py-20 bg-[#0082F0]">
+  <span class="badge badge-dark">05 · CTA — All Publications</span>
+  <div class="grid grid-cols-[1fr_auto] gap-16 items-center">
+    <div>
+      <p class="text-[11px] uppercase tracking-widest text-white/50 font-semibold mb-4">Full Library</p>
+      <h2 class="text-[48px] font-medium leading-[1.1] text-white mb-4">Explore the Full Publications Library</h2>
+      <p class="text-[17px] text-white/65 leading-relaxed max-w-[560px]">Access ADCCI's complete archive of economic reports, sector profiles, trade statistics, and business surveys — all available to download as a registered member.</p>
+    </div>
+    <div class="flex flex-col gap-4 flex-shrink-0">
+      <a href="publications.html" class="bg-white text-black text-[14px] font-semibold px-8 py-4 rounded-xl no-underline text-center">Browse All Publications</a>
+      <a href="join.html" class="border border-white/30 text-white text-[14px] px-8 py-4 rounded-xl no-underline text-center hover:bg-white/10 transition-colors">Become a Member</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
