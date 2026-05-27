@@ -1,0 +1,1915 @@
+{
+  "nav": {
+    "explore": "Explore",
+    "grow": "Grow",
+    "services": "Services",
+    "whatsOn": "What's On",
+    "join": "Join",
+    "network": "Network",
+    "directory": "Directory",
+    "contact": "Contact",
+    "faqs": "FAQs",
+    "becomeMember": "Become a Member"
+  },
+  "footer": {
+    "headline": "Your Growth Starts Here",
+    "emailPlaceholder": "Your email address",
+    "networkTitle": "Our Network",
+    "exploreTitle": "Explore",
+    "links": {
+      "arbitratead": "arbitrateAD",
+      "skea": "SKEA",
+      "adybc": "ADYBC",
+      "adbwc": "ADBWC",
+      "efa": "EFA",
+      "adsm": "ADSM & UAE Academy",
+      "adfbc": "ADFBC",
+      "contact": "Get In Touch",
+      "grow": "Grow Your Business",
+      "whatsOn": "What's On",
+      "news": "News & Media",
+      "joinChamber": "Join the Chamber"
+    },
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  },
+  "common": {
+    "becomeMember": "Become a Member →",
+    "learnMore": "Learn More →",
+    "viewAll": "View All →",
+    "knowMore": "Know More →",
+    "getStarted": "Get Started →",
+    "contactUs": "Contact Us →",
+    "joinNow": "Join Now →",
+    "backToNetwork": "← Back to Our Network",
+    "backToHome": "← Back to Home",
+    "register": "Register →",
+    "apply": "Apply Now →",
+    "submit": "Submit",
+    "searchPlaceholder": "Search...",
+    "loading": "Loading...",
+    "noResults": "No results found."
+  },
+  "home": {
+    "hero": {
+      "title": "Empowering Business Growth Across Abu Dhabi",
+      "cta": "Know More →"
+    },
+    "about": {
+      "eyebrow": "About Us",
+      "title": "The Voice of Abu Dhabi's Private Sector Since 1969",
+      "body": "Abu Dhabi Chamber of Commerce and Industry advocates for businesses, shapes policy, and enables access to markets and capabilities that drive growth across the emirate.",
+      "cta": "Know More →"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Services Tailored to You",
+      "cta": "View More Services →",
+      "s0Badge": "Certificate",
+      "s0Title": "Certificate of Origin",
+      "s0Body": "Facilitate international trade with certified documentation for exports.",
+      "s1Badge": "Attestation",
+      "s1Title": "Commercial Attestation",
+      "s1Body": "Authenticate business documents for government and trade purposes.",
+      "s2Badge": "Membership",
+      "s2Title": "Chamber Membership",
+      "s2Body": "Access exclusive programmes, market intelligence, and global networks.",
+      "s3Badge": "Advisory",
+      "s3Title": "Business Advisory",
+      "s3Body": "Expert guidance on sustainability, digital transformation and growth."
+    },
+    "support": {
+      "eyebrow": "How We Support You",
+      "tab0": "One Hub",
+      "tab1": "Advocacy",
+      "tab2": "Insights",
+      "tab3": "Market Expansion",
+      "tab4": "Membership",
+      "tab5": "Innovate & Grow",
+      "panel0Title": "One Hub for Abu Dhabi's Business Community",
+      "panel0Body": "From trade documentation to dispute resolution — ADCCI is the single institutional platform for Abu Dhabi's private sector. One membership, full access to the Chamber's complete portfolio.",
+      "panel0Cta": "Explore Services →",
+      "panel1Title": "Your Voice in Policy Shaping",
+      "panel1Body": "ADCCI brings private sector priorities directly to policymakers — through working groups, policy briefs, and active participation in Abu Dhabi's economic agenda.",
+      "panel1Cta": "Shape Policy →",
+      "panel2Title": "Intelligence That Drives Decisions",
+      "panel2Body": "Access market research, economic data, and sector intelligence through ADCCI's Business Environment Intelligence team — designed to help you make better decisions faster.",
+      "panel2Cta": "Access Insights →",
+      "panel3Title": "Expand into New Markets",
+      "panel3Body": "Trade missions, bilateral agreements, and business matchmaking connect Abu Dhabi companies with international markets and partners across priority corridors.",
+      "panel3Cta": "Go Global →",
+      "panel4Title": "Membership That Opens Doors",
+      "panel4Body": "Three tiers of membership give you access to the people, services, and programmes that match your stage of growth — from sole proprietors to multinationals.",
+      "panel4Cta": "Join the Chamber →",
+      "panel5Title": "Grow Through Innovation",
+      "panel5Body": "From the Sustainability Label to Chamber Boost accelerator — ADCCI provides structured innovation support for companies ready to move to their next stage of growth.",
+      "panel5Cta": "Innovate →"
+    },
+    "events": {
+      "eyebrow": "What's On",
+      "title": "Events That Move Business Forward",
+      "cta": "View Full Calendar →"
+    },
+    "members": {
+      "eyebrow": "Member Stories",
+      "title": "Members Making Their Mark",
+      "cta": "Read Their Stories →"
+    },
+    "network": {
+      "eyebrow": "Our Network",
+      "title": "A Network Built for Business",
+      "body": "Seven affiliated institutions — each a specialist. Together, covering every dimension of Abu Dhabi's business landscape.",
+      "cta": "Explore the Network →"
+    },
+    "stats": {
+      "s0Label": "Founded",
+      "s0Value": "1969",
+      "s0Desc": "Serving Abu Dhabi's private sector",
+      "s1Label": "Members",
+      "s1Value": "30,000+",
+      "s1Desc": "Businesses across the emirate",
+      "s2Label": "Countries",
+      "s2Value": "170+",
+      "s2Desc": "Global trade connections",
+      "s3Label": "Affiliates",
+      "s3Value": "7",
+      "s3Desc": "Specialised institutions"
+    },
+    "cta": {
+      "title": "Your Growth Starts Here",
+      "joinCta": "Become a Member →",
+      "servicesCta": "Explore Services →"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About Us",
+      "title": "Guided by Conviction. Driven by Purpose.",
+      "body": "Since 1969, Abu Dhabi Chamber has been the institutional voice of the emirate's private sector — connecting businesses to policy, markets, and capability."
+    },
+    "history": {
+      "eyebrow": "Our Story",
+      "title": "Serving the Business Community Since 1969",
+      "body": "From our founding under Federal Law No. 1 of 1969 to today's integrated business ecosystem — Abu Dhabi Chamber has been a constant partner in the emirate's economic journey.",
+      "cta": "View Our Full History →"
+    },
+    "vm": {
+      "eyebrow": "Direction",
+      "title": "Guided by Vision. Driven by Purpose.",
+      "visionLabel": "Vision",
+      "visionText": "To be the leading business chamber in the world, driving the growth and prosperity of Abu Dhabi's economy.",
+      "missionLabel": "Mission",
+      "missionText": "To champion Abu Dhabi's private sector by providing access to services, advocacy, markets, and capabilities that enable businesses to grow and thrive."
+    },
+    "stats": {
+      "s0Label": "Founded",
+      "s0Value": "1969",
+      "s1Label": "Members",
+      "s1Value": "30,000+",
+      "s2Label": "Affiliates",
+      "s2Value": "7",
+      "s3Label": "Countries",
+      "s3Value": "170+"
+    },
+    "governance": {
+      "eyebrow": "Governance",
+      "title": "How We Are Governed",
+      "body": "Abu Dhabi Chamber operates under a governance framework designed to ensure accountability, transparency, and strategic focus.",
+      "cta": "Meet Our Leadership →"
+    },
+    "network": {
+      "eyebrow": "Our Network",
+      "title": "Stronger Together",
+      "body": "Seven affiliated institutions — each a specialist in their domain. Together, covering every dimension of Abu Dhabi's business landscape.",
+      "cta": "Explore All Affiliates →"
+    },
+    "cta": {
+      "title": "Your Growth Starts Here",
+      "joinCta": "Become a Member →",
+      "servicesCta": "Explore Services →"
+    }
+  },
+  "ourHistory": {
+    "hero": {
+      "eyebrow": "Our Heritage",
+      "title": "The Story of Abu Dhabi Chamber",
+      "body": "From a founding mandate to represent trade interests to today's integrated business ecosystem — five decades of purpose."
+    },
+    "intro": {
+      "eyebrow": "How It Began",
+      "title": "Established to Serve. Built to Grow.",
+      "body": "Abu Dhabi Chamber of Commerce and Industry was established under Federal Law No. 1 of 1969 — with a formal mandate to represent and advance the interests of the private sector in Abu Dhabi.",
+      "cta": "Read Our Vision →"
+    },
+    "timeline": {
+      "eyebrow": "Key Milestones",
+      "title": "Five Decades of Progress",
+      "m0Year": "1969",
+      "m0Title": "Foundation",
+      "m0Body": "Established under Federal Law No. 1 of 1969 as Abu Dhabi's official chamber of commerce.",
+      "m1Year": "1999",
+      "m1Title": "SKEA Launched",
+      "m1Body": "Sheikh Khalifa Excellence Award established as the UAE's leading business excellence recognition programme.",
+      "m2Year": "2001",
+      "m2Title": "ADBWC Founded",
+      "m2Body": "Abu Dhabi Business Women Council established to champion women's economic participation.",
+      "m3Year": "2014",
+      "m3Title": "EFA Launched",
+      "m3Body": "Emirates Franchise Association established as the UAE's official franchise sector body.",
+      "m4Year": "2024",
+      "m4Title": "arbitrateAD Founded",
+      "m4Body": "Abu Dhabi International Arbitration Centre established as an independent dispute resolution institution.",
+      "m5Year": "2024",
+      "m5Title": "ADFBC Launched",
+      "m5Body": "Abu Dhabi Family Business Council established to support family enterprise governance and succession."
+    },
+    "cta": {
+      "title": "Part of Abu Dhabi's Story",
+      "joinCta": "Join the Chamber →",
+      "aboutCta": "About ADCCI →"
+    }
+  },
+  "visionMission": {
+    "hero": {
+      "eyebrow": "Our Direction",
+      "title": "Vision and Mission",
+      "body": "A clear direction, grounded in purpose."
+    },
+    "vision": {
+      "label": "Vision",
+      "title": "To be the leading business chamber in the world, driving the growth and prosperity of Abu Dhabi's economy.",
+      "body": "We set our sights on global leadership — not as an ambition, but as the standard by which we measure every programme, partnership, and outcome we deliver for Abu Dhabi's business community."
+    },
+    "mission": {
+      "label": "Mission",
+      "title": "To champion Abu Dhabi's private sector by providing services, advocacy, markets, and capabilities that enable businesses to grow and thrive.",
+      "body": "Our mission is enacted through every service we deliver, every policy position we advance, and every international connection we forge — always in service of Abu Dhabi's businesses."
+    },
+    "values": {
+      "eyebrow": "Our Values",
+      "title": "What We Stand For",
+      "v0Title": "Integrity",
+      "v0Body": "We act with transparency, accountability, and consistency — building trust with our members, our government partners, and the broader business community.",
+      "v1Title": "Ambition",
+      "v1Body": "We think big for Abu Dhabi's private sector — setting targets that match the emirate's global aspirations and pushing for outcomes that matter.",
+      "v2Title": "Partnership",
+      "v2Body": "We believe that business growth is a collective project — and we build the connections and collaborations that make it happen.",
+      "v3Title": "Excellence",
+      "v3Body": "We hold ourselves and our work to the highest standards — because the businesses we serve deserve nothing less."
+    },
+    "cta": {
+      "title": "A Chamber Built on Purpose",
+      "joinCta": "Become a Member →",
+      "histCta": "Our History →"
+    }
+  },
+  "leadership": {
+    "hero": {
+      "eyebrow": "Our Leadership",
+      "title": "Guided by Vision. Driven by Purpose.",
+      "body": "Guided by the vision of His Highness Sheikh Mohamed bin Zayed Al Nahyan, the Chamber's Board is driving forward a private sector agenda aligned with national priorities."
+    },
+    "board": {
+      "eyebrow": "Board of Directors",
+      "title": "Guided by Vision. Driven by Purpose.",
+      "body": "The Chamber's Board of Directors sets strategic direction, ensures governance, and oversees programmes and services that serve Abu Dhabi's business community.",
+      "chairmanRole": "Chairman",
+      "chairmanName": "Ahmed Jasim Al Zaabi",
+      "boardMemberRole": "Board Member",
+      "pending": "Board member names, photos, and official titles pending delivery."
+    },
+    "executive": {
+      "eyebrow": "Executive Team",
+      "title": "The Team Leading the Chamber",
+      "body": "Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
+      "pending": "Director General and department director names, titles, and photos pending from HR / Corporate Communications.",
+      "dgRole": "Director General",
+      "directorRole": "Department Director"
+    },
+    "governance": {
+      "eyebrow": "Governance",
+      "title": "How We Are Governed",
+      "body": "Abu Dhabi Chamber operates under a governance framework designed to ensure accountability, transparency, and strategic focus. The Board sets overall direction and policy, while the Executive team manages day-to-day operations.",
+      "committeesTitle": "Board Committees",
+      "c0Title": "Audit & Compliance Committee",
+      "c0Body": "Ensures the integrity of financial reporting and regulatory compliance.",
+      "c1Title": "Investment Committee",
+      "c1Body": "Oversees the Chamber's financial assets and investment strategy.",
+      "c2Title": "Transformation Committee",
+      "c2Body": "Guides implementation of the ADCCI 2025–2028 roadmap and institutional modernisation.",
+      "c3Title": "Human Resources Committee",
+      "c3Body": "Oversees talent strategy, performance management, and organisational culture.",
+      "c4Title": "Risk Committee",
+      "c4Body": "Identifies, monitors and manages strategic and operational risk."
+    },
+    "cta": {
+      "title": "Connect with the Chamber",
+      "joinCta": "Become a Member →",
+      "contactCta": "Contact Us →"
+    }
+  },
+  "chairmansMessage": {
+    "hero": {
+      "eyebrow": "Chairman's Message",
+      "title": "A Message from the Chairman",
+      "body": "Ahmed Jasim Al Zaabi, Chairman of Abu Dhabi Chamber of Commerce and Industry"
+    },
+    "letter": {
+      "eyebrow": "From the Chairman",
+      "greeting": "In the Name of God, the Most Gracious, the Most Merciful",
+      "p1": "Abu Dhabi Chamber of Commerce and Industry has stood alongside the emirate's private sector for more than five decades — and as we look ahead, our resolve to serve, connect, and amplify the voice of business has never been stronger.",
+      "p2": "We are living in a period of significant transformation. Abu Dhabi's economy is diversifying at pace, new sectors are emerging as global leaders, and businesses of all sizes are navigating an increasingly complex and interconnected world. The Chamber's role in this context is not merely to provide services — but to be the institutional backbone that enables our business community to grow, adapt, and compete.",
+      "p3": "Our agenda for the coming years is ambitious. We will deepen our engagement with policymakers to ensure that the private sector's voice is heard at every table where Abu Dhabi's economic future is being shaped. We will expand our network of affiliate institutions to cover every dimension of business life — from dispute resolution to youth entrepreneurship to family business continuity. And we will continue to invest in the international connectivity that links Abu Dhabi's companies to the world's most dynamic markets.",
+      "p4": "To our members — thank you for your trust, your engagement, and your ambition. It is your growth that drives ours.",
+      "signature": "Ahmed Jasim Al Zaabi",
+      "signatureTitle": "Chairman, Abu Dhabi Chamber of Commerce and Industry"
+    },
+    "cta": {
+      "title": "Join the Chamber",
+      "joinCta": "Become a Member →",
+      "aboutCta": "About ADCCI →"
+    }
+  },
+  "workingGroups": {
+    "hero": {
+      "eyebrow": "Shape Policy",
+      "title": "Working Groups",
+      "body": "ADCCI's Working Groups bring together private sector leaders to shape Abu Dhabi's economic policy from the inside."
+    },
+    "intro": {
+      "eyebrow": "How It Works",
+      "title": "Your Industry Voice in Policy",
+      "body": "Working Groups are sector-specific committees of ADCCI members that develop policy positions, draft recommendations, and engage directly with government stakeholders on the issues that matter most to their industry.",
+      "cta": "Join a Working Group →"
+    },
+    "groups": {
+      "eyebrow": "Active Working Groups",
+      "title": "Sectors We Represent",
+      "g0Title": "Manufacturing & Industry",
+      "g0Body": "Advocacy for local manufacturing, industrial licensing, and supply chain localisation policies.",
+      "g1Title": "Financial Services",
+      "g1Body": "Policy positions on banking regulation, FinTech licensing, and capital market development.",
+      "g2Title": "Real Estate & Construction",
+      "g2Body": "Engagement on planning regulations, procurement standards, and sector licensing frameworks.",
+      "g3Title": "Tourism & Hospitality",
+      "g3Body": "Industry advocacy on licensing, talent, and market access in Abu Dhabi's tourism sector.",
+      "g4Title": "Technology & Digital",
+      "g4Body": "Positions on data governance, digital infrastructure, and technology procurement.",
+      "g5Title": "Healthcare & Life Sciences",
+      "g5Body": "Advocacy on healthcare regulation, medical device standards, and pharmaceutical supply chains."
+    },
+    "cta": {
+      "title": "Shape Abu Dhabi's Business Agenda",
+      "joinCta": "Become a Member →",
+      "contactCta": "Contact the Policy Team →"
+    }
+  },
+  "gallery": {
+    "hero": {
+      "eyebrow": "Media Gallery",
+      "title": "Moments That Define the Chamber",
+      "body": "A visual archive of ADCCI's events, milestones, and the people who make Abu Dhabi's business community exceptional."
+    },
+    "filter": {
+      "all": "All",
+      "events": "Events",
+      "leadership": "Leadership",
+      "milestones": "Milestones",
+      "programmes": "Programmes"
+    },
+    "cta": {
+      "title": "Join the Chamber",
+      "joinCta": "Become a Member →",
+      "contactCta": "Media Enquiries →"
+    }
+  },
+  "partners": {
+    "hero": {
+      "eyebrow": "Our Partners",
+      "title": "Built on Strategic Partnerships",
+      "body": "ADCCI's global reach is built on formal partnerships with chambers, trade bodies, and government institutions across the world."
+    },
+    "local": {
+      "eyebrow": "Local Partners",
+      "title": "Abu Dhabi's Institutional Network",
+      "body": "Our local partnerships span government entities, free zones, and national institutions — creating a seamless ecosystem for Abu Dhabi's businesses."
+    },
+    "international": {
+      "eyebrow": "International Partners",
+      "title": "Connected to the World",
+      "body": "Bilateral agreements and MoUs with chambers and trade bodies across 170+ countries — opening doors for Abu Dhabi's businesses globally."
+    },
+    "cta": {
+      "title": "Partner with ADCCI",
+      "partnerCta": "Explore Partnerships →",
+      "memberCta": "Become a Member →"
+    }
+  },
+  "services": {
+    "hero": {
+      "eyebrow": "What We Offer",
+      "title": "Services Built for Business",
+      "body": "From trade documentation to advisory — ADCCI's services power Abu Dhabi's private sector."
+    },
+    "catalogue": {
+      "eyebrow": "Our Services",
+      "title": "Services Tailored to You",
+      "catAll": "All Services",
+      "catTrade": "Trade & Documentation",
+      "catMembership": "Membership",
+      "catLegal": "Legal & Dispute Resolution",
+      "catBusiness": "Business Development",
+      "s0Badge": "Certificate",
+      "s0Title": "Certificate of Origin",
+      "s0Body": "Facilitate international trade with certified documentation for exports.",
+      "s1Badge": "Attestation",
+      "s1Title": "Commercial Attestation",
+      "s1Body": "Authenticate business documents for government and trade purposes.",
+      "s2Badge": "Legalisation",
+      "s2Title": "Document Legalisations",
+      "s2Body": "Legalise commercial documents for international legal and business use.",
+      "s3Badge": "Membership",
+      "s3Title": "Chamber Membership",
+      "s3Body": "Access exclusive programmes, market intelligence, and global networks.",
+      "s4Badge": "TAMM",
+      "s4Title": "TAMM Services",
+      "s4Body": "Integrated government services through the TAMM Abu Dhabi platform.",
+      "s5Badge": "Arbitration",
+      "s5Title": "arbitrateAD — Dispute Resolution",
+      "s5Body": "Abu Dhabi's leading international arbitration centre — mediation, conciliation, and dispute resolution.",
+      "s6Badge": "Advisory",
+      "s6Title": "Business Advisory",
+      "s6Body": "Expert guidance on sustainability, digital transformation and growth.",
+      "s7Badge": "ESG",
+      "s7Title": "Sustainability Label",
+      "s7Body": "Certify your sustainability practices and unlock government procurement access.",
+      "s8Badge": "Global",
+      "s8Title": "Market Access",
+      "s8Body": "Open new markets via trade corridors, missions, and global B2B matching."
+    },
+    "howItWorks": {
+      "eyebrow": "How It Works",
+      "title": "Access Services in 3 Steps",
+      "s0Title": "Log in or Register",
+      "s0Body": "Sign in to the ADCCI Member Portal or create a new account to get started.",
+      "s1Title": "Select Your Service",
+      "s1Body": "Browse the service catalogue and apply online — most services are processed within 24–48 hours.",
+      "s2Title": "Receive & Track",
+      "s2Body": "Track your application status in real time and receive digital or physical delivery."
+    },
+    "testimonials": {
+      "eyebrow": "Member Experience",
+      "t0Name": "Sarah Al Hashimi",
+      "t0Title": "Export Manager, Al Noor Trading",
+      "t0Quote": "The Certificate of Origin process used to take days. Through ADCCI's portal it's done in a few hours — and the team is always on hand if something needs expediting.",
+      "t1Name": "Khalid Al Mansouri",
+      "t1Title": "CEO, Al Mansouri Group",
+      "t1Quote": "ADCCI's advisory team helped us navigate the sustainability label process from scratch. The access it's opened to government tenders has been significant.",
+      "t2Name": "Fatima Al Hameli",
+      "t2Title": "Director, Al Hameli Consulting",
+      "t2Quote": "The Chamber's market intelligence reports are the most reliable data we have on Abu Dhabi's economy. They're used in every board presentation we make."
+    },
+    "faqs": {
+      "eyebrow": "Common Questions",
+      "title": "Frequently Asked",
+      "q0": "Who can access ADCCI services?",
+      "a0": "ADCCI services are available to all registered members. Some services such as document attestation are also available to non-members at a different rate.",
+      "q1": "How long does document processing take?",
+      "a1": "Standard processing is 1–2 business days. Urgent processing (within 4 hours) is available for members at an additional fee.",
+      "q2": "Can I apply for services online?",
+      "a2": "Yes. All major services are available through the ADCCI Member Portal and the TAMM Abu Dhabi platform. You can apply, track, and receive documents digitally.",
+      "q3": "What documents do I need for attestation?",
+      "a3": "Requirements vary by document type. The portal will prompt you with the correct checklist when you initiate an attestation request.",
+      "q4": "Is the Sustainability Label mandatory?",
+      "a4": "No, but it is increasingly required for government procurement bids. ADCCI advises members to obtain it proactively to remain competitive."
+    },
+    "cta": {
+      "eyebrow": "Get Started",
+      "title": "Ready to Access ADCCI Services?",
+      "body": "Join the chamber to unlock full service access and exclusive member rates.",
+      "joinCta": "Become a Member →",
+      "catalogueCta": "View Service Catalogue"
+    }
+  },
+  "join": {
+    "hero": {
+      "eyebrow": "Join the Chamber",
+      "title": "Become Part of Abu Dhabi's Business Community",
+      "body": "Membership gives you access to services, market intelligence, global connections, and the collective voice of Abu Dhabi's private sector."
+    },
+    "benefits": {
+      "eyebrow": "Member Benefits",
+      "title": "What Membership Unlocks",
+      "b0Title": "Trade Documentation",
+      "b0Body": "Certificates of Origin, commercial attestation, and document legalisation — processed online within 24–48 hours.",
+      "b1Title": "Market Intelligence",
+      "b1Body": "Access to ADCCI's economic research, sector reports, and business environment intelligence.",
+      "b2Title": "Global Network",
+      "b2Body": "Connect to 170+ countries through bilateral trade agreements and international chamber partnerships.",
+      "b3Title": "Policy Voice",
+      "b3Body": "Participate in Working Groups and contribute your sector's priorities to Abu Dhabi's policy agenda.",
+      "b4Title": "Events & Networking",
+      "b4Body": "Exclusive invitations to member-only roundtables, forums, and networking events.",
+      "b5Title": "Dispute Resolution",
+      "b5Body": "Priority access to arbitrateAD's commercial dispute resolution services at member rates."
+    },
+    "tiers": {
+      "eyebrow": "Membership Tiers",
+      "title": "Choose Your Membership",
+      "t0Name": "Sole Proprietor",
+      "t0Price": "AED 800",
+      "t0Period": "/year",
+      "t0Desc": "For individual traders and sole proprietors licensed in Abu Dhabi.",
+      "t1Name": "SME",
+      "t1Price": "AED 1,500",
+      "t1Period": "/year",
+      "t1Desc": "For small and medium enterprises with up to 250 employees.",
+      "t1Badge": "Most Popular",
+      "t2Name": "Corporate",
+      "t2Price": "AED 5,000",
+      "t2Period": "/year",
+      "t2Desc": "For large enterprises and multinationals requiring full access.",
+      "applyLabel": "Apply Now →"
+    },
+    "process": {
+      "eyebrow": "How to Apply",
+      "title": "Membership in 3 Steps",
+      "s0Title": "Prepare Your Documents",
+      "s0Body": "Valid trade licence, Emirates ID of owner/authorised signatory, and establishment card (if applicable).",
+      "s1Title": "Submit Online",
+      "s1Body": "Complete the application form on the ADCCI Member Portal. Takes less than 15 minutes.",
+      "s2Title": "Get Activated",
+      "s2Body": "Applications are reviewed within 2–3 business days. You'll receive your membership certificate digitally."
+    },
+    "faqs": {
+      "eyebrow": "Common Questions",
+      "title": "Membership FAQs",
+      "q0": "Who is eligible to join?",
+      "a0": "Any company or sole proprietor licensed and registered in the Emirate of Abu Dhabi is eligible. This includes mainland and free zone companies.",
+      "q1": "Can I upgrade my membership tier?",
+      "a1": "Yes. Upgrades can be made at any time via the member portal. Prorated fees apply for the remainder of your membership year.",
+      "q2": "How does renewal work?",
+      "a2": "You'll receive a renewal reminder 30 days before expiry. Renewals are processed through the member portal in one click. Auto-renewal is available.",
+      "q3": "What documents do I need?",
+      "a3": "Valid trade licence, Emirates ID of the owner/authorised signatory, and company establishment card (if applicable)."
+    },
+    "cta": {
+      "title": "Ready to Join?",
+      "body": "Take the first step toward full access to Abu Dhabi's business ecosystem.",
+      "applyCta": "Apply for Membership →",
+      "contactCta": "Talk to Our Team →"
+    }
+  },
+  "joinApply": {
+    "hero": {
+      "eyebrow": "Membership Application",
+      "title": "Apply for ADCCI Membership",
+      "body": "Complete your application in a few simple steps. Most applicants are approved within 2–3 business days."
+    },
+    "form": {
+      "eyebrow": "Your Details",
+      "title": "Tell Us About Your Business",
+      "companyName": "Company / Trade Name",
+      "tradeNo": "Trade Licence Number",
+      "licenceAuthority": "Licensing Authority",
+      "industry": "Industry / Sector",
+      "employeeCount": "Number of Employees",
+      "tier": "Membership Tier",
+      "contactName": "Authorised Signatory Name",
+      "contactTitle": "Signatory Title / Role",
+      "email": "Business Email",
+      "phone": "Phone Number",
+      "documents": "Supporting Documents",
+      "tradeLicence": "Trade Licence (PDF)",
+      "emiratesId": "Emirates ID (PDF)",
+      "establishmentCard": "Establishment Card (if applicable)",
+      "submit": "Submit Application →",
+      "note": "By submitting this form, you agree to ADCCI's membership terms and conditions. Applications are reviewed within 2–3 business days."
+    },
+    "sidebar": {
+      "title": "What Happens Next",
+      "s0": "We'll review your application and documents within 2–3 business days.",
+      "s1": "If additional information is needed, we'll contact you directly.",
+      "s2": "Once approved, you'll receive your membership certificate and portal access by email.",
+      "helpTitle": "Need Help?",
+      "helpBody": "Our membership team is available Sunday–Thursday, 8 AM – 3:30 PM.",
+      "helpCta": "Contact Us →"
+    }
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Get In Touch",
+      "title": "We're Here to Help",
+      "body": "Our team is available Sunday to Thursday, 8:00 AM – 3:30 PM (GST)."
+    },
+    "form": {
+      "eyebrow": "Send a Message",
+      "title": "Contact ADCCI",
+      "namePlaceholder": "Your full name",
+      "emailPlaceholder": "Your email address",
+      "companyPlaceholder": "Company name",
+      "subjectPlaceholder": "Subject",
+      "messagePlaceholder": "Your message",
+      "submit": "Send Message →"
+    },
+    "info": {
+      "officeLabel": "Main Office",
+      "officeAddress": "Abu Dhabi Chamber Building\nCorniche Road, Abu Dhabi\nP.O. Box 662, UAE",
+      "phoneLabel": "Phone",
+      "phone": "+971 2 621 4000",
+      "emailLabel": "Email",
+      "email": "info@abudhabi-chamber.ae",
+      "hoursLabel": "Working Hours",
+      "hours": "Sunday – Thursday\n8:00 AM – 3:30 PM (GST)",
+      "socialLabel": "Social Media"
+    },
+    "locations": {
+      "eyebrow": "Our Locations",
+      "title": "Find Your Nearest Office",
+      "hqLabel": "Headquarters",
+      "hqName": "Abu Dhabi — Corniche",
+      "hqAddress": "Corniche Road, Abu Dhabi\nP.O. Box 662",
+      "hqPhone": "+971 2 621 4000",
+      "hqHours": "Sun–Thu: 8:00 AM – 3:30 PM",
+      "ainLabel": "Eastern Region",
+      "ainName": "Al Ain Office",
+      "ainAddress": "Al Ain City Centre District\nP.O. Box 1833, Al Ain",
+      "ainPhone": "+971 3 763 5900",
+      "ainHours": "Sun–Thu: 8:00 AM – 3:30 PM",
+      "gharLabel": "Western Region",
+      "gharName": "Al Gharbia Office",
+      "gharAddress": "Al Bateen Area, Madinat Zayed\nP.O. Box 12, Al Gharbia",
+      "gharPhone": "+971 2 888 6400",
+      "gharHours": "Sun–Thu: 8:00 AM – 3:30 PM"
+    },
+    "cta": {
+      "title": "Your Growth Starts Here",
+      "joinCta": "Become a Member →",
+      "servicesCta": "Explore Services →"
+    }
+  },
+  "faqs": {
+    "hero": {
+      "eyebrow": "Help Centre",
+      "title": "Frequently Asked Questions",
+      "body": "Find answers to the most common questions about ADCCI membership, services, and programmes."
+    },
+    "search": {
+      "eyebrow": "Search FAQs",
+      "placeholder": "Search for an answer...",
+      "hint": "Searches across Membership, Services, Events, and Programmes"
+    },
+    "cats": {
+      "all": "All",
+      "membership": "Membership",
+      "services": "Services",
+      "events": "Events",
+      "general": "General"
+    },
+    "membership": {
+      "q0": "Who is eligible to join ADCCI?",
+      "a0": "Any company or sole proprietor licensed and registered in the Emirate of Abu Dhabi is eligible to apply for ADCCI membership. This includes mainland and free zone companies.",
+      "q1": "What are the membership fees?",
+      "a1": "ADCCI offers three tiers: Sole Proprietor (AED 800/year), SME (AED 1,500/year), and Corporate (AED 5,000/year). Each tier offers different levels of service access and global programme participation.",
+      "q2": "Can I upgrade my membership tier?",
+      "a2": "Yes. Upgrades can be made at any time via the member portal. Prorated fees apply for the remainder of your membership year, and your new benefits are unlocked immediately.",
+      "q3": "How does renewal work?",
+      "a3": "You'll receive a renewal reminder email 30 days before expiry. Renewals are processed through the member portal in one click. Auto-renewal is available in account settings."
+    },
+    "services": {
+      "q0": "How long does document processing take?",
+      "a0": "Standard processing is 1–2 business days. Urgent processing (within 4 hours) is available for members at an additional fee. Applications are submitted via the member portal or TAMM platform.",
+      "q1": "What documents do I need for attestation?",
+      "a1": "Requirements vary by document type. The portal provides a step-by-step checklist when you initiate an attestation request. Common documents include trade licence copy, memorandum of association, and the document to be attested.",
+      "q2": "What is the Sustainability Label?",
+      "a2": "The ADCCI Sustainability Label certifies that your business meets defined environmental and governance standards. It is increasingly required for government procurement and signals ESG credibility to partners and investors."
+    },
+    "events": {
+      "q0": "How do I register for events?",
+      "a0": "All events are listed on the What's On page. Members can register directly through the member portal. Non-member registration is available for select public events.",
+      "q1": "Can I join trade missions?",
+      "a1": "Trade missions are open to SME and Corporate members. Upcoming missions are listed on the What's On page. Applications are reviewed by the ADCCI International Affairs team; acceptance is competitive based on sector relevance."
+    },
+    "general": {
+      "q0": "What makes ADCCI different from other industry associations?",
+      "a0": "ADCCI is the official Chamber of Commerce for Abu Dhabi, established in 1969. Unlike private industry associations, ADCCI has a formal mandate to represent private sector interests to government, and is the issuing authority for key trade documents including Certificates of Origin and commercial attestations in Abu Dhabi."
+    },
+    "cta": {
+      "eyebrow": "Need More Help?",
+      "title": "Still Have Questions? We're Happy to Help.",
+      "body": "Our team is available Sunday to Thursday, 8 AM – 3:30 PM (GST).",
+      "contactCta": "Contact Us →",
+      "memberCta": "Become a Member →"
+    }
+  },
+  "events": {
+    "hero": {
+      "eyebrow": "What's On",
+      "title": "Events That Move Business Forward",
+      "body": "Conferences, workshops, trade missions, and networking events — curated for Abu Dhabi's business community."
+    },
+    "filter": {
+      "all": "All Events",
+      "conferences": "Conferences",
+      "workshops": "Workshops",
+      "missions": "Trade Missions",
+      "networking": "Networking",
+      "webinars": "Webinars"
+    },
+    "featured": {
+      "eyebrow": "Featured Event"
+    },
+    "upcoming": {
+      "eyebrow": "Upcoming",
+      "title": "What's Coming Up",
+      "cta": "View All Upcoming →"
+    },
+    "past": {
+      "eyebrow": "Past Events",
+      "title": "From the Archive",
+      "cta": "View All Past Events →"
+    },
+    "e0Type": "Conference",
+    "e0Date": "15 Jun 2025",
+    "e0Title": "Abu Dhabi Business Summit 2025",
+    "e0Location": "Abu Dhabi National Exhibition Centre",
+    "e1Type": "Workshop",
+    "e1Date": "28 May 2025",
+    "e1Title": "Sustainability Label Certification Workshop",
+    "e1Location": "ADCCI HQ, Abu Dhabi",
+    "e2Type": "Trade Mission",
+    "e2Date": "10 Jun 2025",
+    "e2Title": "Business Mission to India — Mumbai & Delhi",
+    "e2Location": "Mumbai & New Delhi",
+    "e3Type": "Networking",
+    "e3Date": "20 May 2025",
+    "e3Title": "Member Networking Evening — Q2",
+    "e3Location": "Abu Dhabi",
+    "cta": {
+      "title": "Don't Miss What's Coming",
+      "joinCta": "Become a Member →",
+      "calendarCta": "Full Calendar →"
+    }
+  },
+  "news": {
+    "hero": {
+      "eyebrow": "News & Insights",
+      "title": "Insights from Abu Dhabi's Business Community",
+      "body": "Chamber news, member stories, market analysis, and policy updates — straight from ADCCI."
+    },
+    "filter": {
+      "all": "All",
+      "news": "News",
+      "insights": "Insights",
+      "pressReleases": "Press Releases",
+      "memberStories": "Member Stories"
+    },
+    "featured": {
+      "eyebrow": "Latest"
+    },
+    "n0Type": "Press Release",
+    "n0Date": "20 May 2025",
+    "n0Title": "ADCCI Signs MoU with Singapore Business Federation",
+    "n0Body": "Abu Dhabi Chamber of Commerce and Industry has signed a Memorandum of Understanding with the Singapore Business Federation, opening new trade corridors between the UAE and Singapore.",
+    "n1Type": "Insights",
+    "n1Date": "15 May 2025",
+    "n1Title": "Abu Dhabi's Non-Oil Economy Grows 8.2% in Q1 2025",
+    "n1Body": "ADCCI's Business Environment Intelligence team releases quarterly economic bulletin highlighting key growth sectors and investment trends.",
+    "n2Type": "News",
+    "n2Date": "10 May 2025",
+    "n2Title": "arbitrateAD Joins International Arbitration Council",
+    "n2Body": "arbitrateAD, Abu Dhabi's International Arbitration Centre, has been accepted as a member of the International Arbitration Council.",
+    "n3Type": "Member Story",
+    "n3Date": "05 May 2025",
+    "n3Title": "How Al Noor Trading Used ADCCI's Network to Enter Three New Markets",
+    "n3Body": "CEO Khalid Al Noor shares how the Chamber's trade missions and market intelligence reports helped their business expand beyond the UAE.",
+    "cta": {
+      "title": "Stay Informed",
+      "joinCta": "Become a Member →",
+      "pressEmail": "Press Enquiries →"
+    }
+  },
+  "directory": {
+    "hero": {
+      "eyebrow": "Business Directory",
+      "title": "Abu Dhabi's Commercial Directory",
+      "body": "Search, discover, and connect with thousands of businesses across Abu Dhabi's private sector."
+    },
+    "search": {
+      "placeholder": "Search by company name, industry, or sector...",
+      "filterSector": "All Sectors",
+      "filterSize": "All Sizes",
+      "filterArea": "All Areas",
+      "submit": "Search →"
+    },
+    "results": {
+      "showing": "Showing {count} results",
+      "noResults": "No companies found. Try adjusting your search.",
+      "viewProfile": "View Profile →"
+    },
+    "cta": {
+      "title": "List Your Business",
+      "body": "ADCCI members are automatically listed in the Commercial Directory. Join to be discovered.",
+      "joinCta": "Become a Member →"
+    }
+  },
+  "search": {
+    "hero": {
+      "eyebrow": "Search",
+      "title": "Search ADCCI",
+      "body": "Find services, events, news, and information across Abu Dhabi Chamber."
+    },
+    "form": {
+      "placeholder": "What are you looking for?",
+      "submit": "Search →"
+    },
+    "filter": {
+      "all": "All",
+      "services": "Services",
+      "events": "Events",
+      "news": "News",
+      "pages": "Pages"
+    },
+    "results": {
+      "showing": "Results for \"{query}\"",
+      "count": "{count} results found",
+      "noResults": "No results found for \"{query}\". Try different keywords."
+    },
+    "popular": {
+      "title": "Popular Searches",
+      "t0": "Certificate of Origin",
+      "t1": "Membership",
+      "t2": "Events",
+      "t3": "Trade Mission",
+      "t4": "Sustainability Label"
+    }
+  },
+  "resources": {
+    "hero": {
+      "eyebrow": "Resources",
+      "title": "Knowledge for Abu Dhabi's Business Community",
+      "body": "Reports, publications, research, and guides — curated to help you make better business decisions."
+    },
+    "types": {
+      "eyebrow": "Resource Types",
+      "title": "What's Available",
+      "t0Title": "Economic Reports",
+      "t0Body": "Quarterly and annual economic bulletins covering Abu Dhabi's key sectors, trade data, and investment trends.",
+      "t1Title": "Publications",
+      "t1Body": "Research papers, policy briefs, and sector studies from ADCCI's Business Environment Intelligence team.",
+      "t2Title": "Business Guides",
+      "t2Body": "Practical guides covering membership, trade documentation, regulatory compliance, and market entry."
+    },
+    "featured": {
+      "eyebrow": "Featured"
+    },
+    "cta": {
+      "title": "Access the Full Resource Library",
+      "joinCta": "Become a Member →",
+      "browseCta": "Browse All Resources →"
+    }
+  },
+  "publications": {
+    "hero": {
+      "eyebrow": "Publications",
+      "title": "ADCCI Research & Publications",
+      "body": "Research papers, policy briefs, and sector studies from Abu Dhabi Chamber's Business Environment Intelligence team."
+    },
+    "filter": {
+      "all": "All Publications",
+      "research": "Research Papers",
+      "policy": "Policy Briefs",
+      "sector": "Sector Studies",
+      "annual": "Annual Reviews"
+    },
+    "p0Title": "Abu Dhabi Economic Bulletin — Q1 2025",
+    "p0Date": "May 2025",
+    "p0Type": "Economic Bulletin",
+    "p0Body": "Comprehensive analysis of Abu Dhabi's economic performance across key sectors in Q1 2025.",
+    "p1Title": "Private Sector Contribution to Non-Oil GDP: 2024 Review",
+    "p1Date": "April 2025",
+    "p1Type": "Research Paper",
+    "p1Body": "In-depth study of the private sector's growing role in Abu Dhabi's economic diversification strategy.",
+    "p2Title": "Manufacturing Sector Policy Brief — 2025",
+    "p2Date": "March 2025",
+    "p2Type": "Policy Brief",
+    "p2Body": "ADCCI's position on industrial licensing reform and supply chain localisation in the manufacturing sector.",
+    "downloadLabel": "Download PDF →",
+    "cta": {
+      "title": "Access All Publications",
+      "joinCta": "Become a Member →"
+    }
+  },
+  "reports": {
+    "hero": {
+      "eyebrow": "Reports",
+      "title": "Annual Reports & Economic Data",
+      "body": "Abu Dhabi Chamber's annual institutional reports and economic data releases."
+    },
+    "r0Title": "ADCCI Annual Report 2024",
+    "r0Date": "2025",
+    "r0Body": "A comprehensive review of ADCCI's programmes, membership growth, and impact across Abu Dhabi's private sector in 2024.",
+    "r1Title": "Abu Dhabi Trade & Investment Report 2024",
+    "r1Date": "2025",
+    "r1Body": "Detailed analysis of Abu Dhabi's trade flows, foreign direct investment, and bilateral trade performance across key corridors.",
+    "r2Title": "Business Environment Survey 2024",
+    "r2Date": "2025",
+    "r2Body": "Results of ADCCI's annual survey of 2,000+ member businesses on Abu Dhabi's business environment, regulatory landscape, and growth outlook.",
+    "downloadLabel": "Download Report →",
+    "cta": {
+      "title": "Full Report Library",
+      "joinCta": "Become a Member →",
+      "resourcesCta": "All Resources →"
+    }
+  },
+  "grow": {
+    "hero": {
+      "eyebrow": "Connect and Grow",
+      "title": "Strengthening Connections. Powering Growth.",
+      "body": "Abu Dhabi Chamber's Connect and Grow programme embeds local businesses into priority value chains and fosters a collaborative network that creates real commercial opportunity."
+    },
+    "programmes": {
+      "eyebrow": "Our Programme",
+      "title": "Building the Links That Drive Business Forward",
+      "body": "Four integrated programmes designed to create real, commercially meaningful connections across Abu Dhabi's private sector and beyond.",
+      "p0Title": "Supply Chain Integration",
+      "p0Body": "We connect local businesses with large corporates and government entities — helping SMEs qualify as suppliers and enabling buyers to source locally with confidence.",
+      "p1Title": "Business Matchmaking",
+      "p1Body": "Curated B2B introductions that connect Abu Dhabi companies with the right partners locally and internationally. Structured to deliver qualified meetings, not just referrals.",
+      "p2Title": "Procurement Hub",
+      "p2Body": "A digital platform connecting ADCCI members with local government and SOE tender opportunities, supplier databases, and qualification requirements.",
+      "p3Title": "Commercial Directory",
+      "p3Body": "Abu Dhabi's most comprehensive business directory — making local companies visible, searchable, and accessible to buyers, investors, and partners."
+    },
+    "eligibility": {
+      "eyebrow": "Programme Eligibility",
+      "title": "Built for Every Stage of Your Business Journey",
+      "e0Title": "SMEs and Growing Companies",
+      "e0Body": "Access large buyer networks, qualify for supply chains, and secure contracts that were previously hard to reach.",
+      "e0Cta": "Learn More →",
+      "e1Title": "Large Corporates and Government Entities",
+      "e1Body": "Find qualified local suppliers, meet procurement commitments, and source from a trusted directory of Abu Dhabi businesses.",
+      "e1Cta": "Learn More →",
+      "e2Title": "Investors and International Partners",
+      "e2Body": "Identify established local companies, explore joint venture opportunities, and connect with the right counterparts through a trusted institutional platform.",
+      "e2Cta": "Learn More →"
+    },
+    "stats": {
+      "s0Label": "Members Connected",
+      "s0Value": "2,400+",
+      "s1Label": "Supply Chains",
+      "s1Value": "180+",
+      "s2Label": "B2B Meetings",
+      "s2Value": "3,200+",
+      "s3Label": "Countries Reached",
+      "s3Value": "45+"
+    },
+    "getConnected": {
+      "eyebrow": "Get Started",
+      "title": "Start Building the Right Connections",
+      "body": "ADCCI's Business Connect & Services team works directly with members to identify the right connection opportunities.",
+      "a0Title": "Explore Business Matchmaking",
+      "a0Body": "Curated B2B introductions connecting you with the right partners and buyers locally and internationally.",
+      "a0Cta": "Learn More →",
+      "a1Title": "Search the Commercial Directory",
+      "a1Body": "Abu Dhabi's most comprehensive business directory — discover companies, suppliers, and partners across all sectors.",
+      "a1Cta": "Search Directory →",
+      "a2Title": "Contact the BC&S Team",
+      "a2Body": "Speak directly with the Business Connect & Services team about the opportunities best suited to your business.",
+      "a2Cta": "Contact Us →",
+      "memberNote": "Connect and Grow programmes are available to ADCCI members.",
+      "memberCta": "Join to get access →"
+    },
+    "cta": {
+      "title": "Your Growth Starts Here",
+      "joinCta": "Become a Member →",
+      "contactCta": "Contact BC&S Team →"
+    }
+  },
+  "businessMatchmaking": {
+    "hero": {
+      "eyebrow": "Business Matchmaking",
+      "title": "The Right Partner, Delivered.",
+      "body": "Curated B2B introductions that connect Abu Dhabi companies with qualified buyers, suppliers, and partners — locally and internationally."
+    },
+    "about": {
+      "eyebrow": "The Programme",
+      "title": "Connections That Create Contracts",
+      "body": "ADCCI's Business Matchmaking programme goes beyond referrals — our team qualifies every introduction, ensuring that every meeting is commercially relevant and positioned for real outcomes.",
+      "cta": "Apply for Matchmaking →"
+    },
+    "how": {
+      "eyebrow": "How It Works",
+      "title": "From Application to Meeting",
+      "s0": "Profile your business and define your ideal partner or buyer",
+      "s1": "Our team identifies and qualifies matches from our network of 30,000+ members",
+      "s2": "Structured introductions are arranged — in-person or virtual",
+      "s3": "Follow-up support from our BC&S team to progress the relationship"
+    },
+    "cta": {
+      "title": "Find Your Next Partner",
+      "applyCta": "Apply Now →",
+      "contactCta": "Contact the Team →"
+    }
+  },
+  "marketExpansion": {
+    "hero": {
+      "eyebrow": "Market Expansion",
+      "title": "Go Global with ADCCI's Support",
+      "body": "Trade missions, bilateral agreements, and market intelligence — designed to help Abu Dhabi's businesses enter and succeed in international markets."
+    },
+    "about": {
+      "eyebrow": "The Programme",
+      "title": "Open Doors to the World",
+      "body": "ADCCI's Market Expansion programme provides structured support for businesses ready to internationalise — from market research to ministerial-level introductions.",
+      "cta": "Learn More →"
+    },
+    "offerings": {
+      "o0Title": "Trade Missions",
+      "o0Body": "Organised market visits with senior government and business introductions, led by ADCCI.",
+      "o1Title": "Bilateral Agreements",
+      "o1Body": "Leverage ADCCI's network of MoUs with 170+ chambers to open doors in new markets.",
+      "o2Title": "Market Intelligence",
+      "o2Body": "Country and sector reports to help you assess new markets before committing resources.",
+      "o3Title": "Business Matching",
+      "o3Body": "International B2B introductions through ADCCI's global chamber network."
+    },
+    "cta": {
+      "title": "Ready to Go Global?",
+      "applyCta": "Apply Now →",
+      "missionsCta": "View Trade Missions →"
+    }
+  },
+  "marketIntelligence": {
+    "hero": {
+      "eyebrow": "Market Intelligence",
+      "title": "Intelligence That Drives Better Decisions",
+      "body": "ADCCI's Business Environment Intelligence team delivers the data, analysis, and sector insights that Abu Dhabi's businesses need to grow with confidence."
+    },
+    "about": {
+      "eyebrow": "The Service",
+      "title": "Evidence-Based Business Growth",
+      "body": "From quarterly economic bulletins to custom sector studies — ADCCI's market intelligence service gives you access to the same data used by Abu Dhabi's most strategic businesses.",
+      "cta": "Access Reports →"
+    },
+    "offerings": {
+      "o0Title": "Quarterly Economic Bulletins",
+      "o0Body": "Abu Dhabi's economic performance across all major sectors — published quarterly.",
+      "o1Title": "Sector Reports",
+      "o1Body": "Deep-dive analysis into specific industries, from manufacturing to financial services.",
+      "o2Title": "Investment Landscape Briefs",
+      "o2Body": "Opportunity mapping for investors assessing Abu Dhabi's business environment.",
+      "o3Title": "Custom Research",
+      "o3Body": "Bespoke research commissioned for specific business questions — available to Corporate members."
+    },
+    "cta": {
+      "title": "Access the Intelligence",
+      "joinCta": "Become a Member →",
+      "reportsCta": "Browse Reports →"
+    }
+  },
+  "tradeMissions": {
+    "hero": {
+      "eyebrow": "Trade Missions",
+      "title": "Open Markets. Build Relationships.",
+      "body": "ADCCI-led trade missions connect Abu Dhabi businesses with international opportunities — with senior government introductions, qualified business meetings, and full logistical support."
+    },
+    "about": {
+      "eyebrow": "How It Works",
+      "title": "More Than Just a Trip",
+      "body": "ADCCI's trade missions are structured market entry programmes — with government briefings, B2B meetings, and on-the-ground support designed to deliver real commercial outcomes.",
+      "cta": "Apply for a Mission →"
+    },
+    "upcoming": {
+      "eyebrow": "Upcoming Missions",
+      "title": "Where We're Going",
+      "m0Destination": "India — Mumbai & Delhi",
+      "m0Date": "June 2025",
+      "m0Sector": "Manufacturing · Technology · Trade",
+      "m1Destination": "Germany — Berlin & Frankfurt",
+      "m1Date": "September 2025",
+      "m1Sector": "Industrial · Engineering · Finance",
+      "m2Destination": "Singapore",
+      "m2Date": "November 2025",
+      "m2Sector": "Financial Services · Technology · Trade"
+    },
+    "cta": {
+      "title": "Apply for the Next Mission",
+      "applyCta": "Apply Now →",
+      "calendarCta": "View All Events →"
+    }
+  },
+  "globalTendersHub": {
+    "hero": {
+      "eyebrow": "Global Tenders Hub",
+      "title": "Access Tenders Across 170+ Countries",
+      "body": "ADCCI's Global Tenders Hub aggregates government, SOE, and corporate procurement opportunities from across Abu Dhabi and our international partner network."
+    },
+    "about": {
+      "eyebrow": "The Platform",
+      "title": "Procurement Opportunities at Scale",
+      "body": "The Global Tenders Hub gives ADCCI members direct access to verified tender opportunities across Abu Dhabi and internationally — all in one platform.",
+      "cta": "Browse Tenders →"
+    },
+    "features": {
+      "f0Title": "Abu Dhabi Government Tenders",
+      "f0Body": "Direct access to active procurement opportunities from Abu Dhabi's government entities and SOEs.",
+      "f1Title": "International Opportunities",
+      "f1Body": "Tenders from ADCCI's global chamber network across 170+ countries.",
+      "f2Title": "Supplier Qualification",
+      "f2Body": "ADCCI helps members qualify for tender participation — with training, documentation, and introduction support."
+    },
+    "cta": {
+      "title": "Unlock Procurement Opportunities",
+      "joinCta": "Become a Member →",
+      "tendersCta": "Browse Tenders →"
+    }
+  },
+  "internationalOpportunities": {
+    "hero": {
+      "eyebrow": "International Opportunities",
+      "title": "Abu Dhabi's Gateway to the World",
+      "body": "ADCCI's international programme connects member businesses with opportunities across priority markets — from bilateral trade to joint ventures."
+    },
+    "about": {
+      "eyebrow": "The Programme",
+      "title": "Structured Access to Global Markets",
+      "body": "Leveraging Abu Dhabi's strategic position and ADCCI's global network of 170+ chamber partnerships, we create structured pathways for member businesses to access international markets.",
+      "cta": "Learn More →"
+    },
+    "markets": {
+      "eyebrow": "Priority Markets",
+      "title": "Where We Focus",
+      "m0": "India",
+      "m1": "China",
+      "m2": "Germany",
+      "m3": "USA",
+      "m4": "UK",
+      "m5": "Singapore",
+      "m6": "Saudi Arabia",
+      "m7": "Egypt"
+    },
+    "cta": {
+      "title": "Go Global with ADCCI",
+      "joinCta": "Become a Member →",
+      "missionsCta": "View Trade Missions →"
+    }
+  },
+  "innovate": {
+    "hero": {
+      "eyebrow": "Innovate",
+      "title": "Growing Abu Dhabi's Innovation Economy",
+      "body": "ADCCI's Innovate programme supports companies at every stage of their innovation journey — from ideation to scale."
+    },
+    "about": {
+      "eyebrow": "The Programme",
+      "title": "From Idea to Impact",
+      "body": "Whether you're a startup finding product-market fit or an established business transforming for the digital economy, ADCCI's Innovate programme provides the structure, connections, and capital access you need.",
+      "cta": "Apply to Innovate →"
+    },
+    "offerings": {
+      "o0Title": "Chamber Boost",
+      "o0Body": "ADCCI's accelerator programme for high-growth startups and SMEs — mentorship, investor access, and market connections.",
+      "o0Cta": "Chamber Boost →",
+      "o1Title": "Sustainability Label",
+      "o1Body": "Certify your business's ESG credentials and unlock government procurement access.",
+      "o1Cta": "Sustainability Label →",
+      "o2Title": "Upskilling Programme",
+      "o2Body": "Capability development for businesses navigating digital transformation and sustainable growth.",
+      "o2Cta": "Upskilling →"
+    },
+    "cta": {
+      "title": "Ready to Innovate?",
+      "applyCta": "Apply Now →",
+      "contactCta": "Contact the Team →"
+    }
+  },
+  "chamberBoost": {
+    "hero": {
+      "eyebrow": "Chamber Boost",
+      "title": "Abu Dhabi's Accelerator for High-Growth Businesses",
+      "body": "ADCCI's Chamber Boost accelerator programme provides mentorship, investor access, and market connections for ambitious Abu Dhabi businesses."
+    },
+    "about": {
+      "eyebrow": "The Programme",
+      "title": "Structured for Growth",
+      "body": "Chamber Boost is a structured 12-week programme that pairs selected businesses with experienced mentors, investors, and ADCCI's network — designed to accelerate growth and open new market opportunities.",
+      "cta": "Apply for Chamber Boost →"
+    },
+    "offering": {
+      "o0Title": "Expert Mentorship",
+      "o0Body": "Paired with experienced entrepreneurs and corporate leaders from ADCCI's mentor network.",
+      "o1Title": "Investor Access",
+      "o1Body": "Direct introductions to Abu Dhabi's active investor community and VC funds.",
+      "o2Title": "Market Connections",
+      "o2Body": "Structured introductions to potential buyers, suppliers, and partners.",
+      "o3Title": "Government Engagement",
+      "o3Body": "Access to ADCCI's relationships with government entities and Abu Dhabi's economic authorities."
+    },
+    "cta": {
+      "title": "Apply for Chamber Boost",
+      "applyCta": "Apply Now →",
+      "learnCta": "Learn More →"
+    }
+  },
+  "chamberCorridors": {
+    "hero": {
+      "eyebrow": "Chamber Corridors",
+      "title": "Trade Corridors Built for Business",
+      "body": "ADCCI's Chamber Corridors programme creates structured bilateral trade pathways between Abu Dhabi and priority international markets."
+    },
+    "about": {
+      "eyebrow": "The Programme",
+      "title": "Connecting Markets. Creating Opportunity.",
+      "body": "Chamber Corridors leverages ADCCI's bilateral MoU network to create structured, supported trade pathways for Abu Dhabi businesses — with local partners, government introductions, and ADCCI support at every stage.",
+      "cta": "Explore Corridors →"
+    },
+    "corridors": {
+      "eyebrow": "Active Corridors",
+      "title": "Priority Trade Lanes",
+      "c0": "Abu Dhabi ↔ India",
+      "c1": "Abu Dhabi ↔ China",
+      "c2": "Abu Dhabi ↔ Germany",
+      "c3": "Abu Dhabi ↔ USA",
+      "c4": "Abu Dhabi ↔ UK",
+      "c5": "Abu Dhabi ↔ Singapore"
+    },
+    "cta": {
+      "title": "Enter a New Market",
+      "applyCta": "Apply Now →",
+      "contactCta": "Contact Us →"
+    }
+  },
+  "upskilling": {
+    "hero": {
+      "eyebrow": "Upskilling Programme",
+      "title": "Building Capability for Tomorrow's Economy",
+      "body": "ADCCI's Upskilling Programme delivers structured capability development for Abu Dhabi businesses navigating digital transformation, sustainability, and growth."
+    },
+    "about": {
+      "eyebrow": "The Programme",
+      "title": "Skills That Drive Business Growth",
+      "body": "Delivered in partnership with ADSM & UAE Academy, the Upskilling Programme offers structured training, certification, and capability development aligned to Abu Dhabi's economic priorities.",
+      "cta": "Browse Programmes →"
+    },
+    "tracks": {
+      "eyebrow": "Learning Tracks",
+      "title": "What We Offer",
+      "t0Title": "Digital Transformation",
+      "t0Body": "From AI adoption to cloud migration — equipping businesses for the digital economy.",
+      "t1Title": "Sustainability & ESG",
+      "t1Body": "Practical training on environmental, social, and governance frameworks.",
+      "t2Title": "Leadership & Management",
+      "t2Body": "Executive development programmes for business leaders.",
+      "t3Title": "Trade & Compliance",
+      "t3Body": "Certification and training on trade documentation, compliance, and market entry."
+    },
+    "cta": {
+      "title": "Build Your Business Capability",
+      "applyCta": "Apply Now →",
+      "browseCta": "Browse All Tracks →"
+    }
+  },
+  "policyAgenda": {
+    "hero": {
+      "eyebrow": "Policy Agenda",
+      "title": "Shaping Abu Dhabi's Business Policy",
+      "body": "ADCCI's Policy Agenda brings the private sector's priorities to government — through evidence-based advocacy, working groups, and formal policy submissions."
+    },
+    "about": {
+      "eyebrow": "Our Role",
+      "title": "Your Voice in Policy",
+      "body": "As Abu Dhabi's official chamber, ADCCI has a formal mandate to represent private sector interests to government. Our Policy team translates member priorities into structured advocacy positions.",
+      "cta": "Join a Working Group →"
+    },
+    "priorities": {
+      "eyebrow": "Priority Areas",
+      "title": "What We're Advocating For",
+      "p0Title": "Economic Diversification",
+      "p0Body": "Policies that support private sector growth across priority sectors aligned to Abu Dhabi Vision 2030.",
+      "p1Title": "Business Environment Reform",
+      "p1Body": "Streamlined licensing, reduced regulatory burden, and improved ease of doing business.",
+      "p2Title": "Emiratisation & Talent",
+      "p2Body": "Practical Emiratisation frameworks that work for businesses of all sizes.",
+      "p3Title": "Digital Transformation",
+      "p3Body": "Enabling policy for AI adoption, data governance, and digital infrastructure."
+    },
+    "cta": {
+      "title": "Shape the Agenda",
+      "joinCta": "Become a Member →",
+      "groupsCta": "Working Groups →"
+    }
+  },
+  "sustainabilityLabel": {
+    "hero": {
+      "eyebrow": "Sustainability Label",
+      "title": "Certify Your ESG Commitment",
+      "body": "ADCCI's Sustainability Label certifies that your business meets defined environmental, social, and governance standards — unlocking procurement access and market credibility."
+    },
+    "about": {
+      "eyebrow": "The Label",
+      "title": "More Than a Certificate",
+      "body": "The ADCCI Sustainability Label is Abu Dhabi's business community's recognised ESG certification — increasingly required for government procurement, and a signal of credibility to partners and investors.",
+      "cta": "Apply for the Label →"
+    },
+    "benefits": {
+      "b0Title": "Government Procurement Access",
+      "b0Body": "The Label is increasingly required for government and SOE procurement tenders.",
+      "b1Title": "Market Credibility",
+      "b1Body": "Signal your ESG commitment to investors, partners, and customers.",
+      "b2Title": "Regulatory Readiness",
+      "b2Body": "Stay ahead of ESG disclosure requirements as they evolve across the UAE.",
+      "b3Title": "Operational Improvement",
+      "b3Body": "The certification process identifies operational efficiencies and sustainability improvements."
+    },
+    "process": {
+      "eyebrow": "How to Apply",
+      "title": "The Certification Journey",
+      "s0": "Submit your application and ESG disclosure",
+      "s1": "ADCCI's assessors review your submission",
+      "s2": "Site assessment (where applicable)",
+      "s3": "Label awarded and published in ADCCI's directory"
+    },
+    "cta": {
+      "title": "Get Certified",
+      "applyCta": "Apply Now →",
+      "learnCta": "Download Guide →"
+    }
+  },
+  "sponsorshipOpportunities": {
+    "hero": {
+      "eyebrow": "Sponsorship",
+      "title": "Partner with Abu Dhabi Chamber",
+      "body": "Align your brand with Abu Dhabi's most prestigious business institution — through event sponsorship, programme partnerships, and institutional collaboration."
+    },
+    "about": {
+      "eyebrow": "Why Partner with ADCCI",
+      "title": "Reach Abu Dhabi's Business Decision-Makers",
+      "body": "ADCCI's events, publications, and programmes reach 30,000+ member businesses and Abu Dhabi's senior business leadership. Sponsorship is a structured way to align with that audience.",
+      "cta": "Download Sponsorship Guide →"
+    },
+    "packages": {
+      "eyebrow": "Opportunities",
+      "title": "Sponsorship Packages",
+      "p0Title": "Event Sponsor",
+      "p0Body": "Headline or supporting sponsorship for ADCCI's annual events, conferences, and awards.",
+      "p1Title": "Programme Partner",
+      "p1Body": "Long-term programme partnership in specific ADCCI initiatives aligned to your business priorities.",
+      "p2Title": "Media Partner",
+      "p2Body": "Brand presence across ADCCI's publications, digital channels, and member communications.",
+      "p3Title": "Institutional Collaboration",
+      "p3Body": "Strategic MoU-level collaboration for organisations seeking formal institutional alignment with ADCCI."
+    },
+    "cta": {
+      "title": "Let's Talk",
+      "contactCta": "Contact Us →",
+      "downloadCta": "Download Brochure →"
+    }
+  },
+  "skea": {
+    "breadcrumb": {
+      "home": "Home",
+      "network": "Our Network",
+      "current": "SKEA"
+    },
+    "hero": {
+      "eyebrow": "Business Excellence · Est. 1999",
+      "title": "Sheikh Khalifa Excellence Award",
+      "description": "Abu Dhabi's premier business recognition programme — celebrating organisations that demonstrate exceptional performance, innovation, and impact.",
+      "learnCta": "Apply for SKEA →",
+      "website": "skea.ae ↗"
+    },
+    "about": {
+      "eyebrow": "About SKEA",
+      "title": "Setting the Standard for Business Excellence",
+      "body1": "Established in 1999 under the patronage of the late Sheikh Khalifa bin Zayed Al Nahyan, SKEA is Abu Dhabi's highest business recognition award — given to organisations that demonstrate exceptional performance, operational excellence, and sustainable impact.",
+      "body2": "SKEA operates across public and private sector organisations, assessing performance across nine criteria including leadership, strategy, operations, and results — modelled on internationally recognised excellence frameworks.",
+      "tag0": "Est. 1999",
+      "tag1": "Public & Private Sector",
+      "tag2": "Impact-Based Assessment",
+      "visitCta": "Apply for SKEA →",
+      "websiteCta": "Visit skea.ae ↗"
+    },
+    "assessment": {
+      "eyebrow": "How It Works",
+      "title": "The SKEA Assessment Framework",
+      "body": "SKEA assesses organisations across nine criteria — evaluating both the approach to excellence and the results it delivers.",
+      "c0Title": "Leadership",
+      "c1Title": "Strategy",
+      "c2Title": "People",
+      "c3Title": "Partnerships & Resources",
+      "c4Title": "Processes",
+      "c5Title": "Customer Results",
+      "c6Title": "People Results",
+      "c7Title": "Society Results",
+      "c8Title": "Business Results"
+    },
+    "stats": {
+      "s0Label": "Established",
+      "s0Value": "1999",
+      "s1Label": "Award Cycles",
+      "s1Value": "25+",
+      "s2Label": "Sectors",
+      "s2Value": "Public & Private",
+      "s3Label": "Criteria",
+      "s3Value": "9"
+    },
+    "cta": {
+      "title": "Apply for SKEA",
+      "applyCta": "Apply Now →",
+      "backCta": "← Back to Our Network"
+    }
+  },
+  "adybc": {
+    "breadcrumb": {
+      "home": "Home",
+      "network": "Our Network",
+      "current": "ADYBC"
+    },
+    "hero": {
+      "eyebrow": "Youth Entrepreneurship",
+      "title": "Abu Dhabi Youth Business Council",
+      "description": "Empowering young Emirati entrepreneurs at every stage — from first-time starters to growth-stage businesses targeting global markets.",
+      "learnCta": "Join ADYBC →",
+      "website": "adybc.ae ↗"
+    },
+    "about": {
+      "eyebrow": "About ADYBC",
+      "title": "A Structured Path for Young Entrepreneurs",
+      "body1": "Abu Dhabi Youth Business Council (ADYBC) provides a structured three-stage framework for young Emirati entrepreneurs — meeting them where they are and providing the right support for their stage of growth.",
+      "body2": "From first-time founders exploring their first business idea to growth-stage companies targeting regional and global markets, ADYBC's programmes are designed to unlock capability, access, and ambition.",
+      "s1Label": "Stage 1",
+      "s1Title": "Starters",
+      "s2Label": "Stage 2",
+      "s2Title": "Growth Builders",
+      "s3Label": "Stage 3",
+      "s3Title": "Global Aspirers",
+      "joinCta": "Join ADYBC →"
+    },
+    "stats": {
+      "s0Label": "Young Entrepreneurs",
+      "s0Value": "500+",
+      "s1Label": "Mentors",
+      "s1Value": "80+",
+      "s2Label": "Programmes",
+      "s2Value": "12",
+      "s3Label": "Stages",
+      "s3Value": "3"
+    },
+    "cta": {
+      "title": "Join ADYBC",
+      "joinCta": "Apply Now →",
+      "backCta": "← Back to Our Network"
+    }
+  },
+  "adbwc": {
+    "breadcrumb": {
+      "home": "Home",
+      "network": "Our Network",
+      "current": "ADBWC"
+    },
+    "hero": {
+      "eyebrow": "Women in Business · Est. 2001",
+      "title": "Abu Dhabi Business Women Council",
+      "description": "Championing the role of women in Abu Dhabi's economy since 2001 — through capability development, market access, and strategic partnerships.",
+      "learnCta": "Join ADBWC →"
+    },
+    "about": {
+      "eyebrow": "About ADBWC",
+      "title": "Empowering Women to Lead",
+      "body1": "Established in 2001, Abu Dhabi Business Women Council (ADBWC) is the premier platform for businesswomen in Abu Dhabi — providing access to networks, markets, capability programmes, and strategic partnerships.",
+      "body2": "ADBWC's membership represents some of Abu Dhabi's most prominent business leaders and entrepreneurs — and its programmes are designed to advance economic participation at every level.",
+      "tag0": "Capability Development",
+      "tag1": "Market Access",
+      "tag2": "Strategic Partnerships",
+      "tag3": "Networking Events",
+      "joinCta": "Join ADBWC →"
+    },
+    "stats": {
+      "s0Label": "Established",
+      "s0Value": "2001",
+      "s1Label": "Members",
+      "s1Value": "1,200+",
+      "s2Label": "Annual Events",
+      "s2Value": "20+",
+      "s3Label": "Partners",
+      "s3Value": "50+"
+    },
+    "cta": {
+      "title": "Join ADBWC",
+      "joinCta": "Apply Now →",
+      "backCta": "← Back to Our Network"
+    }
+  },
+  "efa": {
+    "breadcrumb": {
+      "home": "Home",
+      "network": "Our Network",
+      "current": "EFA"
+    },
+    "hero": {
+      "eyebrow": "Franchise · Launched 2014",
+      "title": "Emirates Franchise Association",
+      "description": "The UAE's official franchise sector body — standards, legal frameworks, matchmaking, and events that support franchisors and franchisees.",
+      "learnCta": "Join EFA →"
+    },
+    "about": {
+      "eyebrow": "About EFA",
+      "title": "Building the UAE's Franchise Sector",
+      "body1": "Launched in 2014, the Emirates Franchise Association (EFA) is the UAE's official franchise sector body — providing standards, legal frameworks, business matchmaking, and events that serve both franchisors expanding their brands and franchisees seeking proven business models.",
+      "body2": "EFA serves as a bridge between international franchise brands seeking UAE market entry and local entrepreneurs seeking structured business opportunities.",
+      "forFranchisors": "For Franchisors",
+      "forFranchisees": "For Franchisees",
+      "joinCta": "Join EFA →"
+    },
+    "stats": {
+      "s0Label": "Launched",
+      "s0Value": "2014",
+      "s1Label": "Members",
+      "s1Value": "300+",
+      "s2Label": "Franchised Brands",
+      "s2Value": "150+",
+      "s3Label": "Events/Year",
+      "s3Value": "10+"
+    },
+    "cta": {
+      "title": "Join the EFA",
+      "joinCta": "Apply Now →",
+      "backCta": "← Back to Our Network"
+    }
+  },
+  "adsmUaeAcademy": {
+    "breadcrumb": {
+      "home": "Home",
+      "network": "Our Network",
+      "current": "ADSM & UAE Academy"
+    },
+    "hero": {
+      "eyebrow": "Education & Training",
+      "title": "ADSM & UAE Academy",
+      "description": "Executive education, professional development, and vocational training aligned to Abu Dhabi's economic priorities.",
+      "learnCta": "Explore Programmes →"
+    },
+    "about": {
+      "eyebrow": "About ADSM & UAE Academy",
+      "title": "Building Abu Dhabi's Business Talent",
+      "body1": "Abu Dhabi School of Management (ADSM) delivers executive education and MBA programmes designed for Abu Dhabi's business leaders — combining academic rigour with real-world application.",
+      "body2": "UAE Academy provides vocational training and professional certification programmes, aligned to the skills most needed by Abu Dhabi's growing economy.",
+      "tag0": "Executive Education",
+      "tag1": "MBA Programmes",
+      "tag2": "Vocational Training",
+      "tag3": "Corporate Upskilling",
+      "exploreCta": "Explore Programmes →"
+    },
+    "stats": {
+      "s0Label": "Programmes",
+      "s0Value": "40+",
+      "s1Label": "Graduates",
+      "s1Value": "2,000+",
+      "s2Label": "Corporate Partners",
+      "s2Value": "100+",
+      "s3Label": "Faculty",
+      "s3Value": "60+"
+    },
+    "cta": {
+      "title": "Invest in Your Capability",
+      "exploreCta": "Explore Programmes →",
+      "backCta": "← Back to Our Network"
+    }
+  },
+  "adfbc": {
+    "breadcrumb": {
+      "home": "Home",
+      "network": "Our Network",
+      "current": "ADFBC"
+    },
+    "hero": {
+      "eyebrow": "Family Enterprise · Launched Dec 2024",
+      "title": "Abu Dhabi Family Business Council",
+      "description": "Supporting the continuity, governance, and strategic development of family-owned enterprises across Abu Dhabi.",
+      "learnCta": "Join ADFBC →"
+    },
+    "about": {
+      "eyebrow": "About ADFBC",
+      "title": "Strengthening Family Enterprise",
+      "body1": "Launched in December 2024, the Abu Dhabi Family Business Council (ADFBC) addresses the unique challenges of family-owned enterprises — from succession planning and governance frameworks to legal continuity and cross-generational leadership transition.",
+      "body2": "Family businesses represent a significant portion of Abu Dhabi's private sector. ADFBC provides them with the structured institutional support, peer networks, and expert guidance they need to thrive across generations.",
+      "tag0": "Family Governance",
+      "tag1": "Legal Continuity",
+      "tag2": "Succession Planning",
+      "tag3": "Strategic Development",
+      "joinCta": "Join ADFBC →"
+    },
+    "stats": {
+      "s0Label": "Launched",
+      "s0Value": "Dec 2024",
+      "s1Label": "Member Families",
+      "s1Value": "Growing",
+      "s2Label": "Focus Areas",
+      "s2Value": "4",
+      "s3Label": "Annual Events",
+      "s3Value": "8+"
+    },
+    "cta": {
+      "title": "Join the Council",
+      "joinCta": "Apply Now →",
+      "backCta": "← Back to Our Network"
+    }
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Page Not Found",
+    "body": "The page you're looking for doesn't exist or has been moved.",
+    "homeCta": "Back to Home →",
+    "contactCta": "Contact Us →"
+  },
+  "comingSoon": {
+    "eyebrow": "Coming Soon",
+    "title": "Something's Being Built Here",
+    "body": "This page is under construction. Check back soon — or sign up to be notified when it launches.",
+    "emailPlaceholder": "Your email address",
+    "notifyLabel": "Notify Me →",
+    "backCta": "← Back to Home"
+  },
+  "affiliatesHub": {
+    "hero": {
+      "eyebrow": "Our Network",
+      "title": "ADCCI's Network of Affiliated Institutions",
+      "cta": "Explore the Network →"
+    },
+    "anchorNav": {
+      "arbitratead": "arbitrateAD",
+      "skea": "SKEA",
+      "adybc": "ADYBC",
+      "adbwc": "ADBWC",
+      "efa": "EFA",
+      "adsm": "ADSM & UAE Academy",
+      "adfbc": "ADFBC"
+    },
+    "arbitratead": {
+      "eyebrow": "Dispute Resolution",
+      "title": "arbitrateAD",
+      "subtitle": "Abu Dhabi's International Arbitration Centre · Est. February 2024",
+      "description": "Abu Dhabi's premier dispute resolution institution, offering internationally-recognised arbitration, mediation and hybrid services for commercial disputes of all scales — local and cross-border.",
+      "tag0": "Institutional Arbitration",
+      "tag1": "Ad-hoc Arbitration",
+      "tag2": "Mediation (Sharaka)",
+      "tag3": "Hearing Room Rental",
+      "learnMore": "Learn More →",
+      "website": "arbitratead.ae ↗"
+    },
+    "skea": {
+      "eyebrow": "Business Excellence",
+      "title": "SKEA",
+      "subtitle": "Sheikh Khalifa Excellence Award · Est. 1999",
+      "description": "Abu Dhabi's premier business recognition programme, celebrating organisations that demonstrate exceptional performance, innovation, and impact across private and public sectors.",
+      "tag0": "Impact-Based Assessment",
+      "tag1": "Annual Recognition Ceremony",
+      "tag2": "Aftercare Packages",
+      "learnMore": "Learn More →",
+      "website": "skea.ae ↗"
+    },
+    "adybc": {
+      "eyebrow": "Youth Entrepreneurship",
+      "title": "ADYBC",
+      "subtitle": "Abu Dhabi Youth Business Council",
+      "description": "Empowering young Emirati entrepreneurs at every stage of their journey — from first-time starters to growth-stage businesses targeting global markets, through mentorship, funding access, and structured programmes.",
+      "stage1Label": "Stage 1",
+      "stage1Title": "Starters",
+      "stage2Label": "Stage 2",
+      "stage2Title": "Growth Builders",
+      "stage3Label": "Stage 3",
+      "stage3Title": "Global Aspirers",
+      "learnMore": "Learn More →",
+      "website": "adybc.ae ↗"
+    },
+    "adbwc": {
+      "eyebrow": "Women in Business",
+      "title": "ADBWC",
+      "subtitle": "Abu Dhabi Business Women Council · Est. 2001",
+      "description": "Champions the role of women in Abu Dhabi's economy — providing a platform for capability development, market access, strategic partnerships, and networking since 2001.",
+      "tag0": "Capability Development",
+      "tag1": "Market Access",
+      "tag2": "Strategic Partnerships",
+      "tag3": "Networking Events",
+      "learnMore": "Learn More →"
+    },
+    "efa": {
+      "eyebrow": "Franchise",
+      "title": "Emirates Franchise Association",
+      "subtitle": "UAE's National Franchise Platform · Launched 2014",
+      "description": "The UAE's official franchise sector body — providing standards, legal frameworks, matchmaking, and events that support franchisors expanding their brands and franchisees seeking proven business models.",
+      "forLabel": "For",
+      "franchisors": "Franchisors",
+      "franchisees": "Franchisees",
+      "learnMore": "Learn More →"
+    },
+    "adsm": {
+      "eyebrow": "Education & Training",
+      "title": "ADSM & UAE Academy",
+      "subtitle": "Abu Dhabi School of Management + UAE Academy Vocational Training",
+      "description": "Executive education, professional development, and vocational training aligned to Abu Dhabi's economic priorities — from MBA programmes to hands-on trade skills.",
+      "tag0": "Executive Education",
+      "tag1": "MBA Programmes",
+      "tag2": "Vocational Training",
+      "tag3": "Corporate Upskilling",
+      "learnMore": "Learn More →"
+    },
+    "adfbc": {
+      "eyebrow": "Family Enterprise",
+      "title": "Abu Dhabi Family Business Council",
+      "subtitle": "ADFBC · Launched December 2024",
+      "description": "Supports the continuity, governance and strategic development of family-owned enterprises — addressing succession planning, legal continuity, governance frameworks, and cross-generational leadership transition.",
+      "tag0": "Family Governance",
+      "tag1": "Legal Continuity",
+      "tag2": "Succession Planning",
+      "tag3": "Strategic Development",
+      "learnMore": "Learn More →"
+    },
+    "cta": {
+      "eyebrow": "Our Network",
+      "title": "No Matter Your Business Need — Our Network Has a Solution",
+      "description": "From resolving a commercial dispute to winning a business excellence award — ADCCI's network of eight affiliated institutions is built to support every dimension of your business journey.",
+      "joinCta": "Join the Chamber →",
+      "servicesCta": "Explore All Services →"
+    }
+  },
+  "arbitratead": {
+    "breadcrumb": {
+      "home": "Home",
+      "network": "Our Network",
+      "current": "arbitrateAD"
+    },
+    "hero": {
+      "eyebrow": "Dispute Resolution · Est. February 2024",
+      "title": "ADCCI's Network of Affiliated Institutions",
+      "description": "Abu Dhabi's premier neutral and impartial dispute avoidance and resolution forum for national and international businesses.",
+      "visitCta": "Visit arbitrateAD",
+      "website": "arbitratead.ae ↗"
+    },
+    "about": {
+      "eyebrow": "About arbitrateAD",
+      "title": "A Neutral Forum for Commercial Dispute Resolution",
+      "body1": "Established as an independent organisation in February 2024, the Abu Dhabi International Arbitration Centre (arbitrateAD) acts as a neutral and impartial dispute avoidance and resolution forum for national and international businesses.",
+      "body2": "Led by international and regional arbitration experts, arbitrateAD was established to be a global leader in international dispute settlement — creating an ideal environment for businesses to resolve commercial disputes professionally and efficiently, both onshore and offshore.",
+      "tag0": "Est. February 2024",
+      "tag1": "International Arbitrators",
+      "tag2": "Onshore & Offshore",
+      "visitCta": "Visit arbitratead.ae →",
+      "registerCta": "Register a Case ↗"
+    },
+    "visionMission": {
+      "eyebrow": "Our Direction",
+      "visionLabel": "Vision",
+      "visionTitle": "To be the global leader in international dispute settlement for commercial matters.",
+      "visionBody": "Creating an ideal environment where businesses can resolve commercial disputes professionally, efficiently, and with international recognition — onshore and offshore from Abu Dhabi.",
+      "missionLabel": "Mission",
+      "missionTitle": "To provide neutral, impartial, and expert-led dispute resolution services for businesses of all scales.",
+      "missionBody": "Offering institutional arbitration, ad-hoc arbitration, mediation, and hearing facilities that meet international standards — helping businesses resolve disputes without litigation."
+    },
+    "offerings": {
+      "eyebrow": "What We Offer",
+      "title": "Four Pathways to Resolution",
+      "tab0": "Institutional Arbitration",
+      "tab1": "Ad-hoc Arbitration",
+      "tab2": "Mediation (Sharaka)",
+      "tab3": "Hearing Room Rental",
+      "panel0Eyebrow": "Service 01",
+      "panel0Title": "Institutional Arbitration",
+      "panel0Body": "Arbitration administered through arbitrateAD's standard rules — providing binding resolution by appointed arbitrators. Suitable for commercial disputes of all scales, with full institutional support throughout proceedings.",
+      "panel0Feature0": "Binding resolution under arbitrateAD standard rules",
+      "panel0Feature1": "Appointed arbitrators from international panel",
+      "panel0Feature2": "Full administrative support throughout proceedings",
+      "panel0Cta": "Register New Case →",
+      "panel1Eyebrow": "Service 02",
+      "panel1Title": "Ad-hoc Arbitration",
+      "panel1Body": "Parties set their own arbitration rules — offering maximum flexibility for complex or cross-border disputes. arbitrateAD provides administrative support without imposing a fixed procedural framework.",
+      "panel1Feature0": "Party-defined procedural rules",
+      "panel1Feature1": "Ideal for complex cross-border cases",
+      "panel1Feature2": "Administrative support available on request",
+      "panel1Cta": "Learn More →",
+      "panel2Eyebrow": "Service 03",
+      "panel2Title": "Mediation — Sharaka",
+      "panel2Body": "Structured commercial mediation for faster, lower-cost dispute resolution. The Sharaka programme brings parties to a mutually agreed outcome without the formality and cost of full arbitration proceedings.",
+      "panel2Feature0": "Faster resolution than arbitration",
+      "panel2Feature1": "Confidential, non-adversarial process",
+      "panel2Feature2": "Certified commercial mediators",
+      "panel2Cta": "Register Mediation Case →",
+      "panel3Eyebrow": "Service 04",
+      "panel3Title": "Hearing Room Rental",
+      "panel3Body": "Professional hearing facilities available to the international arbitration community — in-person and virtual. State-of-the-art rooms equipped for multi-party proceedings, with full secretariat and technical support.",
+      "panel3Feature0": "In-person and virtual hearing capabilities",
+      "panel3Feature1": "Multi-party room configurations",
+      "panel3Feature2": "Secretariat and technical support included",
+      "panel3Cta": "Book a Room →",
+      "learnMore": "Learn More ↗"
+    },
+    "process": {
+      "eyebrow": "How to Start",
+      "title": "Initiating a Dispute Resolution Case",
+      "step0Title": "Submit a Request",
+      "step0Body": "File your arbitration or mediation request through the arbitrateAD online portal. Include case details, parties involved, and the nature of the dispute.",
+      "step0Link": "arbitrateAD — Register New Case ↗",
+      "step1Title": "Case Review & Assignment",
+      "step1Body": "The arbitrateAD team reviews the submission, confirms jurisdiction and admissibility, and assigns a qualified arbitrator or mediator from its international panel.",
+      "step2Title": "Proceedings",
+      "step2Body": "The dispute resolution process takes place — in-person at arbitrateAD's hearing facilities, virtually, or hybrid. Both parties present evidence and arguments.",
+      "step3Title": "Resolution",
+      "step3Body": "A binding award or agreed settlement is issued. Awards are internationally enforceable under the New York Convention in 172 countries."
+    },
+    "strengths": {
+      "eyebrow": "Why arbitrateAD",
+      "title": "Why Choose Arbitration Over Court Proceedings",
+      "item0Title": "Speed",
+      "item0Body": "Arbitration timelines are significantly shorter than commercial court proceedings — structured schedules keep cases moving efficiently.",
+      "item1Title": "Confidentiality",
+      "item1Body": "All proceedings are strictly confidential — protecting commercially sensitive information, trade secrets, and reputations throughout the process.",
+      "item2Title": "Specialist Panels",
+      "item2Body": "Disputes are heard by arbitrators with deep expertise in the relevant commercial sector — not generalist judges unfamiliar with industry nuances.",
+      "item3Title": "Cost-Effectiveness",
+      "item3Body": "Faster resolution and predictable fee structures reduce the total cost of dispute management compared to prolonged court litigation.",
+      "item4Title": "International Enforceability",
+      "item4Body": "Awards issued under arbitrateAD are enforceable in 172 countries under the New York Convention — providing genuine cross-border resolution."
+    },
+    "stats": {
+      "stat0Label": "Established",
+      "stat0Value": "2024 February",
+      "stat0Desc": "Independent institution",
+      "stat1Label": "Dispute Services",
+      "stat1Value": "04",
+      "stat1Desc": "Pathways to resolution",
+      "stat2Label": "Enforcement",
+      "stat2Value": "172",
+      "stat2Desc": "Countries — New York Convention",
+      "stat3Label": "Jurisdiction",
+      "stat3Value": "Onshore & Offshore",
+      "stat3Desc": "Abu Dhabi · International"
+    },
+    "events": {
+      "eyebrow": "From arbitrateAD",
+      "title": "Latest Events & News",
+      "viewAll": "View All →",
+      "event0Type": "Conference",
+      "event0Date": "12 Jun 2025",
+      "event0Title": "arbitrateAD Annual International Arbitration Conference",
+      "event0Location": "Abu Dhabi",
+      "event1Type": "Workshop",
+      "event1Date": "24 May 2025",
+      "event1Title": "Sharaka Mediation Practitioner Workshop — Cohort 3",
+      "event1Location": "Hybrid",
+      "event2Type": "Open Day",
+      "event2Date": "08 May 2025",
+      "event2Title": "Hearing Centre Open Day — Facilities & Booking Tour",
+      "event2Location": "Abu Dhabi",
+      "event3Type": "News",
+      "event3Date": "01 Apr 2025",
+      "event3Title": "arbitrateAD Joins International Arbitration Council as Member",
+      "event3Location": "Press Release"
+    },
+    "leadership": {
+      "eyebrow": "Leadership",
+      "title": "The Team Behind arbitrateAD",
+      "description": "We believe that building a world-class arbitration institution requires exceptional intellect, institutional expertise, and an unwavering commitment to the rule of law — and that starts with the people leading it.",
+      "viewProfile": "View Profile →",
+      "member0Role": "Director General",
+      "member0Name": "[Name Placeholder]",
+      "member0Bio": "Leads arbitrateAD's strategic direction and institutional positioning within the global arbitration community.",
+      "member1Role": "Head of Arbitration",
+      "member1Name": "[Name Placeholder]",
+      "member1Bio": "Oversees institutional and ad-hoc arbitration proceedings, managing the panel of international arbitrators.",
+      "member2Role": "Head of Mediation",
+      "member2Name": "[Name Placeholder]",
+      "member2Bio": "Directs the Sharaka commercial mediation programme and manages the certified mediator network."
+    },
+    "ecosystem": {
+      "eyebrow": "Part of ADCCI Group",
+      "title": "arbitrateAD's Role Within Abu Dhabi Chamber",
+      "body1": "arbitrateAD serves as the dispute resolution arm of Abu Dhabi Chamber's network of affiliated institutions — extending the Chamber's mandate into commercial justice and enabling businesses to resolve disputes without resorting to national court proceedings.",
+      "body2": "For ADCCI members, arbitrateAD provides direct access to world-class dispute resolution services as part of a broader ecosystem designed to support every dimension of business life in Abu Dhabi — from inception to expansion to conflict resolution.",
+      "networkCta": "Explore Our Full Network →"
+    },
+    "ctaBanner": {
+      "eyebrow": "Get Started",
+      "title": "Ready to Resolve a Dispute?",
+      "description": "Contact arbitrateAD directly to discuss your case, file a claim, or book a consultation. Their team of international arbitration experts is ready to support you — whether you need formal arbitration, mediation, or simply a hearing room.",
+      "visitCta": "Visit arbitratead.ae →",
+      "backCta": "← Back to Our Network"
+    },
+    "otherAffiliates": {
+      "eyebrow": "Our Network",
+      "title": "Explore the Other Affiliates",
+      "item0Name": "SKEA",
+      "item0Desc": "Business Excellence Award",
+      "item1Name": "ADYBC",
+      "item1Desc": "Youth Business Council",
+      "item2Name": "ADBWC",
+      "item2Desc": "Businesswomen Council",
+      "item3Name": "EFA",
+      "item3Desc": "Emirates Franchise Association",
+      "item4Name": "ADSM & UAE Academy",
+      "item4Desc": "Education & Training",
+      "item5Name": "ADFBC",
+      "item5Desc": "Family Business Council"
+    }
+  }
+}
