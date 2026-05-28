@@ -1,28 +1,184 @@
 @import "tailwindcss";
 
+/* =============================================================================
+   ADC Design System — Token layer (Tailwind 4 @theme)
+   Single source of truth in code. Mirrors docs/design-system/tokens.md.
+   Figma raw values are 2x; CSS values listed here are ÷2 (1280px viewport).
+   ============================================================================= */
+
 @theme {
-  /* Brand colors — from tokens.md */
+  /* --------------------------------------------------------------------------
+     Colors — primitive layer
+     -------------------------------------------------------------------------- */
   --color-brand-blue: #0082F0;
   --color-brand-accent: #4A7AED;
-  --color-brand-deep-blue: rgb(3, 8, 125);
+  --color-deep-blue: rgb(3, 8, 125);
 
-  /* Neutral scale */
   --color-gray-100: #E1E1E1;
   --color-gray-200: #D9D9D9;
   --color-gray-300: #CDCDCD;
   --color-gray-400: #A0A0A0;
   --color-gray-600: #545454;
 
-  /* Font — Inter as placeholder for Graphik Arabic */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* --------------------------------------------------------------------------
+     Colors — semantic layer (these are what components should use)
+     -------------------------------------------------------------------------- */
+  --color-surface: #FFFFFF;
+  --color-card: #FFFFFF;
+  --color-foreground: #000000;
+  --color-foreground-muted: #545454;
+  --color-foreground-subtle: #A0A0A0;
+  --color-divider: #E1E1E1;
+  --color-border-strong: #CDCDCD;
+  --color-brand: #0082F0;
+  --color-brand-deep: rgb(3, 8, 125);
 
-  /* Border radius — from tokens.md */
+  /* Glass / scrim / overlay tokens */
+  --color-scrim-5: rgba(0, 0, 0, 0.05);
+  --color-scrim-10: rgba(0, 0, 0, 0.10);
+  --color-scrim-20: rgba(0, 0, 0, 0.20);
+  --color-scrim-40: rgba(0, 0, 0, 0.40);
+  --color-glass-22: rgba(255, 255, 255, 0.22);
+  --color-glass-35: rgba(255, 255, 255, 0.35);
+  --color-glass-36: rgba(255, 255, 255, 0.36);
+  --color-glass-60: rgba(255, 255, 255, 0.60);
+  --color-glass-72: rgba(255, 255, 255, 0.72);
+  --color-glass-gray-35: rgba(168, 168, 168, 0.35);
+
+  /* Event-type tinted badges (semantic, derived from wireframe palette) */
+  --color-event-conference: #0082F0;
+  --color-event-workshop: #FFC107;
+  --color-event-networking: #9C27B0;
+  --color-event-training: #4CAF50;
+  --color-event-open-day: #EF5350;
+
+  /* --------------------------------------------------------------------------
+     Typography — font family
+     -------------------------------------------------------------------------- */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: "Graphik Arabic", 'Inter', system-ui, sans-serif;
+
+  /* --------------------------------------------------------------------------
+     Typography — type ramp (utilities: text-display-1, etc.)
+     Sizes match docs/design-system/tokens.md (Figma raw ÷ 2).
+     Tiny sizes bumped per accessibility note in tokens.md.
+     -------------------------------------------------------------------------- */
+  --text-display-1: 30px;
+  --text-display-1--line-height: 33px;
+  --text-display-1--font-weight: 500;
+
+  --text-display-2: 26px;
+  --text-display-2--line-height: 32px;
+  --text-display-2--font-weight: 500;
+
+  --text-display-3: 22px;
+  --text-display-3--line-height: 28px;
+  --text-display-3--font-weight: 400;
+
+  --text-heading-1: 15px;
+  --text-heading-1--line-height: 20px;
+  --text-heading-1--font-weight: 600;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 300;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+
+  --text-ui-md: 12px;
+  --text-ui-md--line-height: 16px;
+  --text-ui-md--font-weight: 400;
+
+  --text-ui-sm: 11px;
+  --text-ui-sm--line-height: 14px;
+  --text-ui-sm--font-weight: 400;
+
+  --text-badge: 10px;
+  --text-badge--line-height: 14px;
+  --text-badge--font-weight: 500;
+
+  /* --------------------------------------------------------------------------
+     Radius
+     -------------------------------------------------------------------------- */
   --radius-card: 4px;
   --radius-btn: 5px;
   --radius-pill: 16px;
+
+  /* --------------------------------------------------------------------------
+     Blur (backdrop-filter tokens) — generates blur-* utilities
+     -------------------------------------------------------------------------- */
+  --blur-subtle: 2px;
+  --blur-badge: 8px;
+  --blur-section: 22px;
+  --blur-overlay: 28px;
+  --blur-heavy: 51px;
+
+  /* --------------------------------------------------------------------------
+     Shadows
+     -------------------------------------------------------------------------- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-inset-press: inset 0 2px 0 0 rgba(0, 0, 0, 0.25);
+  --shadow-brand-glow: 0 0 12px 3px rgba(0, 130, 240, 0.55);
+
+  /* --------------------------------------------------------------------------
+     Animation tokens — generates animate-* utilities + named keyframes
+     Replaces per-page <style> blocks and duplicated @keyframes.
+     -------------------------------------------------------------------------- */
+  --animate-scan-h: scan-h 6s linear infinite;
+  --animate-scan-v: scan-v 6s linear infinite;
+  --animate-scan-left: scan-left 5s linear infinite;
+  --animate-scan-bottom: scan-bottom 5s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-in: fade-in 600ms ease-out both;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Image placeholder hatch pattern — mirrors wireframe .img-ph */
+/* =============================================================================
+   Keyframes — referenced by --animate-* tokens above
+   ============================================================================= */
+@keyframes scan-h {
+  0%   { transform: translateX(-200px); }
+  100% { transform: translateX(calc(100vw + 200px)); }
+}
+@keyframes scan-v {
+  0%   { transform: translateY(-200px); }
+  100% { transform: translateY(calc(100vh + 200px)); }
+}
+@keyframes scan-left {
+  0%   { transform: translateY(-75px); }
+  100% { transform: translateY(250px); }
+}
+@keyframes scan-bottom {
+  0%   { transform: translateX(-75px); }
+  100% { transform: translateX(300px); }
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================================================
+   Custom utilities
+   ============================================================================= */
+
+/* Page-level horizontal padding (used by <Container size="default">). */
+@utility page-x {
+  padding-inline: clamp(32px, 8vw, 120px);
+}
+
+/* Image placeholder hatch pattern — used by <ImagePlaceholder />. */
 @utility img-ph {
   background: repeating-linear-gradient(
     135deg,
@@ -33,51 +189,56 @@
   );
 }
 
-/* Consistent page-level horizontal padding — space-page-margin token */
-@utility page-x {
-  padding-inline: clamp(32px, 8vw, 120px);
+/* Section vertical-padding utilities (used by <Section padding="...">). */
+@utility section-y-sm { padding-block: clamp(48px, 6vw, 64px); }
+@utility section-y-md { padding-block: clamp(64px, 8vw, 96px); }
+@utility section-y-lg { padding-block: clamp(96px, 12vw, 160px); }
+
+/* Asymmetric radius pair, RTL-aware. radius-flare-{start|end} = "interesting"
+   corner sits on the trailing inline edge, mirrors automatically in RTL.
+   See docs/design-system/bilingual.md. */
+@utility radius-flare-end {
+  border-radius: 4px 4px 20px 4px;
+}
+[dir="rtl"] .radius-flare-end {
+  border-radius: 4px 4px 4px 20px;
+}
+@utility radius-flare-start {
+  border-radius: 4px 4px 4px 18px;
+}
+[dir="rtl"] .radius-flare-start {
+  border-radius: 4px 4px 18px 4px;
 }
 
-/* Graphik Arabic light body — 28px / weight 300 */
-@utility type-body-light {
-  color: #000;
-  font-family: "Graphik Arabic", var(--font-sans);
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
+/* Horizontal fade gradient — flips for RTL. */
+@utility bg-fade-h {
+  background-image: linear-gradient(90deg, transparent 0%, var(--color-surface) 100%);
+}
+[dir="rtl"] .bg-fade-h {
+  background-image: linear-gradient(270deg, transparent 0%, var(--color-surface) 100%);
+}
+@utility bg-fade-v {
+  background-image: linear-gradient(180deg, transparent 0%, var(--color-surface) 10%, var(--color-surface) 90%, transparent 100%);
+}
+@utility bg-radial-brand {
+  background-image: radial-gradient(circle at 50% 50%, rgba(3, 8, 125, 1) 0%, rgba(3, 8, 125, 0) 100%);
 }
 
-/* Graphik Arabic medium heading — 52px / weight 500 */
-@utility type-heading-md {
-  color: #000;
-  font-family: "Graphik Arabic", var(--font-sans);
-  font-size: 32px; 
-  font-style: normal;
-  font-weight: 500; 
-  line-height: normal;
-}
+/* =============================================================================
+   Arabic-aware line-height bump (~25% per docs/design-system/bilingual.md).
+   Arabic glyphs need more vertical breathing room than tighter Figma values.
+   ============================================================================= */
+:lang(ar) .text-display-1 { line-height: 42px; }
+:lang(ar) .text-display-2 { line-height: 38px; }
+:lang(ar) .text-display-3 { line-height: 34px; }
+:lang(ar) .text-heading-1 { line-height: 24px; }
+:lang(ar) .text-body-lg   { line-height: 28px; }
+:lang(ar) .text-body-md   { line-height: 26px; }
+:lang(ar) .text-body-sm   { line-height: 22px; }
 
-@keyframes about-scan-left {
-  0%   { transform: translateY(-75px); }
-  100% { transform: translateY(250px); }
-}
-
-@keyframes about-scan-bottom {
-  0%   { transform: translateX(-75px); }
-  100% { transform: translateX(300px); }
-}
-
-@keyframes hero-scan-h {
-  0%   { transform: translateX(-200px); }
-  100% { transform: translateX(calc(100vw + 200px)); }
-}
-
-@keyframes hero-scan-v {
-  0%   { transform: translateY(-200px); }
-  100% { transform: translateY(calc(100vh + 200px)); }
-}
-
+/* =============================================================================
+   Base
+   ============================================================================= */
 html {
   scroll-behavior: smooth;
 }
@@ -86,4 +247,13 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbars on horizontal carousels — applied via .scrollbar-none class. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

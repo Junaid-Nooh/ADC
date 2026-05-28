@@ -60,11 +60,34 @@ Cards use a 1px border and background contrast. Reserve shadows for true overlay
 ## Typography uses utility classes
 
 ```
-✓ type-h1 / type-h2 / type-body / type-caption
-✗ text-2xl font-semibold leading-tight
+✓ text-display-1 / text-display-2 / text-heading-1 / text-body-lg / text-body-md / text-ui-md / text-badge
+✗ text-[32px] font-semibold leading-tight
+✗ text-2xl
 ```
 
-The utility class encapsulates size, weight, line height, and language-specific overrides for scripts with different x-heights (Arabic has different metrics from Latin).
+The utility class encapsulates size, weight, line-height, and language-specific overrides
+(Arabic line-heights bump automatically via `:lang(ar)` rules in `globals.css`).
+
+## ADC project — layer cheatsheet
+
+The ADC design system is five layers — reach for the highest layer that fits:
+
+| Layer | Where | Examples |
+|---|---|---|
+| Tokens | `frontend/app/globals.css` (`@theme`, `@utility`) | `bg-brand`, `text-foreground-muted`, `border-divider`, `bg-glass-72`, `animate-scan-h`, `radius-flare-end` |
+| Primitives | `frontend/components/primitives/` | `<Container>`, `<Section>`, `<Stack>`, `<Grid>`, `<Spacer>` |
+| Components | `frontend/components/` + `frontend/components/form/` | `<Button>`, `<Card>`, `<Badge>`, `<Tabs>`, `<Carousel>`, `<Input>`, `<IconArrow>` |
+| Blocks | `frontend/components/blocks/` | `<PageHero>`, `<CardGrid>`, `<FAQSection>`, `<ProgrammeStrip>`, `<VisionMissionPanel>` |
+| Templates | `frontend/components/templates/` | `<DetailPageTemplate>`, `<ListingPageTemplate>`, `<HubPageTemplate>`, `<FormPageTemplate>`, `<ContentPageTemplate>` |
+
+Live demos of everything live at `/design-system` in dev (404 in production). Browse it before
+reaching for raw Tailwind.
+
+## Page-generation rule
+
+When building a new page from a wireframe: **template first**, then **blocks**, then
+**components + primitives**, only **raw Tailwind** as last resort. If you write ad-hoc JSX
+for a section, that's signal a block is missing — propose one rather than ship the JSX.
 
 ## Mobile breakpoints
 

@@ -1,0 +1,40 @@
+import type { ReactNode } from 'react';
+import Navbar from '../Navbar';
+import Footer from '../Footer';
+import PageHero from '../PageHero';
+
+interface HeroProps {
+  eyebrow?: string;
+  title: string;
+  body?: string;
+  breadcrumb?: { label: string; href?: string }[];
+  imageLabel?: string;
+}
+
+interface FormPageTemplateProps {
+  hero: HeroProps;
+  formSlot: ReactNode;
+  sidePanelSlot?: ReactNode;
+}
+
+export default function FormPageTemplate({
+  hero,
+  formSlot,
+  sidePanelSlot,
+}: FormPageTemplateProps) {
+  return (
+    <>
+      <Navbar />
+      <PageHero {...hero} size="sm" />
+      <main className="page-x section-y-md">
+        <div
+          className={`grid gap-12 ${sidePanelSlot ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}
+        >
+          <div className={sidePanelSlot ? 'lg:col-span-7' : ''}>{formSlot}</div>
+          {sidePanelSlot && <aside className="lg:col-span-5">{sidePanelSlot}</aside>}
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -18,26 +18,26 @@
   },
 
   "stack": {
-    "languages": ["HTML", "CSS", "JavaScript"],
-    "frameworks": ["Tailwind CSS"],
-    "packageManagers": []
+    "languages": ["TypeScript", "CSS"],
+    "frameworks": ["Next.js", "React", "Tailwind CSS", "next-intl"],
+    "packageManagers": ["npm"]
   },
 
   "paths": {
-    "frontend": "docs/wireframes",
+    "frontend": "frontend",
     "backend": null,
     "migrations": null,
-    "i18n": null,
-    "ui": null,
+    "i18n": "frontend/messages",
+    "ui": "frontend/components",
     "tests": null,
     "docs": "docs"
   },
 
   "commands": {
-    "install": null,
-    "build": null,
-    "lint": null,
-    "typecheck": null,
+    "install": "cd frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "lint": "cd frontend && npm run lint",
+    "typecheck": "cd frontend && npx tsc --noEmit",
     "test": null,
     "format": null
   },
@@ -51,8 +51,8 @@
     },
     "rtl": true,
     "designSystem": {
-      "enabled": false,
-      "tokensFile": null
+      "enabled": true,
+      "tokensFile": "frontend/app/globals.css"
     },
     "structuredErrorCodes": {
       "enabled": false,

@@ -12,27 +12,27 @@ interface StatsBarProps {
 }
 
 const BG: Record<Variant, string> = {
-  dark: 'bg-black text-white',
-  brand: 'bg-brand-blue text-white',
-  light: 'bg-black/[0.03] border-y border-black/8 text-black',
+  dark: 'bg-foreground text-surface',
+  brand: 'bg-brand text-surface',
+  light: 'bg-scrim-5 border-y border-divider text-foreground',
 };
 
 const DIVIDER: Record<Variant, string> = {
-  dark: 'divide-white/10',
-  brand: 'divide-white/20',
-  light: 'divide-black/10',
+  dark: 'divide-surface/10',
+  brand: 'divide-surface/20',
+  light: 'divide-divider',
 };
 
-const LABEL_COLOR: Record<Variant, string> = {
-  dark: 'text-white/40',
-  brand: 'text-white/60',
-  light: 'text-black/40',
+const LABEL: Record<Variant, string> = {
+  dark: 'text-surface/40',
+  brand: 'text-surface/60',
+  light: 'text-foreground-subtle',
 };
 
-const DESC_COLOR: Record<Variant, string> = {
-  dark: 'text-white/40',
-  brand: 'text-white/60',
-  light: 'text-black/40',
+const DESC: Record<Variant, string> = {
+  dark: 'text-surface/40',
+  brand: 'text-surface/60',
+  light: 'text-foreground-subtle',
 };
 
 export default function StatsBar({ stats, variant = 'dark' }: StatsBarProps) {
@@ -41,11 +41,9 @@ export default function StatsBar({ stats, variant = 'dark' }: StatsBarProps) {
       <div className={`grid grid-cols-2 md:grid-cols-4 divide-x ${DIVIDER[variant]}`}>
         {stats.map((stat, i) => (
           <div key={i} className="px-8 first:ps-0 last:pe-0">
-            <p className={`text-[12px] uppercase tracking-widest ${LABEL_COLOR[variant]} mb-2`}>{stat.label}</p>
-            <p className="text-[42px] font-medium leading-tight whitespace-pre-line">{stat.value}</p>
-            {stat.desc && (
-              <p className={`text-[13px] ${DESC_COLOR[variant]} mt-1`}>{stat.desc}</p>
-            )}
+            <p className={`text-ui-md uppercase tracking-widest ${LABEL[variant]} mb-2`}>{stat.label}</p>
+            <p className="text-display-1 font-medium whitespace-pre-line">{stat.value}</p>
+            {stat.desc && <p className={`text-body-sm ${DESC[variant]} mt-1`}>{stat.desc}</p>}
           </div>
         ))}
       </div>

@@ -4,23 +4,33 @@ interface SectionHeaderProps {
   body?: string;
   className?: string;
   light?: boolean;
+  size?: 'lg' | 'md';
 }
 
-export default function SectionHeader({ eyebrow, title, body, className = '', light = false }: SectionHeaderProps) {
-  const textColor = light ? 'text-white' : 'text-black';
-  const eyebrowColor = light ? 'text-white/50' : 'text-black/40';
-  const bodyColor = light ? 'text-white/60' : 'text-black/55';
+export default function SectionHeader({
+  eyebrow,
+  title,
+  body,
+  className = '',
+  light = false,
+  size = 'lg',
+}: SectionHeaderProps) {
+  const textColor = light ? 'text-surface' : 'text-foreground';
+  const eyebrowColor = light ? 'text-surface/50' : 'text-foreground-subtle';
+  const bodyColor = light ? 'text-surface/60' : 'text-foreground-muted';
+  const headingClass = size === 'lg' ? 'text-display-1' : 'text-display-2';
 
   return (
     <div className={className}>
       {eyebrow && (
-        <p className={`text-[13px] uppercase tracking-[.14em] ${eyebrowColor} mb-3`}>{eyebrow}</p>
+        <p className={`text-ui-sm uppercase tracking-[.14em] ${eyebrowColor} mb-3`}>{eyebrow}</p>
       )}
-      <h2 className={`text-[48px] font-medium leading-[1.1] ${textColor}`}
+      <h2
+        className={`${headingClass} ${textColor}`}
         dangerouslySetInnerHTML={{ __html: title }}
       />
       {body && (
-        <p className={`text-[18px] font-light ${bodyColor} leading-relaxed mt-4`}>{body}</p>
+        <p className={`text-body-lg font-light ${bodyColor} mt-4`}>{body}</p>
       )}
     </div>
   );

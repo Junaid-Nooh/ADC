@@ -1,0 +1,124 @@
+# Design System — ADC (ADCCI Website Redesign)
+
+This is the **canonical guide** to the ADC design system. It points you at the right layer for any UI you're building and the rules that hold across every layer.
+
+The companion docs in `docs/design-system/` go deeper on individual concerns:
+
+- **`tokens.md`** — every token (color, type, spacing, radius, blur, shadow, motion, gradient) with Figma source values and Latin/Arabic notes.
+- **`components.md`** — recipe-style spec for each component (nav, hero, cards, footer, etc.).
+- **`bilingual.md`** — RTL/LTR mirroring rules; logical properties; icon flipping; asymmetric radius mirror; line-height bumps for Arabic.
+- **`responsive/breakpoints.md`** — 4 tiers (mobile, tablet, desktop, wide); page margin scale; type ramp shifts.
+- **`responsive/grid.md`** — column counts and gutters per tier.
+- **`blocks.md`** — block catalogue (named compositions: PageHero, FAQSection, ProgrammeStrip, …).
+- **`templates.md`** — page template catalogue (Detail, Listing, Hub, Form, Content).
+- **`page-generation-cookbook.md`** — worked walkthrough from a wireframe to a finished Next.js page.
+
+---
+
+## Source-of-truth hierarchy
+
+When the wireframes, the Figma file, and the existing built code disagree:
+
+**Figma > wireframes > arbitrateAD page (or any other live page).**
+
+- **Figma** is canonical for visual decisions: token values (colors, type sizes), component appearance, spacing precedent, glass/blur values.
+- **Wireframes** (in `docs/wireframes/`) are canonical for layout, page structure, and content order. Where wireframes contradict Figma on layout, wireframes win.
+- **Live pages** (arbitrateAD, etc.) are reference implementations — useful examples, **never** authoritative on tokens or patterns.
+
+---
+
+## Five-layer architecture
+
+```
+Layer 5  Page templates   DetailPage, ListingPage, HubPage, FormPage, ContentPage
+Layer 4  Blocks           PageHero, SectionHeader, StatsBar, CTABanner, FAQSection,
+                          NewsletterBlock, LogoMarquee, CardGrid, SearchAndFilters,
+                          CalendarGrid, StickySubNav, LeadershipGrid,
+                          VisionMissionPanel, ProgrammeStrip
+Layer 3  Components       Button, Card (variants), Badge, Input, Textarea, Select,
+                          FieldLabel, FieldError, Accordion, Tabs, Carousel,
+                          Breadcrumb, Pill, IconArrow, ImagePlaceholder
+Layer 2  Primitives       Container, Section, Stack, Grid, Spacer
+Layer 1  Tokens           color, type, spacing, radius, blur, shadow, motion, gradient
+```
+
+Lower layers never import higher layers. Each layer is **token-aware** and **RTL-correct** by construction.
+
+When building a page, reach for the **highest** layer that fits:
+
+1. Does a **template** match the page type? → use it (`DetailPageTemplate` for affiliate detail, `ListingPageTemplate` for events, etc.).
+2. Does a **block** match the section? → drop it in.
+3. Does a **component** cover what the section needs? → compose primitives + components.
+4. Drop to **primitives + tokens** only when no block/component fits.
+
+If you find yourself reaching for raw Tailwind utilities a lot, your work probably belongs as a new block — propose it.
+
+---
+
+## Where each layer lives
+
+| Layer | Path |
+|---|---|
+| Tokens | `frontend/app/globals.css` (`@theme {…}`, `@utility …`, `@keyframes …`) |
+| Primitives | `frontend/components/primitives/` (`Container`, `Section`, `Stack`, `Grid`, `Spacer`) |
+| Components | `frontend/components/` and `frontend/components/form/` |
+| Blocks | `frontend/components/blocks/` |
+| Templates | `frontend/components/templates/` |
+| Showcase | `frontend/app/[locale]/design-system/` (dev-only — 404 in production) |
+
+---
+
+## The non-negotiable rules
+
+1. **No hardcoded user-visible strings.** Always `t('key')`. Both EN and AR keys created at the same time.
+2. **No hardcoded colors.** No `#0082F0`, no `rgba(...)`, no `text-emerald-500`. Use semantic tokens (`bg-brand`, `text-foreground-muted`, `border-divider`, `bg-glass-72`, etc.).
+3. **No hardcoded type sizes.** Use type utilities (`text-display-1`, `text-body-md`, `text-ui-sm`, `text-badge`). Arabic line-height bump is automatic via `:lang(ar)`.
+4. **No physical direction classes.** Always `ms-*` / `me-*` / `ps-*` / `pe-*` / `start-*` / `end-*` / `text-start` / `text-end` / `border-s-*` / `border-e-*` / `rounded-s-*` / `rounded-e-*`. RTL is not optional.
+5. **No inline `style={{}}` for anything a token covers.** Acceptable inline styles: dynamic pixel heights for masonry; animation `animationDelay` overrides; sub-pixel gradient backgrounds. Everything else → token.
+6. **No `<style>` blocks for keyframes.** Animations are tokens (`animate-scan-h`, `animate-marquee`, …); keyframes live once, in `globals.css`.
+7. **One-off components are a smell.** Three similar components → propose a generalized `Tabs`, `Card`, or block.
+
+The `/ds-check`, `/rtl-check`, and `/i18n-check` skills enforce these rules.
+
+---
+
+## Working with the showcase route
+
+In dev, browse to `/design-system` (e.g. `http://localhost:3000/en/design-system`) for live demos of every token, primitive, component, block, and template. The header has a locale toggle so you can flip between LTR and RTL in one click.
+
+Use the showcase as:
+
+- **A visual reference** — the source of truth for what a component looks like.
+- **An API reference** — props are demonstrated in code so the showcase file is also documentation.
+- **An RTL test** — every variant must render correctly with the locale flipped.
+
+The route is gated by `process.env.NODE_ENV` — it returns 404 in production.
+
+---
+
+## Adding a new component or block
+
+1. Read this doc, `docs/design-system/components.md`, and the matching wireframe(s).
+2. **Check if it already exists.** Browse `/design-system` first.
+3. Decide the right layer (component vs. block vs. template). When in doubt: smaller is better; you can always wrap it later.
+4. Build it with tokens + primitives. No hardcoded colors / type sizes / direction classes.
+5. Add a demo to the showcase (`/design-system/components` or `/design-system/blocks`).
+6. Document its API in the JSDoc above the component, and in `components.md` / `blocks.md` if it's broadly reusable.
+7. Run `npm run lint && npx tsc --noEmit`.
+
+---
+
+## Page generation — the goal
+
+The system is built so that a page can go from wireframe → finished Next.js page in roughly this loop:
+
+1. Identify the page type (Detail / Listing / Hub / Form / Content).
+2. Pick the matching template.
+3. Slot blocks into the template that match the wireframe's sections.
+4. Fill in content from the content doc / Strapi.
+5. Add translations to `messages/en.json` + `messages/ar.json`.
+6. Render in both locales, scan for bugs at `/design-system` if anything looks off.
+
+When this loop stops working — when a wireframe contains a section no block covers — that's the signal to add a new block, not to drop to ad-hoc JSX in the page file.
+
+The worked example for "Detail" page type is `frontend/app/[locale]/network/arbitratead/page.tsx`.

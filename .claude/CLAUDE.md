@@ -2,12 +2,12 @@
 
 Project memory. Loaded every session. Keep under 100 lines; details live in imported files and `.claude/rules/`.
 
-## Project facts (uncomment as docs are created)
+## Project facts
 
 <!-- @docs/PROJECT-BRIEF.md -->
-<!-- @docs/TECH-STACK.md -->
+@docs/TECH-STACK.md
 <!-- @docs/ARCHITECTURE.md -->
-<!-- @docs/DESIGN-SYSTEM.md -->
+@docs/DESIGN-SYSTEM.md
 <!-- @docs/DEPLOYMENT.md -->
 <!-- @docs/RUNBOOK.md -->
 
@@ -15,9 +15,10 @@ Project memory. Loaded every session. Keep under 100 lines; details live in impo
 
 Stack, paths, commands, and feature flags live in `.claude/project.config.json`. Skills read it; don't duplicate values here.
 
-**Current phase:** Phase 2 — wireframes and sitemap complete, tech stack TBD.
+**Current phase:** Phase 3 — Development. Tech stack chosen; frontend scaffolded in `frontend/` (Next.js 16 + React 19 + Tailwind 4 + next-intl).
 **Repo:** `github.com/emmanuel-ugbotor-ai/ADC`
-**Wireframes:** `docs/wireframes/` (40+ HTML prototypes using Tailwind CDN)
+**Frontend:** `frontend/` — Next.js App Router, run with `cd frontend && npm run dev`
+**Wireframes:** `docs/wireframes/` (40+ HTML prototypes — design reference)
 **Sitemap:** `docs/sitemap/`
 
 ## Always-on rules
@@ -47,10 +48,14 @@ Every layout decision must work in both LTR (English) and RTL (Arabic). Use Tail
 All user-visible text goes through the i18n layer (`t('key')`), both EN and AR keys at the same time.
 Never write `{isArabic ? 'عربي' : 'English'}` — that ships translation as code.
 
-### Wireframes are source of truth until the tech stack is chosen
+### Source-of-truth hierarchy: Figma > wireframes > arbitrateAD
 
-The wireframes in `docs/wireframes/` are the design reference. Before any real frontend build begins,
-`docs/TECH-STACK.md` and `docs/DESIGN-SYSTEM.md` must be written and committed.
+When the wireframes (`docs/wireframes/`), the Figma file (`0kMUsKS9F6YKwpOa5gOa7a`), and the
+existing built code disagree: **Figma wins on visual decisions (tokens, component appearance);
+wireframes win on layout, content order, and information architecture; live pages
+(arbitrateAD, etc.) are reference implementations only — never authoritative.** The full guide
+is in `docs/DESIGN-SYSTEM.md`. The design system itself is materialized at the dev-only
+`/design-system` route — browse it before reaching for raw Tailwind.
 
 ### Quality gates aren't optional
 

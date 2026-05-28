@@ -1,0 +1,82 @@
+import ImagePlaceholder from '../ImagePlaceholder';
+import Button from '../Button';
+import IconArrow from '../IconArrow';
+import Link from 'next/link';
+
+interface Programme {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  body: string;
+  imageLabel?: string;
+  features?: string[];
+  cta?: { label: string; href?: string };
+}
+
+interface ProgrammeStripProps {
+  items: Programme[];
+  alternate?: boolean;
+}
+
+export default function ProgrammeStrip({ items, alternate = true }: ProgrammeStripProps) {
+  return (
+    <div>
+      {items.map((item, i) => {
+        const imageFirst = alternate ? i % 2 === 0 : true;
+        const imageBlock = (
+          <div className="aspect-[4/3] rounded-card overflow-hidden">
+            <ImagePlaceholder className="h-full w-full" label={item.imageLabel ?? item.title} />
+          </div>
+        );
+        const textBlock = (
+          <div>
+            {item.eyebrow && (
+              <p className="text-ui-md uppercase tracking-[.14em] text-foreground-subtle mb-3">
+                {item.eyebrow}
+              </p>
+            )}
+            <h3 className="text-display-2 mb-4 text-foreground">{item.title}</h3>
+            <p className="text-body-lg font-light text-foreground-muted mb-5">{item.body}</p>
+            {item.features && item.features.length > 0 && (
+              <ul className="space-y-2 mb-6">
+                {item.features.map((f, fi) => (
+                  <li
+                    key={fi}
+                    className="text-body-md text-foreground-muted flex items-start gap-2"
+                  >
+                    <span aria-hidden="true" className="text-brand mt-1.5">◆</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {item.cta &&
+              (item.cta.href ? (
+                <Link
+                  href={item.cta.href}
+                  className="inline-flex items-center gap-2 text-body-md text-brand-accent"
+                >
+                  {item.cta.label}
+                  <IconArrow direction="end" size={12} />
+                </Link>
+              ) : (
+                <Button variant="outline-dark" size="md">{item.cta.label}</Button>
+              ))}
+          </div>
+        );
+        return (
+          <section
+            key={item.id}
+            id={item.id}
+            className={`page-x section-y-md ${i % 2 === 1 && alternate ? 'bg-scrim-5' : ''}`}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              {imageFirst ? imageBlock : textBlock}
+              {imageFirst ? textBlock : imageBlock}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
