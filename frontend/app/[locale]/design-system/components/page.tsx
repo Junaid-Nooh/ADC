@@ -5,6 +5,7 @@ import Badge from '@/components/Badge';
 import Breadcrumb from '@/components/Breadcrumb';
 import IconArrow from '@/components/IconArrow';
 import Accordion from '@/components/Accordion';
+import ImageAccordion from '@/components/blocks/ImageAccordion';
 import Tabs from '@/components/Tabs';
 import Carousel from '@/components/Carousel';
 import { Input, Textarea, Select, FieldLabel, FieldError } from '@/components/form';
@@ -86,6 +87,38 @@ export default function ComponentsPage() {
           { question: 'What documents are required?', answer: 'Trade licence, passport copy, and proof of business address.' },
           { question: 'Can I cancel my membership?', answer: 'Yes, with 30 days written notice prior to the renewal date.' },
         ]} />
+      </Section>
+
+      <Section title="ImageAccordion" description="Image panel crossfades as active item changes. Framer Motion height + opacity reveal. Primary CTA + optional TextLink secondary. No leading icon on primary button.">
+        <ImageAccordion
+          items={[
+            {
+              title: 'Institutional Arbitration',
+              body: 'Arbitration administered through standard rules — providing binding resolution by appointed arbitrators. Suitable for commercial disputes of all scales.',
+              features: ['Binding resolution under standard rules', 'Appointed arbitrators from international panel', 'Full administrative support throughout proceedings'],
+              image: '/images/arbitratead-offerings.png',
+              ctaLabel: 'Register New Case',
+              secondaryLabel: 'Learn More',
+              secondaryHref: '#',
+            },
+            {
+              title: 'Ad-hoc Arbitration',
+              body: 'Parties set their own arbitration rules — offering maximum flexibility for complex or cross-border disputes.',
+              features: ['Party-defined procedural rules', 'Ideal for complex cross-border cases', 'Administrative support available on request'],
+              image: '/images/arbitrateAD/arbitrate-about-1.png',
+              ctaLabel: 'Request Info',
+              secondaryLabel: 'Learn More',
+              secondaryHref: '#',
+            },
+            {
+              title: 'Mediation — Sharaka',
+              body: 'Structured commercial mediation for faster, lower-cost dispute resolution without the formality of full arbitration proceedings.',
+              features: ['Faster resolution than arbitration', 'Confidential, non-adversarial process', 'Certified commercial mediators'],
+              image: '/images/arbitrateAD/arbitrate-about-2.png',
+              ctaLabel: 'Register Mediation Case',
+            },
+          ]}
+        />
       </Section>
 
       <Section title="Tabs" description="Horizontal and sidebar layouts. Token-aware active states. Replaces VisionMissionTab / OfferingsTab / KeyStrengthsTab.">

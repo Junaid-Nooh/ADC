@@ -1,6 +1,6 @@
-import ImagePlaceholder from './ImagePlaceholder';
-import Button from './Button';
-import Breadcrumb from './Breadcrumb';
+import ImagePlaceholder from '../ImagePlaceholder';
+import Button from '../Button';
+import Breadcrumb from '../Breadcrumb';
 
 type HeroSize = 'sm' | 'md' | 'full';
 

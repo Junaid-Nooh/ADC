@@ -2,8 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/CTABanner';
-import StatsBar from '@/components/StatsBar';
+import CTABanner from '@/components/blocks/CTABanner';
+import StatsBar from '@/components/blocks/StatsBar';
 import Button from '@/components/Button';
 import ImagePlaceholder from '@/components/ImagePlaceholder';
 

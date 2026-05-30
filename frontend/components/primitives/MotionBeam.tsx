@@ -1,6 +1,7 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { CSSProperties } from 'react';
+// continuous loop — linear easing exception per animation rules (@/lib/motion)
 
 interface MotionBeamProps {
   /** 'x' for horizontal scan, 'y' for vertical scan */

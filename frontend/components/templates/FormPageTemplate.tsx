@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
-import PageHero from '../PageHero';
+import PageHero from '../blocks/PageHero';
 
 interface HeroProps {
   eyebrow?: string;

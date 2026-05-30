@@ -1,5 +1,6 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
+// continuous loop — linear easing exception per animation rules (@/lib/motion)
 import ImagePlaceholder from '../ImagePlaceholder';
 import Link from 'next/link';
 

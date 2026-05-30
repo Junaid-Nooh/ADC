@@ -4,14 +4,16 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { transitions, spring } from '@/lib/motion';
 
 const TAB_ORDER = { vision: 0, mission: 1 } as const;
 
 // direction +1 = going right (vision→mission), -1 = going left (mission→vision)
+// x distances are intentionally small (8/4px) — opacity carries the transition
 const slideVariants = {
-  initial: (dir: number) => ({ opacity: 0, x: dir * -48 }),
+  initial: (dir: number) => ({ opacity: 0, x: dir * -8 }),
   animate: { opacity: 1, x: 0 },
-  exit: (dir: number) => ({ opacity: 0, x: dir * 32 }),
+  exit: (dir: number) => ({ opacity: 0, x: dir * 4 }),
 };
 const fadeVariants = {
   initial: { opacity: 0 },
@@ -35,9 +37,7 @@ export default function VisionMissionTab() {
     setActive(id);
   };
 
-  const springTransition = reduced
-    ? { duration: 0 }
-    : { type: 'spring' as const, stiffness: 500, damping: 40 };
+  const springTransition = reduced ? { duration: 0 } : spring;
 
   return (
     <section className="relative page-x overflow-hidden flex flex-col justify-between h-[800px] py-20 vm-bg">
@@ -114,7 +114,7 @@ export default function VisionMissionTab() {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              transition={reduced ? { duration: 0 } : transitions.modal}
               className="text-surface font-bold text-display-0"
             >
               {title}
@@ -131,7 +131,7 @@ export default function VisionMissionTab() {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
+              transition={reduced ? { duration: 0 } : { ...transitions.modal, delay: 0.05 }}
               className="text-surface text-body-md"
             >
               {body}

@@ -31,15 +31,16 @@ When the wireframes, the Figma file, and the existing built code disagree:
 
 ```
 Layer 5  Page templates   DetailPage, ListingPage, HubPage, FormPage, ContentPage
-Layer 4  Blocks           PageHero, SectionHeader, StatsBar, CTABanner, FAQSection,
-                          NewsletterBlock, LogoMarquee, CardGrid, SearchAndFilters,
-                          CalendarGrid, StickySubNav, LeadershipGrid,
-                          VisionMissionPanel, ProgrammeStrip
+Layer 4  Blocks           CalendarGrid, CardGrid, CTABanner, EventsCarousel, FAQSection,
+                          ImageAccordion, KeyStrengthsTab, LeadershipGrid, LogoMarquee,
+                          NewsletterBlock, OfferingsTab, PageHero, ProgrammeStrip,
+                          SearchAndFilters, StatsBar, VisionMissionPanel, VisionMissionTab
 Layer 3  Components       Button, Card (variants), Badge, Input, Textarea, Select,
                           FieldLabel, FieldError, Accordion, Tabs, Carousel,
                           Breadcrumb, Pill, IconArrow, ImagePlaceholder
-Layer 2  Primitives       Container, Section, Stack, Grid, Spacer
-Layer 1  Tokens           color, type, spacing, radius, blur, shadow, motion, gradient
+Layer 2  Primitives       Container, Section, Stack, Grid, Spacer, MotionBeam
+Layer 1  Tokens           color, type, spacing, radius, blur, shadow, gradient
+          + Motion JS     lib/motion.ts — EASING, DURATION, transitions, spring
 ```
 
 Lower layers never import higher layers. Each layer is **token-aware** and **RTL-correct** by construction.
@@ -60,7 +61,8 @@ If you find yourself reaching for raw Tailwind utilities a lot, your work probab
 | Layer | Path |
 |---|---|
 | Tokens | `frontend/app/globals.css` (`@theme {…}`, `@utility …`, `@keyframes …`) |
-| Primitives | `frontend/components/primitives/` (`Container`, `Section`, `Stack`, `Grid`, `Spacer`) |
+| Motion tokens | `frontend/lib/motion.ts` — import `@/lib/motion` everywhere; see `.claude/rules/animation.md` |
+| Primitives | `frontend/components/primitives/` (`Container`, `Section`, `Stack`, `Grid`, `Spacer`, `MotionBeam`) |
 | Components | `frontend/components/` and `frontend/components/form/` |
 | Blocks | `frontend/components/blocks/` |
 | Templates | `frontend/components/templates/` |
@@ -126,60 +128,14 @@ The worked example for "Detail" page type is `frontend/app/[locale]/network/arbi
 
 ---
 
-## Typography ramp — full table
+## Typography ramp
 
-All sizes in rem (16px root). Line-heights are unitless ratios. Arabic ratios are ~10–15% higher and applied automatically via `:lang(ar)` in `globals.css`. Display tokens carry negative letter-spacing; `text-badge` carries slight positive tracking — both applied via `@utility` blocks in `globals.css`.
+Full table with rem values, line-height ratios, Arabic overrides, weights, and tracking: **`docs/design-system/tokens.md`**.
 
-| Token | rem | px equiv | LH ratio | AR LH | Weight | Tracking | Use |
-|---|---|---|---|---|---|---|---|
-| `text-display-jumbo` | 3.5rem | 56px | 1.0 | 1.15 | 700 | -0.02em | Decorative numerals (process steps, rankings) |
-| `text-display-0` | 2.5rem | 40px | 1.1 | 1.25 | 500 | -0.015em | Major section `<h2>` headings |
-| `text-display-1` | 1.875rem | 30px | 1.2 | 1.35 | 500 | -0.01em | Secondary section titles, card group headings |
-| `text-display-2` | 1.625rem | 26px | 1.3 | 1.45 | 500 | -0.005em | Sub-section headings |
-| `text-display-3` | 1.375rem | 22px | 1.35 | 1.5 | 400 | 0 | Card titles, tab labels |
-| `text-heading-1` | 1.25rem | 20px | 1.4 | 1.55 | 600 | 0 | Small headings, card names |
-| `text-body-lg` | 1.125rem | 18px | 1.6 | 1.75 | 300 | 0 | Lead body copy, hero descriptions |
-| `text-body-md` | 1rem | 16px | 1.55 | 1.70 | 400 | 0 | Standard body paragraphs |
-| `text-body-sm` | 0.875rem | 14px | 1.5 | 1.65 | 400 | 0 | Secondary copy, captions |
-| `text-ui-md` | 0.75rem | 12px | 1.35 | 1.5 | 400 | 0 | UI labels, eyebrows |
-| `text-ui-sm` | 0.6875rem | 11px | 1.3 | 1.45 | 400 | 0 | Eyebrow labels, fine print |
-| `text-badge` | 0.6875rem | 11px | 1.3 | 1.3 | 500 | +0.02em | Badges, chips |
-
-**Rule of thumb:** major `<h2>` section headings → `text-display-0`. Only drop to `text-display-1` for sub-section titles or where the section has low visual weight.
+Rule of thumb: major `<h2>` section headings → `text-display-0` (40px). Drop to `text-display-1` only for sub-section titles or low-visual-weight sections.
 
 ---
 
-## Background-image utilities
+## Background-image utilities + affiliate page patterns
 
-Component-specific background images must NOT use inline `style={{ background: "..." }}`. Register them as `@utility` classes in `globals.css` instead:
-
-| Utility | Image | Component |
-|---|---|---|
-| `vm-bg` | `/images/arbitrateAD/background.png` | VisionMissionTab |
-| `ks-bg` | `/images/arbitrateAD/why-arbitrate-bg.png` | KeyStrengthsTab |
-
-When adding a new component with a baked-in background image, add a named utility following this pattern.
-
----
-
-## Patterns for affiliate detail pages
-
-The following rules apply to all affiliate pages (arbitrateAD, SKEA, ADYBC, ADBWC, EFA, ADSM, ADFBC):
-
-| Pattern | Wrong | Right |
-|---|---|---|
-| Hero CTAs over dark images | raw `<button>` | `<Button variant="outline-light">` |
-| Hero CTAs on white bg | raw `<button>` | `<Button variant="outline-dark">` |
-| Section h2 | `text-display-1` (30px) | `text-display-0` (40px) |
-| Decorative numerals | `text-[56px]` | `text-display-jumbo` |
-| Body copy | `type-body-light` (ghost) | `text-body-lg font-light text-foreground-muted` |
-| Stats | hand-rolled rows | `<StatsBar variant="brand" stats={[…]}/>` |
-| Leadership | raw markup | `<LeadershipGrid groups={[…]}/>` wrapped in `bg-scrim-5` |
-| Tag pills | raw `<span>` | `<Badge variant="default" className="rounded-pill">` |
-| Images | `<img>` | `<Image>` — hero bg gets `fill priority`; below-fold gets `width`/`height` |
-| Breadcrumb | absent | required — `Home / Our Network / [Name]` with `light` variant inside hero |
-| Arrow icons | `↗` `→` `←` unicode | `<IconArrow direction="end/start">` — already RTL-aware |
-| Arrow in i18n values | `"Label →"` in JSON | `"Label"` in JSON + `<IconArrow>` in JSX |
-| 2-col layout gap | `gap-10` (40px) | `gap-20` (80px) for luxury two-column splits |
-| Section separators | `border-b` on every section | alternating `bg-scrim-5` on leadership + vision sections; drop `border-b` from those |
-| Inline `style={{ background }}` | on component sections | `@utility` class in `globals.css` |
+Component-specific background utilities (`vm-bg`, `ks-bg`) and the full affiliate detail page pattern table (hero CTAs, stats, leadership, arrows, gaps, separators): **`docs/design-system/components.md`**.

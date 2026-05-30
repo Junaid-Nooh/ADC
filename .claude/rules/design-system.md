@@ -209,40 +209,11 @@ Use `<TextLink>` for all text-only interactive links. Never write a raw `<a>` or
   </Link>
 ```
 
-## Animations — Framer Motion only
+## Animations
 
-**All animations use Framer Motion.** Never write CSS `@keyframes` or `animate-*` utility classes for interactive or content animations. The CSS `@keyframes` that remain in `globals.css` are preserved only for the `/design-system` demo route.
+All animation rules live in `.claude/rules/animation.md` — import from `@/lib/motion`, asymmetric easing, forbidden list, common patterns.
 
-### Why
-- `useReducedMotion()` (Framer Motion hook) automatically respects `prefers-reduced-motion` — CSS animations require manual `@media` guards that are easy to forget.
-- Framer Motion animations are JS-controlled, making them composable and easier to audit.
-
-### `<MotionBeam>` — the scan beam component
-
-All brand-blue scan beams (`MotionBeam`) respect reduced motion by returning `null` when the system preference is set.
-
-```tsx
-// Horizontal beam (left-to-right across viewport)
-<div className="absolute inset-x-0 top-1/2 h-0.5 overflow-hidden pointer-events-none">
-  <MotionBeam axis="x" from={-200} to="calc(100vw + 200px)" className="top-0 h-full w-[180px] bg-beam-h" />
-</div>
-
-// Vertical beam (top-to-bottom across viewport)
-<div className="absolute inset-y-0 end-[15%] w-0.5 overflow-hidden pointer-events-none">
-  <MotionBeam axis="y" from={-200} to="calc(100vh + 200px)" className="start-0 w-full h-[180px] bg-beam-v" />
-</div>
-
-// Bounded beam (L-border scan, fixed range)
-<MotionBeam axis="y" from={-75} to={250} duration={5} className="start-[-1px] top-0 w-0.5 h-[75px] bg-beam-v" />
-```
-
-Beam gradient classes:
-- `axis="x"` → add `bg-beam-h` to the beam element
-- `axis="y"` → add `bg-beam-v` to the beam element
-
-### Marquee animations
-
-`<LogoMarquee>` uses Framer Motion internally with `useReducedMotion()` guard. Never add `animate-marquee` to new components — use the `<LogoMarquee animated>` prop instead.
+`<MotionBeam>` usage examples and `<LogoMarquee>` marquee rules also live there.
 
 ## Logical border utilities
 

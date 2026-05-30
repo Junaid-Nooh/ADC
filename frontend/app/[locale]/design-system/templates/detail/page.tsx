@@ -1,6 +1,6 @@
 import { DetailPageTemplate } from '@/components/templates';
 import SectionHeader from '@/components/SectionHeader';
-import StatsBar from '@/components/StatsBar';
+import StatsBar from '@/components/blocks/StatsBar';
 import { CardGrid, LogoMarquee } from '@/components/blocks';
 
 export default function DetailTemplateDemo() {

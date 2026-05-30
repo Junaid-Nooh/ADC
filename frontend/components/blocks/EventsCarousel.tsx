@@ -1,11 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import Carousel from './Carousel';
-import Badge from './Badge';
-import Button from './Button';
-import IconArrow from './IconArrow';
-import ImagePlaceholder from './ImagePlaceholder';
+import Carousel from '../Carousel';
+import Badge from '../Badge';
+import Button from '../Button';
+import IconArrow from '../IconArrow';
+import ImagePlaceholder from '../ImagePlaceholder';
 
 interface EventsCarouselProps {
   viewAllHref?: string;

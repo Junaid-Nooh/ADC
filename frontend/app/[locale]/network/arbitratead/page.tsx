@@ -7,14 +7,14 @@ import Button from '@/components/Button';
 import InfoPill from '@/components/InfoPill';
 import IconArrow from '@/components/IconArrow';
 import TextLink from '@/components/TextLink';
-import MotionBeam from '@/components/MotionBeam';
+import MotionBeam from '@/components/primitives/MotionBeam';
 import SectionHeader from '@/components/SectionHeader';
-import StatsBar from '@/components/StatsBar';
+import StatsBar from '@/components/blocks/StatsBar';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
-import OfferingsTab from '@/components/OfferingsTab';
-import VisionMissionTab from '@/components/VisionMissionTab';
-import KeyStrengthsTab from '@/components/KeyStrengthsTab';
-import EventsCarousel from '@/components/EventsCarousel';
+import OfferingsTab from '@/components/blocks/OfferingsTab';
+import VisionMissionTab from '@/components/blocks/VisionMissionTab';
+import KeyStrengthsTab from '@/components/blocks/KeyStrengthsTab';
+import EventsCarousel from '@/components/blocks/EventsCarousel';
 
 export default async function ArbitrateADPage({
   params,

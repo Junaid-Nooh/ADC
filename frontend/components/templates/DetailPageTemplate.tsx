@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
-import PageHero from '../PageHero';
-import CTABanner from '../CTABanner';
+import PageHero from '../blocks/PageHero';
+import CTABanner from '../blocks/CTABanner';
 
 interface HeroProps {
   eyebrow?: string;

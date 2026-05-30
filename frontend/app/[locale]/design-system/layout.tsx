@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic';
 const NAV = [
   { href: '/design-system', label: 'Overview' },
   { href: '/design-system/tokens', label: 'Tokens' },
+  { href: '/design-system/motion', label: 'Motion' },
   { href: '/design-system/primitives', label: 'Primitives' },
   { href: '/design-system/components', label: 'Components' },
   { href: '/design-system/blocks', label: 'Blocks' },
