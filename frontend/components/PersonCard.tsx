@@ -12,7 +12,7 @@ interface PersonCardProps {
 export default function PersonCard({ name, role, bio, ctaLabel, href }: PersonCardProps) {
   return (
     <div className="border border-divider rounded-card overflow-hidden">
-      <div className="h-[260px]">
+      <div className="h-card-lg">
         <ImagePlaceholder className="h-full" label={name} />
       </div>
       <div className="p-5">

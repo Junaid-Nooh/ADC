@@ -30,14 +30,13 @@ const GAP: Record<NonNullable<ScrollCarouselProps['gap']>, string> = {
  *   <section className="page-x section-y-md overflow-hidden ...">
  *     <ScrollCarousel>
  *       {items.map(item => (
- *         <div className="shrink-0 snap-start w-[clamp(300px,40vw,440px)]">...</div>
+ *         <div className="shrink-0 snap-start carousel-item-process">...</div>
  *       ))}
  *     </ScrollCarousel>
  *   </section>
  *
- * The -me-[clamp(32px,8vw,120px)] negative margin mirrors the page-x utility
- * (padding-inline: clamp(32px,8vw,120px)) to cancel the right padding only.
- * A trailing spacer restores right breathing room when fully scrolled.
+ * Uses `carousel-bleed` (cancels page-x right padding) and `carousel-trail`
+ * (trailing spacer) — both defined in globals.css and keyed to --spacing-page-x.
  */
 export default function ScrollCarousel({
   children,
@@ -46,7 +45,7 @@ export default function ScrollCarousel({
   className = '',
 }: ScrollCarouselProps) {
   return (
-    <div className="-me-[clamp(32px,8vw,120px)] relative">
+    <div className="carousel-bleed relative">
       {showIndicator && (
         <div className="absolute end-0 top-0 bottom-0 w-[2px] bg-brand z-10 pointer-events-none" />
       )}
@@ -54,8 +53,7 @@ export default function ScrollCarousel({
         className={`flex overflow-x-auto scrollbar-none snap-x snap-mandatory ${GAP[gap]} ${className}`.trim()}
       >
         {children}
-        {/* Trailing spacer: restores right padding when carousel is fully scrolled */}
-        <div className="shrink-0 w-[clamp(32px,8vw,120px)]" aria-hidden="true" />
+        <div className="carousel-trail" aria-hidden="true" />
       </div>
     </div>
   );

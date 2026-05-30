@@ -171,7 +171,7 @@ export default async function ArbitrateADPage({
 
         <ScrollCarousel>
           {([0, 1, 2, 3] as const).map((i) => (
-            <div key={i} className="shrink-0 snap-start w-[clamp(300px,40vw,440px)] flex flex-col">
+            <div key={i} className="shrink-0 snap-start carousel-item-process flex flex-col">
               <p className="text-display-jumbo font-light text-scrim-10 leading-none mb-5">
                 {String(i + 1).padStart(2, '0')}
               </p>
@@ -186,7 +186,7 @@ export default async function ArbitrateADPage({
                 alt=""
                 width={440}
                 height={260}
-                className="w-full rounded-card object-cover mb-6 h-[260px]"
+                className="w-full rounded-card object-cover mb-6 h-card-lg"
               />
 
               <h3 className="text-heading-1 font-medium mb-4">{t(`process.step${i}Title`)}</h3>

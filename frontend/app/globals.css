@@ -183,10 +183,34 @@
    Custom utilities
    ============================================================================= */
 
+/* Shared page-x value — single source of truth referenced by page-x and carousel utilities. */
+:root { --spacing-page-x: clamp(32px, 8vw, 120px); }
+
 /* Page-level horizontal padding (used by <Container size="default">). */
 @utility page-x {
-  padding-inline: clamp(32px, 8vw, 120px);
+  padding-inline: var(--spacing-page-x);
 }
+
+/* Scroll carousel — right-bleed pattern. Requires parent to have page-x + overflow-hidden.
+   carousel-bleed: negative end-margin cancels page-x right padding so items reach the edge.
+   carousel-trail: trailing spacer inside the scroll container restores right breathing room. */
+@utility carousel-bleed {
+  margin-inline-end: calc(var(--spacing-page-x) * -1);
+}
+@utility carousel-trail {
+  flex-shrink: 0;
+  width: var(--spacing-page-x);
+}
+
+/* Process-step carousel item width — shows ~2.8 items at typical desktop viewports. */
+@utility carousel-item-process {
+  width: clamp(300px, 40vw, 440px);
+}
+
+/* Card image container heights — shared scale used by Card, PersonCard, and carousel steps. */
+@utility h-card-sm { height: 180px; }
+@utility h-card-md { height: 200px; }
+@utility h-card-lg { height: 260px; }
 
 /* Image placeholder hatch pattern — used by <ImagePlaceholder />. */
 @utility img-ph {

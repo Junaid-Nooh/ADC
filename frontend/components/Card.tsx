@@ -50,7 +50,7 @@ export default function Card({
   if (variant === 'person') {
     return (
       <div className="border border-divider rounded-card overflow-hidden bg-card">
-        <div className="h-[260px] relative">
+        <div className="h-card-lg relative">
           <ImagePlaceholder className="h-full" label={name ?? 'Person'} />
         </div>
         <div className="p-5">
@@ -74,7 +74,7 @@ export default function Card({
         href={href}
         className="group block border border-divider rounded-card overflow-hidden bg-card hover:shadow-card transition-shadow"
       >
-        <div className="h-[200px] relative">
+        <div className="h-card-md relative">
           <ImagePlaceholder className="h-full" label={imageLabel} />
           {badge && (
             <span className="absolute top-3 start-3">
@@ -104,7 +104,7 @@ export default function Card({
         href={href}
         className="group block border border-divider rounded-card overflow-hidden bg-card hover:border-foreground/30 transition-colors"
       >
-        <div className="h-[180px] relative">
+        <div className="h-card-sm relative">
           <ImagePlaceholder className="h-full" label={imageLabel} />
           {badge && (
             <span className="absolute top-3 end-3">
