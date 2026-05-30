@@ -63,9 +63,17 @@
      Sizes match docs/design-system/tokens.md (Figma raw ÷ 2).
      Tiny sizes bumped per accessibility note in tokens.md.
      -------------------------------------------------------------------------- */
+  --text-display-0: 40px;
+  --text-display-0--line-height: 44px;
+  --text-display-0--font-weight: 500;
+
   --text-display-1: 30px;
   --text-display-1--line-height: 33px;
   --text-display-1--font-weight: 500;
+
+  --text-display-jumbo: 56px;
+  --text-display-jumbo--line-height: 56px;
+  --text-display-jumbo--font-weight: 700;
 
   --text-display-2: 26px;
   --text-display-2--line-height: 32px;
@@ -228,6 +236,8 @@
    Arabic-aware line-height bump (~25% per docs/design-system/bilingual.md).
    Arabic glyphs need more vertical breathing room than tighter Figma values.
    ============================================================================= */
+:lang(ar) .text-display-0     { line-height: 54px; }
+:lang(ar) .text-display-jumbo { line-height: 64px; }
 :lang(ar) .text-display-1 { line-height: 42px; }
 :lang(ar) .text-display-2 { line-height: 38px; }
 :lang(ar) .text-display-3 { line-height: 34px; }
@@ -247,6 +257,14 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Component background utilities — avoids inline style={{ background }} violations. */
+@utility vm-bg {
+  background: url('/images/arbitrateAD/background.png') lightgray 50% / cover no-repeat;
+}
+@utility ks-bg {
+  background: url('/images/arbitrateAD/why-arbitrate-bg.png') center / cover no-repeat;
 }
 
 /* Hide scrollbars on horizontal carousels — applied via .scrollbar-none class. */
