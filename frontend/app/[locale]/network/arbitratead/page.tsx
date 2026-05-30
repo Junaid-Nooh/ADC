@@ -1,7 +1,14 @@
 import { getTranslations } from 'next-intl/server';
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import Button from '@/components/Button';
+import Breadcrumb from '@/components/Breadcrumb';
+import Badge from '@/components/Badge';
+import IconArrow from '@/components/IconArrow';
+import StatsBar from '@/components/StatsBar';
+import LeadershipGrid from '@/components/blocks/LeadershipGrid';
 import OfferingsTab from '@/components/OfferingsTab';
 import VisionMissionTab from '@/components/VisionMissionTab';
 import KeyStrengthsTab from '@/components/KeyStrengthsTab';
@@ -20,17 +27,18 @@ export default async function ArbitrateADPage({
       <Navbar />
 
       {/* ── HERO ── */}
-      <section className="relative min-h-screen pb-40 flex items-end overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+      <section className="relative min-h-screen pb-40 flex flex-col justify-between">
+        <Image
           src="/images/arbitratead-bg.png"
           alt=""
+          fill
+          priority
+          className="object-cover object-center"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
         {/* Horizontal crosshair scan line */}
-        <div className="absolute inset-x-0 top-1/2 h-0.5 z-20 pointer-events-none overflow-hidden bg-surface/15">
+        <div className="absolute inset-x-0 top-1/2 h-0.5 z-20 pointer-events-none overflow-hidden bg-white/15">
           <div
             className="absolute top-0 h-full w-[180px] animate-scan-h"
             style={{
@@ -42,7 +50,7 @@ export default async function ArbitrateADPage({
         </div>
 
         {/* Vertical crosshair scan line */}
-        <div className="absolute inset-y-0 end-[15%] w-0.5 z-20 pointer-events-none overflow-hidden bg-surface/15">
+        <div className="absolute inset-y-0 end-[15%] w-0.5 z-20 pointer-events-none overflow-hidden bg-white/15">
           <div
             className="absolute start-0 w-full h-[180px] animate-scan-v"
             style={{
@@ -53,36 +61,50 @@ export default async function ArbitrateADPage({
           />
         </div>
 
+        {/* Breadcrumb — top of hero */}
+        <div className="relative z-20 page-x pt-8">
+          <Breadcrumb
+            light
+            items={[
+              { label: t('breadcrumb.home'), href: `/${locale}` },
+              { label: t('breadcrumb.network'), href: `/${locale}/affiliates-hub` },
+              { label: t('breadcrumb.current') },
+            ]}
+          />
+        </div>
+
         {/* Glassmorphic card */}
         <div className="relative z-20 page-x">
-          <div
-            className="flex flex-col justify-between border border-surface/40 backdrop-blur-heavy bg-glass-72 rounded-card p-8 w-[450px] h-[559px]"
-          >
+          <div className="flex flex-col justify-between border border-white/40 backdrop-blur-heavy bg-glass-72 rounded-card p-8 w-full max-w-[450px] h-[559px]">
             <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/svg/arbAD-logo.svg" alt="arbitrateAD" className="h-40 w-auto" />
+              <Image
+                src="/svg/arbAD-logo.svg"
+                alt="arbitrateAD"
+                width={160}
+                height={160}
+                className="h-40 w-auto"
+              />
             </div>
 
             <div className="flex flex-col gap-6">
-              <p className="type-body-light">{t('hero.eyebrow')}</p>
-              <h1 className="type-heading-md">{t('hero.title')}</h1>
-              <button className="text-body-lg w-50 h-15 rounded-btn border border-foreground/20 hover:bg-scrim-5 transition-colors">
+              <p className="text-body-lg font-light text-foreground-muted">{t('hero.eyebrow')}</p>
+              <h1 className="text-display-0">{t('hero.title')}</h1>
+              <Button variant="outline-light" size="lg">
                 {t('hero.visitCta')}
-              </button>
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── ABOUT ── */}
-      <section className="relative page-x flex flex-col justify-center min-h-screen">
+      <section className="relative page-x section-y-lg">
         {/* Decorative L-border with scanning lines */}
         <div
-          className="absolute z-10 pointer-events-none start-[85%] top-0 h-[230px] w-[70px] border-2 border-divider"
+          className="absolute z-10 pointer-events-none start-[85%] top-0 h-[230px] w-[70px] border border-divider/60"
           style={{
             borderTop: 'none',
             borderInlineEnd: 'none',
-            // CSS logical property: bottom-left in LTR, bottom-right in RTL.
             ['borderEndStartRadius' as never]: '25px',
           }}
         >
@@ -102,49 +124,52 @@ export default async function ArbitrateADPage({
           />
         </div>
 
-        <div className="text-center max-w-[620px] mx-auto mb-14">
-          <p className="type-body-light">{t('about.eyebrow')}</p>
-          <h2 className="type-heading-md">{t('about.title')}</h2>
+        <div className="text-center max-w-[620px] mx-auto mb-16">
+          <p className="text-body-sm uppercase tracking-[.14em] text-foreground-subtle mb-3">
+            {t('about.eyebrow')}
+          </p>
+          <h2 className="text-display-0">{t('about.title')}</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
           <div className="flex flex-col gap-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/arbitrateAD/arbitrate-about-1.png"
               alt=""
+              width={800}
+              height={340}
               className="w-full h-[340px] object-cover rounded-card"
             />
-            <p className="type-body-light">{t('about.body1')}</p>
+            <p className="text-body-lg font-light text-foreground-muted">{t('about.body1')}</p>
             <div className="flex flex-wrap gap-2">
               {([0, 1, 2] as const).map((i) => (
-                <span
-                  key={i}
-                  className="border border-border-strong rounded-pill px-4 py-1.5 text-ui-md text-foreground-muted font-medium"
-                >
+                <Badge key={i} variant="default" className="rounded-pill">
                   {t(`about.tag${i}`)}
-                </span>
+                </Badge>
               ))}
             </div>
           </div>
 
           <div className="flex flex-col gap-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/arbitrateAD/arbitrate-about-2.png"
               alt=""
+              width={800}
+              height={562}
               className="w-full h-[562px] object-cover rounded-card"
             />
-            <p className="type-body-light">{t('about.body2')}</p>
+            <p className="text-body-lg font-light text-foreground-muted">{t('about.body2')}</p>
             <div className="flex gap-4 items-center flex-wrap">
-              <button className="border border-foreground/20 text-foreground text-body-md px-6 py-2.5 rounded-btn hover:bg-scrim-5 transition-colors">
+              <Button variant="outline-dark" size="sm">
                 {t('about.visitCta')}
-              </button>
+              </Button>
               <a
                 href="https://arbitratead.ae"
-                className="text-body-sm text-foreground-subtle hover:text-foreground transition-colors"
+                rel="noopener noreferrer"
+                className="text-body-sm text-foreground-subtle hover:text-foreground transition-colors inline-flex items-center gap-1.5"
               >
                 {t('about.registerCta')}
+                <IconArrow direction="end" size={12} />
               </a>
             </div>
           </div>
@@ -160,13 +185,13 @@ export default async function ArbitrateADPage({
           <p className="text-body-sm uppercase tracking-[.14em] text-foreground-subtle mb-3">
             {t('process.eyebrow')}
           </p>
-          <h2 className="text-display-1 max-w-[520px]">{t('process.title')}</h2>
+          <h2 className="text-display-0 max-w-[520px]">{t('process.title')}</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {([0, 1, 2, 3] as const).map((i) => (
             <div key={i} className="flex flex-col">
-              <p className="font-bold leading-none mb-5 text-[56px] text-scrim-10">
+              <p className="text-display-jumbo text-scrim-10 leading-none mb-5">
                 {String(i + 1).padStart(2, '0')}
               </p>
 
@@ -175,14 +200,15 @@ export default async function ArbitrateADPage({
                 <div className="flex-1 h-px bg-border-strong" />
               </div>
 
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={`/images/arbitratead-process-0${i + 1}.png`}
                 alt=""
+                width={400}
+                height={200}
                 className="w-full rounded-card object-cover mb-6 h-[200px]"
               />
 
-              <h4 className="text-heading-1 font-bold mb-2">{t(`process.step${i}Title`)}</h4>
+              <h4 className="text-heading-1 font-bold mb-4">{t(`process.step${i}Title`)}</h4>
               <p className="text-body-md text-foreground-muted">{t(`process.step${i}Body`)}</p>
             </div>
           ))}
@@ -192,120 +218,90 @@ export default async function ArbitrateADPage({
       <KeyStrengthsTab />
 
       {/* ── STATS ── */}
-      <section className="page-x border-b border-divider">
-        {([0, 1, 2, 3] as const).map((i) => (
-          <div key={i} className="flex items-center border-t border-divider py-8 gap-8">
-            <p className="text-body-sm text-foreground-subtle shrink-0 w-[28%]">
-              {t(`stats.stat${i}Label`)}
-            </p>
-            <div className="flex-1">
-              <p
-                className="font-light leading-none mb-1.5 text-foreground"
-                style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}
-              >
-                {t(`stats.stat${i}Value`)}
-              </p>
-              <p className="text-body-sm text-foreground-subtle">{t(`stats.stat${i}Desc`)}</p>
-            </div>
-          </div>
-        ))}
-      </section>
+      <StatsBar
+        variant="brand"
+        stats={[
+          { label: t('stats.stat0Label'), value: t('stats.stat0Value'), desc: t('stats.stat0Desc') },
+          { label: t('stats.stat1Label'), value: t('stats.stat1Value'), desc: t('stats.stat1Desc') },
+          { label: t('stats.stat2Label'), value: t('stats.stat2Value'), desc: t('stats.stat2Desc') },
+          { label: t('stats.stat3Label'), value: t('stats.stat3Value'), desc: t('stats.stat3Desc') },
+        ]}
+      />
 
       {/* ── LEADERSHIP ── */}
-      <section className="page-x section-y-md border-b border-divider">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-14 items-start">
-          <h2 className="text-display-1 text-foreground">{t('leadership.title')}</h2>
-          <div>
-            <p className="text-body-md text-foreground-muted pt-1">{t('leadership.description')}</p>
+      <div className="bg-scrim-5 border-b border-divider">
+        <LeadershipGrid
+          header={{
+            eyebrow: t('leadership.eyebrow'),
+            title: t('leadership.title'),
+            body: t('leadership.description'),
+          }}
+          groups={[{
+            id: 'team',
+            label: 'Team',
+            people: [
+              { id: '0', name: t('leadership.member0Name'), role: t('leadership.member0Role'), href: '#' },
+              { id: '1', name: t('leadership.member1Name'), role: t('leadership.member1Role'), href: '#' },
+              { id: '2', name: t('leadership.member2Name'), role: t('leadership.member2Role'), href: '#' },
+            ],
+          }]}
+          ctaLabel={t('leadership.viewProfile')}
+        />
+      </div>
 
-            <div className="flex items-center gap-6 my-10">
-              <span className="text-body-sm text-foreground shrink-0">{t('leadership.eyebrow')}</span>
-              <div className="flex-1 h-px bg-border-strong" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {([0, 1, 2] as const).map((i) => {
-                const imgs = [
-                  '/images/arbitratead-process-01.png',
-                  '/images/arbitrateAD/arbitrate-about-1.png',
-                  '/images/arbitrateAD/arbitrate-about-2.png',
-                ];
-                return (
-                  <div key={i} className="group">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={imgs[i]}
-                      alt=""
-                      className="w-full rounded-card object-cover object-top mb-4 h-[240px]"
-                    />
-                    <h4 className="text-heading-1 font-bold mb-0.5">{t(`leadership.member${i}Name`)}</h4>
-                    <p className="text-body-sm text-foreground-subtle mb-4">{t(`leadership.member${i}Role`)}</p>
-                    <a
-                      href="#"
-                      className="text-body-sm text-foreground-subtle hover:text-foreground transition-colors"
-                    >
-                      {t('leadership.viewProfile')}
-                    </a>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <EventsCarousel />
+      <EventsCarousel viewAllHref={`/${locale}/events`} />
 
       {/* ── ROLE IN ECOSYSTEM ── */}
       <section className="relative flex items-center overflow-hidden border-b border-divider min-h-[480px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/images/arbitrateAD/ab-role-bg.png"
           alt=""
+          fill
+          className="object-cover object-center"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-y-0 start-0 bg-surface w-[36%]" />
 
         <div className="relative z-10 w-full py-16 page-x">
-          <div className="max-w-[290px]">
+          <div className="max-w-sm">
             <p className="text-ui-sm uppercase tracking-[.18em] text-foreground-subtle mb-4">
               {t('ecosystem.eyebrow')}
             </p>
             <h3 className="text-display-3 font-bold text-foreground mb-5">{t('ecosystem.title')}</h3>
             <p className="text-body-sm font-light text-foreground-muted mb-2">{t('ecosystem.body1')}</p>
-            <p className="text-body-sm font-light text-foreground-muted mb-7">{t('ecosystem.body2')}</p>
-            <Link
-              href={`/${locale}/affiliates-hub`}
-              className="inline-block border border-foreground/20 text-foreground text-body-sm px-5 py-2.5 rounded-btn hover:bg-scrim-5 transition-colors"
-            >
+            <p className="text-body-sm font-light text-foreground-muted mb-8">{t('ecosystem.body2')}</p>
+            <Button variant="outline-dark" size="sm" href={`/${locale}/affiliates-hub`}>
               {t('ecosystem.networkCta')}
-            </Link>
+              <IconArrow direction="end" size={12} className="ms-1.5" />
+            </Button>
           </div>
         </div>
       </section>
 
       {/* ── CTA BANNER ── */}
-      <section className="page-x section-y-md border-b border-divider">
+      <section className="page-x section-y-lg border-b border-divider">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
           <div className="flex gap-3 h-[380px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/arbitratead-about-left.png"
               alt=""
+              width={600}
+              height={380}
               className="rounded-card object-cover w-[52%] h-full"
             />
             <div className="flex flex-col gap-3 flex-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/images/arbitrateAD/arbitrate-about-2.png"
                 alt=""
+                width={300}
+                height={190}
                 className="w-full rounded-card object-cover flex-1 min-h-0"
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/images/arbitratead-process-01.png"
                 alt=""
+                width={300}
+                height={190}
                 className="w-full rounded-card object-cover flex-1 min-h-0"
               />
             </div>
@@ -315,18 +311,18 @@ export default async function ArbitrateADPage({
             <p className="text-ui-md uppercase tracking-[.16em] text-foreground-subtle mb-4">
               {t('ctaBanner.eyebrow')}
             </p>
-            <h2 className="text-display-1 text-foreground mb-5">{t('ctaBanner.title')}</h2>
+            <h2 className="text-display-0 text-foreground mb-5">{t('ctaBanner.title')}</h2>
             <p className="text-body-sm text-foreground-muted mb-8">{t('ctaBanner.description')}</p>
             <div className="flex items-center gap-3 flex-wrap">
-              <button className="border border-foreground/20 text-foreground text-body-sm px-5 py-2.5 rounded-btn hover:bg-scrim-5 transition-colors">
+              <Button variant="outline-dark" size="sm">
                 {t('ctaBanner.visitCta')}
-              </button>
+              </Button>
               <Link
                 href={`/${locale}/affiliates-hub`}
                 className="text-body-sm text-foreground-subtle hover:text-foreground transition-colors inline-flex items-center gap-1.5"
               >
+                <IconArrow direction="start" size={12} />
                 {t('ctaBanner.backCta')}
-                <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>
