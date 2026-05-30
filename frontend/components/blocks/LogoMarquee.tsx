@@ -1,3 +1,5 @@
+'use client';
+import { motion, useReducedMotion } from 'framer-motion';
 import ImagePlaceholder from '../ImagePlaceholder';
 import Link from 'next/link';
 
@@ -35,20 +37,33 @@ export default function LogoMarquee({
   animated = true,
   fade = true,
 }: LogoMarqueeProps) {
-  const doubled = animated ? [...items, ...items] : items;
+  const reducedMotion = useReducedMotion();
+  const shouldAnimate = animated && !reducedMotion;
+  const doubled = shouldAnimate ? [...items, ...items] : items;
 
   return (
     <section
       className={`relative page-x section-y-sm overflow-hidden ${fade ? 'bg-fade-h' : ''}`}
       aria-label="Affiliates"
     >
-      <div
-        className={`flex gap-8 ${animated ? 'animate-marquee w-max' : 'flex-wrap'}`}
-      >
-        {doubled.map((item, i) => (
-          <LogoTile key={`${item.id}-${i}`} item={item} />
-        ))}
-      </div>
+      {shouldAnimate ? (
+        <motion.div
+          className="flex gap-8 w-max"
+          initial={{ x: 0 }}
+          animate={{ x: '-50%' }}
+          transition={{ duration: 40, ease: 'linear', repeat: Infinity }}
+        >
+          {doubled.map((item, i) => (
+            <LogoTile key={`${item.id}-${i}`} item={item} />
+          ))}
+        </motion.div>
+      ) : (
+        <div className="flex gap-8 flex-wrap">
+          {items.map((item) => (
+            <LogoTile key={item.id} item={item} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

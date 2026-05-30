@@ -13,8 +13,8 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'text-body-sm px-5 py-2',
-  md: 'text-body-md px-7 py-3',
+  sm: 'text-body-sm px-5 py-2 min-h-[44px]',
+  md: 'text-body-md px-7 py-3 min-h-[44px]',
   lg: 'text-body-lg px-8 py-3.5',
 };
 
@@ -30,7 +30,7 @@ type ButtonProps = SharedProps & { href?: never } & Omit<ComponentPropsWithoutRe
 
 export default function Button(props: LinkProps | ButtonProps) {
   const { variant = 'outline-dark', size = 'md', className = '', children, ...rest } = props;
-  const base = `inline-flex items-center justify-center rounded-btn transition-colors font-medium ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  const base = `flex items-center justify-center gap-2 rounded-btn transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
 
   if ('href' in rest && rest.href) {
     const { href, ...linkRest } = rest as LinkProps;
