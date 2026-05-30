@@ -128,20 +128,22 @@ The worked example for "Detail" page type is `frontend/app/[locale]/network/arbi
 
 ## Typography ramp — full table
 
-| Token | Size | Line height | Weight | Use |
-|---|---|---|---|---|
-| `text-display-0` | 40px | 44px (54px AR) | 500 | Major section `<h2>` headings |
-| `text-display-1` | 30px | 33px (42px AR) | 500 | Secondary section titles, card group headings |
-| `text-display-2` | 26px | 32px (38px AR) | 500 | Sub-section headings |
-| `text-display-3` | 22px | 28px (34px AR) | 400 | Card titles, tab labels |
-| `text-display-jumbo` | 56px | 56px (64px AR) | 700 | Decorative numerals (process steps, rankings) |
-| `text-heading-1` | 15px | 20px (24px AR) | 600 | Small headings, card names, UI labels |
-| `text-body-lg` | 15px | 24px (28px AR) | 300 | Lead body copy, hero descriptions |
-| `text-body-md` | 14px | 22px (26px AR) | 400 | Standard body paragraphs |
-| `text-body-sm` | 13px | 20px (22px AR) | 400 | Secondary copy, captions |
-| `text-ui-md` | 12px | 16px | 400 | UI labels, eyebrows |
-| `text-ui-sm` | 11px | 14px | 400 | Eyebrow labels, fine print |
-| `text-badge` | 10px | 14px | 500 | Badges, chips |
+All sizes in rem (16px root). Line-heights are unitless ratios. Arabic ratios are ~10–15% higher and applied automatically via `:lang(ar)` in `globals.css`. Display tokens carry negative letter-spacing; `text-badge` carries slight positive tracking — both applied via `@utility` blocks in `globals.css`.
+
+| Token | rem | px equiv | LH ratio | AR LH | Weight | Tracking | Use |
+|---|---|---|---|---|---|---|---|
+| `text-display-jumbo` | 3.5rem | 56px | 1.0 | 1.15 | 700 | -0.02em | Decorative numerals (process steps, rankings) |
+| `text-display-0` | 2.5rem | 40px | 1.1 | 1.25 | 500 | -0.015em | Major section `<h2>` headings |
+| `text-display-1` | 1.875rem | 30px | 1.2 | 1.35 | 500 | -0.01em | Secondary section titles, card group headings |
+| `text-display-2` | 1.625rem | 26px | 1.3 | 1.45 | 500 | -0.005em | Sub-section headings |
+| `text-display-3` | 1.375rem | 22px | 1.35 | 1.5 | 400 | 0 | Card titles, tab labels |
+| `text-heading-1` | 1.25rem | 20px | 1.4 | 1.55 | 600 | 0 | Small headings, card names |
+| `text-body-lg` | 1.125rem | 18px | 1.6 | 1.75 | 300 | 0 | Lead body copy, hero descriptions |
+| `text-body-md` | 1rem | 16px | 1.55 | 1.70 | 400 | 0 | Standard body paragraphs |
+| `text-body-sm` | 0.875rem | 14px | 1.5 | 1.65 | 400 | 0 | Secondary copy, captions |
+| `text-ui-md` | 0.75rem | 12px | 1.35 | 1.5 | 400 | 0 | UI labels, eyebrows |
+| `text-ui-sm` | 0.6875rem | 11px | 1.3 | 1.45 | 400 | 0 | Eyebrow labels, fine print |
+| `text-badge` | 0.6875rem | 11px | 1.3 | 1.3 | 500 | +0.02em | Badges, chips |
 
 **Rule of thumb:** major `<h2>` section headings → `text-display-0`. Only drop to `text-display-1` for sub-section titles or where the section has low visual weight.
 
