@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Button from '@/components/Button';
@@ -17,15 +16,7 @@ import VisionMissionTab from '@/components/blocks/VisionMissionTab';
 import KeyStrengthsTab from '@/components/blocks/KeyStrengthsTab';
 import LatestNewsEventsSection from '@/components/blocks/LatestNewsEventsSection';
 import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
-
-function CrosshairDot({ className = '' }: { className?: string }) {
-  return (
-    <span className={`absolute z-20 w-3 h-3 pointer-events-none ${className}`} aria-hidden>
-      <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-border-strong" />
-      <span className="absolute inset-y-0 start-1/2 w-px -translate-x-1/2 bg-border-strong" />
-    </span>
-  );
-}
+import NetworkAffiliatesStrip from '@/components/blocks/NetworkAffiliatesStrip';
 
 export default async function ArbitrateADPage({
   params,
@@ -329,96 +320,16 @@ export default async function ArbitrateADPage({
       </section>
 
       {/* ── OTHER AFFILIATES STRIP ── */}
-      {/*
-        Desktop grid: 6 cols × 3 rows
-          cols: [spacer-L] [item×4] [spacer-R]
-          rows: [96px top] [160px content] [96px bottom]
-        Tablet (sm): 4 cols, no spacers — all 4 items in one row
-        Mobile: 2 cols, no spacers
-      */}
-      <section className="page-x section-y-md">
-        <div className="mb-10">
-          <p className="text-body-sm text-foreground-subtle mb-2">{t('otherAffiliates.eyebrow')}</p>
-          <h2 className="text-display-2 text-foreground">{t('otherAffiliates.title')}</h2>
-        </div>
-
-        <div className="relative overflow-hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 lg:grid-rows-[96px_160px_96px]">
-
-          {/* Gradient mask — lines dissolve into the spacer rows */}
-          <div className="absolute inset-x-0 top-0 h-24 pointer-events-none z-30 hidden lg:block bg-gradient-to-b from-surface to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-24 pointer-events-none z-30 hidden lg:block bg-gradient-to-t from-surface to-transparent" />
-
-          {/* Beams on both row-divider lines */}
-          <div className="absolute inset-x-0 h-0.5 overflow-hidden pointer-events-none z-10 hidden lg:block" style={{ top: 96 }}>
-            <MotionBeam axis="x" from={-80} to="calc(100% + 80px)" duration={5} className="top-0 start-0 w-24 h-0.5 bg-beam-h" style={{ boxShadow: 'var(--shadow-brand-glow)' }} />
-          </div>
-          <div className="absolute inset-x-0 h-0.5 overflow-hidden pointer-events-none z-10 hidden lg:block" style={{ top: 256 }}>
-            <MotionBeam axis="x" from={-80} to="calc(100% + 80px)" duration={5} delay={2.5} className="top-0 start-0 w-24 h-0.5 bg-beam-h" style={{ boxShadow: 'var(--shadow-brand-glow)' }} />
-          </div>
-
-          {/* ── Top spacer row (6 cells, desktop only) ── */}
-          {([0, 1, 2, 3, 4, 5] as const).map((i) => (
-            <div key={`top-${i}`} className={`relative hidden lg:block border-b border-divider${i < 5 ? ' border-e' : ''}`}>
-              <CrosshairDot className="top-0 start-0 -translate-x-1/2 -translate-y-1/2" />
-              <CrosshairDot className="top-0 end-0 translate-x-1/2 -translate-y-1/2" />
-              <CrosshairDot className="bottom-0 start-0 -translate-x-1/2 translate-y-1/2" />
-              <CrosshairDot className="bottom-0 end-0 translate-x-1/2 translate-y-1/2" />
-            </div>
-          ))}
-
-          {/* ── Content row: [L-spacer] [4 items] [R-spacer] ── */}
-          <div className="relative hidden lg:block border-e border-b border-divider">
-            <CrosshairDot className="top-0 start-0 -translate-x-1/2 -translate-y-1/2" />
-            <CrosshairDot className="top-0 end-0 translate-x-1/2 -translate-y-1/2" />
-            <CrosshairDot className="bottom-0 start-0 -translate-x-1/2 translate-y-1/2" />
-            <CrosshairDot className="bottom-0 end-0 translate-x-1/2 translate-y-1/2" />
-          </div>
-
-          {(([
-            ['skea',        `/${locale}/network/skea`,             null,          0, 'border-e border-b sm:border-b-0 lg:border-b'],
-            ['efa',         `/${locale}/network/efa`,              'efa',         1, 'sm:border-e border-b sm:border-b-0 lg:border-b'],
-            ['adsm',        `/${locale}/network/adsm-uae-academy`, 'adsm',        2, 'border-e lg:border-b'],
-            ['uae-academy', `/${locale}/network/adsm-uae-academy`, 'uae-academy', 3, 'lg:border-e lg:border-b'],
-          ]) as [string, string, string | null, number, string][]).map(([key, href, logoKey, idx, borderCls]) => (
-            <Link key={key} href={href}
-              className={`relative flex items-center justify-center min-h-[120px] lg:h-full border-divider hover:bg-scrim-5 transition-colors group ${borderCls}`}>
-              <CrosshairDot className="top-0 start-0 -translate-x-1/2 -translate-y-1/2" />
-              <CrosshairDot className="top-0 end-0 translate-x-1/2 -translate-y-1/2" />
-              <CrosshairDot className="bottom-0 start-0 -translate-x-1/2 translate-y-1/2" />
-              <CrosshairDot className="bottom-0 end-0 translate-x-1/2 translate-y-1/2" />
-              {logoKey === 'efa' ? (
-                <Image src="/images/affiliates/emirates-franchise.png" alt={t(`otherAffiliates.item${idx}Name`)} width={196} height={78} className="h-10 w-auto object-contain" />
-              ) : logoKey === 'adsm' ? (
-                <Image src="/images/affiliates/adsm.png" alt={t('otherAffiliates.adsmName')} width={271} height={78} className="h-10 w-auto object-contain" />
-              ) : logoKey === 'uae-academy' ? (
-                <Image src="/images/affiliates/uae-academy.png" alt={t('otherAffiliates.uaeAcademyName')} width={219} height={68} className="h-10 w-auto object-contain" />
-              ) : (
-                <div className="text-center px-5">
-                  <p className="text-body-sm font-semibold text-foreground group-hover:text-brand transition-colors">{t(`otherAffiliates.item${idx}Name`)}</p>
-                  <p className="text-badge text-foreground-subtle mt-1">{t(`otherAffiliates.item${idx}Desc`)}</p>
-                </div>
-              )}
-            </Link>
-          ))}
-
-          <div className="relative hidden lg:block border-b border-divider">
-            <CrosshairDot className="top-0 start-0 -translate-x-1/2 -translate-y-1/2" />
-            <CrosshairDot className="top-0 end-0 translate-x-1/2 -translate-y-1/2" />
-            <CrosshairDot className="bottom-0 start-0 -translate-x-1/2 translate-y-1/2" />
-            <CrosshairDot className="bottom-0 end-0 translate-x-1/2 translate-y-1/2" />
-          </div>
-
-          {/* ── Bottom spacer row (6 cells, desktop only) ── */}
-          {([0, 1, 2, 3, 4, 5] as const).map((i) => (
-            <div key={`bot-${i}`} className={`relative hidden lg:block${i < 5 ? ' border-e border-divider' : ''}`}>
-              <CrosshairDot className="top-0 start-0 -translate-x-1/2 -translate-y-1/2" />
-              <CrosshairDot className="top-0 end-0 translate-x-1/2 -translate-y-1/2" />
-              <CrosshairDot className="bottom-0 start-0 -translate-x-1/2 translate-y-1/2" />
-              <CrosshairDot className="bottom-0 end-0 translate-x-1/2 translate-y-1/2" />
-            </div>
-          ))}
-        </div>
-      </section>
+      <NetworkAffiliatesStrip
+        eyebrow={t('otherAffiliates.eyebrow')}
+        title={t('otherAffiliates.title')}
+        items={[
+          { key: 'skea',        href: `/${locale}/network/skea`,             name: t('otherAffiliates.item0Name'), desc: t('otherAffiliates.item0Desc') },
+          { key: 'efa',         href: `/${locale}/network/efa`,              name: t('otherAffiliates.item3Name'), logoSrc: '/images/affiliates/emirates-franchise.png', logoAlt: t('otherAffiliates.item3Desc'), logoWidth: 196, logoHeight: 78 },
+          { key: 'adsm',        href: `/${locale}/network/adsm-uae-academy`, name: t('otherAffiliates.adsmName'), logoSrc: '/images/affiliates/adsm.png',               logoAlt: t('otherAffiliates.adsmName'),  logoWidth: 271, logoHeight: 78 },
+          { key: 'uae-academy', href: `/${locale}/network/adsm-uae-academy`, name: t('otherAffiliates.uaeAcademyName'), logoSrc: '/images/affiliates/uae-academy.png', logoAlt: t('otherAffiliates.uaeAcademyName'), logoWidth: 219, logoHeight: 68 },
+        ]}
+      />
 
       <Footer />
     </>
