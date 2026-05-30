@@ -2,15 +2,16 @@
 
 import { useTranslations } from 'next-intl';
 import Carousel from './Carousel';
+import Badge from './Badge';
+import Button from './Button';
+import IconArrow from './IconArrow';
+import ImagePlaceholder from './ImagePlaceholder';
 
-const IMAGES: Record<number, string> = {
-  0: '/images/arbitratead-process-02.png',
-  1: '/images/arbitrateAD/arbitrate-about-1.png',
-  2: '/images/arbitrateAD/arbitrate-about-2.png',
-  3: '/images/arbitratead-process-01.png',
-};
+interface EventsCarouselProps {
+  viewAllHref?: string;
+}
 
-export default function EventsCarousel() {
+export default function EventsCarousel({ viewAllHref }: EventsCarouselProps) {
   const t = useTranslations('arbitratead.events');
 
   return (
@@ -20,21 +21,29 @@ export default function EventsCarousel() {
           <p className="text-body-sm text-foreground-subtle mb-2">{t('eyebrow')}</p>
           <h2 className="text-display-1">{t('title')}</h2>
         </div>
+        {viewAllHref && (
+          <Button variant="outline-dark" size="sm" href={viewAllHref}>
+            {t('viewAll')}
+          </Button>
+        )}
       </div>
 
       <Carousel ariaLabel={t('title')} itemWidth={280}>
         {([0, 1, 2, 3] as const).map((i) => (
           <a
             key={i}
-            href="#"
+            href="/"
             className="group flex flex-col shrink-0 w-[260px] snap-start"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={IMAGES[i]}
-              alt=""
-              className="w-full rounded-card object-cover mb-4 h-[168px]"
-            />
+            <div className="relative overflow-hidden rounded-card mb-4 h-[168px]">
+              <ImagePlaceholder
+                className="w-full h-full"
+                label={t(`event${i}Type`)}
+              />
+              <Badge variant="glass-light" className="absolute bottom-3 start-3">
+                {t(`event${i}Type`)}
+              </Badge>
+            </div>
 
             <h4 className="text-heading-1 font-bold text-foreground leading-snug mb-3 flex-1">
               {t(`event${i}Title`)}
@@ -46,8 +55,8 @@ export default function EventsCarousel() {
                 <span className="mx-1.5">·</span>
                 {t(`event${i}Location`)}
               </p>
-              <span className="text-body-sm text-foreground-subtle group-hover:text-foreground transition-colors ms-3" aria-hidden="true">
-                →
+              <span className="text-foreground-subtle group-hover:text-foreground transition-colors ms-3">
+                <IconArrow direction="end" size={12} />
               </span>
             </div>
           </a>

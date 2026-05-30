@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
+import Button from './Button';
 
 export default function OfferingsTab() {
   const t = useTranslations('arbitratead.offerings');
@@ -13,14 +15,15 @@ export default function OfferingsTab() {
         <p className="text-ui-md uppercase tracking-[.14em] text-foreground-subtle mb-3">
           {t('eyebrow')}
         </p>
-        <h2 className="text-display-1 max-w-[520px]">{t('title')}</h2>
+        <h2 className="text-display-0 max-w-[520px]">{t('title')}</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/images/arbitratead-offerings.png"
           alt=""
+          width={800}
+          height={580}
           className="w-full rounded-card object-cover h-[580px]"
         />
 
@@ -75,9 +78,9 @@ export default function OfferingsTab() {
                     </div>
 
                     <div className="flex items-center gap-5 flex-wrap">
-                      <button className="border border-foreground/20 text-foreground text-body-md px-6 py-2.5 rounded-btn hover:bg-scrim-5 transition-colors">
+                      <Button variant="outline-dark" size="sm">
                         {t(`panel${i}Cta`)}
-                      </button>
+                      </Button>
                       <a href="#" className="text-body-md text-foreground-subtle hover:text-foreground transition-colors">
                         {t('learnMore')}
                       </a>
