@@ -30,6 +30,10 @@ export const transitions = {
   dissolve: { type: 'tween', ease: EASING.out,   duration: 0.55            },
   // Panel close / dismiss — still faster than open, but not a snap.
   exit:     { type: 'tween', ease: EASING.in,    duration: 0.35            },
+  // Accordion swap — symmetric inOut, matched open/close duration eliminates the
+  // "pushed then snaps back" artefact caused by mismatched open/close timings.
+  // Height-only (no opacity) for a clean panel-slide feel.
+  accordionSwap: { type: 'tween', ease: EASING.inOut, duration: 0.4 },
 } as const;
 
 // Use only when a physical interaction genuinely warrants spring (drag, swipe).

@@ -96,9 +96,9 @@ export default function ImageAccordion({
                 {isOpen && (
                   <motion.div
                     id={`ia-panel-${i}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1, transition: shouldReduceMotion ? { duration: 0 } : transitions.reveal }}
-                    exit={{ height: 0, opacity: 0, transition: shouldReduceMotion ? { duration: 0 } : transitions.exit }}
+                    initial={{ height: 0 }}
+                    animate={{ height: 'auto', transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap }}
+                    exit={{ height: 0, transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap }}
                     className="overflow-hidden"
                   >
                     <div className="pb-8">

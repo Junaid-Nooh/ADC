@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 
 const IMAGES: Record<number, string> = {
   0: '/images/arbitrateAD/arbitrate-about-1.png',
@@ -15,6 +17,7 @@ const IMAGES: Record<number, string> = {
 export default function KeyStrengthsTab() {
   const t = useTranslations('arbitratead.strengths');
   const [active, setActive] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden min-h-[620px] ks-bg">
@@ -26,44 +29,74 @@ export default function KeyStrengthsTab() {
           <h2 className="text-display-0 text-white">{t('title')}</h2>
         </div>
 
-        <div className="flex-1 bg-glass-22 page-x py-10 px-12">
-          {([0, 1, 2, 3, 4] as const).map((i) => {
-            const isOpen = active === i;
-            return (
-              <div
-                key={i}
-                className={`border-b last:border-0 ${isOpen ? 'border-surface/15' : 'border-surface/10'}`}
-              >
-                {isOpen ? (
-                  <div className="py-6">
-                    <div className="flex items-start justify-between mb-3">
-                      <h3 className="text-display-3 font-bold text-white">{t(`item${i}Title`)}</h3>
-                      <span className="text-body-sm text-white/30 shrink-0 ms-6 mt-1">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-                    <p className="text-body-sm text-white/55 mb-5">{t(`item${i}Body`)}</p>
-                    <Image
-                      src={IMAGES[i]}
-                      alt=""
-                      width={800}
-                      height={210}
-                      loading="lazy"
-                      className="w-full rounded-card object-cover h-[210px]"
-                    />
-                  </div>
-                ) : (
+        {/* Float the glass panel — outer wrapper supplies the gap from section edges */}
+        <div className="flex-1 py-10 pe-10">
+          <div className="bg-glass-30 backdrop-blur-heavy rounded-card px-10 py-10 h-full overflow-hidden">
+            {([0, 1, 2, 3, 4] as const).map((i) => {
+              const isOpen = active === i;
+              return (
+                <div
+                  key={i}
+                  className={`border-b last:border-0 ${isOpen ? 'border-surface/15' : 'border-surface/10'}`}
+                >
                   <button
                     type="button"
                     onClick={() => setActive(i)}
-                    className="w-full text-start py-4 text-heading-1 text-white/45 hover:text-white/75 transition-colors"
+                    aria-expanded={isOpen}
+                    aria-controls={`ks-panel-${i}`}
+                    className="w-full flex items-center justify-between gap-4 text-start py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                   >
-                    {t(`item${i}Title`)}
+                    <span
+                      className={`transition-colors ${
+                        isOpen
+                          ? 'text-display-1 font-bold text-white'
+                          : 'text-display-2 text-white/50 hover:text-white/75'
+                      }`}
+                    >
+                      {t(`item${i}Title`)}
+                    </span>
+                    {isOpen && (
+                      <span className="text-display-3 text-white shrink-0" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                    )}
                   </button>
-                )}
-              </div>
-            );
-          })}
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`ks-panel-${i}`}
+                        initial={{ height: 0 }}
+                        animate={{
+                          height: 'auto',
+                          transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap,
+                        }}
+                        exit={{
+                          height: 0,
+                          transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap,
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-6">
+                          <p className="text-body-md text-white/70 mb-5">
+                            {t(`item${i}Body`)}
+                          </p>
+                          <Image
+                            src={IMAGES[i]}
+                            alt=""
+                            width={800}
+                            height={210}
+                            loading="lazy"
+                            className="w-full rounded-card object-cover h-[210px]"
+                          />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
