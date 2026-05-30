@@ -254,7 +254,7 @@ export default async function ArbitrateADPage({
       />
 
       {/* ── ROLE IN ECOSYSTEM ── */}
-      <section className="relative flex items-center overflow-hidden min-h-[480px]">
+      <section className="relative overflow-hidden min-h-[640px]">
         <Image
           src="/images/arbitrateAD/ab-role-bg.png"
           alt=""
@@ -262,21 +262,23 @@ export default async function ArbitrateADPage({
           className="object-cover object-center"
           aria-hidden="true"
         />
-        <div className="absolute inset-y-0 start-0 bg-surface w-[36%]" />
 
-        <div className="relative z-10 w-full py-16 page-x">
-          <div className="max-w-sm">
-            <p className="text-body-md font-light text-foreground-subtle mb-4">
-              {t('ecosystem.eyebrow')}
-            </p>
-            <h2 className="text-display-3 font-bold text-foreground mb-5">{t('ecosystem.title')}</h2>
-            <p className="text-body-sm font-light text-foreground-muted mb-2">{t('ecosystem.body1')}</p>
-            <p className="text-body-sm font-light text-foreground-muted mb-8">{t('ecosystem.body2')}</p>
-            <Button variant="outline-dark" size="sm" href={`/${locale}/affiliates-hub`}>
-              {t('ecosystem.networkCta')}
-              <IconArrow direction="end" size={12} />
-            </Button>
+        <div className="relative z-10 page-x flex min-h-[640px]">
+          <div className="bg-glass-35 backdrop-blur-overlay self-stretch shrink-0 flex flex-col justify-center p-8">
+            <div className="max-w-sm">
+              <p className="text-body-md font-light text-foreground-muted mb-4">
+                {t('ecosystem.eyebrow')}
+              </p>
+              <h2 className="text-display-3 font-bold text-foreground mb-6">{t('ecosystem.title')}</h2>
+              <p className="text-body-sm text-foreground mb-4">{t('ecosystem.body1')}</p>
+              <p className="text-body-sm text-foreground mb-8">{t('ecosystem.body2')}</p>
+              <Button variant="outline-dark" size="sm" className="w-fit" href={`/${locale}/affiliates-hub`}>
+                {t('ecosystem.networkCta')}
+                <IconArrow direction="end" size={12} />
+              </Button>
+            </div>
           </div>
+          <div className="flex-1" />
         </div>
       </section>
 
