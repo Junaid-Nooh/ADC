@@ -72,11 +72,12 @@ If you find yourself reaching for raw Tailwind utilities a lot, your work probab
 
 1. **No hardcoded user-visible strings.** Always `t('key')`. Both EN and AR keys created at the same time.
 2. **No hardcoded colors.** No `#0082F0`, no `rgba(...)`, no `text-emerald-500`. Use semantic tokens (`bg-brand`, `text-foreground-muted`, `border-divider`, `bg-glass-72`, etc.).
-3. **No hardcoded type sizes.** Use type utilities (`text-display-1`, `text-body-md`, `text-ui-sm`, `text-badge`). Arabic line-height bump is automatic via `:lang(ar)`.
+3. **No hardcoded type sizes.** Use type utilities (`text-display-0`, `text-display-1`, `text-body-md`, `text-ui-sm`, `text-badge`). Arabic line-height bump is automatic via `:lang(ar)`.
 4. **No physical direction classes.** Always `ms-*` / `me-*` / `ps-*` / `pe-*` / `start-*` / `end-*` / `text-start` / `text-end` / `border-s-*` / `border-e-*` / `rounded-s-*` / `rounded-e-*`. RTL is not optional.
 5. **No inline `style={{}}` for anything a token covers.** Acceptable inline styles: dynamic pixel heights for masonry; animation `animationDelay` overrides; sub-pixel gradient backgrounds. Everything else → token.
 6. **No `<style>` blocks for keyframes.** Animations are tokens (`animate-scan-h`, `animate-marquee`, …); keyframes live once, in `globals.css`.
 7. **One-off components are a smell.** Three similar components → propose a generalized `Tabs`, `Card`, or block.
+8. **8-point grid for all layout spacing.** Every `gap-*`, section-level `mb-*`, and `p-*` on a container must be a multiple of 8px — i.e. an even Tailwind step: `gap-4` (16px), `gap-6` (24px), `gap-8` (32px), `gap-10` (40px), `gap-12` (48px), `gap-16` (64px), `gap-20` (80px), `gap-24` (96px). Odd steps (`gap-5`, `mb-3`, `gap-7`) are off-grid and forbidden for structural spacing. Component-internal padding (button, badge, pill) may use 4pt sub-grid values (`py-2.5`, `px-5`, etc.).
 
 The `/ds-check`, `/rtl-check`, and `/i18n-check` skills enforce these rules.
 
@@ -122,3 +123,61 @@ The system is built so that a page can go from wireframe → finished Next.js pa
 When this loop stops working — when a wireframe contains a section no block covers — that's the signal to add a new block, not to drop to ad-hoc JSX in the page file.
 
 The worked example for "Detail" page type is `frontend/app/[locale]/network/arbitratead/page.tsx`.
+
+---
+
+## Typography ramp — full table
+
+| Token | Size | Line height | Weight | Use |
+|---|---|---|---|---|
+| `text-display-0` | 40px | 44px (54px AR) | 500 | Major section `<h2>` headings |
+| `text-display-1` | 30px | 33px (42px AR) | 500 | Secondary section titles, card group headings |
+| `text-display-2` | 26px | 32px (38px AR) | 500 | Sub-section headings |
+| `text-display-3` | 22px | 28px (34px AR) | 400 | Card titles, tab labels |
+| `text-display-jumbo` | 56px | 56px (64px AR) | 700 | Decorative numerals (process steps, rankings) |
+| `text-heading-1` | 15px | 20px (24px AR) | 600 | Small headings, card names, UI labels |
+| `text-body-lg` | 15px | 24px (28px AR) | 300 | Lead body copy, hero descriptions |
+| `text-body-md` | 14px | 22px (26px AR) | 400 | Standard body paragraphs |
+| `text-body-sm` | 13px | 20px (22px AR) | 400 | Secondary copy, captions |
+| `text-ui-md` | 12px | 16px | 400 | UI labels, eyebrows |
+| `text-ui-sm` | 11px | 14px | 400 | Eyebrow labels, fine print |
+| `text-badge` | 10px | 14px | 500 | Badges, chips |
+
+**Rule of thumb:** major `<h2>` section headings → `text-display-0`. Only drop to `text-display-1` for sub-section titles or where the section has low visual weight.
+
+---
+
+## Background-image utilities
+
+Component-specific background images must NOT use inline `style={{ background: "..." }}`. Register them as `@utility` classes in `globals.css` instead:
+
+| Utility | Image | Component |
+|---|---|---|
+| `vm-bg` | `/images/arbitrateAD/background.png` | VisionMissionTab |
+| `ks-bg` | `/images/arbitrateAD/why-arbitrate-bg.png` | KeyStrengthsTab |
+
+When adding a new component with a baked-in background image, add a named utility following this pattern.
+
+---
+
+## Patterns for affiliate detail pages
+
+The following rules apply to all affiliate pages (arbitrateAD, SKEA, ADYBC, ADBWC, EFA, ADSM, ADFBC):
+
+| Pattern | Wrong | Right |
+|---|---|---|
+| Hero CTAs over dark images | raw `<button>` | `<Button variant="outline-light">` |
+| Hero CTAs on white bg | raw `<button>` | `<Button variant="outline-dark">` |
+| Section h2 | `text-display-1` (30px) | `text-display-0` (40px) |
+| Decorative numerals | `text-[56px]` | `text-display-jumbo` |
+| Body copy | `type-body-light` (ghost) | `text-body-lg font-light text-foreground-muted` |
+| Stats | hand-rolled rows | `<StatsBar variant="brand" stats={[…]}/>` |
+| Leadership | raw markup | `<LeadershipGrid groups={[…]}/>` wrapped in `bg-scrim-5` |
+| Tag pills | raw `<span>` | `<Badge variant="default" className="rounded-pill">` |
+| Images | `<img>` | `<Image>` — hero bg gets `fill priority`; below-fold gets `width`/`height` |
+| Breadcrumb | absent | required — `Home / Our Network / [Name]` with `light` variant inside hero |
+| Arrow icons | `↗` `→` `←` unicode | `<IconArrow direction="end/start">` — already RTL-aware |
+| Arrow in i18n values | `"Label →"` in JSON | `"Label"` in JSON + `<IconArrow>` in JSX |
+| 2-col layout gap | `gap-10` (40px) | `gap-20` (80px) for luxury two-column splits |
+| Section separators | `border-b` on every section | alternating `bg-scrim-5` on leadership + vision sections; drop `border-b` from those |
+| Inline `style={{ background }}` | on component sections | `@utility` class in `globals.css` |
