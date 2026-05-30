@@ -8,6 +8,7 @@ import InfoPill from '@/components/InfoPill';
 import IconArrow from '@/components/IconArrow';
 import TextLink from '@/components/TextLink';
 import MotionBeam from '@/components/primitives/MotionBeam';
+import ScrollCarousel from '@/components/primitives/ScrollCarousel';
 import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
@@ -168,38 +169,31 @@ export default async function ArbitrateADPage({
           className="mb-16"
         />
 
-        {/* -me-[...] cancels right page-x so items bleed to viewport edge */}
-        <div className="relative -me-[clamp(32px,8vw,120px)]">
-          <div className="absolute end-0 top-0 bottom-0 w-[2px] bg-brand z-10" />
+        <ScrollCarousel>
+          {([0, 1, 2, 3] as const).map((i) => (
+            <div key={i} className="shrink-0 snap-start w-[clamp(300px,40vw,440px)] flex flex-col">
+              <p className="text-display-jumbo font-light text-scrim-10 leading-none mb-5">
+                {String(i + 1).padStart(2, '0')}
+              </p>
 
-          <div className="flex overflow-x-auto scrollbar-none snap-x snap-mandatory gap-6">
-            {([0, 1, 2, 3] as const).map((i) => (
-              <div key={i} className="shrink-0 snap-start w-[clamp(300px,40vw,440px)] flex flex-col">
-                <p className="text-display-jumbo font-light text-scrim-10 leading-none mb-5">
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="shrink-0 rounded-full w-1.5 h-1.5 bg-foreground" />
-                  <div className="flex-1 h-px bg-border-strong" />
-                </div>
-
-                <Image
-                  src={`/images/arbitratead-process-0${i + 1}.png`}
-                  alt=""
-                  width={440}
-                  height={260}
-                  className="w-full rounded-card object-cover mb-6 h-[260px]"
-                />
-
-                <h3 className="text-heading-1 font-medium mb-4">{t(`process.step${i}Title`)}</h3>
-                <p className="text-body-md text-foreground-muted">{t(`process.step${i}Body`)}</p>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="shrink-0 rounded-full w-1.5 h-1.5 bg-foreground" />
+                <div className="flex-1 h-px bg-border-strong" />
               </div>
-            ))}
 
-            <div className="shrink-0 w-[clamp(32px,8vw,120px)]" />
-          </div>
-        </div>
+              <Image
+                src={`/images/arbitratead-process-0${i + 1}.png`}
+                alt=""
+                width={440}
+                height={260}
+                className="w-full rounded-card object-cover mb-6 h-[260px]"
+              />
+
+              <h3 className="text-heading-1 font-medium mb-4">{t(`process.step${i}Title`)}</h3>
+              <p className="text-body-md text-foreground-muted">{t(`process.step${i}Body`)}</p>
+            </div>
+          ))}
+        </ScrollCarousel>
       </section>
 
       <KeyStrengthsTab />
