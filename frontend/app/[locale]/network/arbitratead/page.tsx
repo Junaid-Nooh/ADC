@@ -200,7 +200,8 @@ export default async function ArbitrateADPage({
 
       {/* ── STATS ── */}
       <StatsBar
-        variant="brand"
+        layout="editorial"
+        ariaLabel={t('stats.sectionLabel')}
         stats={[
           { label: t('stats.stat0Label'), value: t('stats.stat0Value'), desc: t('stats.stat0Desc') },
           { label: t('stats.stat1Label'), value: t('stats.stat1Value'), desc: t('stats.stat1Desc') },
