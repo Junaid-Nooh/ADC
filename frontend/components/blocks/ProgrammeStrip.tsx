@@ -24,7 +24,7 @@ export default function ProgrammeStrip({ items, alternate = true }: ProgrammeStr
       {items.map((item, i) => {
         const imageFirst = alternate ? i % 2 === 0 : true;
         const imageBlock = (
-          <div className="aspect-[4/3] rounded-card overflow-hidden">
+          <div className="aspect-landscape rounded-card overflow-hidden">
             <ImagePlaceholder className="h-full w-full" label={item.imageLabel ?? item.title} />
           </div>
         );
