@@ -1910,7 +1910,7 @@
       "title": "[TRANSLATE] Ready to Resolve a Dispute?",
       "description": "[TRANSLATE] Contact arbitrateAD directly to discuss your case, file a claim, or book a consultation. Their team of international arbitration experts is ready to support you — whether you need formal arbitration, mediation, or simply a hearing room.",
       "visitCta": "[TRANSLATE] Visit arbitratead.ae",
-      "backCta": "[TRANSLATE] Back to Our Network"
+      "backCta": "[TRANSLATE] Our Network"
     },
     "otherAffiliates": {
       "eyebrow": "[TRANSLATE] Our Network",
@@ -1926,7 +1926,9 @@
       "item4Name": "[TRANSLATE] ADSM & UAE Academy",
       "item4Desc": "[TRANSLATE] Education & Training",
       "item5Name": "[TRANSLATE] ADFBC",
-      "item5Desc": "[TRANSLATE] Family Business Council"
+      "item5Desc": "[TRANSLATE] Family Business Council",
+      "adsmName": "[TRANSLATE] Abu Dhabi School of Management",
+      "uaeAcademyName": "[TRANSLATE] UAE Academy"
     }
   }
 }

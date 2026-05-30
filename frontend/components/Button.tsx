@@ -6,7 +6,7 @@ type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
   'outline-light': 'border border-surface/40 text-surface hover:bg-surface/10 backdrop-blur-subtle',
-  'outline-dark': 'border border-foreground/20 text-foreground hover:bg-scrim-5',
+  'outline-dark': 'border border-foreground/20 text-foreground hover:bg-brand hover:text-surface hover:border-brand',
   brand: 'bg-brand text-surface hover:bg-brand-accent',
   'solid-dark': 'bg-foreground text-surface hover:bg-foreground/80',
   'solid-light': 'bg-surface text-foreground hover:bg-scrim-10',

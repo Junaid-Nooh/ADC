@@ -1,3 +1,4 @@
+export { default as AsymmetricImageGrid } from './AsymmetricImageGrid';
 export { default as CalendarGrid } from './CalendarGrid';
 export { default as CardGrid } from './CardGrid';
 export { default as CTABanner } from './CTABanner';
