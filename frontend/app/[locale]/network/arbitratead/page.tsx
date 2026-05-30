@@ -159,7 +159,7 @@ export default async function ArbitrateADPage({
       <OfferingsTab />
 
       {/* ── PROCESS STEPS ── */}
-      <section className="relative page-x section-y-md border-b border-divider">
+      <section className="relative page-x section-y-md border-b border-divider overflow-hidden">
         <SectionHeader
           eyebrow={t('process.eyebrow')}
           title={t('process.title')}
@@ -168,30 +168,37 @@ export default async function ArbitrateADPage({
           className="mb-16"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {([0, 1, 2, 3] as const).map((i) => (
-            <div key={i} className="flex flex-col">
-              <p className="text-display-jumbo text-scrim-10 leading-none mb-5">
-                {String(i + 1).padStart(2, '0')}
-              </p>
+        {/* -me-[...] cancels right page-x so items bleed to viewport edge */}
+        <div className="relative -me-[clamp(32px,8vw,120px)]">
+          <div className="absolute end-0 top-0 bottom-0 w-[2px] bg-brand z-10" />
 
-              <div className="flex items-center gap-3 mb-6">
-                <div className="shrink-0 rounded-full w-1.5 h-1.5 bg-brand" />
-                <div className="flex-1 h-px bg-border-strong" />
+          <div className="flex overflow-x-auto scrollbar-none snap-x snap-mandatory gap-6">
+            {([0, 1, 2, 3] as const).map((i) => (
+              <div key={i} className="shrink-0 snap-start w-[clamp(300px,40vw,440px)] flex flex-col">
+                <p className="text-display-jumbo font-light text-scrim-10 leading-none mb-5">
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="shrink-0 rounded-full w-1.5 h-1.5 bg-foreground" />
+                  <div className="flex-1 h-px bg-border-strong" />
+                </div>
+
+                <Image
+                  src={`/images/arbitratead-process-0${i + 1}.png`}
+                  alt=""
+                  width={440}
+                  height={260}
+                  className="w-full rounded-card object-cover mb-6 h-[260px]"
+                />
+
+                <h3 className="text-heading-1 font-medium mb-4">{t(`process.step${i}Title`)}</h3>
+                <p className="text-body-md text-foreground-muted">{t(`process.step${i}Body`)}</p>
               </div>
+            ))}
 
-              <Image
-                src={`/images/arbitratead-process-0${i + 1}.png`}
-                alt=""
-                width={400}
-                height={200}
-                className="w-full rounded-card object-cover mb-6 h-[200px]"
-              />
-
-              <h3 className="text-heading-1 font-bold mb-4">{t(`process.step${i}Title`)}</h3>
-              <p className="text-body-md text-foreground-muted">{t(`process.step${i}Body`)}</p>
-            </div>
-          ))}
+            <div className="shrink-0 w-[clamp(32px,8vw,120px)]" />
+          </div>
         </div>
       </section>
 
