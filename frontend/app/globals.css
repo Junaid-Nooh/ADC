@@ -191,6 +191,10 @@
 @utility page-x {
   padding-inline: var(--spacing-page-x);
 }
+/* Start-side only — pair with carousel-bleed for right-bleed carousels. */
+@utility page-x-start {
+  padding-inline-start: var(--spacing-page-x);
+}
 
 /* Scroll carousel — right-bleed pattern. Requires parent to have page-x + overflow-hidden.
    carousel-bleed: negative end-margin cancels page-x right padding so items reach the edge.

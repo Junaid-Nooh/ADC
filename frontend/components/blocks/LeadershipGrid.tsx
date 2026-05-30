@@ -11,6 +11,7 @@ interface Person {
   role: string;
   bio?: string;
   href?: string;
+  imageSrc?: string;
 }
 
 interface Group {
@@ -80,6 +81,7 @@ export default function LeadershipGrid({
                   role={person.role}
                   href={person.href}
                   ctaLabel={ctaLabel}
+                  imageSrc={person.imageSrc}
                 />
               ))}
             </Grid>

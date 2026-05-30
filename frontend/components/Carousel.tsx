@@ -29,7 +29,7 @@ export default function Carousel({
 
   return (
     <div className={className} aria-roledescription="carousel" aria-label={ariaLabel}>
-      <div className="flex justify-end gap-2 mb-4 page-x">
+      <div className="flex justify-end gap-2 mb-4">
         <button
           type="button"
           onClick={() => scroll('start')}
@@ -49,9 +49,10 @@ export default function Carousel({
       </div>
       <div
         ref={scrollRef}
-        className="flex gap-5 overflow-x-auto pb-2 page-x snap-x snap-mandatory scrollbar-none"
+        className="flex gap-6 overflow-x-auto pb-2 carousel-bleed snap-x snap-mandatory scrollbar-none"
       >
         {children}
+        <div className="carousel-trail" aria-hidden="true" />
       </div>
     </div>
   );

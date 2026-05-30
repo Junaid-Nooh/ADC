@@ -15,7 +15,7 @@ import LeadershipGrid from '@/components/blocks/LeadershipGrid';
 import OfferingsTab from '@/components/blocks/OfferingsTab';
 import VisionMissionTab from '@/components/blocks/VisionMissionTab';
 import KeyStrengthsTab from '@/components/blocks/KeyStrengthsTab';
-import EventsCarousel from '@/components/blocks/EventsCarousel';
+import LatestNewsEventsSection from '@/components/blocks/LatestNewsEventsSection';
 
 export default async function ArbitrateADPage({
   params,
@@ -222,16 +222,36 @@ export default async function ArbitrateADPage({
             id: 'team',
             label: 'Team',
             people: [
-              { id: '0', name: t('leadership.member0Name'), role: t('leadership.member0Role'), href: '#' },
-              { id: '1', name: t('leadership.member1Name'), role: t('leadership.member1Role'), href: '#' },
-              { id: '2', name: t('leadership.member2Name'), role: t('leadership.member2Role'), href: '#' },
+              { id: '0', name: t('leadership.member0Name'), role: t('leadership.member0Role'), href: '#', imageSrc: '/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png' },
+              { id: '1', name: t('leadership.member1Name'), role: t('leadership.member1Role'), href: '#', imageSrc: '/images/arbitrateAD/leadership/leadership-ali-saeed-al-dhaheri-35bc12.png' },
+              { id: '2', name: t('leadership.member2Name'), role: t('leadership.member2Role'), href: '#', imageSrc: '/images/arbitrateAD/leadership/leadership-shamis-ali-al-dhaheri-35bc12.png' },
             ],
           }]}
           ctaLabel={t('leadership.viewProfile')}
         />
       </div>
 
-      <EventsCarousel viewAllHref={`/${locale}/events`} />
+      <LatestNewsEventsSection
+        eyebrow={t('events.eyebrow')}
+        title={t('events.title')}
+        items={([
+          { index: 0, img: '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png' },
+          { index: 1, img: '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png' },
+          { index: 2, img: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png' },
+          { index: 3, img: '/images/arbitrateAD/events/event-business-connect-london-118928.png' },
+          { index: 4, img: '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png' },
+          { index: 5, img: '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png' },
+          { index: 6, img: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png' },
+          { index: 7, img: '/images/arbitrateAD/events/event-business-connect-london-118928.png' },
+        ] as const).map(({ index: i, img }) => ({
+          type: t(`events.event${i}Type`),
+          title: t(`events.event${i}Title`),
+          date: t(`events.event${i}Date`),
+          location: t(`events.event${i}Location`),
+          href: `/${locale}/events`,
+          imageSrc: img,
+        }))}
+      />
 
       {/* ── ROLE IN ECOSYSTEM ── */}
       <section className="relative flex items-center overflow-hidden min-h-[480px]">

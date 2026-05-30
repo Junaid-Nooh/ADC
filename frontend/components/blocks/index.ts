@@ -1,7 +1,7 @@
 export { default as CalendarGrid } from './CalendarGrid';
 export { default as CardGrid } from './CardGrid';
 export { default as CTABanner } from './CTABanner';
-export { default as EventsCarousel } from './EventsCarousel';
+export { default as LatestNewsEventsSection } from './LatestNewsEventsSection';
 export { default as FAQSection } from './FAQSection';
 export { default as ImageAccordion } from './ImageAccordion';
 export { default as KeyStrengthsTab } from './KeyStrengthsTab';
