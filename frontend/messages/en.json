@@ -1742,7 +1742,7 @@
     },
     "hero": {
       "eyebrow": "Dispute Resolution · Est. February 2024",
-      "title": "ADCCI's Network of Affiliated Institutions",
+      "title": "arbitrateAD",
       "description": "Abu Dhabi's premier neutral and impartial dispute avoidance and resolution forum for national and international businesses.",
       "visitCta": "Visit arbitrateAD",
       "website": "arbitratead.ae ↗"
@@ -1755,15 +1755,15 @@
       "tag0": "Est. February 2024",
       "tag1": "International Arbitrators",
       "tag2": "Onshore & Offshore",
-      "visitCta": "Visit arbitratead.ae →",
-      "registerCta": "Register a Case ↗"
+      "visitCta": "Visit arbitratead.ae",
+      "registerCta": "Register a Case"
     },
     "visionMission": {
-      "eyebrow": "Our Direction",
-      "visionLabel": "Vision",
+      "eyebrow": "Direction",
+      "visionLabel": "Our Vision",
       "visionTitle": "To be the global leader in international dispute settlement for commercial matters.",
       "visionBody": "Creating an ideal environment where businesses can resolve commercial disputes professionally, efficiently, and with international recognition — onshore and offshore from Abu Dhabi.",
-      "missionLabel": "Mission",
+      "missionLabel": "Our Mission",
       "missionTitle": "To provide neutral, impartial, and expert-led dispute resolution services for businesses of all scales.",
       "missionBody": "Offering institutional arbitration, ad-hoc arbitration, mediation, and hearing facilities that meet international standards — helping businesses resolve disputes without litigation."
     },
@@ -1886,14 +1886,14 @@
       "title": "arbitrateAD's Role Within Abu Dhabi Chamber",
       "body1": "arbitrateAD serves as the dispute resolution arm of Abu Dhabi Chamber's network of affiliated institutions — extending the Chamber's mandate into commercial justice and enabling businesses to resolve disputes without resorting to national court proceedings.",
       "body2": "For ADCCI members, arbitrateAD provides direct access to world-class dispute resolution services as part of a broader ecosystem designed to support every dimension of business life in Abu Dhabi — from inception to expansion to conflict resolution.",
-      "networkCta": "Explore Our Full Network →"
+      "networkCta": "Explore Our Full Network"
     },
     "ctaBanner": {
       "eyebrow": "Get Started",
       "title": "Ready to Resolve a Dispute?",
       "description": "Contact arbitrateAD directly to discuss your case, file a claim, or book a consultation. Their team of international arbitration experts is ready to support you — whether you need formal arbitration, mediation, or simply a hearing room.",
-      "visitCta": "Visit arbitratead.ae →",
-      "backCta": "← Back to Our Network"
+      "visitCta": "Visit arbitratead.ae",
+      "backCta": "Back to Our Network"
     },
     "otherAffiliates": {
       "eyebrow": "Our Network",

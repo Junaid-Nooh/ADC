@@ -1755,15 +1755,15 @@
       "tag0": "[TRANSLATE] Est. February 2024",
       "tag1": "[TRANSLATE] International Arbitrators",
       "tag2": "[TRANSLATE] Onshore & Offshore",
-      "visitCta": "[TRANSLATE] Visit arbitratead.ae →",
-      "registerCta": "[TRANSLATE] Register a Case ↗"
+      "visitCta": "[TRANSLATE] Visit arbitratead.ae",
+      "registerCta": "[TRANSLATE] Register a Case"
     },
     "visionMission": {
-      "eyebrow": "[TRANSLATE] Our Direction",
-      "visionLabel": "[TRANSLATE] Vision",
+      "eyebrow": "[TRANSLATE] Direction",
+      "visionLabel": "[TRANSLATE] Our Vision",
       "visionTitle": "[TRANSLATE] To be the global leader in international dispute settlement for commercial matters.",
       "visionBody": "[TRANSLATE] Creating an ideal environment where businesses can resolve commercial disputes professionally, efficiently, and with international recognition — onshore and offshore from Abu Dhabi.",
-      "missionLabel": "[TRANSLATE] Mission",
+      "missionLabel": "[TRANSLATE] Our Mission",
       "missionTitle": "[TRANSLATE] To provide neutral, impartial, and expert-led dispute resolution services for businesses of all scales.",
       "missionBody": "[TRANSLATE] Offering institutional arbitration, ad-hoc arbitration, mediation, and hearing facilities that meet international standards — helping businesses resolve disputes without litigation."
     },
@@ -1886,14 +1886,14 @@
       "title": "[TRANSLATE] arbitrateAD's Role Within Abu Dhabi Chamber",
       "body1": "[TRANSLATE] arbitrateAD serves as the dispute resolution arm of Abu Dhabi Chamber's network of affiliated institutions — extending the Chamber's mandate into commercial justice and enabling businesses to resolve disputes without resorting to national court proceedings.",
       "body2": "[TRANSLATE] For ADCCI members, arbitrateAD provides direct access to world-class dispute resolution services as part of a broader ecosystem designed to support every dimension of business life in Abu Dhabi — from inception to expansion to conflict resolution.",
-      "networkCta": "[TRANSLATE] Explore Our Full Network →"
+      "networkCta": "[TRANSLATE] Explore Our Full Network"
     },
     "ctaBanner": {
       "eyebrow": "[TRANSLATE] Get Started",
       "title": "[TRANSLATE] Ready to Resolve a Dispute?",
       "description": "[TRANSLATE] Contact arbitrateAD directly to discuss your case, file a claim, or book a consultation. Their team of international arbitration experts is ready to support you — whether you need formal arbitration, mediation, or simply a hearing room.",
-      "visitCta": "[TRANSLATE] Visit arbitratead.ae →",
-      "backCta": "[TRANSLATE] ← Back to Our Network"
+      "visitCta": "[TRANSLATE] Visit arbitratead.ae",
+      "backCta": "[TRANSLATE] Back to Our Network"
     },
     "otherAffiliates": {
       "eyebrow": "[TRANSLATE] Our Network",
