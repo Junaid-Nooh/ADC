@@ -15,7 +15,7 @@ export default function EventsCarousel({ viewAllHref }: EventsCarouselProps) {
   const t = useTranslations('arbitratead.events');
 
   return (
-    <section className="section-y-md border-b border-divider">
+    <section className="section-y-md">
       <div className="page-x flex items-end justify-between mb-8">
         <div>
           <p className="text-body-sm text-foreground-subtle mb-2">{t('eyebrow')}</p>

@@ -42,6 +42,18 @@ Every spacing, border, position, and radius utility uses the logical variant.
 
 Arrow and chevron icons that point direction: `className="rtl:rotate-180"`.
 
+## No section dividers
+
+**Never use `border-b` or `border-t` to separate page sections.** Section rhythm comes from spacing (`section-y-*`) and background contrast — not horizontal rules.
+
+```
+✓ <section className="page-x section-y-md">
+✗ <section className="page-x section-y-md border-b border-divider">
+✗ <section className="page-x section-y-md border-t border-divider">
+```
+
+This applies to page-level `<section>` and wrapper `<div>` elements. Internal component borders (accordion item separators, tab underlines, card borders) are fine.
+
 ## Spacing grid — 8-point, strictly
 
 This project uses an **8-point grid**. Every layout-level spacing value must be a multiple of 8px. Tailwind's spacing scale maps as follows — only even-numbered steps are valid for structural spacing:
@@ -275,3 +287,4 @@ One `<h1>` per page (hero title). Sections use `<h2>`. Sub-elements within a sec
 - No raw shadows on cards.
 - No button groups with `gap-3` or any gap other than `gap-4`.
 - No raw `<a>`/`<Link>` with inline className where `<TextLink>` applies.
+- No `border-b` or `border-t` on page-level `<section>` or wrapper `<div>` elements used as section dividers.

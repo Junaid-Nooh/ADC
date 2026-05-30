@@ -24,7 +24,7 @@ export default function OfferingsTab() {
   }));
 
   return (
-    <section className="relative page-x section-y-md border-b border-divider">
+    <section className="relative page-x section-y-md">
       <SectionHeader
         eyebrow={t('eyebrow')}
         title={t('title')}

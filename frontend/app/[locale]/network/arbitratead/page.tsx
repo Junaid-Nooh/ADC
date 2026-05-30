@@ -160,7 +160,7 @@ export default async function ArbitrateADPage({
       <OfferingsTab />
 
       {/* ── PROCESS STEPS ── */}
-      <section className="relative page-x section-y-md border-b border-divider overflow-hidden">
+      <section className="relative page-x section-y-md overflow-hidden">
         <SectionHeader
           eyebrow={t('process.eyebrow')}
           title={t('process.title')}
@@ -210,7 +210,7 @@ export default async function ArbitrateADPage({
       />
 
       {/* ── LEADERSHIP ── */}
-      <div className="bg-scrim-5 border-b border-divider">
+      <div className="bg-scrim-5">
         <LeadershipGrid
           header={{
             eyebrow: t('leadership.eyebrow'),
@@ -233,7 +233,7 @@ export default async function ArbitrateADPage({
       <EventsCarousel viewAllHref={`/${locale}/events`} />
 
       {/* ── ROLE IN ECOSYSTEM ── */}
-      <section className="relative flex items-center overflow-hidden border-b border-divider min-h-[480px]">
+      <section className="relative flex items-center overflow-hidden min-h-[480px]">
         <Image
           src="/images/arbitrateAD/ab-role-bg.png"
           alt=""
@@ -260,7 +260,7 @@ export default async function ArbitrateADPage({
       </section>
 
       {/* ── CTA BANNER ── */}
-      <section className="page-x section-y-lg border-b border-divider">
+      <section className="page-x section-y-lg">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
           <div className="flex gap-3 h-[380px]">
             <Image
@@ -307,7 +307,7 @@ export default async function ArbitrateADPage({
       </section>
 
       {/* ── OTHER AFFILIATES STRIP ── */}
-      <section className="page-x section-y-md border-b border-divider">
+      <section className="page-x section-y-md">
         <div className="mb-10">
           <p className="text-body-sm text-foreground-subtle mb-2">{t('otherAffiliates.eyebrow')}</p>
           <h2 className="text-display-2 text-foreground">{t('otherAffiliates.title')}</h2>

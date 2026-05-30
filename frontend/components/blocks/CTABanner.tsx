@@ -12,7 +12,7 @@ interface CTABannerProps {
 const BG = {
   dark: 'bg-foreground text-surface',
   brand: 'bg-brand text-surface',
-  light: 'bg-scrim-5 text-foreground border-t border-divider',
+  light: 'bg-scrim-5 text-foreground',
 } as const;
 
 export default function CTABanner({
