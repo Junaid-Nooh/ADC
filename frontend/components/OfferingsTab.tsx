@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Button from './Button';
+import SectionHeader from './SectionHeader';
 
 export default function OfferingsTab() {
   const t = useTranslations('arbitratead.offerings');
@@ -11,12 +12,13 @@ export default function OfferingsTab() {
 
   return (
     <section className="relative page-x section-y-md border-b border-divider">
-      <div className="mb-10">
-        <p className="text-ui-md uppercase tracking-[.14em] text-foreground-subtle mb-3">
-          {t('eyebrow')}
-        </p>
-        <h2 className="text-display-0 max-w-[520px]">{t('title')}</h2>
-      </div>
+      <SectionHeader
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        size="xl"
+        titleClassName="max-w-[520px]"
+        className="mb-10"
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
         <Image

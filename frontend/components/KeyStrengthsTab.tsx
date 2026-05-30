@@ -20,7 +20,7 @@ export default function KeyStrengthsTab() {
     <section className="relative overflow-hidden border-b border-surface/10 min-h-[620px] ks-bg">
       <div className="flex items-stretch min-h-[620px]">
         <div className="flex flex-col justify-center shrink-0 w-full lg:w-2/5 py-18 page-x pe-12">
-          <p className="text-ui-md uppercase tracking-[.2em] text-white/45 mb-5">
+          <p className="text-body-md font-light text-surface/40 mb-5">
             {t('eyebrow')}
           </p>
           <h2 className="text-display-0 text-white">{t('title')}</h2>

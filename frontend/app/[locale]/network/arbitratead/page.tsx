@@ -23,6 +23,14 @@ export default async function ArbitrateADPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'arbitratead' });
+  const isRTL = locale === 'ar';
+
+  // Mask out the 40px star gap so the animated beam never crosses the star's transparent areas.
+  // In LTR the star sits at 85% from the left; in RTL logical `end-[15%]` flips to 15% from the left.
+  const starEdgeFromLeft = isRTL ? '15%' : '85%';
+  const maskBeamH = `linear-gradient(to right, black calc(${starEdgeFromLeft} - 20px), transparent calc(${starEdgeFromLeft} - 20px), transparent calc(${starEdgeFromLeft} + 20px), black calc(${starEdgeFromLeft} + 20px))`;
+  // Vertical container spans the full hero height; star centre is always at 50% of that height.
+  const maskBeamV = 'linear-gradient(to bottom, black calc(50% - 20px), transparent calc(50% - 20px), transparent calc(50% + 20px), black calc(50% + 20px))';
 
   return (
     <>
@@ -40,13 +48,19 @@ export default async function ArbitrateADPage({
         />
 
         {/* ── Crosshair motif ── */}
-        <div className="absolute inset-x-0 top-1/2 h-0.5 z-20 pointer-events-none overflow-hidden">
+        <div
+          className="absolute inset-x-0 top-1/2 h-0.5 z-20 pointer-events-none overflow-hidden"
+          style={{ maskImage: maskBeamH, WebkitMaskImage: maskBeamH }}
+        >
           <MotionBeam axis="x" from={-200} to="calc(100vw + 200px)" className="top-0 h-full w-[180px] bg-beam-h" />
         </div>
         <div className="absolute top-1/2 start-0 h-0.5 z-20 pointer-events-none bg-white/15" style={{ insetInlineEnd: 'calc(15% + 20px)' }} />
         <div className="absolute top-1/2 end-0 h-0.5 z-20 pointer-events-none bg-white/15" style={{ insetInlineStart: 'calc(85% + 20px)' }} />
 
-        <div className="absolute inset-y-0 end-[15%] w-0.5 z-20 pointer-events-none overflow-hidden">
+        <div
+          className="absolute inset-y-0 end-[15%] w-0.5 z-20 pointer-events-none overflow-hidden"
+          style={{ maskImage: maskBeamV, WebkitMaskImage: maskBeamV }}
+        >
           <MotionBeam axis="y" from={-200} to="calc(100vh + 200px)" className="start-0 w-full h-[180px] bg-beam-v" />
         </div>
         <div className="absolute end-[15%] top-0 w-0.5 z-20 pointer-events-none bg-white/15" style={{ insetBlockEnd: 'calc(50% + 20px)' }} />
@@ -146,12 +160,13 @@ export default async function ArbitrateADPage({
 
       {/* ── PROCESS STEPS ── */}
       <section className="relative page-x section-y-md border-b border-divider">
-        <div className="mb-16">
-          <p className="text-body-sm uppercase tracking-[.14em] text-foreground-subtle mb-3">
-            {t('process.eyebrow')}
-          </p>
-          <h2 className="text-display-0 max-w-[520px]">{t('process.title')}</h2>
-        </div>
+        <SectionHeader
+          eyebrow={t('process.eyebrow')}
+          title={t('process.title')}
+          size="xl"
+          titleClassName="max-w-[520px]"
+          className="mb-16"
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {([0, 1, 2, 3] as const).map((i) => (
@@ -229,7 +244,7 @@ export default async function ArbitrateADPage({
 
         <div className="relative z-10 w-full py-16 page-x">
           <div className="max-w-sm">
-            <p className="text-ui-sm uppercase tracking-[.18em] text-foreground-subtle mb-4">
+            <p className="text-body-md font-light text-foreground-subtle mb-4">
               {t('ecosystem.eyebrow')}
             </p>
             <h2 className="text-display-3 font-bold text-foreground mb-5">{t('ecosystem.title')}</h2>
@@ -273,7 +288,7 @@ export default async function ArbitrateADPage({
           </div>
 
           <div>
-            <p className="text-ui-md uppercase tracking-[.16em] text-foreground-subtle mb-4">
+            <p className="text-body-md font-light text-foreground-subtle mb-4">
               {t('ctaBanner.eyebrow')}
             </p>
             <h2 className="text-display-0 text-foreground mb-5">{t('ctaBanner.title')}</h2>

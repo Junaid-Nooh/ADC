@@ -48,7 +48,7 @@ export default function PageHero({
           </div>
         )}
         {eyebrow && (
-          <p className="text-ui-md uppercase tracking-[.14em] text-surface/60 mb-4">{eyebrow}</p>
+          <p className="text-body-md font-light text-surface/60 mb-4">{eyebrow}</p>
         )}
         <h1 className="text-display-1 text-surface mb-6">{title}</h1>
         {body && (

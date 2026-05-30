@@ -33,7 +33,7 @@ export default function CTABanner({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div>
           {eyebrow && (
-            <p className={`text-ui-md uppercase tracking-[.14em] ${eyebrowColor} mb-4`}>{eyebrow}</p>
+            <p className={`text-body-md font-light ${eyebrowColor} mb-4`}>{eyebrow}</p>
           )}
           <h2 className={`text-display-1 ${titleColor}`}>{title}</h2>
           {body && (

@@ -9,6 +9,7 @@ interface SectionHeaderProps {
   size?: Size;
   light?: boolean;
   className?: string;
+  titleClassName?: string;
 }
 
 const headingClass: Record<Size, string> = {
@@ -25,6 +26,7 @@ export default function SectionHeader({
   size = 'lg',
   light = false,
   className = '',
+  titleClassName = '',
 }: SectionHeaderProps) {
   const alignClass   = align === 'center' ? 'text-center' : 'text-start';
   const textColor    = light ? 'text-surface'      : 'text-foreground';
@@ -38,7 +40,7 @@ export default function SectionHeader({
       )}
       {title && (
         <h2
-          className={`${headingClass[size]} ${textColor}`}
+          className={`${headingClass[size]} ${textColor} ${titleClassName}`}
           dangerouslySetInnerHTML={{ __html: title }}
         />
       )}
