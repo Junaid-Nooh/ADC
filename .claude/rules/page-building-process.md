@@ -22,7 +22,7 @@ In order, every affiliate page contains:
 8. `<div bg-scrim-5>` wrapping `<LeadershipGrid>` — team section
 9. `<GlobalLatestNewsEvents locale={locale} eyebrow={t('events.eyebrow')}>` — global 8-item ADCCI event carousel
 10. `<FullBleedGlassSection>` — ecosystem/role section with full-bleed background
-11. `<CTABanner variant="light">` — call-to-action banner
+11. `<section page-x section-y-lg>` with `<AsymmetricImageGrid>` + `<SectionHeader>` + `<Button>` + `<TextLink>` — inline CTA (never `CTABanner`)
 12. `<NetworkAffiliatesStrip>` — other affiliates strip
 13. `<Footer />`
 
@@ -36,13 +36,12 @@ In order, every affiliate page contains:
 ### 2. Read the i18n content
 Scan `frontend/messages/en.json` for the `{slug}` namespace. Know exactly which keys exist before writing the page. If keys are missing, add them to both `en.json` AND `ar.json` (with `[TRANSLATE]` prefix for AR) before writing any JSX.
 
-### 3. Two `getTranslations` calls — always
+### 3. One `getTranslations` call per page
 ```tsx
 const t = await getTranslations({ locale, namespace: '{slug}' });
-const tCommon = await getTranslations({ locale, namespace: 'common' });
 ```
 
-Use `tCommon('carousel.prev')` and `tCommon('carousel.next')` for carousel aria-labels. Never use the page-namespaced `t()` for `common.*` keys — next-intl scopes `t` to one namespace per call.
+`GlobalLatestNewsEvents` handles its own `common` namespace internally — do not add a `tCommon` call to the page. If you ever need `common.*` keys directly on a page for another reason, add a second call only then. Never call `t('common.carousel.prev')` with the page-namespaced `t` — next-intl scopes to one namespace per call.
 
 ### 4. Block mapping — check props before writing
 
@@ -65,21 +64,21 @@ If per-page images don't exist yet, use arbitrateAD assets. Document every place
 
 **Never create 0-byte placeholder files.** Next.js `<Image>` will fail silently if the file is empty.
 
-### 6. Strength cards — always inline (3+2 layout)
+### 6. Strength cards — always `<KeyStrengthsSection>`
 
-There is no dedicated block for the Key Strengths section. Always build inline:
+Always use the `KeyStrengthsSection` block. Never build inline JSX for this section:
 ```tsx
-<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-  {([0, 1, 2] as const).map((i) => (
-    <div key={i} className="border border-divider rounded-card p-8 bg-card">
-      <h3 className="text-heading-1 font-medium text-foreground mb-4">{t(`strengths.card${i}Title`)}</h3>
-      <p className="text-body-md font-light text-foreground-muted">{t(`strengths.card${i}Body`)}</p>
-    </div>
-  ))}
-</div>
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-  {([3, 4] as const).map(...)}
-</div>
+<KeyStrengthsSection
+  eyebrow={t('strengths.eyebrow')}
+  title={t('strengths.title')}
+  items={[
+    { title: t('strengths.card0Title'), body: t('strengths.card0Body'), image: '/images/arbitrateAD/arbitrate-about-1.png' },
+    { title: t('strengths.card1Title'), body: t('strengths.card1Body'), image: '/images/arbitratead-about-right.png' },
+    { title: t('strengths.card2Title'), body: t('strengths.card2Body'), image: '/images/arbitratead-process-02.png' },
+    { title: t('strengths.card3Title'), body: t('strengths.card3Body'), image: '/images/arbitrateAD/arbitrate-about-2.png' },
+    { title: t('strengths.card4Title'), body: t('strengths.card4Body'), image: '/images/arbitratead-process-03.png' },
+  ]}
+/>
 ```
 
 ### 7. i18n key naming conventions for affiliate pages
@@ -180,10 +179,10 @@ This applies to: `hero.learnCta`, `about.visitCta`, `about.joinCta`, `ctaBanner.
 _(This section grows after each PR review. Run `/reflect` after corrections to add entries.)_
 
 - **Using `VisionMissionTab` instead of `VisionMissionPanel`** — Tab is hardcoded to arbitrateAD keys.
-- **Calling `t('common.carousel.prev')` with a single namespaced `t`** — next-intl scopes to one namespace; use `tCommon` from a second `getTranslations` call.
+- **Calling `t('common.carousel.*')` with a page-namespaced `t`** — the solution is not `tCommon`. Use `GlobalLatestNewsEvents` which handles carousel aria-labels internally. Affiliate pages need only one `getTranslations` call.
 - **Omitting `ariaLabel` from `StatsBar`** — accessibility requirement; always pass `ariaLabel={t('stats.sectionLabel')}`.
 - **Using `section-y-md` wrapper around `LeadershipGrid`** — LeadershipGrid applies its own `section-y-md` internally; wrapping in another adds double padding.
-- **Using physical direction classes in inline strength card grid** — `mb-4` on headings is structural; use only even Tailwind steps for layout spacing.
+- **Building any affiliate section as ad-hoc inline JSX when a block exists** — always reach for the block first. `KeyStrengthsSection`, `VisionMissionPanel`, `GlobalLatestNewsEvents`, and the CTA inline pattern all exist precisely so pages don't build their own variants.
 - **Passing `body` to `LeadershipGrid` header when no `description` key exists** — TypeScript won't catch this if you fabricate a key; check en.json first.
 - **Baking `→` / `←` / `↗` into button label translation strings** — icons are opt-in JSX children; strip all arrows from strings used as `<Button>` label props.
 - **`VisionMissionPanel` using a glass card layout** — the component must use the full-bleed dark layout (matching `VisionMissionTab`): 800px section, background image with dark overlay, tab switcher at top, `text-display-0` title + `text-body-md` body in a horizontal row at the bottom. No card, no `ImagePlaceholder`, no light text.
@@ -192,3 +191,4 @@ _(This section grows after each PR review. Run `/reflect` after corrections to a
 - **Using `CTABanner` on affiliate pages** — affiliate pages use `AsymmetricImageGrid` + `SectionHeader` + `Button` + `TextLink` inline (same as arbitrateAD). `CTABanner` is for global/campaign pages only.
 - **Section order: Events before Leadership** — correct order is Stats → LeadershipGrid → GlobalLatestNewsEvents. Leadership always comes immediately after StatsBar, events carousel comes after leadership.
 - **Using `LatestNewsEventsSection` directly on affiliate pages** — always use `GlobalLatestNewsEvents` instead. It pulls 8 canonical ADCCI events from `common.latestEvents`; pages must never rebuild the items array from scratch. Remove `tCommon` from the page when you do.
+- **`AffiliateHeroSection` CTA button filling the glass card width** — the hero button uses `self-start` so it sizes to its label. Never pass `className="w-full"` or any width override to the hero CTA button.
