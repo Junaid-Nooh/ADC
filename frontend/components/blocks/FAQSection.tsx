@@ -1,7 +1,6 @@
 import Accordion from '../Accordion';
 import SectionHeader from '../SectionHeader';
-import Link from 'next/link';
-import IconArrow from '../IconArrow';
+import TextLink from '../TextLink';
 
 interface FAQSectionProps {
   eyebrow?: string;
@@ -26,13 +25,9 @@ export default function FAQSection({
         <div className="lg:col-span-5">
           <SectionHeader eyebrow={eyebrow} title={title} body={body} />
           {ctaLabel && ctaHref && (
-            <Link
-              href={ctaHref}
-              className="inline-flex items-center gap-2 text-body-md text-brand-accent mt-6"
-            >
+            <TextLink href={ctaHref} direction="end" size="md" className="mt-6">
               {ctaLabel}
-              <IconArrow direction="end" size={12} />
-            </Link>
+            </TextLink>
           )}
         </div>
         <div className="lg:col-span-7">

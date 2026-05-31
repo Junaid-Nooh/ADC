@@ -13,6 +13,8 @@ export default function ListingTemplateDemo() {
         <SearchAndFilters
           searchPlaceholder="Search events…"
           searchAriaLabel="Search events"
+          filtersAriaLabel="Filter by type"
+          sortAriaLabel="Sort events"
           filters={[
             { id: 'all', label: 'All' },
             { id: 'conf', label: 'Conferences' },

@@ -18,6 +18,8 @@ interface SearchAndFiltersProps {
   defaultFilter?: string;
   sortOptions?: SortOption[];
   searchAriaLabel?: string;
+  filtersAriaLabel?: string;
+  sortAriaLabel?: string;
   resultsSummary?: string;
   onSearch?: (term: string) => void;
   onFilterChange?: (id: string) => void;
@@ -30,6 +32,8 @@ export default function SearchAndFilters({
   defaultFilter,
   sortOptions = [],
   searchAriaLabel = 'Search',
+  filtersAriaLabel,
+  sortAriaLabel,
   resultsSummary,
   onSearch,
   onFilterChange,
@@ -75,7 +79,7 @@ export default function SearchAndFilters({
       {(filters.length > 0 || sortOptions.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           {filters.length > 0 && (
-            <div role="tablist" aria-label="Filters" className="flex flex-wrap gap-2">
+            <div role="tablist" aria-label={filtersAriaLabel} className="flex flex-wrap gap-2">
               {filters.map((f) => {
                 const isActive = f.id === active;
                 return (
@@ -99,7 +103,7 @@ export default function SearchAndFilters({
           )}
           {sortOptions.length > 0 && (
             <select
-              aria-label="Sort"
+              aria-label={sortAriaLabel}
               onChange={(e) => onSortChange?.(e.target.value)}
               className="text-body-sm border border-divider rounded-btn px-3 py-1.5 bg-surface text-foreground"
             >

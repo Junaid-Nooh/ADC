@@ -1,7 +1,7 @@
 import type { ElementType, ReactNode } from 'react';
 
 type Cols = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 12;
-type Gap = 0 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12;
+type Gap = 0 | 2 | 4 | 6 | 8 | 10 | 12;
 
 const COLS: Record<Cols, string> = {
   1: 'grid-cols-1',
@@ -39,9 +39,7 @@ const LG_COLS: Record<Cols, string> = {
 const GAP: Record<Gap, string> = {
   0: 'gap-0',
   2: 'gap-2',
-  3: 'gap-3',
   4: 'gap-4',
-  5: 'gap-5',
   6: 'gap-6',
   8: 'gap-8',
   10: 'gap-10',

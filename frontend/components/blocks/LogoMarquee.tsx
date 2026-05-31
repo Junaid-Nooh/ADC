@@ -13,6 +13,7 @@ interface LogoItem {
 
 interface LogoMarqueeProps {
   items: LogoItem[];
+  ariaLabel: string;
   animated?: boolean;
   fade?: boolean;
 }
@@ -35,6 +36,7 @@ function LogoTile({ item }: { item: LogoItem }) {
 
 export default function LogoMarquee({
   items,
+  ariaLabel,
   animated = true,
   fade = true,
 }: LogoMarqueeProps) {
@@ -45,7 +47,7 @@ export default function LogoMarquee({
   return (
     <section
       className={`relative page-x section-y-sm overflow-hidden ${fade ? 'bg-fade-h' : ''}`}
-      aria-label="Affiliates"
+      aria-label={ariaLabel}
     >
       {shouldAnimate ? (
         <motion.div

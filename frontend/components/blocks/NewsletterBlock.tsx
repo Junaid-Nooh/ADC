@@ -10,6 +10,7 @@ interface NewsletterBlockProps {
   body?: string;
   placeholder: string;
   ariaLabel?: string;
+  submitAriaLabel: string;
   variant?: Variant;
 }
 
@@ -37,6 +38,7 @@ export default function NewsletterBlock({
   body,
   placeholder,
   ariaLabel = 'Email address',
+  submitAriaLabel,
   variant = 'brand',
 }: NewsletterBlockProps) {
   const eyebrowColor = variant === 'light' ? 'text-foreground-subtle' : 'text-surface/50';
@@ -66,7 +68,7 @@ export default function NewsletterBlock({
           />
           <button
             type="submit"
-            aria-label="Subscribe"
+            aria-label={submitAriaLabel}
             className={`w-9 h-9 border rounded-btn flex items-center justify-center ${ARROW_BTN[variant]}`}
           >
             <IconArrow direction="end" />

@@ -46,6 +46,7 @@ export default function DetailTemplateDemo() {
         }))}
       />
       <LogoMarquee
+        ariaLabel="Partner logos"
         items={Array.from({ length: 7 }).map((_, i) => ({
           id: String(i),
           label: `Affiliate ${i + 1}`,

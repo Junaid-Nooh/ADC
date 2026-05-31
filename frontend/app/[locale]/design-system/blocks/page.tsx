@@ -64,6 +64,7 @@ export default function BlocksPage() {
           eyebrow="Stay in the loop"
           title="Sign up for our newsletter"
           placeholder="Enter your email"
+          submitAriaLabel="Subscribe"
         />
       </Section>
 
@@ -83,6 +84,7 @@ export default function BlocksPage() {
 
       <Section title="LogoMarquee">
         <LogoMarquee
+          ariaLabel="Affiliate logos"
           items={Array.from({ length: 7 }).map((_, i) => ({
             id: String(i),
             label: `Affiliate ${i + 1}`,
@@ -112,6 +114,8 @@ export default function BlocksPage() {
         <SearchAndFilters
           searchPlaceholder="Search businesses, events, articles…"
           searchAriaLabel="Search"
+          filtersAriaLabel="Filter by category"
+          sortAriaLabel="Sort results"
           filters={[
             { id: 'all', label: 'All' },
             { id: 'trade', label: 'Trade' },
