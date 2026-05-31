@@ -61,11 +61,11 @@ export default function AffiliateHeroSection({
             <p className="text-body-lg font-light text-foreground-muted">{eyebrow}</p>
             <h1 className="text-display-0">{title}</h1>
             {ctaHref ? (
-              <Button variant="outline-dark" size="lg" className="w-full" href={ctaHref}>
+              <Button variant="outline-dark" size="lg" className="self-start" href={ctaHref}>
                 {ctaLabel}
               </Button>
             ) : (
-              <Button variant="outline-dark" size="lg" className="w-full">
+              <Button variant="outline-dark" size="lg" className="self-start">
                 {ctaLabel}
               </Button>
             )}
