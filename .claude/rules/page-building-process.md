@@ -18,7 +18,7 @@ In order, every affiliate page contains:
 4. `<VisionMissionPanel>` — full-bleed section with interactive vision/mission tab switch
 5. `<section page-x section-y-md>` wrapping `<SectionHeader>` + `<ImageAccordion>` — core offerings
 6. `<KeyStrengthsSection>` — full-bleed dark section with left col title + right glass accordion (one item open at a time, image per item)
-7. `<StatsBar layout="grid" variant="brand">` — brand-blue stats grid
+7. `<StatsBar layout="editorial">` — light editorial stats list (label left / large value / desc, row-separated)
 8. `<LatestNewsEventsSection>` — scrollable event cards
 9. `<div bg-scrim-5>` wrapping `<LeadershipGrid>` — team section
 10. `<FullBleedGlassSection>` — ecosystem/role section with full-bleed background
@@ -155,3 +155,4 @@ _(This section grows after each PR review. Run `/reflect` after corrections to a
 - **Baking `→` / `←` / `↗` into button label translation strings** — icons are opt-in JSX children; strip all arrows from strings used as `<Button>` label props.
 - **`VisionMissionPanel` using a glass card layout** — the component must use the full-bleed dark layout (matching `VisionMissionTab`): 800px section, background image with dark overlay, tab switcher at top, `text-display-0` title + `text-body-md` body in a horizontal row at the bottom. No card, no `ImagePlaceholder`, no light text.
 - **Inline 3+2 card grid for Key Strengths** — never build the strengths section as inline JSX. Use `<KeyStrengthsSection>` — the reusable block that matches the arbitrateAD accordion layout (dark full-bleed bg, left col title, right glass accordion panel with per-item image).
+- **`StatsBar layout="grid" variant="brand"` on affiliate pages** — affiliate pages use `layout="editorial"` (light background, vertical rows). The brand-blue grid variant is for global/campaign pages only.

@@ -94,8 +94,7 @@ export default async function SkeaPage({
       />
 
       <StatsBar
-        layout="grid"
-        variant="brand"
+        layout="editorial"
         ariaLabel={t('stats.sectionLabel')}
         stats={([0, 1, 2, 3] as const).map((i) => ({
           label: t(`stats.s${i}Label`),
