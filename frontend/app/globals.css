@@ -326,13 +326,30 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Component background utilities — avoids inline style={{ background }} violations. */
-@utility vm-bg {
+/* Component background utilities — avoids inline style={{ background }} violations.
+   Prefixed by page slug so it's clear these are page-scoped, not global tokens. */
+@utility arbitratead-vm-bg {
   background: url('/images/arbitrateAD/background.png') lightgray 50% / cover no-repeat;
 }
-@utility ks-bg {
+@utility arbitratead-ks-bg {
   background: url('/images/arbitrateAD/why-arbitrate-bg.png') center / cover no-repeat;
 }
+
+/* Editorial section image heights — used in affiliate about sections (2-col layout).
+   Values snapped to nearest 8pt multiple. */
+@utility h-editorial-landscape { height: 336px; }
+@utility h-editorial-portrait  { height: 560px; }
+
+/* Accordion image heights */
+@utility h-image-accordion { height: 580px; }
+@utility h-panel-image     { height: 208px; }
+
+/* Full-bleed section min-height */
+@utility section-h-bleed { min-height: 640px; }
+
+/* Component-scoped fixed heights (arbitrateAD blocks) */
+@utility section-h-vm { height: 800px; }
+@utility section-h-ks { min-height: 620px; }
 
 /* Hide scrollbars on horizontal carousels — applied via .scrollbar-none class. */
 @utility scrollbar-none {

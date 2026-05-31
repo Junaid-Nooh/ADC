@@ -20,13 +20,13 @@ export default function KeyStrengthsTab() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden min-h-[620px] ks-bg">
-      <div className="flex items-stretch min-h-[620px]">
+    <section className="relative overflow-hidden section-h-ks arbitratead-ks-bg">
+      <div className="flex items-stretch section-h-ks">
         <div className="flex flex-col justify-center shrink-0 w-full lg:w-2/5 py-18 page-x pe-12">
           <p className="text-body-md font-light text-surface/40 mb-5">
             {t('eyebrow')}
           </p>
-          <h2 className="text-display-0 text-white">{t('title')}</h2>
+          <h2 className="text-display-0 text-surface">{t('title')}</h2>
         </div>
 
         {/* Float the glass panel — outer wrapper supplies the gap from section edges */}
@@ -49,14 +49,14 @@ export default function KeyStrengthsTab() {
                     <span
                       className={`transition-colors ${
                         isOpen
-                          ? 'text-display-1 font-bold text-white'
-                          : 'text-display-2 text-white/50 hover:text-white/75'
+                          ? 'text-display-1 font-bold text-surface'
+                          : 'text-display-2 text-surface/50 hover:text-surface/75'
                       }`}
                     >
                       {t(`item${i}Title`)}
                     </span>
                     {isOpen && (
-                      <span className="text-display-3 text-white shrink-0" aria-hidden="true">
+                      <span className="text-display-3 text-surface shrink-0" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                     )}
@@ -78,7 +78,7 @@ export default function KeyStrengthsTab() {
                         className="overflow-hidden"
                       >
                         <div className="pb-6">
-                          <p className="text-body-md text-white/70 mb-5">
+                          <p className="text-body-md text-surface/70 mb-5">
                             {t(`item${i}Body`)}
                           </p>
                           <Image
@@ -87,7 +87,7 @@ export default function KeyStrengthsTab() {
                             width={800}
                             height={210}
                             loading="lazy"
-                            className="w-full rounded-card object-cover h-[210px]"
+                            className="w-full rounded-card object-cover h-panel-image"
                           />
                         </div>
                       </motion.div>

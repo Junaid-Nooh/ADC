@@ -20,7 +20,7 @@ interface LatestNewsEventsSectionProps {
   eyebrow: string;
   title: string;
   viewAllHref?: string;
-  viewAllLabel?: string;
+  viewAllLabel?: string;  // must be i18n string; no default — caller must provide
   items: NewsEventItem[];
 }
 
@@ -28,7 +28,7 @@ export default function LatestNewsEventsSection({
   eyebrow,
   title,
   viewAllHref,
-  viewAllLabel = 'View All →',
+  viewAllLabel,
   items,
 }: LatestNewsEventsSectionProps) {
   return (
@@ -69,9 +69,9 @@ export default function LatestNewsEventsSection({
               </Badge>
             </div>
 
-            <h4 className="text-heading-1 font-bold text-foreground leading-snug flex-1 mb-4">
+            <h3 className="text-heading-1 font-bold text-foreground leading-snug flex-1 mb-4">
               {item.title}
-            </h4>
+            </h3>
 
             <div className="border-t border-divider pt-3 flex items-start justify-between">
               <div className="text-ui-md text-foreground-subtle leading-snug">

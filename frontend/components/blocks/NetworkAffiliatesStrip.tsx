@@ -36,10 +36,10 @@ const ITEM_BORDERS = [
 ] as const;
 
 const CORNER_CLASSES = [
-  'top-0 start-0 -translate-x-1/2 -translate-y-1/2',
-  'top-0 end-0 translate-x-1/2 -translate-y-1/2',
-  'bottom-0 start-0 -translate-x-1/2 translate-y-1/2',
-  'bottom-0 end-0 translate-x-1/2 translate-y-1/2',
+  'top-0 start-0 ltr:-translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2',
+  'top-0 end-0 ltr:translate-x-1/2 rtl:-translate-x-1/2 -translate-y-1/2',
+  'bottom-0 start-0 ltr:-translate-x-1/2 rtl:translate-x-1/2 translate-y-1/2',
+  'bottom-0 end-0 ltr:translate-x-1/2 rtl:-translate-x-1/2 translate-y-1/2',
 ] as const;
 
 function Corners() {

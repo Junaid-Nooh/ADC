@@ -26,7 +26,7 @@ interface ImageAccordionProps {
 
 export default function ImageAccordion({
   items,
-  imageHeight = 'h-[580px]',
+  imageHeight = 'h-image-accordion',
   className,
 }: ImageAccordionProps) {
   const [active, setActive] = useState(0);

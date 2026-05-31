@@ -40,7 +40,7 @@ export default function VisionMissionTab() {
   const springTransition = reduced ? { duration: 0 } : spring;
 
   return (
-    <section className="relative page-x overflow-hidden flex flex-col justify-between h-[800px] py-20 vm-bg">
+    <section className="relative page-x overflow-hidden flex flex-col justify-between section-h-vm py-20 arbitratead-vm-bg">
       {/* World map decoration */}
       <div
         aria-hidden="true"

@@ -1,14 +1,6 @@
 import { getTranslations } from 'next-intl/server';
-import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import Button from '@/components/Button';
-import InfoPill from '@/components/InfoPill';
-import IconArrow from '@/components/IconArrow';
-import TextLink from '@/components/TextLink';
-import MotionBeam from '@/components/primitives/MotionBeam';
-import ScrollCarousel from '@/components/primitives/ScrollCarousel';
-import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
 import OfferingsTab from '@/components/blocks/OfferingsTab';
@@ -17,6 +9,13 @@ import KeyStrengthsTab from '@/components/blocks/KeyStrengthsTab';
 import LatestNewsEventsSection from '@/components/blocks/LatestNewsEventsSection';
 import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
 import NetworkAffiliatesStrip from '@/components/blocks/NetworkAffiliatesStrip';
+import AffiliateHeroSection from '@/components/blocks/AffiliateHeroSection';
+import EditorialAboutSection from '@/components/blocks/EditorialAboutSection';
+import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
+import ProcessStepsSection from '@/components/blocks/ProcessStepsSection';
+import SectionHeader from '@/components/SectionHeader';
+import Button from '@/components/Button';
+import TextLink from '@/components/TextLink';
 
 export default async function ArbitrateADPage({
   params,
@@ -25,181 +24,49 @@ export default async function ArbitrateADPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'arbitratead' });
-  const isRTL = locale === 'ar';
-
-  // Mask out the 40px star gap so the animated beam never crosses the star's transparent areas.
-  // In LTR the star sits at 85% from the left; in RTL logical `end-[15%]` flips to 15% from the left.
-  const starEdgeFromLeft = isRTL ? '15%' : '85%';
-  const maskBeamH = `linear-gradient(to right, black calc(${starEdgeFromLeft} - 20px), transparent calc(${starEdgeFromLeft} - 20px), transparent calc(${starEdgeFromLeft} + 20px), black calc(${starEdgeFromLeft} + 20px))`;
-  // Vertical container spans the full hero height; star centre is always at 50% of that height.
-  const maskBeamV = 'linear-gradient(to bottom, black calc(50% - 20px), transparent calc(50% - 20px), transparent calc(50% + 20px), black calc(50% + 20px))';
 
   return (
     <>
       <Navbar />
 
-      {/* ── HERO ── */}
-      <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
-        <Image
-          src="/images/arbitratead-bg.png"
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          aria-hidden="true"
-        />
+      <AffiliateHeroSection
+        locale={locale}
+        bgImage="/images/arbitratead-bg.png"
+        logoSrc="/svg/arbAD-logo.svg"
+        logoAlt="arbitrateAD"
+        eyebrow={t('hero.eyebrow')}
+        title={t('hero.title')}
+        ctaLabel={t('hero.visitCta')}
+        ctaHref="https://arbitratead.ae"
+      />
 
-        {/* ── Crosshair motif ── */}
-        <div
-          className="absolute inset-x-0 top-1/2 h-0.5 z-20 pointer-events-none overflow-hidden"
-          style={{ maskImage: maskBeamH, WebkitMaskImage: maskBeamH }}
-        >
-          <MotionBeam axis="x" from={-200} to="calc(100vw + 200px)" className="top-0 h-full w-[180px] bg-beam-h" />
-        </div>
-        <div className="absolute top-1/2 start-0 h-0.5 z-20 pointer-events-none bg-white/15" style={{ insetInlineEnd: 'calc(15% + 20px)' }} />
-        <div className="absolute top-1/2 end-0 h-0.5 z-20 pointer-events-none bg-white/15" style={{ insetInlineStart: 'calc(85% + 20px)' }} />
-
-        <div
-          className="absolute inset-y-0 end-[15%] w-0.5 z-20 pointer-events-none overflow-hidden"
-          style={{ maskImage: maskBeamV, WebkitMaskImage: maskBeamV }}
-        >
-          <MotionBeam axis="y" from={-200} to="calc(100vh + 200px)" className="start-0 w-full h-[180px] bg-beam-v" />
-        </div>
-        <div className="absolute end-[15%] top-0 w-0.5 z-20 pointer-events-none bg-white/15" style={{ insetBlockEnd: 'calc(50% + 20px)' }} />
-        <div className="absolute end-[15%] bottom-0 w-0.5 z-20 pointer-events-none bg-white/15" style={{ insetBlockStart: 'calc(50% + 20px)' }} />
-
-        {/* Star at intersection — tips align exactly with line endpoints */}
-        <div
-          className="absolute z-21 pointer-events-none"
-          style={{ insetBlockStart: 'calc(50% - 20px)', insetInlineEnd: 'calc(15% - 20px)' }}
-          aria-hidden="true"
-        >
-          <Image src="/svg/arbAD-star-motif.svg" alt="" width={40} height={40} aria-hidden="true" />
-        </div>
-
-        {/* Glassmorphic card */}
-        <div className="relative z-20 page-x py-24">
-          <div className="flex flex-col justify-between backdrop-blur-heavy bg-glass-35 rounded-card p-8 w-full max-w-md min-h-[560px] shrink-0">
-            <div>
-              <Image
-                src="/svg/arbAD-logo.svg"
-                alt="arbitrateAD"
-                width={160}
-                height={160}
-                className="h-40 w-auto"
-              />
-            </div>
-
-            <div className="flex flex-col gap-6">
-              <p className="text-body-lg font-light text-foreground-muted">{t('hero.eyebrow')}</p>
-              <h1 className="text-display-0">{t('hero.title')}</h1>
-              <Button variant="outline-dark" size="lg" className="w-full">
-                {t('hero.visitCta')}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ABOUT ── */}
-      <section className="relative page-x section-y-lg">
-        {/* Decorative L-border with scanning lines */}
-        <div className="absolute z-10 pointer-events-none start-[85%] end-0 top-0 h-[230px] border border-divider/60 border-t-0 border-e-0 rounded-es-feature overflow-hidden">
-          <MotionBeam axis="y" from={-75} to={250} duration={5} className="start-[-1px] top-0 w-0.5 h-[75px] bg-beam-v" />
-          <MotionBeam axis="x" from={-75} to={300} duration={5} className="bottom-[-1px] start-0 w-[75px] h-0.5 bg-beam-h" />
-        </div>
-
-        <SectionHeader
-          eyebrow={t('about.eyebrow')}
-          title={t('about.title')}
-          align="center"
-          size="xl"
-          className="max-w-[620px] mx-auto mb-16"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
-          <div className="flex flex-col gap-6">
-            <Image
-              src="/images/arbitrateAD/arbitrate-about-1.png"
-              alt=""
-              width={800}
-              height={340}
-              className="w-full h-[340px] object-cover rounded-card"
-            />
-            <p className="text-body-lg font-light text-foreground-muted">{t('about.body1')}</p>
-            <div className="flex flex-wrap gap-2">
-              {([0, 1, 2] as const).map((i) => (
-                <InfoPill key={i}>
-                  {t(`about.tag${i}`)}
-                </InfoPill>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <Image
-              src="/images/arbitrateAD/arbitrate-about-2.png"
-              alt=""
-              width={800}
-              height={562}
-              className="w-full h-[562px] object-cover rounded-card"
-            />
-            <p className="text-body-lg font-light text-foreground-muted">{t('about.body2')}</p>
-            <div className="flex gap-4 items-center flex-wrap">
-              <Button variant="outline-dark" size="md" href="https://arbitratead.ae" target="_blank" rel="noopener noreferrer">
-                {t('about.visitCta')}
-              </Button>
-              <TextLink href="https://arbitratead.ae/register" size="md" target="_blank" rel="noopener noreferrer">
-                {t('about.registerCta')}
-              </TextLink>
-            </div>
-          </div>
-        </div>
-      </section>
+      <EditorialAboutSection
+        eyebrow={t('about.eyebrow')}
+        title={t('about.title')}
+        leftImage="/images/arbitrateAD/arbitrate-about-1.png"
+        leftBody={t('about.body1')}
+        leftTags={[t('about.tag0'), t('about.tag1'), t('about.tag2')]}
+        rightImage="/images/arbitrateAD/arbitrate-about-2.png"
+        rightBody={t('about.body2')}
+        primaryCta={{ label: t('about.visitCta'), href: 'https://arbitratead.ae', target: '_blank', rel: 'noopener noreferrer' }}
+        secondaryCta={{ label: t('about.registerCta'), href: 'https://arbitratead.ae/register', target: '_blank', rel: 'noopener noreferrer' }}
+      />
 
       <VisionMissionTab />
       <OfferingsTab />
 
-      {/* ── PROCESS STEPS ── */}
-      <section className="relative page-x section-y-md overflow-hidden">
-        <SectionHeader
-          eyebrow={t('process.eyebrow')}
-          title={t('process.title')}
-          size="xl"
-          titleClassName="max-w-[520px]"
-          className="mb-16"
-        />
-
-        <ScrollCarousel>
-          {([0, 1, 2, 3] as const).map((i) => (
-            <div key={i} className="shrink-0 snap-start carousel-item-process flex flex-col">
-              <p className="text-display-jumbo font-light text-scrim-10 leading-none mb-5">
-                {String(i + 1).padStart(2, '0')}
-              </p>
-
-              <div className="flex items-center gap-3 mb-6">
-                <div className="shrink-0 rounded-full w-1.5 h-1.5 bg-foreground" />
-                <div className="flex-1 h-px bg-border-strong" />
-              </div>
-
-              <Image
-                src={`/images/arbitratead-process-0${i + 1}.png`}
-                alt=""
-                width={440}
-                height={260}
-                className="w-full rounded-card object-cover mb-6 h-card-lg"
-              />
-
-              <h3 className="text-heading-1 font-medium mb-4">{t(`process.step${i}Title`)}</h3>
-              <p className="text-body-md text-foreground-muted">{t(`process.step${i}Body`)}</p>
-            </div>
-          ))}
-        </ScrollCarousel>
-      </section>
+      <ProcessStepsSection
+        eyebrow={t('process.eyebrow')}
+        title={t('process.title')}
+        steps={([0, 1, 2, 3] as const).map((i) => ({
+          image: `/images/arbitratead-process-0${i + 1}.png`,
+          title: t(`process.step${i}Title`),
+          body: t(`process.step${i}Body`),
+        }))}
+      />
 
       <KeyStrengthsTab />
 
-      {/* ── STATS ── */}
       <StatsBar
         layout="editorial"
         ariaLabel={t('stats.sectionLabel')}
@@ -211,7 +78,6 @@ export default async function ArbitrateADPage({
         ]}
       />
 
-      {/* ── LEADERSHIP ── */}
       <div className="bg-scrim-5">
         <LeadershipGrid
           header={{
@@ -221,7 +87,7 @@ export default async function ArbitrateADPage({
           }}
           groups={[{
             id: 'team',
-            label: 'Team',
+            label: t('leadership.teamLabel'),
             people: [
               { id: '0', name: t('leadership.member0Name'), role: t('leadership.member0Role'), href: '#', imageSrc: '/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png' },
               { id: '1', name: t('leadership.member1Name'), role: t('leadership.member1Role'), href: '#', imageSrc: '/images/arbitrateAD/leadership/leadership-ali-saeed-al-dhaheri-35bc12.png' },
@@ -254,34 +120,14 @@ export default async function ArbitrateADPage({
         }))}
       />
 
-      {/* ── ROLE IN ECOSYSTEM ── */}
-      <section className="relative overflow-hidden min-h-[640px]">
-        <Image
-          src="/images/arbitrateAD/ab-role-bg.png"
-          alt=""
-          fill
-          className="object-cover object-center"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 page-x flex min-h-[640px]">
-          <div className="bg-glass-35 backdrop-blur-overlay self-stretch shrink-0 flex flex-col justify-center p-8">
-            <div className="max-w-sm">
-              <p className="text-body-md font-light text-foreground-muted mb-4">
-                {t('ecosystem.eyebrow')}
-              </p>
-              <h2 className="text-display-3 font-bold text-foreground mb-6">{t('ecosystem.title')}</h2>
-              <p className="text-body-sm text-foreground mb-4">{t('ecosystem.body1')}</p>
-              <p className="text-body-sm text-foreground mb-8">{t('ecosystem.body2')}</p>
-              <Button variant="outline-dark" size="sm" className="w-fit" href={`/${locale}/affiliates-hub`}>
-                {t('ecosystem.networkCta')}
-                <IconArrow direction="end" size={12} />
-              </Button>
-            </div>
-          </div>
-          <div className="flex-1" />
-        </div>
-      </section>
+      <FullBleedGlassSection
+        bgImage="/images/arbitrateAD/ab-role-bg.png"
+        eyebrow={t('ecosystem.eyebrow')}
+        title={t('ecosystem.title')}
+        paragraphs={[t('ecosystem.body1'), t('ecosystem.body2')]}
+        ctaLabel={t('ecosystem.networkCta')}
+        ctaHref={`/${locale}/affiliates-hub`}
+      />
 
       {/* ── CTA BANNER ── */}
       <section className="page-x section-y-lg">
@@ -319,7 +165,6 @@ export default async function ArbitrateADPage({
         </div>
       </section>
 
-      {/* ── OTHER AFFILIATES STRIP ── */}
       <NetworkAffiliatesStrip
         eyebrow={t('otherAffiliates.eyebrow')}
         title={t('otherAffiliates.title')}
