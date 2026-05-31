@@ -7,8 +7,8 @@ import VisionMissionPanel from '@/components/blocks/VisionMissionPanel';
 import ImageAccordion from '@/components/blocks/ImageAccordion';
 import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import StatsBar from '@/components/blocks/StatsBar';
-import LatestNewsEventsSection from '@/components/blocks/LatestNewsEventsSection';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
+import GlobalLatestNewsEvents from '@/components/blocks/GlobalLatestNewsEvents';
 import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
 import CTABanner from '@/components/blocks/CTABanner';
 import NetworkAffiliatesStrip from '@/components/blocks/NetworkAffiliatesStrip';
@@ -21,7 +21,6 @@ export default async function AdybcPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'adybc' });
-  const tCommon = await getTranslations({ locale, namespace: 'common' });
 
   return (
     <>
@@ -106,26 +105,6 @@ export default async function AdybcPage({
         }))}
       />
 
-      <LatestNewsEventsSection
-        eyebrow={t('events.eyebrow')}
-        title={t('events.title')}
-        prevAriaLabel={tCommon('carousel.prev')}
-        nextAriaLabel={tCommon('carousel.next')}
-        items={([
-          { index: 0, img: '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png' },
-          { index: 1, img: '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png' },
-          { index: 2, img: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png' },
-          { index: 3, img: '/images/arbitrateAD/events/event-business-connect-london-118928.png' },
-        ] as const).map(({ index: i, img }) => ({
-          type: t(`events.event${i}Type`),
-          title: t(`events.event${i}Title`),
-          date: t(`events.event${i}Date`),
-          location: t(`events.event${i}Location`),
-          href: `/${locale}/events`,
-          imageSrc: img,
-        }))}
-      />
-
       <div className="bg-scrim-5">
         <LeadershipGrid
           header={{
@@ -147,6 +126,8 @@ export default async function AdybcPage({
           ctaLabel={t('leadership.viewProfile')}
         />
       </div>
+
+      <GlobalLatestNewsEvents locale={locale} eyebrow={t('events.eyebrow')} />
 
       <FullBleedGlassSection
         bgImage="/images/arbitrateAD/ab-role-bg.png"

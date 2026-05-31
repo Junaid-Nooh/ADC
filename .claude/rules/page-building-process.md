@@ -19,8 +19,8 @@ In order, every affiliate page contains:
 5. `<section page-x section-y-md>` wrapping `<SectionHeader>` + `<ImageAccordion>` — core offerings
 6. `<KeyStrengthsSection>` — full-bleed dark section with left col title + right glass accordion (one item open at a time, image per item)
 7. `<StatsBar layout="editorial">` — light editorial stats list (label left / large value / desc, row-separated)
-8. `<LatestNewsEventsSection>` — scrollable event cards
-9. `<div bg-scrim-5>` wrapping `<LeadershipGrid>` — team section
+8. `<div bg-scrim-5>` wrapping `<LeadershipGrid>` — team section
+9. `<GlobalLatestNewsEvents locale={locale} eyebrow={t('events.eyebrow')}>` — global 8-item ADCCI event carousel
 10. `<FullBleedGlassSection>` — ecosystem/role section with full-bleed background
 11. `<CTABanner variant="light">` — call-to-action banner
 12. `<NetworkAffiliatesStrip>` — other affiliates strip
@@ -113,6 +113,12 @@ All must pass before committing.
 
 `ProcessStepsSection` takes `steps[].image` as a required string path. Skip this section entirely if per-page step images don't exist. The wireframe marks this section `badge-opt` (optional) on all current affiliate pages. Document the missing images in HUMAN-TASKS.md.
 
+## GlobalLatestNewsEvents — never rebuild inline
+
+All affiliate pages use `<GlobalLatestNewsEvents locale={locale} eyebrow={t('events.eyebrow')} />`. This server component reads 8 global ADCCI events from `common.latestEvents` and wraps `LatestNewsEventsSection` — pages never re-construct items, never pass `prevAriaLabel`/`nextAriaLabel`, and never import `LatestNewsEventsSection` directly.
+
+The `tCommon` call is not needed on pages that use `GlobalLatestNewsEvents`; the component handles its own `getTranslations` call internally.
+
 ## NetworkAffiliatesStrip — other affiliates only
 
 The strip shows the other affiliates, not the current page's affiliate. Each page explicitly sets the 4 other affiliates:
@@ -156,3 +162,5 @@ _(This section grows after each PR review. Run `/reflect` after corrections to a
 - **`VisionMissionPanel` using a glass card layout** — the component must use the full-bleed dark layout (matching `VisionMissionTab`): 800px section, background image with dark overlay, tab switcher at top, `text-display-0` title + `text-body-md` body in a horizontal row at the bottom. No card, no `ImagePlaceholder`, no light text.
 - **Inline 3+2 card grid for Key Strengths** — never build the strengths section as inline JSX. Use `<KeyStrengthsSection>` — the reusable block that matches the arbitrateAD accordion layout (dark full-bleed bg, left col title, right glass accordion panel with per-item image).
 - **`StatsBar layout="grid" variant="brand"` on affiliate pages** — affiliate pages use `layout="editorial"` (light background, vertical rows). The brand-blue grid variant is for global/campaign pages only.
+- **Section order: Events before Leadership** — correct order is Stats → LeadershipGrid → GlobalLatestNewsEvents. Leadership always comes immediately after StatsBar, events carousel comes after leadership.
+- **Using `LatestNewsEventsSection` directly on affiliate pages** — always use `GlobalLatestNewsEvents` instead. It pulls 8 canonical ADCCI events from `common.latestEvents`; pages must never rebuild the items array from scratch. Remove `tCommon` from the page when you do.
