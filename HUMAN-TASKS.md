@@ -35,3 +35,44 @@ Items that need a person (not Claude) to act on, with enough context that the ri
 - **Why it's blocking:** Affects nav, button labels, category badges, breadcrumbs — visible site-wide.
 - **Owner:** Design + accessibility review.
 - **Once verified:** Either confirm current values or update the `--text-ui-sm` / `--text-badge` size tokens in `frontend/app/globals.css` and re-test the showcase.
+
+---
+
+## Affiliate pages — placeholder assets (feat/affiliate-pages-sprint)
+
+### Supply per-affiliate hero background images
+- **Affects:** SKEA, ADYBC, ADBWC, EFA pages — all currently using `/images/arbitratead-bg.png`
+- **Path convention:** `/images/{slug}-bg.png` (e.g. `/images/skea-bg.png`)
+- **Owner:** Design team
+
+### Supply per-affiliate logo files
+- **Affects:** SKEA, ADYBC, ADBWC pages — currently using `/svg/logo.svg` (ADCCI placeholder)
+- **EFA is done** — `/images/affiliates/emirates-franchise.png` already exists
+- **Path convention:** `/svg/{slug}-logo.svg` or `/images/affiliates/{slug}.png`
+- **Owner:** Design team / affiliate brand contacts
+
+### Supply affiliate-specific about images
+- **Affects:** SKEA, ADYBC, ADBWC, EFA `EditorialAboutSection` — currently using arbitrateAD about images
+- **Paths needed:** `/images/{slug}/about-1.png` (landscape) and `/images/{slug}/about-2.png` (portrait)
+- **Owner:** Design team
+
+### Supply offerings section images
+- **Affects:** All 4 `ImageAccordion` blocks — currently using `/images/arbitratead-offerings.png`
+- **Paths needed:** `/images/{slug}/offering-{0..3}.png` (one per tab item)
+- **Owner:** Design team
+
+### Supply event card images
+- **Affects:** `LatestNewsEventsSection` on all 4 pages — currently using arbitrateAD event images
+- **Paths needed:** `/images/{slug}/events/event-{0..3}.png`
+- **Owner:** Design team / marketing
+
+### Supply leadership photos + confirm leadership names
+- **Affects:** `LeadershipGrid` on all 4 pages — names are "TBC", photos are arbitrateAD placeholders
+- **Arabic translations needed:** All `[TRANSLATE]` prefixed strings in `messages/ar.json` for skea, adybc, adbwc, efa namespaces
+- **Owner:** HR / affiliate contact leads + translation team
+
+### Supply affiliate website URLs
+- **Affects:** CTA hrefs on ADYBC, ADBWC pages — currently `href="#"`
+- **SKEA** is `https://skea.ae` (already set)
+- **EFA** URL TBC
+- **Owner:** Business development / affiliate contacts
