@@ -5,6 +5,7 @@ import AffiliateHeroSection from '@/components/blocks/AffiliateHeroSection';
 import EditorialAboutSection from '@/components/blocks/EditorialAboutSection';
 import VisionMissionPanel from '@/components/blocks/VisionMissionPanel';
 import ImageAccordion from '@/components/blocks/ImageAccordion';
+import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import StatsBar from '@/components/blocks/StatsBar';
 import LatestNewsEventsSection from '@/components/blocks/LatestNewsEventsSection';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
@@ -79,37 +80,17 @@ export default async function AdbwcPage({
         />
       </section>
 
-      <section className="page-x section-y-md bg-scrim-5">
-        <SectionHeader
-          eyebrow={t('strengths.eyebrow')}
-          title={t('strengths.title')}
-          className="mb-12"
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {([0, 1, 2] as const).map((i) => (
-            <div key={i} className="border border-divider rounded-card p-8 bg-card">
-              <h3 className="text-heading-1 font-medium text-foreground mb-4">
-                {t(`strengths.card${i}Title`)}
-              </h3>
-              <p className="text-body-md font-light text-foreground-muted">
-                {t(`strengths.card${i}Body`)}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-          {([3, 4] as const).map((i) => (
-            <div key={i} className="border border-divider rounded-card p-8 bg-card">
-              <h3 className="text-heading-1 font-medium text-foreground mb-4">
-                {t(`strengths.card${i}Title`)}
-              </h3>
-              <p className="text-body-md font-light text-foreground-muted">
-                {t(`strengths.card${i}Body`)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <KeyStrengthsSection
+        eyebrow={t('strengths.eyebrow')}
+        title={t('strengths.title')}
+        items={[
+          { title: t('strengths.card0Title'), body: t('strengths.card0Body'), image: '/images/arbitrateAD/arbitrate-about-1.png' },
+          { title: t('strengths.card1Title'), body: t('strengths.card1Body'), image: '/images/arbitratead-about-right.png' },
+          { title: t('strengths.card2Title'), body: t('strengths.card2Body'), image: '/images/arbitratead-process-02.png' },
+          { title: t('strengths.card3Title'), body: t('strengths.card3Body'), image: '/images/arbitrateAD/arbitrate-about-2.png' },
+          { title: t('strengths.card4Title'), body: t('strengths.card4Body'), image: '/images/arbitratead-process-03.png' },
+        ]}
+      />
 
       <StatsBar
         layout="grid"
