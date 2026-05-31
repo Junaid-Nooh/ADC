@@ -206,3 +206,100 @@ Signature visual motif using non-standard corner radii:
 - Links: `text-body-sm`, `color-gray-400`
 - Legal row (bottom): Privacy Policy · Terms & Conditions · FAQs — `text-ui-sm`, `color-gray-400`
 - Social icons row
+
+---
+
+## Button (updated 2026-05-30)
+
+`frontend/components/Button.tsx`
+
+| Variant | Classes | Use |
+|---|---|---|
+| `outline-dark` | `border border-foreground/20 text-foreground hover:bg-scrim-5` | Default; cards, light backgrounds |
+| `outline-light` | `border border-surface/40 text-surface hover:bg-surface/10 backdrop-blur-subtle` | Over dark/photo backgrounds only |
+| `brand` | `bg-brand text-surface hover:bg-brand-accent` | Primary CTA |
+| `solid-dark` | `bg-foreground text-surface hover:bg-foreground/80` | High-contrast CTA |
+| `solid-light` | `bg-surface text-foreground hover:bg-scrim-10` | On dark surfaces |
+
+**Key behaviour:** Base display is `flex` (block-level) — not `inline-flex`. This means:
+- In a `flex-col` parent: button naturally fills full width (`align-items: stretch`)
+- Add `w-full` explicitly when full-width is required (e.g. affiliate hero card CTA)
+- In `flex-row` parents: sized to content by flex algorithm — no change from before
+
+**Radius:** `rounded-btn` = 8px (Figma spec). All variants share this.
+
+---
+
+## Affiliate Hero Glass Panel
+
+Used on every affiliate detail page (`/network/arbitratead`, `/network/skea`, etc.) as the identity card overlaid on the full-bleed hero photo.
+
+**Canonical classes:**
+```
+backdrop-blur-heavy bg-glass-35 rounded-card p-8
+w-full max-w-md min-h-[560px] shrink-0
+flex flex-col justify-between
+```
+
+**Rules:**
+- No border — removed per Figma (node 289-2)
+- `bg-glass-35` = rgba(255,255,255,0.35) — do not increase opacity; that was the original audit violation
+- `backdrop-blur-heavy` = 51px blur — always paired with glass-35 on this panel
+- Internal layout: logo `<div>` at top, content `<div className="flex flex-col gap-6">` at bottom, `justify-between` creates the breathing gap
+- CTA: `<Button variant="outline-dark" size="lg" className="w-full">`
+- Wrapper: `<div className="relative z-20 page-x py-24">` — `py-24` offsets the transparent navbar
+
+**Hero section wrapper:**
+```
+relative min-h-screen flex flex-col justify-center overflow-hidden
+```
+`overflow-hidden` prevents the animated scan lines from causing horizontal scroll.
+
+---
+
+## Crosshair + Star Motif
+
+Decorative element used on affiliate hero sections. Two animated brand-blue scan beams cross at a fixed intersection; a glass-white static track and an astroid star shape complete the visual.
+
+**Asset:** `/public/svg/arbAD-star-motif.svg` — 4-pointed astroid, white stroke 36% opacity, rendered at `width={40} height={40}` CSS px.
+
+**Pattern (render in this order inside the hero section):**
+
+```tsx
+{/* Animated beam — horizontal (full width, clips via overflow-hidden) */}
+<div className="absolute inset-x-0 top-1/2 h-0.5 z-20 pointer-events-none overflow-hidden">
+  <div className="absolute top-0 h-full w-[180px] animate-scan-h"
+    style={{ background: 'linear-gradient(to right, transparent, var(--color-brand) 50%, transparent)' }} />
+</div>
+{/* Static track — left of star */}
+<div className="absolute top-1/2 start-0 h-0.5 z-20 pointer-events-none bg-white/15"
+  style={{ insetInlineEnd: 'calc(15% + 20px)' }} />
+{/* Static track — right of star */}
+<div className="absolute top-1/2 end-0 h-0.5 z-20 pointer-events-none bg-white/15"
+  style={{ insetInlineStart: 'calc(85% + 20px)' }} />
+
+{/* Animated beam — vertical (full height, clips via overflow-hidden) */}
+<div className="absolute inset-y-0 end-[15%] w-0.5 z-20 pointer-events-none overflow-hidden">
+  <div className="absolute start-0 w-full h-[180px] animate-scan-v"
+    style={{ background: 'linear-gradient(to bottom, transparent, var(--color-brand) 50%, transparent)' }} />
+</div>
+{/* Static track — above star */}
+<div className="absolute end-[15%] top-0 w-0.5 z-20 pointer-events-none bg-white/15"
+  style={{ insetBlockEnd: 'calc(50% + 20px)' }} />
+{/* Static track — below star */}
+<div className="absolute end-[15%] bottom-0 w-0.5 z-20 pointer-events-none bg-white/15"
+  style={{ insetBlockStart: 'calc(50% + 20px)' }} />
+
+{/* Star at intersection */}
+<div className="absolute z-21 pointer-events-none"
+  style={{ insetBlockStart: 'calc(50% - 20px)', insetInlineEnd: 'calc(15% - 20px)' }}
+  aria-hidden="true">
+  <Image src="/svg/arbAD-star-motif.svg" alt="" width={40} height={40} aria-hidden="true" />
+</div>
+```
+
+**Why split tracks instead of one line through the star:** The star's 4 tips land exactly on the line axes. Splitting the static track at ±20px from the intersection creates a clean visual flow from line → star curve → line, matching the Figma treatment.
+
+**Crosshair position:** vertical line at `end-[15%]`, horizontal at `top-1/2`. Adjust the `15%` and `50%` anchors if the page layout differs, but keep the ±20px gap math consistent with the star's 40px render size.
+
+**RTL:** All positioning uses logical properties (`insetInlineEnd`, `insetInlineStart`, `insetBlockStart`, `insetBlockEnd`, `start-0`, `end-0`, `end-[15%]`). The motif mirrors automatically.

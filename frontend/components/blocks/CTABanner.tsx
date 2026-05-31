@@ -1,4 +1,4 @@
-import Button from './Button';
+import Button from '../Button';
 
 interface CTABannerProps {
   eyebrow?: string;
@@ -9,11 +9,11 @@ interface CTABannerProps {
   variant?: 'dark' | 'brand' | 'light';
 }
 
-const BG: Record<string, string> = {
-  dark: 'bg-black text-white',
-  brand: 'bg-brand-blue text-white',
-  light: 'bg-black/[0.03] text-black border-t border-black/8',
-};
+const BG = {
+  dark: 'bg-foreground text-surface',
+  brand: 'bg-brand text-surface',
+  light: 'bg-scrim-5 text-foreground',
+} as const;
 
 export default function CTABanner({
   eyebrow,
@@ -24,20 +24,20 @@ export default function CTABanner({
   variant = 'dark',
 }: CTABannerProps) {
   const isLight = variant === 'light';
-  const eyebrowColor = isLight ? 'text-black/40' : 'text-white/50';
-  const titleColor = isLight ? 'text-black' : 'text-white';
-  const bodyColor = isLight ? 'text-black/55' : 'text-white/60';
+  const eyebrowColor = isLight ? 'text-foreground-subtle' : 'text-surface/50';
+  const titleColor = isLight ? 'text-foreground' : 'text-surface';
+  const bodyColor = isLight ? 'text-foreground-muted' : 'text-surface/60';
 
   return (
     <section className={`relative page-x py-24 ${BG[variant]}`}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div>
           {eyebrow && (
-            <p className={`text-[13px] uppercase tracking-[.14em] ${eyebrowColor} mb-4`}>{eyebrow}</p>
+            <p className={`text-body-md font-light ${eyebrowColor} mb-4`}>{eyebrow}</p>
           )}
-          <h2 className={`text-[48px] font-medium leading-[1.1] ${titleColor}`}>{title}</h2>
+          <h2 className={`text-display-1 ${titleColor}`}>{title}</h2>
           {body && (
-            <p className={`text-[17px] font-light ${bodyColor} leading-relaxed mt-4 max-w-[520px]`}>{body}</p>
+            <p className={`text-body-lg font-light ${bodyColor} mt-4 max-w-[520px]`}>{body}</p>
           )}
         </div>
         {(primaryCta || secondaryCta) && (

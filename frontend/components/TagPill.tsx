@@ -1,20 +1,22 @@
-type TagVariant = 'default' | 'brand' | 'dark';
+/**
+ * @deprecated Use `Badge` instead. TagPill is kept for backwards-compatibility
+ * with existing pages and forwards to Badge under the hood.
+ */
+import Badge from './Badge';
 
-const STYLES: Record<TagVariant, string> = {
-  default: 'bg-black/5 text-black/60 border border-black/8',
-  brand: 'bg-brand-blue/10 text-brand-blue border border-brand-blue/20',
-  dark: 'bg-white/10 text-white/70 border border-white/15',
-};
+type TagVariant = 'default' | 'brand' | 'dark';
 
 interface TagPillProps {
   label: string;
   variant?: TagVariant;
 }
 
+const MAP = {
+  default: 'default',
+  brand: 'brand',
+  dark: 'glass-dark',
+} as const;
+
 export default function TagPill({ label, variant = 'default' }: TagPillProps) {
-  return (
-    <span className={`inline-block text-[12px] px-3 py-1 rounded-full ${STYLES[variant]}`}>
-      {label}
-    </span>
-  );
+  return <Badge variant={MAP[variant]}>{label}</Badge>;
 }

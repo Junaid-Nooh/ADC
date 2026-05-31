@@ -5,17 +5,17 @@ type Variant = 'outline-light' | 'outline-dark' | 'brand' | 'solid-dark' | 'soli
 type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
-  'outline-light': 'border border-white/40 text-white hover:bg-white/10 backdrop-blur-sm',
-  'outline-dark': 'border border-black/20 text-black hover:bg-black/5',
-  brand: 'bg-brand-blue text-white hover:bg-brand-accent',
-  'solid-dark': 'bg-black text-white hover:bg-black/80',
-  'solid-light': 'bg-white text-black hover:bg-black/10',
+  'outline-light': 'border border-surface/40 text-surface hover:bg-surface/10 backdrop-blur-subtle',
+  'outline-dark': 'border border-foreground/20 text-foreground hover:bg-brand hover:text-surface hover:border-brand',
+  brand: 'bg-brand text-surface hover:bg-brand-accent',
+  'solid-dark': 'bg-foreground text-surface hover:bg-foreground/80',
+  'solid-light': 'bg-surface text-foreground hover:bg-scrim-10',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'text-[13px] px-5 py-2',
-  md: 'text-[15px] px-7 py-3',
-  lg: 'text-[16px] px-8 py-3.5',
+  sm: 'text-body-sm px-5 py-2 min-h-[44px]',
+  md: 'text-body-md px-7 py-3 min-h-[44px]',
+  lg: 'text-body-lg px-8 py-3.5',
 };
 
 type SharedProps = {
@@ -30,7 +30,7 @@ type ButtonProps = SharedProps & { href?: never } & Omit<ComponentPropsWithoutRe
 
 export default function Button(props: LinkProps | ButtonProps) {
   const { variant = 'outline-dark', size = 'md', className = '', children, ...rest } = props;
-  const base = `inline-flex items-center justify-center rounded-lg transition-colors font-medium ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  const base = `flex items-center justify-center gap-2 rounded-btn transition-colors font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
 
   if ('href' in rest && rest.href) {
     const { href, ...linkRest } = rest as LinkProps;

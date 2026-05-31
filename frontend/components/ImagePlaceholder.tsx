@@ -9,11 +9,11 @@ interface Props {
 export default function ImagePlaceholder({ className = '', label, style }: Props) {
   return (
     <div
-      className={`img-ph flex items-center justify-center ${className}`}
+      className={`img-ph flex items-center justify-center ${className}`.trim()}
       style={style}
     >
       {label && (
-        <span className="text-[11px] text-black/25 uppercase tracking-widest px-4 text-center">
+        <span className="text-badge text-foreground-subtle uppercase tracking-widest px-4 text-center">
           {label}
         </span>
       )}

@@ -1,0 +1,37 @@
+# Human tasks — ADC
+
+Items that need a person (not Claude) to act on, with enough context that the right person can pick them up.
+
+---
+
+## Design system — open decisions
+
+### Confirm Arabic numeral system
+- **What:** Decide whether the site renders numbers in Western (1,234) or Arabic-Indic (١٬٢٣٤).
+- **Why it's blocking:** Affects every Stats, date, price, count, phone number across the site.
+- **Owner:** ADCCI brand / content lead.
+- **Once decided:** Add a `formatNumber()` util that branches on `locale` and update `StatsBar`, calendar, directory results, badges.
+
+### Confirm Graphik Arabic font licence + obtain files
+- **What:** Graphik Arabic is the spec font for both Latin and Arabic. Inter is the current placeholder (`globals.css --font-sans`, `layout.tsx Inter import`).
+- **Why it's blocking:** Type ramp metrics will shift; line-height tuning in `globals.css :lang(ar)` was set against Figma values that assume Graphik Arabic.
+- **Owner:** Procurement / brand.
+- **Once obtained:** Replace Inter with self-hosted Graphik Arabic via `next/font/local`; re-verify type ramp.
+
+### Standardise membership tier names
+- **What:** Sitemap (`docs/sitemap/ia-proposed-v1.md`) lists `Essential / Elite / Elite Plus`; `join.html` wireframe shows `Sole Proprietor / SME / Corporate`. They're not synonyms.
+- **Why it's blocking:** `join` and `join/apply` pages can't be built until the canonical tier names exist.
+- **Owner:** Membership team / Ali Ahmad Mohssin.
+- **Once decided:** Add canonical labels to `messages/{en,ar}.json` under `membership.tiers.*`; remove the loser from the docs.
+
+### Decide coming-soon strategy for Phase 2 pages
+- **What:** `coming-soon.html` template exists. Which of the 44 pages launch with it vs. real content?
+- **Why it's blocking:** Affects sitemap, nav-active-state logic, SEO instructions, and Strapi content-type readiness.
+- **Owner:** Content lead.
+- **Once decided:** List Phase 1 vs Phase 2 in `docs/sitemap/` and wire `coming-soon` route shells for the Phase 2 set.
+
+### Verify tiny type sizes on rendered Arabic
+- **What:** `text-ui-sm` (11px) and `text-badge` (10px) come from `tokens.md` Figma raw / 2. They're below the WCAG comfort floor. May need to bump (12px / 11px).
+- **Why it's blocking:** Affects nav, button labels, category badges, breadcrumbs — visible site-wide.
+- **Owner:** Design + accessibility review.
+- **Once verified:** Either confirm current values or update the `--text-ui-sm` / `--text-badge` size tokens in `frontend/app/globals.css` and re-test the showcase.

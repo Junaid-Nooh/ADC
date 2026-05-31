@@ -1,7 +1,9 @@
 import ImagePlaceholder from './ImagePlaceholder';
+import Badge from './Badge';
+import IconArrow from './IconArrow';
 import Link from 'next/link';
 
-type CardVariant = 'service' | 'event' | 'news' | 'person';
+type CardVariant = 'service' | 'event' | 'news' | 'person' | 'affiliate' | 'business';
 
 interface CardProps {
   variant?: CardVariant;
@@ -18,7 +20,15 @@ interface CardProps {
   role?: string;
 }
 
-function Wrap({ href, className, children }: { href?: string; className: string; children: React.ReactNode }) {
+function Wrap({
+  href,
+  className,
+  children,
+}: {
+  href?: string;
+  className: string;
+  children: React.ReactNode;
+}) {
   if (href) return <Link href={href} className={className}>{children}</Link>;
   return <div className={className}>{children}</div>;
 }
@@ -33,22 +43,25 @@ export default function Card({
   date,
   location,
   href,
-  ctaLabel = '→',
+  ctaLabel,
   name,
   role,
 }: CardProps) {
   if (variant === 'person') {
     return (
-      <div className="border border-black/8 rounded-lg overflow-hidden">
-        <div className="h-[260px] relative">
+      <div className="border border-divider rounded-card overflow-hidden bg-card">
+        <div className="h-card-lg relative">
           <ImagePlaceholder className="h-full" label={name ?? 'Person'} />
         </div>
         <div className="p-5">
-          {role && <p className="text-[12px] uppercase tracking-widest text-black/40 mb-1">{role}</p>}
-          <h3 className="text-[20px] font-medium mb-2">{title}</h3>
-          {body && <p className="text-[14px] font-light text-black/50 leading-relaxed">{body}</p>}
-          {href && ctaLabel && (
-            <Link href={href} className="text-[13px] text-brand-accent mt-3 inline-block">{ctaLabel}</Link>
+          {role && <p className="text-ui-sm uppercase tracking-widest text-foreground-subtle mb-1">{role}</p>}
+          <h3 className="text-display-3 font-medium mb-2 text-foreground">{title}</h3>
+          {body && <p className="text-body-md font-light text-foreground-muted">{body}</p>}
+          {href && (
+            <Link href={href} className="text-body-sm text-brand-accent mt-3 inline-flex items-center gap-1.5">
+              {ctaLabel ?? 'View profile'}
+              <IconArrow direction="end" size={12} />
+            </Link>
           )}
         </div>
       </div>
@@ -57,24 +70,61 @@ export default function Card({
 
   if (variant === 'event' || variant === 'news') {
     return (
-      <Wrap href={href} className="group block border border-black/8 rounded-lg overflow-hidden hover:shadow-sm transition-shadow">
-        <div className="h-[200px] relative">
+      <Wrap
+        href={href}
+        className="group block border border-divider rounded-card overflow-hidden bg-card hover:shadow-card transition-shadow"
+      >
+        <div className="h-card-md relative">
           <ImagePlaceholder className="h-full" label={imageLabel} />
           {badge && (
-            <span className="absolute top-3 start-3 bg-white/90 backdrop-blur-sm text-[11px] font-medium px-2.5 py-1 rounded">
-              {badge}
+            <span className="absolute top-3 start-3">
+              <Badge variant="category">{badge}</Badge>
             </span>
           )}
         </div>
         <div className="p-5">
           {(date || location) && (
-            <div className="flex gap-3 text-[12px] text-black/40 mb-2">
+            <div className="flex gap-3 text-ui-md text-foreground-subtle mb-2">
               {date && <span>{date}</span>}
               {location && <span>· {location}</span>}
             </div>
           )}
-          <h3 className="text-[17px] font-medium leading-snug group-hover:text-brand-blue transition-colors">{title}</h3>
-          {body && <p className="text-[14px] font-light text-black/50 mt-2 leading-relaxed">{body}</p>}
+          <h3 className="text-heading-1 font-medium leading-snug text-foreground group-hover:text-brand transition-colors">
+            {title}
+          </h3>
+          {body && <p className="text-body-md font-light text-foreground-muted mt-2">{body}</p>}
+        </div>
+      </Wrap>
+    );
+  }
+
+  if (variant === 'affiliate' || variant === 'business') {
+    return (
+      <Wrap
+        href={href}
+        className="group block border border-divider rounded-card overflow-hidden bg-card hover:border-foreground/30 transition-colors"
+      >
+        <div className="h-card-sm relative">
+          <ImagePlaceholder className="h-full" label={imageLabel} />
+          {badge && (
+            <span className="absolute top-3 end-3">
+              <Badge variant="category">{badge}</Badge>
+            </span>
+          )}
+        </div>
+        <div className="p-5">
+          {eyebrow && <p className="text-ui-sm uppercase tracking-widest text-foreground-subtle mb-1">{eyebrow}</p>}
+          <h3 className="text-display-3 font-medium text-foreground mb-2">{title}</h3>
+          {body && <p className="text-body-md font-light text-foreground-muted mb-3">{body}</p>}
+          {(date || location) && (
+            <p className="text-ui-md text-foreground-subtle">
+              {[location, date].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          <span className="inline-flex items-center gap-1.5 text-body-sm text-brand-accent mt-3">
+            {ctaLabel ?? 'Learn more'}
+            <IconArrow direction="end" size={12} />
+          </span>
         </div>
       </Wrap>
     );
@@ -82,18 +132,21 @@ export default function Card({
 
   return (
     <Wrap href={href} className="group block">
-      <div className="h-56 relative rounded-lg overflow-hidden mb-4">
+      <div className="h-56 relative rounded-card overflow-hidden mb-4">
         <ImagePlaceholder className="h-full" label={imageLabel} />
         {badge && (
-          <span className="absolute bottom-3 start-3 bg-white/30 backdrop-blur-sm text-[11px] px-2.5 py-1 rounded text-white">
-            {badge}
+          <span className="absolute bottom-3 start-3">
+            <Badge variant="glass-dark">{badge}</Badge>
           </span>
         )}
       </div>
-      {eyebrow && <p className="text-[11px] uppercase tracking-widest text-black/35 mb-1">{eyebrow}</p>}
-      <h3 className="text-[18px] font-normal mb-2">{title}</h3>
-      {body && <p className="text-[14px] font-light text-black/50 mb-3 leading-relaxed">{body}</p>}
-      <span className="text-[14px] text-brand-accent">{ctaLabel}</span>
+      {eyebrow && <p className="text-ui-sm uppercase tracking-widest text-foreground-subtle mb-1">{eyebrow}</p>}
+      <h3 className="text-display-3 font-normal mb-2 text-foreground">{title}</h3>
+      {body && <p className="text-body-md font-light text-foreground-muted mb-3">{body}</p>}
+      <span className="inline-flex items-center gap-1.5 text-body-sm text-brand-accent">
+        {ctaLabel ?? 'Learn more'}
+        <IconArrow direction="end" size={12} />
+      </span>
     </Wrap>
   );
 }

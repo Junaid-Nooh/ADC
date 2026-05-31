@@ -1,9 +1,9 @@
 import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import PageHero from '@/components/PageHero';
+import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/CTABanner';
+import CTABanner from '@/components/blocks/CTABanner';
 
 export default async function PartnersPage() {
   const t = await getTranslations('partners');

@@ -1,0 +1,186 @@
+import { Section, Row, Label } from '../_helpers';
+import Button from '@/components/Button';
+import Card from '@/components/Card';
+import Badge from '@/components/Badge';
+import Breadcrumb from '@/components/Breadcrumb';
+import IconArrow from '@/components/IconArrow';
+import Accordion from '@/components/Accordion';
+import ImageAccordion from '@/components/blocks/ImageAccordion';
+import Tabs from '@/components/Tabs';
+import Carousel from '@/components/Carousel';
+import { Input, Textarea, Select, FieldLabel, FieldError } from '@/components/form';
+
+export default function ComponentsPage() {
+  return (
+    <>
+      <Section title="Button" description="5 variants × 3 sizes. Token-aware. Renders as <Link> when href is provided.">
+        <Label>Variants (md)</Label>
+        <Row>
+          <Button variant="outline-light">outline-light</Button>
+          <Button variant="outline-dark">outline-dark</Button>
+          <Button variant="brand">brand</Button>
+          <Button variant="solid-dark">solid-dark</Button>
+          <Button variant="solid-light">solid-light</Button>
+        </Row>
+        <div className="mt-6">
+          <Label>Sizes (brand)</Label>
+          <Row>
+            <Button variant="brand" size="sm">Small</Button>
+            <Button variant="brand" size="md">Medium</Button>
+            <Button variant="brand" size="lg">Large</Button>
+          </Row>
+        </div>
+      </Section>
+
+      <Section title="Badge" description="Default, brand, dark, glass, category, and event-type variants.">
+        <Row>
+          <Badge>Default</Badge>
+          <Badge variant="brand">Brand</Badge>
+          <Badge variant="dark">Dark</Badge>
+          <Badge variant="glass-light">Glass light</Badge>
+          <Badge variant="glass-dark">Glass dark</Badge>
+          <Badge variant="category">Category</Badge>
+        </Row>
+        <div className="mt-6">
+          <Label>Event types</Label>
+          <Row>
+            <Badge variant="event-type" eventType="conference">Conference</Badge>
+            <Badge variant="event-type" eventType="workshop">Workshop</Badge>
+            <Badge variant="event-type" eventType="networking">Networking</Badge>
+            <Badge variant="event-type" eventType="training">Training</Badge>
+            <Badge variant="event-type" eventType="open-day">Open day</Badge>
+          </Row>
+        </div>
+      </Section>
+
+      <Section title="IconArrow" description="Auto-flips for RTL when direction is start/end.">
+        <Row>
+          <span className="inline-flex items-center gap-2 text-body-md">end <IconArrow direction="end" /></span>
+          <span className="inline-flex items-center gap-2 text-body-md">start <IconArrow direction="start" /></span>
+          <span className="inline-flex items-center gap-2 text-body-md">up <IconArrow direction="up" /></span>
+          <span className="inline-flex items-center gap-2 text-body-md">down <IconArrow direction="down" /></span>
+        </Row>
+      </Section>
+
+      <Section title="Breadcrumb">
+        <Breadcrumb items={[
+          { label: 'Home', href: '/' },
+          { label: 'Network', href: '/network' },
+          { label: 'arbitrateAD' },
+        ]} />
+      </Section>
+
+      <Section title="Card" description="Variants: service, event, news, person, affiliate, business.">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card variant="service" title="Trade Documentation" body="Certificates of origin and attestations." badge="Service" />
+          <Card variant="event" title="Innovation Forum 2026" body="Half-day forum on AI & SMEs." date="Mar 12" location="ADNEC" badge="Conference" />
+          <Card variant="news" title="Q1 trade report published" body="Headline indicators rising 12%." date="Mar 04" badge="Insights" />
+          <Card variant="person" title="—" name="Sara Al Hosani" role="Chairperson" body="Industry veteran, 20+ years experience." />
+          <Card variant="affiliate" title="arbitrateAD" body="Dispute resolution and arbitration centre." eyebrow="Affiliate" badge="Arbitration" />
+          <Card variant="business" title="Acme Trading LLC" body="Wholesale distribution & logistics." eyebrow="SME" badge="Trade" location="Abu Dhabi" />
+        </div>
+      </Section>
+
+      <Section title="Accordion" description="Auto +/× icon rotation. Token-driven divider.">
+        <Accordion items={[
+          { question: 'How do I apply for membership?', answer: 'Complete the application form online; you will receive a response within 5 business days.' },
+          { question: 'What documents are required?', answer: 'Trade licence, passport copy, and proof of business address.' },
+          { question: 'Can I cancel my membership?', answer: 'Yes, with 30 days written notice prior to the renewal date.' },
+        ]} />
+      </Section>
+
+      <Section title="ImageAccordion" description="Image panel crossfades as active item changes. Framer Motion height + opacity reveal. Primary CTA + optional TextLink secondary. No leading icon on primary button.">
+        <ImageAccordion
+          items={[
+            {
+              title: 'Institutional Arbitration',
+              body: 'Arbitration administered through standard rules — providing binding resolution by appointed arbitrators. Suitable for commercial disputes of all scales.',
+              features: ['Binding resolution under standard rules', 'Appointed arbitrators from international panel', 'Full administrative support throughout proceedings'],
+              image: '/images/arbitratead-offerings.png',
+              ctaLabel: 'Register New Case',
+              secondaryLabel: 'Learn More',
+              secondaryHref: '#',
+            },
+            {
+              title: 'Ad-hoc Arbitration',
+              body: 'Parties set their own arbitration rules — offering maximum flexibility for complex or cross-border disputes.',
+              features: ['Party-defined procedural rules', 'Ideal for complex cross-border cases', 'Administrative support available on request'],
+              image: '/images/arbitrateAD/arbitrate-about-1.png',
+              ctaLabel: 'Request Info',
+              secondaryLabel: 'Learn More',
+              secondaryHref: '#',
+            },
+            {
+              title: 'Mediation — Sharaka',
+              body: 'Structured commercial mediation for faster, lower-cost dispute resolution without the formality of full arbitration proceedings.',
+              features: ['Faster resolution than arbitration', 'Confidential, non-adversarial process', 'Certified commercial mediators'],
+              image: '/images/arbitrateAD/arbitrate-about-2.png',
+              ctaLabel: 'Register Mediation Case',
+            },
+          ]}
+        />
+      </Section>
+
+      <Section title="Tabs" description="Horizontal and sidebar layouts. Token-aware active states. Replaces VisionMissionTab / OfferingsTab / KeyStrengthsTab.">
+        <Label>Horizontal</Label>
+        <Tabs
+          tabs={[
+            { id: 'one', label: 'Overview', content: <p className="text-body-md text-foreground-muted">Overview panel content.</p> },
+            { id: 'two', label: 'Services', content: <p className="text-body-md text-foreground-muted">Services panel content.</p> },
+            { id: 'three', label: 'Team', content: <p className="text-body-md text-foreground-muted">Team panel content.</p> },
+          ]}
+        />
+        <div className="mt-12">
+          <Label>Sidebar</Label>
+          <Tabs
+            layout="sidebar"
+            tabs={[
+              { id: 'one', label: 'Vision', content: <p className="text-body-md text-foreground-muted">Vision panel content.</p> },
+              { id: 'two', label: 'Mission', content: <p className="text-body-md text-foreground-muted">Mission panel content.</p> },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section title="Carousel" description="Horizontal snap scroll. Logical-direction aware — try toggling locale.">
+        <Carousel ariaLabel="Featured events" prevAriaLabel="Previous" nextAriaLabel="Next" itemWidth={300}>
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className="snap-start shrink-0 w-72 border border-divider rounded-card overflow-hidden bg-card p-5"
+            >
+              <p className="text-ui-md text-foreground-subtle mb-2">Mar {i + 1} · ADNEC</p>
+              <h4 className="text-heading-1 font-medium">Event title {i + 1}</h4>
+            </div>
+          ))}
+        </Carousel>
+      </Section>
+
+      <Section title="Form fields" description="Input, Textarea, Select with FieldLabel and FieldError.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
+          <div>
+            <FieldLabel htmlFor="ds-name" required>Name</FieldLabel>
+            <Input id="ds-name" placeholder="Enter your name" />
+          </div>
+          <div>
+            <FieldLabel htmlFor="ds-email" required>Email</FieldLabel>
+            <Input id="ds-email" type="email" placeholder="you@example.com" invalid />
+            <FieldError message="Please enter a valid email." />
+          </div>
+          <div>
+            <FieldLabel htmlFor="ds-tier">Membership tier</FieldLabel>
+            <Select id="ds-tier">
+              <option value="">Choose…</option>
+              <option value="sme">SME</option>
+              <option value="corporate">Corporate</option>
+            </Select>
+          </div>
+          <div className="md:col-span-2">
+            <FieldLabel htmlFor="ds-msg">Message</FieldLabel>
+            <Textarea id="ds-msg" placeholder="How can we help?" />
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

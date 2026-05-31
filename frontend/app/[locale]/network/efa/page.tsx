@@ -1,10 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import PageHero from '@/components/PageHero';
+import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import StatsBar from '@/components/StatsBar';
-import CTABanner from '@/components/CTABanner';
+import StatsBar from '@/components/blocks/StatsBar';
+import CTABanner from '@/components/blocks/CTABanner';
 import Button from '@/components/Button';
 import Link from 'next/link';
 

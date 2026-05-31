@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import PageHero from '@/components/PageHero';
-import CTABanner from '@/components/CTABanner';
+import PageHero from '@/components/blocks/PageHero';
+import CTABanner from '@/components/blocks/CTABanner';
 import ImagePlaceholder from '@/components/ImagePlaceholder';
 
 export default async function ChairmansMessagePage() {

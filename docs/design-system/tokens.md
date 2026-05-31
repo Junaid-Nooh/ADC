@@ -32,7 +32,8 @@ Extracted from Figma file `0kMUsKS9F6YKwpOa5gOa7a`, pages: Home (`1:2`) and Abou
 | `overlay-black-20` | `rgba(0, 0, 0, 0.20)` | Border, divider on light |
 | `overlay-black-40` | `rgba(0, 0, 0, 0.40)` | Image overlay, scrim |
 | `overlay-white-22` | `rgba(255, 255, 255, 0.22)` | Glass text on dark |
-| `overlay-white-35` | `rgba(255, 255, 255, 0.35)` | Glass divider |
+| `overlay-white-30` | `rgba(255, 255, 255, 0.30)` | Ultra-light glass panel (added 2026-05-30) |
+| `overlay-white-35` | `rgba(255, 255, 255, 0.35)` | **Affiliate hero glass panel** — canonical glass card opacity |
 | `overlay-white-36` | `rgba(255, 255, 255, 0.36)` | Glass divider variant |
 | `overlay-white-60` | `rgba(255, 255, 255, 0.60)` | Semi-opaque surface on dark |
 | `overlay-white-72` | `rgba(255, 255, 255, 0.72)` | Nearly opaque glass panel |
@@ -52,20 +53,22 @@ Extracted from Figma file `0kMUsKS9F6YKwpOa5gOa7a`, pages: Home (`1:2`) and Abou
 
 **Font family:** `Graphik Arabic` — single typeface covering both Latin and Arabic glyphs. No fallback Arabic font needed.
 
-| Token | CSS size | Weight | Line-height | Usage |
-|---|---|---|---|---|
-| `text-display-1` | 30px | 500 Medium | 33px | Hero headings (largest) |
-| `text-display-2` | 26px | 500 Medium | — | Large section headings |
-| `text-display-3` | 22–23px | 400 Regular / 600 Semibold | — | Supporting headings |
-| `text-heading-1` | 15px | 600 Semibold | — | Sub-section headings |
-| `text-body-lg` | 14–15px | 300 Light / 400 Regular / 500 Medium | — | Lead body copy |
-| `text-body-md` | 14px | 300 Light / 500 Medium | — | Standard body |
-| `text-body-sm` | 13px | 400 Regular | — | Secondary body, event titles |
-| `text-ui-md` | 10px ⚠️ | 400 Regular | — | Nav, button labels |
-| `text-ui-sm` | 9px ⚠️ | 300 Light | — | Small labels |
-| `text-badge` | 7–8px ⚠️ | 400 Regular | — | Tag/badge labels |
+All sizes in rem (16px root = 1rem). Line-heights are unitless ratios. Arabic ratios and letter-spacing overrides are applied via `:lang(ar)` + `@utility` in `globals.css`.
 
-> ⚠️ **`text-ui-md`, `text-ui-sm`, `text-badge`** come in below standard legibility minimums (12–14px body, 16px nav) at 2x. These should be verified against actual rendered output before the design system is finalised — they may need to be bumped up.
+| Token | rem | px equiv | Weight | LH ratio | AR LH | Tracking | Usage |
+|---|---|---|---|---|---|---|---|
+| `text-display-jumbo` | 3.5rem | 56px | 700 Bold | 1.0 | 1.15 | -0.02em | Decorative numerals |
+| `text-display-0` | 2.5rem | 40px | 500 Medium | 1.1 | 1.25 | -0.015em | Major `<h2>` headings |
+| `text-display-1` | 1.875rem | 30px | 500 Medium | 1.2 | 1.35 | -0.01em | Section titles |
+| `text-display-2` | 1.625rem | 26px | 500 Medium | 1.3 | 1.45 | -0.005em | Sub-section headings |
+| `text-display-3` | 1.375rem | 22px | 400 Regular | 1.35 | 1.5 | 0 | Card titles, tab labels |
+| `text-heading-1` | 1.25rem | 20px | 600 Semibold | 1.4 | 1.55 | 0 | Small headings, card names |
+| `text-body-lg` | 1.125rem | 18px | 300 Light | 1.6 | 1.75 | 0 | Lead body copy |
+| `text-body-md` | 1rem | 16px | 400 Regular | 1.55 | 1.70 | 0 | Standard body |
+| `text-body-sm` | 0.875rem | 14px | 400 Regular | 1.5 | 1.65 | 0 | Secondary body, captions |
+| `text-ui-md` | 0.75rem | 12px | 400 Regular | 1.35 | 1.5 | 0 | UI labels, eyebrows |
+| `text-ui-sm` | 0.6875rem | 11px | 400 Regular | 1.3 | 1.45 | 0 | Fine print, eyebrow labels |
+| `text-badge` | 0.6875rem | 11px | 500 Medium | 1.3 | 1.3 | +0.02em | Badge/chip labels |
 
 ### Weight reference
 
@@ -100,7 +103,7 @@ Content left/right margin is consistently ~60px (119–125px raw in Figma, norma
 |---|---|---|
 | `radius-none` | 0px | Groups, full-bleed sections |
 | `radius-card` | 4px | Standard cards, images |
-| `radius-btn` | 5px | Buttons |
+| `radius-btn` | **8px** | Buttons (updated from 5px — Figma node 246-352) |
 | `radius-pill` | 16–17px | Rounded image containers, logo pills |
 | `radius-asymmetric-bl` | `4px 4px 4px 20px` | Signature card with bottom-left flare (LTR) |
 | `radius-asymmetric-br` | `4px 4px 18px 4px` | Asymmetric blur card, bottom-right (LTR) |

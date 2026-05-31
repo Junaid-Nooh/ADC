@@ -48,7 +48,14 @@
     "submit": "Submit",
     "searchPlaceholder": "Search...",
     "loading": "Loading...",
-    "noResults": "No results found."
+    "noResults": "No results found.",
+    "carousel": {
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "breadcrumb": {
+      "nav": "Breadcrumb"
+    }
   },
   "home": {
     "hero": {
@@ -1742,7 +1749,7 @@
     },
     "hero": {
       "eyebrow": "Dispute Resolution · Est. February 2024",
-      "title": "ADCCI's Network of Affiliated Institutions",
+      "title": "arbitrateAD",
       "description": "Abu Dhabi's premier neutral and impartial dispute avoidance and resolution forum for national and international businesses.",
       "visitCta": "Visit arbitrateAD",
       "website": "arbitratead.ae ↗"
@@ -1755,15 +1762,15 @@
       "tag0": "Est. February 2024",
       "tag1": "International Arbitrators",
       "tag2": "Onshore & Offshore",
-      "visitCta": "Visit arbitratead.ae →",
-      "registerCta": "Register a Case ↗"
+      "visitCta": "Visit arbitratead.ae",
+      "registerCta": "Register a Case"
     },
     "visionMission": {
-      "eyebrow": "Our Direction",
-      "visionLabel": "Vision",
+      "eyebrow": "Direction",
+      "visionLabel": "Our Vision",
       "visionTitle": "To be the global leader in international dispute settlement for commercial matters.",
       "visionBody": "Creating an ideal environment where businesses can resolve commercial disputes professionally, efficiently, and with international recognition — onshore and offshore from Abu Dhabi.",
-      "missionLabel": "Mission",
+      "missionLabel": "Our Mission",
       "missionTitle": "To provide neutral, impartial, and expert-led dispute resolution services for businesses of all scales.",
       "missionBody": "Offering institutional arbitration, ad-hoc arbitration, mediation, and hearing facilities that meet international standards — helping businesses resolve disputes without litigation."
     },
@@ -1780,29 +1787,29 @@
       "panel0Feature0": "Binding resolution under arbitrateAD standard rules",
       "panel0Feature1": "Appointed arbitrators from international panel",
       "panel0Feature2": "Full administrative support throughout proceedings",
-      "panel0Cta": "Register New Case →",
+      "panel0Cta": "Register New Case",
       "panel1Eyebrow": "Service 02",
       "panel1Title": "Ad-hoc Arbitration",
       "panel1Body": "Parties set their own arbitration rules — offering maximum flexibility for complex or cross-border disputes. arbitrateAD provides administrative support without imposing a fixed procedural framework.",
       "panel1Feature0": "Party-defined procedural rules",
       "panel1Feature1": "Ideal for complex cross-border cases",
       "panel1Feature2": "Administrative support available on request",
-      "panel1Cta": "Learn More →",
+      "panel1Cta": "Learn More",
       "panel2Eyebrow": "Service 03",
       "panel2Title": "Mediation — Sharaka",
       "panel2Body": "Structured commercial mediation for faster, lower-cost dispute resolution. The Sharaka programme brings parties to a mutually agreed outcome without the formality and cost of full arbitration proceedings.",
       "panel2Feature0": "Faster resolution than arbitration",
       "panel2Feature1": "Confidential, non-adversarial process",
       "panel2Feature2": "Certified commercial mediators",
-      "panel2Cta": "Register Mediation Case →",
+      "panel2Cta": "Register Mediation Case",
       "panel3Eyebrow": "Service 04",
       "panel3Title": "Hearing Room Rental",
       "panel3Body": "Professional hearing facilities available to the international arbitration community — in-person and virtual. State-of-the-art rooms equipped for multi-party proceedings, with full secretariat and technical support.",
       "panel3Feature0": "In-person and virtual hearing capabilities",
       "panel3Feature1": "Multi-party room configurations",
       "panel3Feature2": "Secretariat and technical support included",
-      "panel3Cta": "Book a Room →",
-      "learnMore": "Learn More ↗"
+      "panel3Cta": "Book a Room",
+      "learnMore": "Learn More"
     },
     "process": {
       "eyebrow": "How to Start",
@@ -1832,6 +1839,7 @@
       "item4Body": "Awards issued under arbitrateAD are enforceable in 172 countries under the New York Convention — providing genuine cross-border resolution."
     },
     "stats": {
+      "sectionLabel": "Key Facts",
       "stat0Label": "Established",
       "stat0Value": "2024 February",
       "stat0Desc": "Independent institution",
@@ -1850,35 +1858,52 @@
       "title": "Latest Events & News",
       "viewAll": "View All →",
       "event0Type": "Conference",
-      "event0Date": "12 Jun 2025",
-      "event0Title": "arbitrateAD Annual International Arbitration Conference",
-      "event0Location": "Abu Dhabi",
-      "event1Type": "Workshop",
-      "event1Date": "24 May 2025",
-      "event1Title": "Sharaka Mediation Practitioner Workshop — Cohort 3",
-      "event1Location": "Hybrid",
-      "event2Type": "Open Day",
-      "event2Date": "08 May 2025",
-      "event2Title": "Hearing Centre Open Day — Facilities & Booking Tour",
-      "event2Location": "Abu Dhabi",
-      "event3Type": "News",
-      "event3Date": "01 Apr 2025",
-      "event3Title": "arbitrateAD Joins International Arbitration Council as Member",
-      "event3Location": "Press Release"
+      "event0Title": "Abu Dhabi Business Week 2026",
+      "event0Date": "12–15 Oct 2026",
+      "event0Location": "ADNEC, Abu Dhabi",
+      "event1Type": "Conference",
+      "event1Title": "Global Trade Summit",
+      "event1Date": "5–7 Nov 2026",
+      "event1Location": "Yas Island, Abu Dhabi",
+      "event2Type": "Workshop",
+      "event2Title": "20 Nov 2026 Chamber HQ",
+      "event2Date": "5–7 Nov 2026",
+      "event2Location": "Yas Island, Abu Dhabi",
+      "event3Type": "Network",
+      "event3Title": "Business Connect London",
+      "event3Date": "3–5 Nov 2026",
+      "event3Location": "London, UK",
+      "event4Type": "Conference",
+      "event4Title": "Global Trade Summit",
+      "event4Date": "5–7 Nov 2026",
+      "event4Location": "Yas Island, Abu Dhabi",
+      "event5Type": "News",
+      "event5Title": "ADCCI Signs MoU with Singapore Business Federation",
+      "event5Date": "15 Nov 2026",
+      "event5Location": "Press Release",
+      "event6Type": "Conference",
+      "event6Title": "MENA Legal Forum 2026",
+      "event6Date": "20–22 Nov 2026",
+      "event6Location": "Abu Dhabi",
+      "event7Type": "Workshop",
+      "event7Title": "Arbitration Training for In-House Counsel",
+      "event7Date": "1 Dec 2026",
+      "event7Location": "Abu Dhabi"
     },
     "leadership": {
       "eyebrow": "Leadership",
       "title": "The Team Behind arbitrateAD",
       "description": "We believe that building a world-class arbitration institution requires exceptional intellect, institutional expertise, and an unwavering commitment to the rule of law — and that starts with the people leading it.",
-      "viewProfile": "View Profile →",
-      "member0Role": "Director General",
-      "member0Name": "[Name Placeholder]",
+      "viewProfile": "View Profile",
+      "teamLabel": "Team",
+      "member0Role": "Chairman",
+      "member0Name": "H.E Ahmed Jasim Al Zaabi",
       "member0Bio": "Leads arbitrateAD's strategic direction and institutional positioning within the global arbitration community.",
-      "member1Role": "Head of Arbitration",
-      "member1Name": "[Name Placeholder]",
+      "member1Role": "First Vice Chairman",
+      "member1Name": "Dr. Ali Saeed bin Harmal Al Dhaheri",
       "member1Bio": "Oversees institutional and ad-hoc arbitration proceedings, managing the panel of international arbitrators.",
-      "member2Role": "Head of Mediation",
-      "member2Name": "[Name Placeholder]",
+      "member2Role": "Chairman",
+      "member2Name": "H.E Shamis Ali Khalfan Al Dhaheri",
       "member2Bio": "Directs the Sharaka commercial mediation programme and manages the certified mediator network."
     },
     "ecosystem": {
@@ -1886,14 +1911,14 @@
       "title": "arbitrateAD's Role Within Abu Dhabi Chamber",
       "body1": "arbitrateAD serves as the dispute resolution arm of Abu Dhabi Chamber's network of affiliated institutions — extending the Chamber's mandate into commercial justice and enabling businesses to resolve disputes without resorting to national court proceedings.",
       "body2": "For ADCCI members, arbitrateAD provides direct access to world-class dispute resolution services as part of a broader ecosystem designed to support every dimension of business life in Abu Dhabi — from inception to expansion to conflict resolution.",
-      "networkCta": "Explore Our Full Network →"
+      "networkCta": "Explore Our Full Network"
     },
     "ctaBanner": {
       "eyebrow": "Get Started",
       "title": "Ready to Resolve a Dispute?",
       "description": "Contact arbitrateAD directly to discuss your case, file a claim, or book a consultation. Their team of international arbitration experts is ready to support you — whether you need formal arbitration, mediation, or simply a hearing room.",
-      "visitCta": "Visit arbitratead.ae →",
-      "backCta": "← Back to Our Network"
+      "visitCta": "Visit arbitratead.ae",
+      "backCta": "Our Network"
     },
     "otherAffiliates": {
       "eyebrow": "Our Network",
@@ -1909,7 +1934,9 @@
       "item4Name": "ADSM & UAE Academy",
       "item4Desc": "Education & Training",
       "item5Name": "ADFBC",
-      "item5Desc": "Family Business Council"
+      "item5Desc": "Family Business Council",
+      "adsmName": "Abu Dhabi School of Management",
+      "uaeAcademyName": "UAE Academy"
     }
   }
 }
