@@ -8,17 +8,18 @@ interface Crumb {
 
 interface BreadcrumbProps {
   items: Crumb[];
+  navAriaLabel?: string;
   light?: boolean;
   className?: string;
 }
 
-export default function Breadcrumb({ items, light = false, className = '' }: BreadcrumbProps) {
+export default function Breadcrumb({ items, navAriaLabel = 'Breadcrumb', light = false, className = '' }: BreadcrumbProps) {
   const textColor = light ? 'text-surface/70' : 'text-foreground-muted';
   const sepColor = light ? 'text-surface/40' : 'text-foreground-subtle';
   const linkColor = light ? 'hover:text-surface' : 'hover:text-foreground';
 
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label={navAriaLabel} className={className}>
       <ol className="flex items-center gap-2 text-ui-md">
         {items.map((item, i) => {
           const isLast = i === items.length - 1;

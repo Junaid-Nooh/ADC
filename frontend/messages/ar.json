@@ -48,7 +48,14 @@
     "submit": "[TRANSLATE] Submit",
     "searchPlaceholder": "[TRANSLATE] Search...",
     "loading": "[TRANSLATE] Loading...",
-    "noResults": "[TRANSLATE] No results found."
+    "noResults": "[TRANSLATE] No results found.",
+    "carousel": {
+      "prev": "[TRANSLATE] Previous",
+      "next": "[TRANSLATE] Next"
+    },
+    "breadcrumb": {
+      "nav": "[TRANSLATE] Breadcrumb"
+    }
   },
   "home": {
     "hero": {

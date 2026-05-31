@@ -19,6 +19,7 @@ interface PageHeroProps {
   size?: HeroSize;
   imageLabel?: string;
   breadcrumb?: { label: string; href?: string }[];
+  breadcrumbNavAriaLabel?: string;
   dark?: boolean;
 }
 
@@ -31,6 +32,7 @@ export default function PageHero({
   size = 'md',
   imageLabel = 'Hero Image',
   breadcrumb,
+  breadcrumbNavAriaLabel,
   dark = true,
 }: PageHeroProps) {
   return (
@@ -44,7 +46,7 @@ export default function PageHero({
       <div className="relative z-10 page-x max-w-[680px]">
         {breadcrumb && breadcrumb.length > 0 && (
           <div className="mb-6">
-            <Breadcrumb items={breadcrumb} light />
+            <Breadcrumb items={breadcrumb} navAriaLabel={breadcrumbNavAriaLabel} light />
           </div>
         )}
         {eyebrow && (

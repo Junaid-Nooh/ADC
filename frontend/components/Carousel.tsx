@@ -6,6 +6,8 @@ import IconArrow from './IconArrow';
 interface CarouselProps {
   children: ReactNode;
   ariaLabel?: string;
+  prevAriaLabel: string;
+  nextAriaLabel: string;
   itemWidth?: number;
   className?: string;
 }
@@ -13,6 +15,8 @@ interface CarouselProps {
 export default function Carousel({
   children,
   ariaLabel,
+  prevAriaLabel,
+  nextAriaLabel,
   itemWidth = 280,
   className = '',
 }: CarouselProps) {
@@ -33,7 +37,7 @@ export default function Carousel({
         <button
           type="button"
           onClick={() => scroll('start')}
-          aria-label="Previous"
+          aria-label={prevAriaLabel}
           className="w-9 h-9 rounded-full border border-divider flex items-center justify-center text-foreground-subtle hover:border-foreground hover:text-foreground transition-colors"
         >
           <IconArrow direction="start" />
@@ -41,7 +45,7 @@ export default function Carousel({
         <button
           type="button"
           onClick={() => scroll('end')}
-          aria-label="Next"
+          aria-label={nextAriaLabel}
           className="w-9 h-9 rounded-full border border-divider flex items-center justify-center text-foreground-subtle hover:border-foreground hover:text-foreground transition-colors"
         >
           <IconArrow direction="end" />

@@ -101,6 +101,8 @@ export default async function ArbitrateADPage({
       <LatestNewsEventsSection
         eyebrow={t('events.eyebrow')}
         title={t('events.title')}
+        prevAriaLabel={t('common.carousel.prev')}
+        nextAriaLabel={t('common.carousel.next')}
         items={([
           { index: 0, img: '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png' },
           { index: 1, img: '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png' },

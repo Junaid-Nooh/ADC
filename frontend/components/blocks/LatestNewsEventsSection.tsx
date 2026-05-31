@@ -19,6 +19,8 @@ export interface NewsEventItem {
 interface LatestNewsEventsSectionProps {
   eyebrow: string;
   title: string;
+  prevAriaLabel: string;
+  nextAriaLabel: string;
   viewAllHref?: string;
   viewAllLabel?: string;  // must be i18n string; no default — caller must provide
   items: NewsEventItem[];
@@ -27,6 +29,8 @@ interface LatestNewsEventsSectionProps {
 export default function LatestNewsEventsSection({
   eyebrow,
   title,
+  prevAriaLabel,
+  nextAriaLabel,
   viewAllHref,
   viewAllLabel,
   items,
@@ -45,7 +49,7 @@ export default function LatestNewsEventsSection({
         )}
       </div>
 
-      <Carousel ariaLabel={title} itemWidth={280}>
+      <Carousel ariaLabel={title} prevAriaLabel={prevAriaLabel} nextAriaLabel={nextAriaLabel} itemWidth={280}>
         {items.map((item, i) => (
           <a
             key={i}

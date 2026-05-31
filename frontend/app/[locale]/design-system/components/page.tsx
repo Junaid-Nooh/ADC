@@ -143,7 +143,7 @@ export default function ComponentsPage() {
       </Section>
 
       <Section title="Carousel" description="Horizontal snap scroll. Logical-direction aware — try toggling locale.">
-        <Carousel ariaLabel="Featured events" itemWidth={300}>
+        <Carousel ariaLabel="Featured events" prevAriaLabel="Previous" nextAriaLabel="Next" itemWidth={300}>
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
