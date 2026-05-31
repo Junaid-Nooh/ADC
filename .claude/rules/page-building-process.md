@@ -125,6 +125,23 @@ The strip shows the other affiliates, not the current page's affiliate. Each pag
 
 The `light` variant uses `bg-scrim-5` and `text-foreground` — matching the page's overall design language. Reserve `dark` and `brand` variants for global/campaign landing pages.
 
+## Button label strings — no arrows
+
+Button label translation keys must be plain text. Never bake `→`, `←`, or `↗` into a string used as a `<Button>` label. Icons are opt-in via JSX children:
+
+```tsx
+// ✓ plain label — icon added in JSX if wanted
+<Button variant="outline-dark" size="lg" href={ctaHref}>
+  {ctaLabel}
+  <IconArrow direction="end" size={12} />
+</Button>
+
+// ✗ arrow baked into the string
+ctaLabel = 'Apply for SKEA →'
+```
+
+This applies to: `hero.learnCta`, `about.visitCta`, `about.joinCta`, `ctaBanner.visitCta`, and any other key that feeds a `<Button>` child. External-link `↗` suffixes on text link labels (TextLink, anchor text) are separately acceptable when the design calls for them.
+
 ## Common mistakes (updated from review)
 
 _(This section grows after each PR review. Run `/reflect` after corrections to add entries.)_
@@ -135,3 +152,4 @@ _(This section grows after each PR review. Run `/reflect` after corrections to a
 - **Using `section-y-md` wrapper around `LeadershipGrid`** — LeadershipGrid applies its own `section-y-md` internally; wrapping in another adds double padding.
 - **Using physical direction classes in inline strength card grid** — `mb-4` on headings is structural; use only even Tailwind steps for layout spacing.
 - **Passing `body` to `LeadershipGrid` header when no `description` key exists** — TypeScript won't catch this if you fabricate a key; check en.json first.
+- **Baking `→` / `←` / `↗` into button label translation strings** — icons are opt-in JSX children; strip all arrows from strings used as `<Button>` label props.

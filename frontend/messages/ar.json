@@ -1383,7 +1383,7 @@
       "eyebrow": "[TRANSLATE] Business Excellence · Est. 1999",
       "title": "[TRANSLATE] Sheikh Khalifa Excellence Award",
       "description": "[TRANSLATE] Abu Dhabi's premier business recognition programme — celebrating organisations that demonstrate exceptional performance, innovation, and impact.",
-      "learnCta": "[TRANSLATE] Apply for SKEA →",
+      "learnCta": "[TRANSLATE] Apply for SKEA",
       "website": "[TRANSLATE] skea.ae ↗"
     },
     "about": {
@@ -1394,8 +1394,8 @@
       "tag0": "[TRANSLATE] Est. 1999",
       "tag1": "[TRANSLATE] Public & Private Sector",
       "tag2": "[TRANSLATE] Impact-Based Assessment",
-      "visitCta": "[TRANSLATE] Apply for SKEA →",
-      "websiteCta": "[TRANSLATE] Visit skea.ae ↗"
+      "visitCta": "[TRANSLATE] Apply for SKEA",
+      "websiteCta": "[TRANSLATE] Visit skea.ae"
     },
     "assessment": {
       "eyebrow": "[TRANSLATE] How It Works",
@@ -1555,7 +1555,7 @@
       "eyebrow": "[TRANSLATE] Youth Entrepreneurship",
       "title": "[TRANSLATE] Abu Dhabi Youth Business Council",
       "description": "[TRANSLATE] Empowering young Emirati entrepreneurs at every stage — from first-time starters to growth-stage businesses targeting global markets.",
-      "learnCta": "[TRANSLATE] Join ADYBC →",
+      "learnCta": "[TRANSLATE] Join ADYBC",
       "website": "[TRANSLATE] adybc.ae ↗"
     },
     "about": {
@@ -1569,7 +1569,7 @@
       "s2Title": "[TRANSLATE] Growth Builders",
       "s3Label": "[TRANSLATE] Stage 3",
       "s3Title": "[TRANSLATE] Global Aspirers",
-      "joinCta": "[TRANSLATE] Join ADYBC →"
+      "joinCta": "[TRANSLATE] Join ADYBC"
     },
     "stats": {
       "s0Label": "[TRANSLATE] Young Entrepreneurs",
@@ -1715,7 +1715,7 @@
       "eyebrow": "[TRANSLATE] Women in Business · Est. 2001",
       "title": "[TRANSLATE] Abu Dhabi Business Women Council",
       "description": "[TRANSLATE] Championing the role of women in Abu Dhabi's economy since 2001 — through capability development, market access, and strategic partnerships.",
-      "learnCta": "[TRANSLATE] Join ADBWC →"
+      "learnCta": "[TRANSLATE] Join ADBWC"
     },
     "about": {
       "eyebrow": "[TRANSLATE] About ADBWC",
@@ -1726,7 +1726,7 @@
       "tag1": "[TRANSLATE] Market Access",
       "tag2": "[TRANSLATE] Strategic Partnerships",
       "tag3": "[TRANSLATE] Networking Events",
-      "joinCta": "[TRANSLATE] Join ADBWC →"
+      "joinCta": "[TRANSLATE] Join ADBWC"
     },
     "stats": {
       "s0Label": "[TRANSLATE] Established",
@@ -1872,7 +1872,7 @@
       "eyebrow": "[TRANSLATE] Franchise · Launched 2014",
       "title": "[TRANSLATE] Emirates Franchise Association",
       "description": "[TRANSLATE] The UAE's official franchise sector body — standards, legal frameworks, matchmaking, and events that support franchisors and franchisees.",
-      "learnCta": "[TRANSLATE] Join EFA →"
+      "learnCta": "[TRANSLATE] Join EFA"
     },
     "about": {
       "eyebrow": "[TRANSLATE] About EFA",
@@ -1881,7 +1881,7 @@
       "body2": "[TRANSLATE] EFA serves as a bridge between international franchise brands seeking UAE market entry and local entrepreneurs seeking structured business opportunities.",
       "forFranchisors": "[TRANSLATE] For Franchisors",
       "forFranchisees": "[TRANSLATE] For Franchisees",
-      "joinCta": "[TRANSLATE] Join EFA →"
+      "joinCta": "[TRANSLATE] Join EFA"
     },
     "stats": {
       "s0Label": "[TRANSLATE] Launched",

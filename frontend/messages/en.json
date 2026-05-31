@@ -1383,7 +1383,7 @@
       "eyebrow": "Business Excellence · Est. 1999",
       "title": "Sheikh Khalifa Excellence Award",
       "description": "Abu Dhabi's premier business recognition programme — celebrating organisations that demonstrate exceptional performance, innovation, and impact.",
-      "learnCta": "Apply for SKEA →",
+      "learnCta": "Apply for SKEA",
       "website": "skea.ae ↗"
     },
     "about": {
@@ -1394,8 +1394,8 @@
       "tag0": "Est. 1999",
       "tag1": "Public & Private Sector",
       "tag2": "Impact-Based Assessment",
-      "visitCta": "Apply for SKEA →",
-      "websiteCta": "Visit skea.ae ↗"
+      "visitCta": "Apply for SKEA",
+      "websiteCta": "Visit skea.ae"
     },
     "assessment": {
       "eyebrow": "How It Works",
@@ -1555,7 +1555,7 @@
       "eyebrow": "Youth Entrepreneurship",
       "title": "Abu Dhabi Youth Business Council",
       "description": "Empowering young Emirati entrepreneurs at every stage — from first-time starters to growth-stage businesses targeting global markets.",
-      "learnCta": "Join ADYBC →",
+      "learnCta": "Join ADYBC",
       "website": "adybc.ae ↗"
     },
     "about": {
@@ -1569,7 +1569,7 @@
       "s2Title": "Growth Builders",
       "s3Label": "Stage 3",
       "s3Title": "Global Aspirers",
-      "joinCta": "Join ADYBC →"
+      "joinCta": "Join ADYBC"
     },
     "stats": {
       "sectionLabel": "Key Facts",
@@ -1715,7 +1715,7 @@
       "eyebrow": "Women in Business · Est. 2001",
       "title": "Abu Dhabi Business Women Council",
       "description": "Championing the role of women in Abu Dhabi's economy since 2001 — through capability development, market access, and strategic partnerships.",
-      "learnCta": "Join ADBWC →"
+      "learnCta": "Join ADBWC"
     },
     "about": {
       "eyebrow": "About ADBWC",
@@ -1726,7 +1726,7 @@
       "tag1": "Market Access",
       "tag2": "Strategic Partnerships",
       "tag3": "Networking Events",
-      "joinCta": "Join ADBWC →"
+      "joinCta": "Join ADBWC"
     },
     "stats": {
       "sectionLabel": "Key Facts",
@@ -1872,7 +1872,7 @@
       "eyebrow": "Franchise · Launched 2014",
       "title": "Emirates Franchise Association",
       "description": "The UAE's official franchise sector body — standards, legal frameworks, matchmaking, and events that support franchisors and franchisees.",
-      "learnCta": "Join EFA →"
+      "learnCta": "Join EFA"
     },
     "about": {
       "eyebrow": "About EFA",
@@ -1881,7 +1881,7 @@
       "body2": "EFA serves as a bridge between international franchise brands seeking UAE market entry and local entrepreneurs seeking structured business opportunities.",
       "forFranchisors": "For Franchisors",
       "forFranchisees": "For Franchisees",
-      "joinCta": "Join EFA →"
+      "joinCta": "Join EFA"
     },
     "stats": {
       "sectionLabel": "Key Facts",
