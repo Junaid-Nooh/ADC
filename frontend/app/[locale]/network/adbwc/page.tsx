@@ -50,6 +50,7 @@ export default async function AdbwcPage({
       />
 
       <VisionMissionPanel
+        eyebrow={t('visionMission.eyebrow')}
         visionLabel={t('visionMission.visionLabel')}
         missionLabel={t('visionMission.missionLabel')}
         vision={{ title: t('visionMission.visionTitle'), body: t('visionMission.visionBody') }}

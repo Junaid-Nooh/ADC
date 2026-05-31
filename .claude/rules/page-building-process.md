@@ -153,3 +153,4 @@ _(This section grows after each PR review. Run `/reflect` after corrections to a
 - **Using physical direction classes in inline strength card grid** — `mb-4` on headings is structural; use only even Tailwind steps for layout spacing.
 - **Passing `body` to `LeadershipGrid` header when no `description` key exists** — TypeScript won't catch this if you fabricate a key; check en.json first.
 - **Baking `→` / `←` / `↗` into button label translation strings** — icons are opt-in JSX children; strip all arrows from strings used as `<Button>` label props.
+- **`VisionMissionPanel` using a glass card layout** — the component must use the full-bleed dark layout (matching `VisionMissionTab`): 800px section, background image with dark overlay, tab switcher at top, `text-display-0` title + `text-body-md` body in a horizontal row at the bottom. No card, no `ImagePlaceholder`, no light text.
