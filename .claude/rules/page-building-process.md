@@ -127,9 +127,36 @@ The strip shows the other affiliates, not the current page's affiliate. Each pag
 - ADBWC page: arbitrateAD, SKEA, ADYBC, EFA
 - EFA page: arbitrateAD, SKEA, ADYBC, ADBWC
 
-## CTABanner — always `variant="light"` on affiliate pages
+## CTA section — always `AsymmetricImageGrid` + `SectionHeader` inline
 
-The `light` variant uses `bg-scrim-5` and `text-foreground` — matching the page's overall design language. Reserve `dark` and `brand` variants for global/campaign landing pages.
+Affiliate pages never use `CTABanner`. The "Get Started" section is always built inline:
+
+```tsx
+<section className="page-x section-y-lg">
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+    <AsymmetricImageGrid
+      images={[
+        '/images/arbitratead-about-left.png',       // placeholder — left portrait
+        '/images/arbitrateAD/arbitrate-about-2.png', // placeholder — top landscape
+        '/images/arbitratead-process-01.png',        // placeholder — bottom landscape
+      ]}
+    />
+    <div className="flex flex-col gap-8">
+      <SectionHeader eyebrow={t('ctaBanner.eyebrow')} title={t('ctaBanner.title')} body={t('ctaBanner.description')} size="xl" />
+      <div className="flex items-center gap-4 flex-wrap">
+        <Button variant="outline-dark" size="sm" href="…" target="_blank" rel="noopener noreferrer">
+          {t('ctaBanner.visitCta')}
+        </Button>
+        <TextLink href={`/${locale}/affiliates-hub`} size="sm" direction="end">
+          {t('ctaBanner.backCta')}
+        </TextLink>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+`CTABanner` (`dark`/`light`/`brand`) is reserved for global and campaign landing pages — never affiliate pages.
 
 ## Button label strings — no arrows
 
@@ -162,5 +189,6 @@ _(This section grows after each PR review. Run `/reflect` after corrections to a
 - **`VisionMissionPanel` using a glass card layout** — the component must use the full-bleed dark layout (matching `VisionMissionTab`): 800px section, background image with dark overlay, tab switcher at top, `text-display-0` title + `text-body-md` body in a horizontal row at the bottom. No card, no `ImagePlaceholder`, no light text.
 - **Inline 3+2 card grid for Key Strengths** — never build the strengths section as inline JSX. Use `<KeyStrengthsSection>` — the reusable block that matches the arbitrateAD accordion layout (dark full-bleed bg, left col title, right glass accordion panel with per-item image).
 - **`StatsBar layout="grid" variant="brand"` on affiliate pages** — affiliate pages use `layout="editorial"` (light background, vertical rows). The brand-blue grid variant is for global/campaign pages only.
+- **Using `CTABanner` on affiliate pages** — affiliate pages use `AsymmetricImageGrid` + `SectionHeader` + `Button` + `TextLink` inline (same as arbitrateAD). `CTABanner` is for global/campaign pages only.
 - **Section order: Events before Leadership** — correct order is Stats → LeadershipGrid → GlobalLatestNewsEvents. Leadership always comes immediately after StatsBar, events carousel comes after leadership.
 - **Using `LatestNewsEventsSection` directly on affiliate pages** — always use `GlobalLatestNewsEvents` instead. It pulls 8 canonical ADCCI events from `common.latestEvents`; pages must never rebuild the items array from scratch. Remove `tCommon` from the page when you do.

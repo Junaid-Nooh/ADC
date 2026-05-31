@@ -10,9 +10,11 @@ import StatsBar from '@/components/blocks/StatsBar';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
 import GlobalLatestNewsEvents from '@/components/blocks/GlobalLatestNewsEvents';
 import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
-import CTABanner from '@/components/blocks/CTABanner';
+import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
 import NetworkAffiliatesStrip from '@/components/blocks/NetworkAffiliatesStrip';
 import SectionHeader from '@/components/SectionHeader';
+import Button from '@/components/Button';
+import TextLink from '@/components/TextLink';
 
 export default async function AdbwcPage({
   params,
@@ -134,14 +136,33 @@ export default async function AdbwcPage({
         ctaHref={`/${locale}/affiliates-hub`}
       />
 
-      <CTABanner
-        eyebrow={t('ctaBanner.eyebrow')}
-        title={t('ctaBanner.title')}
-        body={t('ctaBanner.description')}
-        variant="light"
-        primaryCta={{ label: t('ctaBanner.visitCta'), href: '#' }}
-        secondaryCta={{ label: t('ctaBanner.backCta'), href: `/${locale}/affiliates-hub` }}
-      />
+      <section className="page-x section-y-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <AsymmetricImageGrid
+            images={[
+              '/images/arbitratead-about-left.png',
+              '/images/arbitrateAD/arbitrate-about-2.png',
+              '/images/arbitratead-process-01.png',
+            ]}
+          />
+          <div className="flex flex-col gap-8">
+            <SectionHeader
+              eyebrow={t('ctaBanner.eyebrow')}
+              title={t('ctaBanner.title')}
+              body={t('ctaBanner.description')}
+              size="xl"
+            />
+            <div className="flex items-center gap-4 flex-wrap">
+              <Button variant="outline-dark" size="sm" href="#">
+                {t('ctaBanner.visitCta')}
+              </Button>
+              <TextLink href={`/${locale}/affiliates-hub`} size="sm" direction="end">
+                {t('ctaBanner.backCta')}
+              </TextLink>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <NetworkAffiliatesStrip
         eyebrow={t('otherAffiliates.eyebrow')}
