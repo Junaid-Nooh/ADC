@@ -6,7 +6,7 @@ import LeadershipGrid from '@/components/blocks/LeadershipGrid';
 import OfferingsTab from '@/components/blocks/OfferingsTab';
 import VisionMissionTab from '@/components/blocks/VisionMissionTab';
 import KeyStrengthsTab from '@/components/blocks/KeyStrengthsTab';
-import LatestNewsEventsSection from '@/components/blocks/LatestNewsEventsSection';
+import GlobalLatestNewsEvents from '@/components/blocks/GlobalLatestNewsEvents';
 import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
 import NetworkAffiliatesStrip from '@/components/blocks/NetworkAffiliatesStrip';
 import AffiliateHeroSection from '@/components/blocks/AffiliateHeroSection';
@@ -98,29 +98,7 @@ export default async function ArbitrateADPage({
         />
       </div>
 
-      <LatestNewsEventsSection
-        eyebrow={t('events.eyebrow')}
-        title={t('events.title')}
-        prevAriaLabel={t('common.carousel.prev')}
-        nextAriaLabel={t('common.carousel.next')}
-        items={([
-          { index: 0, img: '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png' },
-          { index: 1, img: '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png' },
-          { index: 2, img: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png' },
-          { index: 3, img: '/images/arbitrateAD/events/event-business-connect-london-118928.png' },
-          { index: 4, img: '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png' },
-          { index: 5, img: '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png' },
-          { index: 6, img: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png' },
-          { index: 7, img: '/images/arbitrateAD/events/event-business-connect-london-118928.png' },
-        ] as const).map(({ index: i, img }) => ({
-          type: t(`events.event${i}Type`),
-          title: t(`events.event${i}Title`),
-          date: t(`events.event${i}Date`),
-          location: t(`events.event${i}Location`),
-          href: `/${locale}/events`,
-          imageSrc: img,
-        }))}
-      />
+      <GlobalLatestNewsEvents locale={locale} eyebrow={t('events.eyebrow')} />
 
       <FullBleedGlassSection
         bgImage="/images/arbitrateAD/ab-role-bg.png"
