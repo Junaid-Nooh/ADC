@@ -29,7 +29,7 @@ export default function OfferingsTab() {
         eyebrow={t('eyebrow')}
         title={t('title')}
         size="xl"
-        titleClassName="max-w-[520px]"
+        titleClassName=""
         className="mb-10"
       />
       <ImageAccordion items={items} />

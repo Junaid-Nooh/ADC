@@ -30,7 +30,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 flex justify-between items-center px-10 pt-15 pointer-events-none">
+    <nav className="absolute top-0 inset-x-0 z-50 flex justify-between items-center px-10 pt-15 pointer-events-none">
       {/* Logo */}
       <div className="pointer-events-auto">
         <Link href={`/${locale}`} style={{ width: "286px", height: "72px" }}>
