@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — ADFBC (Wireframe)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph {
+      background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px);
+    }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .badge-opt { background:rgba(255,220,100,.9);border:1px solid #ccaa00;color:#886600; }
+    html { scroll-behavior: smooth; }
+    .tab-panel { display: none !important; }
+    .tab-panel.active { display: grid !important; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- CONTENT PENDING: ADFBC page content validation in progress — update when confirmed by ADCCI team -->
+
+<!-- ░░ 01 — NAVBAR ░░ -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white font-semibold text-[12px] no-underline border-b border-white/60 pb-px">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ░░ 02 — BREADCRUMB ░░ -->
+<div class="relative pt-28 pb-4 px-[120px] border-b border-black/8">
+  <span class="badge" style="top:72px;">02 · Breadcrumb</span>
+  <nav class="flex items-center gap-2 text-[12px] text-black/40">
+    <a href="home.html" class="hover:text-black transition-colors no-underline text-black/40">Home</a>
+    <span class="text-black/20">/</span>
+    <a href="affiliates-hub.html" class="hover:text-black transition-colors no-underline text-black/40">Our Network</a>
+    <span class="text-black/20">/</span>
+    <span class="text-black font-medium">ADFBC</span>
+  </nav>
+</div>
+
+<!-- CONTENT PENDING BANNER -->
+<div class="px-[120px] py-4 bg-amber-50 border-b border-amber-200">
+  <div class="flex items-center gap-3">
+    <div class="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0"></div>
+    <p class="text-[14px] text-amber-800 font-medium">Content Pending — ADFBC page copy is being validated. Placeholder structure shown below.</p>
+  </div>
+</div>
+
+<!-- ░░ 03 — HERO · full-bleed, text bottom-left ░░ -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">03 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph flex items-center justify-center">
+    <span class="text-[12px] text-black/20 uppercase tracking-widest">Hero Image — Family Business / Generations</span>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/65 to-transparent pointer-events-none"></div>
+  <div class="relative z-10 px-[120px] max-w-[760px]">
+    <div class="w-36 h-10 bg-white/15 border border-white/25 backdrop-blur-sm rounded-lg flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest mb-5">ADFBC Logo</div>
+    <p class="text-[13px] uppercase tracking-[.14em] text-white/60 mb-3">Family Enterprise · Launched December 2024</p>
+    <h1 class="text-[56px] font-medium leading-[1.05] text-white mb-3">Abu Dhabi Family Business Council</h1>
+    <p class="text-[19px] font-light text-white/65 mb-8 max-w-[600px]">Supporting the continuity, governance, and strategic development of family-owned enterprises — from succession planning to cross-generational leadership transition.</p>
+    <div class="flex items-center gap-5">
+      <button class="border border-white/40 text-white text-[15px] px-7 py-3 rounded-lg backdrop-blur-sm">Visit ADFBC →</button>
+      <span class="text-[14px] text-white/50">adfbc.ae ↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 04 — ABOUT · 2-col split, image left / text right ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">04 · About — 2-Col Split (Image Left)</span>
+  <div class="grid grid-cols-2 gap-20 items-start">
+    <div class="space-y-5">
+      <div class="w-44 h-14 bg-black/8 border border-black/10 rounded-lg flex items-center justify-center text-[11px] text-black/30 uppercase tracking-widest">ADFBC Logo</div>
+      <div class="h-[500px] img-ph rounded-lg flex items-center justify-center">
+        <span class="text-[11px] text-black/25 uppercase tracking-widest">Family Business / Multi-Generational Leadership</span>
+      </div>
+    </div>
+    <div class="pt-2">
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">About ADFBC</p>
+      <h2 class="text-[40px] font-medium leading-tight mb-5">Supporting the Continuity of Abu Dhabi's Family Enterprises</h2>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-4">Launched in December 2024, the Abu Dhabi Family Business Council is a dedicated platform for family businesses — addressing the governance, succession, legal continuity, and generational transition challenges that are unique to family-owned enterprises.</p>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-8">ADFBC fills a critical gap in Abu Dhabi's business support landscape — providing the specialist expertise and peer community that family businesses need to build lasting governance structures and ensure smooth transitions across generations.</p>
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3 font-medium">Launched December 2024</span>
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3">Family Governance</span>
+        <span class="border border-black/12 rounded-full px-4 py-1.5 text-[12px] text-black/50 bg-black/3">Succession Planning</span>
+      </div>
+      <div class="flex gap-4 items-center">
+        <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Visit adfbc.ae →</button>
+        <a href="#" class="text-[13px] text-black/40 no-underline hover:text-black transition-colors">Contact ADFBC ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 05 — VISION & MISSION ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">05 · Vision &amp; Mission</span>
+  <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-10">Our Direction</p>
+  <div class="grid grid-cols-2 gap-16">
+    <div class="border border-black/10 rounded-xl p-10 bg-white">
+      <p class="text-[11px] uppercase tracking-[.18em] text-black/35 mb-4 font-semibold">Vision</p>
+      <h3 class="text-[28px] font-medium leading-snug mb-5">To be the trusted institution for family enterprise continuity and governance in Abu Dhabi.</h3>
+      <p class="text-[15px] font-light text-black/55 leading-relaxed">Building a future where Abu Dhabi's family businesses endure across generations — with the governance frameworks, succession structures, and legal continuity measures to protect what families have built.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-10 bg-white">
+      <p class="text-[11px] uppercase tracking-[.18em] text-black/35 mb-4 font-semibold">Mission</p>
+      <h3 class="text-[28px] font-medium leading-snug mb-5">To support family-owned businesses in building strong governance frameworks, navigating succession, and ensuring legal continuity across generations.</h3>
+      <p class="text-[15px] font-light text-black/55 leading-relaxed">Providing the expertise, frameworks, advisory services, and peer community that family businesses need to professionalise and protect their enterprises for the long term.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 06 — CORE OFFERINGS · Tab section ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">06 · Core Offerings — Tab / Switch Section</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">What We Offer</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[520px]">Four Pillars of Family Business Support</h2>
+  </div>
+  <div class="flex border-b border-black/10 mb-10">
+    <button onclick="switchTab(0)" id="tab-0" class="text-[14px] font-medium text-black/80 px-6 py-3 border-b-2 border-black -mb-px transition-colors">Family Governance</button>
+    <button onclick="switchTab(1)" id="tab-1" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Succession Planning</button>
+    <button onclick="switchTab(2)" id="tab-2" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Legal Continuity</button>
+    <button onclick="switchTab(3)" id="tab-3" class="text-[14px] text-black/40 hover:text-black/70 px-6 py-3 border-b-2 border-transparent -mb-px transition-colors">Strategic Development</button>
+  </div>
+  <div id="panel-0" class="tab-panel active grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Family Council Meeting / Boardroom</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Pillar 01</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Family Governance</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Frameworks, tools, and advisory support for establishing family councils, family charters, and governance structures that align family interests with business objectives — reducing conflict and creating clarity for all family members involved in the enterprise.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Family council and charter development</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Governance structure advisory and implementation</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Family-business alignment frameworks</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Explore Governance Advisory →</button>
+    </div>
+  </div>
+  <div id="panel-1" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Next-Generation Leadership / Mentorship</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Pillar 02</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Succession Planning</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Structured succession advisory helping family businesses prepare for next-generation leadership and ownership transitions — covering leadership readiness assessment, transition timeline planning, and stakeholder communication strategies.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Next-generation leadership readiness assessment</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Succession timeline and transition planning</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Stakeholder communication and conflict prevention</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Explore Succession Advisory →</button>
+    </div>
+  </div>
+  <div id="panel-2" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Legal Documents / Corporate Structure</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Pillar 03</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Legal Continuity</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Legal frameworks, wills, and corporate structures that protect the family enterprise across generational changes — ensuring business assets, ownership structures, and operational continuity are legally secured for future generations.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Wills and inheritance planning frameworks</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Corporate structure review and protection</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Legal continuity planning across generations</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Explore Legal Continuity →</button>
+    </div>
+  </div>
+  <div id="panel-3" class="tab-panel grid grid-cols-2 gap-20 items-center">
+    <div class="h-[360px] img-ph rounded-lg flex items-center justify-center">
+      <span class="text-[11px] text-black/25 uppercase tracking-widest">Strategy Session / Business Planning</span>
+    </div>
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/35 mb-3">Pillar 04</p>
+      <h3 class="text-[30px] font-medium leading-tight mb-4">Strategic Development</h3>
+      <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Strategic planning and advisory support helping family businesses professionalise and grow beyond the founding generation — including business model review, professionalisation of management, and growth strategy development.</p>
+      <div class="space-y-3 mb-8">
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Business professionalisation advisory</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Growth strategy development and planning</span></div>
+        <div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full bg-black/25 mt-2 flex-shrink-0"></div><span class="text-[14px] text-black/55">Non-family management integration support</span></div>
+      </div>
+      <button class="border border-black/20 text-black text-[14px] px-6 py-2.5 rounded-lg">Explore Strategic Development →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 07 — HOW TO START / PROCESS STEPS [OPTIONAL] ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge badge-opt">07 · Process Steps — Optional</span>
+  <div class="mb-14">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">How to Engage</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[520px]">Getting Started with ADFBC</h2>
+  </div>
+  <div class="grid grid-cols-4 gap-0">
+    <div class="relative pr-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">1</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Initial Consultation</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Contact ADFBC to arrange a confidential initial consultation — the team will understand your family business situation and identify the right programme of support across governance, succession, and strategic development.</p>
+      <p class="text-[12px] text-black/35 mt-3 italic">ADFBC — Contact Team ↗</p>
+    </div>
+    <div class="relative px-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">2</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Needs Assessment</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">The ADFBC advisory team conducts a structured needs assessment — reviewing your governance structures, succession readiness, legal protections, and strategic position to identify priorities and gaps.</p>
+    </div>
+    <div class="relative px-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">3</div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Tailored Advisory Plan</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">ADFBC develops a tailored advisory plan — combining governance frameworks, succession roadmaps, legal continuity measures, and strategic development support appropriate to your family business's situation.</p>
+    </div>
+    <div class="relative pl-8">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-full bg-black/8 border-2 border-black/20 flex items-center justify-center text-[16px] font-semibold text-black/50 flex-shrink-0">4</div>
+        <div class="flex-1 h-px bg-transparent"></div>
+      </div>
+      <h4 class="text-[18px] font-medium mb-3">Ongoing Support</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">ADFBC provides ongoing support as your family business evolves — from implementing governance structures through to managing succession transitions and accessing the ADFBC member network.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 08 — KEY STRENGTHS / DIFFERENTIATORS ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">08 · Key Strengths / Differentiators</span>
+  <div class="mb-12">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Why ADFBC</p>
+    <h2 class="text-[42px] font-medium leading-tight max-w-[560px]">What Makes ADFBC the Right Partner for Family Businesses</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-5 mb-5">
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Newly Established — Landmark Institution</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Launched in December 2024, ADFBC is Abu Dhabi's first dedicated family business institution — addressing a long-standing gap in the support available to the family enterprises that form the backbone of the emirate's private sector.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Dedicated Family Enterprise Focus</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">ADFBC exists exclusively for family businesses — providing specialist expertise in governance, succession, and legal continuity that general business advisory firms cannot replicate.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Governance Framework Expertise</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">ADFBC brings deep expertise in family governance — helping families establish the councils, charters, and structures that prevent conflict and enable effective decision-making across generations.</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-5">
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Succession Advisory</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Structured succession advisory that prepares next-generation leadership for responsibility — ensuring business continuity is planned well in advance of any ownership or leadership transition.</p>
+    </div>
+    <div class="border border-black/10 rounded-xl p-7 bg-white">
+      <div class="w-10 h-10 bg-black/6 rounded-lg flex items-center justify-center text-[18px] mb-5"><div class="w-4 h-4 img-ph rounded"></div></div>
+      <h4 class="text-[18px] font-medium mb-3">Legal Continuity Support</h4>
+      <p class="text-[14px] font-light text-black/55 leading-relaxed">Legal continuity expertise that protects the family enterprise across generational change — ensuring assets, structures, and operations are legally secured regardless of circumstances.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 09 — STATS BAR · brand blue ░░ -->
+<section class="relative bg-[#0082F0] text-white px-[120px] py-16">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">09 · Stats Bar — Brand Blue</span>
+  <div class="grid grid-cols-4 divide-x divide-white/20">
+    <div class="px-8 first:pl-0">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Launched</p>
+      <p class="text-[36px] font-medium leading-none mb-2">Dec<br/>2024</p>
+      <p class="text-[14px] text-white/60">Abu Dhabi's newest affiliate</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Focus</p>
+      <p class="text-[36px] font-medium leading-none mb-2">Family<br/>Enterprises</p>
+      <p class="text-[14px] text-white/60">Dedicated to family-owned businesses</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Expertise</p>
+      <p class="text-[36px] font-medium leading-none mb-2">Governance<br/>Focus</p>
+      <p class="text-[14px] text-white/60">Succession · Governance · Legal</p>
+    </div>
+    <div class="px-8">
+      <p class="text-[11px] uppercase tracking-widest text-white/55 mb-2">Location</p>
+      <p class="text-[36px] font-medium leading-none mb-2">Abu<br/>Dhabi</p>
+      <p class="text-[14px] text-white/60">ADCCI Network affiliate</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 10 — EVENTS & NEWS · 4-col card grid ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">10 · Events &amp; News — 4-Col Card Grid</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">From ADFBC</p>
+      <h2 class="text-[42px] font-medium leading-tight">Latest Events &amp; News</h2>
+    </div>
+    <a href="#" class="text-[14px] text-black/40 hover:text-black transition-colors no-underline pb-1 border-b border-black/20">View All →</a>
+  </div>
+  <div class="grid grid-cols-4 divide-x divide-black/10">
+    <div class="pr-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Launch</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">Dec 2024</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">ADFBC Launch Forum — Abu Dhabi Family Business Council Inaugurated</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <div class="px-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Workshop</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">Feb 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">Family Governance Workshop — Establishing Your Family Council</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <div class="px-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Masterclass</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">Apr 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">Succession Planning Masterclass — Preparing the Next Generation</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Hybrid</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+    <div class="pl-6 flex flex-col">
+      <div class="relative mb-4">
+        <div class="h-48 img-ph rounded-lg"></div>
+        <div class="absolute bottom-3 left-3 bg-white/85 backdrop-blur-sm border border-black/10 rounded px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-black/60">Network</div>
+      </div>
+      <p class="text-[11px] text-black/35 uppercase tracking-[.1em] mb-2">Jun 2025</p>
+      <h4 class="text-[15px] font-medium leading-snug mb-2 flex-1">ADFBC Member Network Event — Family Business Leaders Forum</h4>
+      <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/8">
+        <span class="text-[12px] text-black/35">Abu Dhabi</span>
+        <span class="text-[14px] text-black/40">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 11 — LEADERSHIP · 3-col person card grid ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">11 · Leadership — 3-Col Person Card Grid</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Leadership</p>
+    <h2 class="text-[42px] font-medium leading-tight">The Team Behind ADFBC</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-6">
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">Secretary General</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Leads ADFBC's strategic direction and represents Abu Dhabi's family business community at government and institutional levels.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">Head of Governance</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Leads ADFBC's family governance advisory — developing frameworks, tools, and expert guidance for family councils, charters, and governance structures.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+    <div class="bg-white/75 backdrop-blur-sm border border-black/8 rounded-lg overflow-hidden">
+      <div class="h-64 img-ph flex items-end p-4">
+        <div class="bg-white/85 backdrop-blur-sm rounded px-2 py-1 text-[10px] text-black/50 uppercase tracking-wider">Portrait</div>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-widest text-black/35 mb-1">Head of Succession Advisory</p>
+        <h4 class="text-[18px] font-medium mb-1">[Name Placeholder]</h4>
+        <p class="text-[13px] text-black/45 mb-4">Manages ADFBC's succession planning advisory services — supporting families through next-generation leadership preparation and ownership transition planning.</p>
+        <a href="#" class="text-[13px] text-black/40 hover:text-black transition-colors no-underline">View Profile →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 12 — ROLE WITHIN ADCCI ECOSYSTEM · full-bleed + overlay panel ░░ -->
+<section class="relative min-h-[520px] flex items-center overflow-hidden border-b border-black/8">
+  <span class="badge">12 · Role within ADCCI Ecosystem — Full-Bleed + Overlay Panel</span>
+  <div class="absolute inset-0 img-ph flex items-center justify-center">
+    <span class="text-[12px] text-black/20 uppercase tracking-widest">ADCCI / Abu Dhabi Institutional Image</span>
+  </div>
+  <div class="relative z-10 ml-auto mr-[120px] w-[480px] bg-white/72 backdrop-blur-[22px] rounded-xl p-10 border border-white/60">
+    <p class="text-[11px] uppercase tracking-[.18em] text-black/40 mb-4 font-semibold">Part of the ADCCI Network</p>
+    <h3 class="text-[28px] font-medium leading-snug mb-5">ADFBC's Role Within Abu Dhabi Chamber</h3>
+    <p class="text-[15px] font-light text-black/60 leading-relaxed mb-5">ADFBC is ADCCI's newest affiliate — addressing a critical gap in support for the many family businesses that form the backbone of Abu Dhabi's private sector economy. It extends the Chamber's mandate specifically to the governance, succession, and continuity challenges unique to family-owned enterprises.</p>
+    <p class="text-[15px] font-light text-black/60 leading-relaxed mb-6">ADCCI members who are family business owners can access ADFBC's specialist advisory as part of the Chamber's broader support ecosystem — ensuring that the long-term continuity of Abu Dhabi's family businesses is protected alongside their day-to-day growth.</p>
+    <div class="flex items-center gap-2">
+      <a href="affiliates-hub.html" class="text-[13px] text-black/50 no-underline hover:text-black transition-colors border-b border-black/20 pb-px">Explore Our Full Network →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 13 — CTA BANNER · contained, left-aligned ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8">
+  <span class="badge">13 · CTA Banner</span>
+  <div class="max-w-[640px]">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">Get Started</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] mb-6">Protect Your Family Business Legacy</h2>
+    <p class="text-[17px] font-light text-black/60 leading-relaxed mb-8">Contact ADFBC to learn about governance frameworks, succession planning, and legal continuity support. Whether you're preparing for a transition, formalising your family council, or planning for the next generation, ADFBC has the expertise to guide you.</p>
+    <div class="flex gap-4 items-center flex-wrap">
+      <button class="border border-black/20 text-black text-[15px] px-7 py-3 rounded-lg">Visit adfbc.ae →</button>
+      <a href="affiliates-hub.html" class="border border-black/15 text-black/55 text-[15px] px-7 py-3 rounded-lg no-underline hover:border-black/30 hover:text-black transition-colors">← Back to Our Network</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 14 — OTHER AFFILIATES STRIP ░░ -->
+<section class="relative px-[120px] py-24 border-b border-black/8 bg-black/[.02]">
+  <span class="badge">14 · Other Affiliates Strip</span>
+  <div class="mb-10">
+    <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">Our Network</p>
+    <h2 class="text-[42px] font-medium leading-tight">Explore the Other Affiliates</h2>
+  </div>
+  <div class="grid grid-cols-6 divide-x divide-black/10 border border-black/10 rounded-lg overflow-hidden">
+    <a href="arbitratead.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">arbitrateAD</p>
+        <p class="text-[11px] text-black/40 leading-snug">International Arbitration Centre</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="skea.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">SKEA</p>
+        <p class="text-[11px] text-black/40 leading-snug">Business Excellence Award</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="adybc.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADYBC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Youth Business Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="adbwc.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADBWC</p>
+        <p class="text-[11px] text-black/40 leading-snug">Businesswomen Council</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="efa.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">EFA</p>
+        <p class="text-[11px] text-black/40 leading-snug">Emirates Franchise Association</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+    <a href="adsm-uae-academy.html" class="flex flex-col items-center gap-3 p-6 hover:bg-black/3 transition-colors no-underline group">
+      <div class="w-16 h-10 bg-black/8 border border-black/10 rounded flex items-center justify-center text-[8px] text-black/30 uppercase tracking-wider">Logo</div>
+      <div class="text-center">
+        <p class="text-[13px] font-semibold text-black mb-1">ADSM &amp; UAE Academy</p>
+        <p class="text-[11px] text-black/40 leading-snug">Education &amp; Training</p>
+      </div>
+      <span class="text-[13px] text-black/30 group-hover:text-black transition-colors">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ░░ 15 — FOOTER · brand blue full-bleed ░░ -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">15 · Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Our Network</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="arbitratead.html" class="text-white/80 no-underline hover:text-white transition-colors">arbitrateAD</a></div>
+        <div><a href="skea.html" class="text-white/80 no-underline hover:text-white transition-colors">SKEA</a></div>
+        <div><a href="adybc.html" class="text-white/80 no-underline hover:text-white transition-colors">ADYBC</a></div>
+        <div><a href="adbwc.html" class="text-white/80 no-underline hover:text-white transition-colors">ADBWC</a></div>
+        <div><a href="efa.html" class="text-white/80 no-underline hover:text-white transition-colors">EFA</a></div>
+        <div><a href="adsm-uae-academy.html" class="text-white/80 no-underline hover:text-white transition-colors">ADSM &amp; UAE Academy</a></div>
+        <div><a href="adfbc.html" class="text-white no-underline font-medium">ADFBC</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(index) {
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById('tab-' + i);
+      const panel = document.getElementById('panel-' + i);
+      if (i === index) {
+        btn.style.borderBottomColor = '#000';
+        btn.style.color = 'rgba(0,0,0,0.8)';
+        btn.style.fontWeight = '500';
+        panel.classList.add('active');
+      } else {
+        btn.style.borderBottomColor = 'transparent';
+        btn.style.color = 'rgba(0,0,0,0.4)';
+        btn.style.fontWeight = '400';
+        panel.classList.remove('active');
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

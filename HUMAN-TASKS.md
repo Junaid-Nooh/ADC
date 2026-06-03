@@ -76,3 +76,54 @@ Items that need a person (not Claude) to act on, with enough context that the ri
 - **SKEA** is `https://skea.ae` (already set)
 - **EFA** URL TBC
 - **Owner:** Business development / affiliate contacts
+
+---
+
+## Wireframe content gaps (v2 audit, 2026-06-03)
+
+Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Rohit content doc, and the live site. Each item is currently marked with a visible `⚑ TBC` flag in the affected wireframe (122 flags total across the v2 set). These are content/data decisions Claude can't resolve.
+
+### Confirm canonical member count
+- **What:** Wireframes now say **150,000+** (Rohit doc precedence). Live site shows **158,000+**; earlier wireframes said 173,000+. One official figure needed.
+- **Affects:** `home`, `about`, `membership`, `join-apply`, `partners` wireframes.
+- **Owner:** ADCCI content lead.
+
+### Supply real member testimonials
+- **What:** Fabricated names flagged TBC — Khalid Al Marzouqi, Fatima Hassan Al Nuaimi, James Thornton. Need verified quotes + names + companies + sectors.
+- **Affects:** `home.html`, `membership.html`.
+- **Owner:** BC&S team.
+
+### Confirm Chamber Boost partner names + counts
+- **What:** Generic "Partner One–Five" placeholders and "5 active / 15 coming in 2026" figures all flagged TBC. Need real partner names and confirmed counts.
+- **Affects:** `chamber-boost.html`.
+- **Owner:** Innovate / partnerships team.
+
+### Confirm ADBWC + EFA website URLs
+- **What:** "Visit Website" links marked `[URL to be confirmed]`.
+- **Affects:** `affiliates-hub.html`.
+- **Owner:** Affiliate brand contacts.
+
+### Resolve Innovate contact mismatch
+- **What:** Contact name "Muna Ali Al Ghafri" vs email "m.alshain@adcci.gov.ae" don't match (originates sitemap row 99). Confirm correct name + email.
+- **Affects:** `innovate.html`.
+- **Owner:** BC&S / Innovate.
+
+### Supply full ADCCI office list
+- **What:** Wireframe shows 3 offices; live site lists 9 (adds Zayed City, Qawe, Marina, Goods, Ghiathy, Liwa beyond HQ/Al Ain/Al Dhafra). Need the 6 missing addresses.
+- **Affects:** `contact.html`.
+- **Owner:** ADCCI admin / facilities.
+
+### Confirm Working Groups count + names
+- **What:** Wireframe claims "17 Active Working Groups" (flagged TBC); live site lists only 9; wireframe itself flagged 7 of 17 as TBC. Confirm actual number and final names.
+- **Affects:** `working-groups.html`.
+- **Owner:** Policy / Advocacy sector.
+
+### Confirm UAE Academy vs Emirates Academy naming
+- **What:** Wireframe says "UAE Academy" (flagged TBC); live site uses "Emirates Academy". Confirm canonical name.
+- **Affects:** `affiliates-hub.html`.
+- **Owner:** ADCCI content lead.
+
+### Decide on placeholder CMS content for wireframe sign-off
+- **What:** Across ~10 wireframes, placeholder CMS content (news articles, reports, publications, gallery captions, event names/dates, archive stats) is flagged `⚑ TBC`. Confirm whether placeholders are acceptable for sign-off or whether real CMS-fed content is needed before frontend build.
+- **Affects:** `home`, `news-and-insights`, `reports`, `publications`, `gallery`, `events-calendar`, `upcoming-events`, `past-events`, `business-councils`, `policy-agenda`.
+- **Owner:** ADCCI content lead.

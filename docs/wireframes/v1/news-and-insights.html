@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — News and Insights (Wireframe)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white font-semibold text-[12px] no-underline">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- MEDIA SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex items-center">
+    <span class="text-[11px] uppercase tracking-widest text-black/25 font-semibold pr-6 py-3.5 flex items-center border-r border-black/10 mr-4">Media</span>
+    <a href="news-and-insights.html" class="text-[13px] text-black font-medium px-5 py-3.5 border-b-2 border-black no-underline">News &amp; Insights</a>
+    <a href="gallery.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Gallery</a>
+    <a href="publications.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Publications</a>
+    <a href="resources.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Resources</a>
+    <a href="reports.html" class="text-[13px] text-black/40 hover:text-black px-5 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Reports</a>
+  </div>
+</div>
+
+<!-- SECTION 01: HERO + FEATURED ARTICLE -->
+<section class="relative bg-[#0A0A0A] min-h-[580px] px-[120px] pt-32 pb-20">
+  <span class="badge badge-dark">01 · Hero / Introduction</span>
+  <div class="grid grid-cols-2 gap-16 items-end">
+    <div>
+      <div class="inline-block text-[11px] uppercase tracking-widest text-white/40 font-semibold mb-6 border border-white/15 rounded px-3 py-1">Editorial Hub</div>
+      <h1 class="text-[52px] font-medium leading-[1.1] text-white mb-5">News and Insights from Abu Dhabi Chamber.</h1>
+      <p class="text-[17px] text-white/55 leading-relaxed">The latest news, announcements, and commentary from Abu Dhabi Chamber — covering chamber activity, business community developments, economic policy, and insights from across the Abu Dhabi private sector.</p>
+    </div>
+    <!-- Featured article card -->
+    <div class="bg-white/8 border border-white/15 rounded-2xl overflow-hidden hover:bg-white/12 transition-colors cursor-pointer">
+      <div class="img-ph h-48 w-full"></div>
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-[#0082F0] bg-blue-900/40 px-2.5 py-1 rounded-full">Chamber News</span>
+          <span class="text-[12px] text-white/35">22 May 2026</span>
+          <span class="text-[12px] text-white/35">· 4 min read</span>
+        </div>
+        <h3 class="text-[20px] font-semibold text-white leading-snug mb-2">[Featured Article Headline Placeholder — Click to Read]</h3>
+        <p class="text-[13px] text-white/50 leading-relaxed">Short excerpt from the featured article appears here — approximately two lines of text to give the reader context before they click through.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: FILTER / CATEGORY BAR -->
+<section class="relative bg-white border-b border-black/8 px-[120px] py-5">
+  <span class="badge">02 · Filter / Category Bar</span>
+  <!-- Category pills -->
+  <div class="flex items-center gap-2 flex-wrap mb-4">
+    <button class="bg-black text-white text-[12px] font-semibold px-4 py-2 rounded-full">All</button>
+    <button class="border border-black/15 text-black/55 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5">Chamber News</button>
+    <button class="border border-black/15 text-black/55 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5">Press Releases</button>
+    <button class="border border-black/15 text-black/55 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5">Economic Insights</button>
+    <button class="border border-black/15 text-black/55 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5">Member Spotlights</button>
+    <button class="border border-black/15 text-black/55 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5">Affiliate News</button>
+    <button class="border border-black/15 text-black/55 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5">Policy &amp; Advocacy</button>
+    <button class="border border-black/15 text-black/55 text-[12px] font-medium px-4 py-2 rounded-full hover:bg-black/5">Events Recap</button>
+  </div>
+  <!-- Secondary filters -->
+  <div class="flex items-center gap-3 text-[13px] text-black/40">
+    <span>Filter by:</span>
+    <div class="flex items-center gap-2 border border-black/12 rounded-lg px-3 py-1.5">
+      <span>Year / Date Range</span><span>▾</span>
+    </div>
+    <div class="flex items-center gap-2 border border-black/12 rounded-lg px-3 py-1.5">
+      <span>Sector</span><span>▾</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: NEWS FEED -->
+<section class="relative px-[120px] py-20 bg-[#F6F6F3]">
+  <span class="badge">03 · News Feed</span>
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-[28px] font-semibold">All News</h2>
+    <p class="text-[14px] text-black/40"><strong class="text-black">47 articles</strong></p>
+  </div>
+  <div class="grid grid-cols-3 gap-6 mb-10">
+    <!-- Article 1 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-[#0082F0]">Chamber News</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">15 May 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">3 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 2 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-emerald-600">Economic Insights</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">10 May 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">6 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 3 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-purple-600">Press Release</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">5 May 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">2 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 4 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-amber-600">Member Spotlight</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">1 May 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">5 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 5 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-rose-600">Events Recap</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">28 Apr 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">4 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 6 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-sky-600">Policy &amp; Advocacy</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">22 Apr 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">7 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 7 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-[#0082F0]">Chamber News</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">18 Apr 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">3 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 8 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-teal-600">Affiliate News</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">14 Apr 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">3 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+    <!-- Article 9 -->
+    <div class="bg-white border border-black/8 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+      <div class="img-ph h-44 w-full"></div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] uppercase tracking-widest font-bold text-emerald-600">Economic Insights</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">8 Apr 2026</span>
+          <span class="text-black/20">·</span>
+          <span class="text-[11px] text-black/35">8 min</span>
+        </div>
+        <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-[#0082F0] transition-colors">[News Article Headline Placeholder]</h3>
+        <p class="text-[12px] text-black/50 leading-relaxed mb-4 line-clamp-2">Brief article excerpt — approximately two lines of preview text for the reader to gauge relevance before reading.</p>
+        <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Read More →</a>
+      </div>
+    </div>
+  </div>
+  <!-- Load More -->
+  <div class="flex items-center justify-center gap-4 pt-6 border-t border-black/8">
+    <span class="text-[13px] text-black/40">Showing 9 of 47 articles</span>
+    <button class="border border-black/15 text-[13px] font-semibold text-black px-6 py-2.5 rounded-xl hover:bg-black/5 transition-colors">Load More Articles</button>
+  </div>
+  <p class="text-[12px] text-black/30 mt-4 italic text-center">Populated from CMS — managed by ADCCI Marcom team. Paginated at 9 articles per view.</p>
+</section>
+
+<!-- SECTION 04: FEATURED INSIGHT -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">04 · Featured Insight</span>
+  <div class="text-[11px] uppercase tracking-widest text-black/35 font-semibold mb-8">In Focus</div>
+  <div class="grid grid-cols-2 gap-12 items-center border border-black/8 rounded-2xl overflow-hidden">
+    <div class="img-ph min-h-[380px]"></div>
+    <div class="pr-10 py-10">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="text-[10px] uppercase tracking-widest font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">Economic Insights</span>
+        <span class="text-[12px] text-black/35">12 May 2026</span>
+      </div>
+      <h2 class="text-[32px] font-semibold leading-snug mb-4">[Featured Insight Article Headline — Approximately Two Lines Long]</h2>
+      <p class="text-[15px] text-black/55 leading-relaxed mb-8">Standfirst paragraph appears here — 2–3 sentences introducing the key theme and argument of the article. This piece is selected and managed by the ADCCI editorial team and updated periodically to reflect the most timely and relevant insight.</p>
+      <a href="#" class="inline-block bg-black text-white text-[14px] font-semibold px-6 py-3.5 rounded-xl no-underline hover:bg-black/80 transition-colors">Read Full Article →</a>
+    </div>
+  </div>
+  <p class="text-[12px] text-black/30 mt-4 italic">Populated from CMS — editor flags articles as "Featured Insight" to appear here.</p>
+</section>
+
+<!-- SECTION 05: STAY INFORMED -->
+<section class="relative px-[120px] py-20 bg-[#0082F0]">
+  <span class="badge" style="background:rgba(0,0,0,.4);border-color:#555;color:#ccc;">05 · Stay Informed</span>
+  <div class="max-w-2xl mx-auto text-center">
+    <h2 class="text-[44px] font-medium text-white leading-tight mb-5">Get the Latest Delivered to You</h2>
+    <p class="text-[17px] text-white/70 leading-relaxed mb-10">Subscribe to Abu Dhabi Chamber's newsletter for regular business news, economic updates, and event highlights direct to your inbox.</p>
+    <div class="flex items-center gap-3 bg-white/10 border border-white/25 rounded-xl px-5 py-3.5 mb-6 max-w-md mx-auto">
+      <input type="text" placeholder="Your email address" class="bg-transparent text-white placeholder-white/40 text-[15px] flex-1 outline-none" />
+      <button class="bg-white text-[#0082F0] text-[13px] font-bold px-5 py-2 rounded-lg whitespace-nowrap">Subscribe →</button>
+    </div>
+    <a href="https://linkedin.com" class="text-white/60 text-[14px] no-underline hover:text-white transition-colors">Follow Us on LinkedIn →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

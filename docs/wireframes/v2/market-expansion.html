@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Market Expansion (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- 01 · HERO -->
+<section class="relative min-h-screen flex items-end pb-16 px-[120px]">
+  <span class="badge badge-dark">01 · Hero</span>
+  <div class="img-ph absolute inset-0 z-0"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 z-10"></div>
+  <div class="relative z-20 max-w-3xl">
+    <p class="text-white/60 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">Market Expansion</p>
+    <h1 class="text-white text-[52px] font-medium leading-[1.1] mb-6">Helping Abu Dhabi Businesses Expand Into Regional and Global Markets.</h1>
+    <p class="text-white/75 text-[18px] leading-relaxed max-w-2xl">Through structured services, we help companies identify the right markets, connect with qualified partners, and pursue sustainable growth locally and internationally.</p>
+  </div>
+</section>
+
+<!-- 02 · EXPORT READINESS -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">02 · Export Readiness</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0082F0] mb-4">Are You Ready?</p>
+      <h2 class="text-[40px] font-medium leading-[1.15] mb-6">Are You Ready to Go Global?</h2>
+      <p class="text-black/60 text-[17px] leading-relaxed mb-6">Before entering international markets, companies must assess their readiness across several critical dimensions. Understanding these factors early avoids costly missteps and accelerates success.</p>
+      <ul class="space-y-4 mb-8">
+        <li class="flex gap-3 items-start">
+          <div class="w-1.5 h-1.5 rounded-full bg-[#0082F0] mt-2.5 shrink-0"></div>
+          <div>
+            <span class="font-semibold text-[15px]">Target Market Identification</span>
+            <p class="text-black/55 text-[14px] mt-0.5">Which regions and sectors align with your product or service offering?</p>
+          </div>
+        </li>
+        <li class="flex gap-3 items-start">
+          <div class="w-1.5 h-1.5 rounded-full bg-[#0082F0] mt-2.5 shrink-0"></div>
+          <div>
+            <span class="font-semibold text-[15px]">Regulatory Requirements</span>
+            <p class="text-black/55 text-[14px] mt-0.5">What compliance, licensing, or certification requirements apply in target markets?</p>
+          </div>
+        </li>
+        <li class="flex gap-3 items-start">
+          <div class="w-1.5 h-1.5 rounded-full bg-[#0082F0] mt-2.5 shrink-0"></div>
+          <div>
+            <span class="font-semibold text-[15px]">Partner and Distribution Models</span>
+            <p class="text-black/55 text-[14px] mt-0.5">Will you enter via a local distributor, joint venture, or direct presence?</p>
+          </div>
+        </li>
+        <li class="flex gap-3 items-start">
+          <div class="w-1.5 h-1.5 rounded-full bg-[#0082F0] mt-2.5 shrink-0"></div>
+          <div>
+            <span class="font-semibold text-[15px]">Product-Market Fit</span>
+            <p class="text-black/55 text-[14px] mt-0.5">Does your product or service resonate with local demand in the target market?</p>
+          </div>
+        </li>
+      </ul>
+      <a href="mailto:aa.alkhoori@adcci.gov.ae" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-[#006fd4] transition-colors">Speak to Our Team →</a>
+      <p class="text-black/35 text-[12px] mt-3">aa.alkhoori@adcci.gov.ae</p>
+    </div>
+    <div class="relative">
+      <div class="img-ph rounded-2xl" style="height:480px;"></div>
+      <span class="badge">Image Placeholder</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · FIVE WAYS WE SUPPORT YOU -->
+<section class="relative bg-[#F7F8FA] px-[120px] py-24">
+  <span class="badge">03 · Five Ways We Support You</span>
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0082F0] mb-3">How We Help</p>
+    <h2 class="text-[40px] font-medium leading-[1.15]">Five Ways We Support Your Global Growth.</h2>
+  </div>
+  <div class="grid grid-cols-[260px_1fr] gap-16 items-start">
+    <div class="flex flex-col gap-1 pt-2">
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-6">HOW WE HELP</p>
+      <button onclick="switchTab_mkt(0)" id="mkt-btn-0" class="text-left text-[22px] font-semibold text-black py-2 border-l-2 border-[#4A7AED] pl-4 leading-tight">Business Matchmaking</button>
+      <button onclick="switchTab_mkt(1)" id="mkt-btn-1" class="text-left text-[22px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">Chamber Corridors</button>
+      <button onclick="switchTab_mkt(2)" id="mkt-btn-2" class="text-left text-[22px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">International Opportunities</button>
+      <button onclick="switchTab_mkt(3)" id="mkt-btn-3" class="text-left text-[22px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">Global Tenders Hub</button>
+      <button onclick="switchTab_mkt(4)" id="mkt-btn-4" class="text-left text-[22px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">Trade Missions</button>
+    </div>
+    <div class="relative">
+      <div id="mkt-panel-0">
+        <div class="h-[280px] img-ph rounded-lg mb-6 relative overflow-hidden"><span class="absolute bottom-3 left-3 bg-white/30 backdrop-blur-sm text-[11px] px-2.5 py-1 rounded text-white">Business Matchmaking</span></div>
+        <h3 class="text-[32px] font-medium leading-tight mb-4">Business Matchmaking</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-5">Connecting Abu Dhabi businesses with verified strategic partners across priority local and international markets. Curated introductions aligned to your sector and objectives.</p>
+        <a href="business-matchmaking.html" class="border border-black/20 text-black text-[15px] px-6 py-3 rounded-lg inline-block no-underline">Learn More →</a>
+      </div>
+      <div id="mkt-panel-1" class="hidden">
+        <div class="h-[280px] img-ph rounded-lg mb-6 relative overflow-hidden"><span class="absolute bottom-3 left-3 bg-white/30 backdrop-blur-sm text-[11px] px-2.5 py-1 rounded text-white">Chamber Corridors</span></div>
+        <h3 class="text-[32px] font-medium leading-tight mb-4">Chamber Corridors</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-5">Dedicated market access channels established through chamber-to-chamber partnerships. Structured pathways into priority international markets with institutional support.</p>
+        <a href="chamber-corridors.html" class="border border-black/20 text-black text-[15px] px-6 py-3 rounded-lg inline-block no-underline">Learn More →</a>
+      </div>
+      <div id="mkt-panel-2" class="hidden">
+        <div class="h-[280px] img-ph rounded-lg mb-6 relative overflow-hidden"><span class="absolute bottom-3 left-3 bg-white/30 backdrop-blur-sm text-[11px] px-2.5 py-1 rounded text-white">International Opportunities</span></div>
+        <h3 class="text-[32px] font-medium leading-tight mb-4">International Opportunities</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-5">Curated partnership proposals, joint ventures, market entry invitations, and project-linked engagements sourced through ADCCI's international network.</p>
+        <a href="international-opportunities.html" class="border border-black/20 text-black text-[15px] px-6 py-3 rounded-lg inline-block no-underline">Learn More →</a>
+      </div>
+      <div id="mkt-panel-3" class="hidden">
+        <div class="h-[280px] img-ph rounded-lg mb-6 relative overflow-hidden"><span class="absolute bottom-3 left-3 bg-white/30 backdrop-blur-sm text-[11px] px-2.5 py-1 rounded text-white">Global Tenders Hub</span></div>
+        <h3 class="text-[32px] font-medium leading-tight mb-4">Global Tenders Hub</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-5">Access to regional and international tender opportunities from a single trusted gateway. Structured listings to help Abu Dhabi businesses compete in global markets.</p>
+        <a href="#" class="border border-black/20 text-black text-[15px] px-6 py-3 rounded-lg inline-block no-underline">Learn More →</a>
+      </div>
+      <div id="mkt-panel-4" class="hidden">
+        <div class="h-[280px] img-ph rounded-lg mb-6 relative overflow-hidden"><span class="absolute bottom-3 left-3 bg-white/30 backdrop-blur-sm text-[11px] px-2.5 py-1 rounded text-white">Trade Missions</span></div>
+        <h3 class="text-[32px] font-medium leading-tight mb-4">Trade Missions</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-5">Structured outbound and inbound business delegations to priority international markets. 2026 missions: China, Korea, United States, United Kingdom.</p>
+        <a href="chamber-corridors.html" class="border border-black/20 text-black text-[15px] px-6 py-3 rounded-lg inline-block no-underline">Learn More →</a>
+      </div>
+    </div>
+  </div>
+  <script>
+  function switchTab_mkt(n) {
+    for (let i = 0; i < 5; i++) {
+      const btn = document.getElementById('mkt-btn-' + i);
+      const panel = document.getElementById('mkt-panel-' + i);
+      if (i === n) { btn.classList.add('font-semibold','text-black','border-[#4A7AED]'); btn.classList.remove('font-normal','text-black/30','border-transparent'); panel.classList.remove('hidden'); }
+      else { btn.classList.remove('font-semibold','text-black','border-[#4A7AED]'); btn.classList.add('font-normal','text-black/30','border-transparent'); panel.classList.add('hidden'); }
+    }
+  }
+  </script>
+</section>
+
+<!-- 04 · PRIORITY MARKETS -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">04 · Priority Markets</span>
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0082F0] mb-3">Priority Markets</p>
+    <h2 class="text-[40px] font-medium leading-[1.15] max-w-xl">Priority Markets for Abu Dhabi Businesses.</h2>
+  </div>
+  <div class="grid grid-cols-4 gap-5">
+    <!-- GCC -->
+    <div class="relative img-ph rounded-2xl overflow-hidden" style="height:220px;">
+      <span class="badge">Region Image</span>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5">
+        <h3 class="text-white text-[20px] font-semibold">GCC</h3>
+        <p class="text-white/65 text-[12px]">Gulf Cooperation Council</p>
+      </div>
+    </div>
+    <!-- Middle East -->
+    <div class="relative img-ph rounded-2xl overflow-hidden" style="height:220px;">
+      <span class="badge">Region Image</span>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5">
+        <h3 class="text-white text-[20px] font-semibold">Middle East</h3>
+        <p class="text-white/65 text-[12px]">Levant &amp; North Africa</p>
+      </div>
+    </div>
+    <!-- India -->
+    <div class="relative img-ph rounded-2xl overflow-hidden" style="height:220px;">
+      <span class="badge">Region Image</span>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5">
+        <h3 class="text-white text-[20px] font-semibold">India</h3>
+        <p class="text-white/65 text-[12px]">South Asia</p>
+      </div>
+    </div>
+    <!-- China -->
+    <div class="relative img-ph rounded-2xl overflow-hidden" style="height:220px;">
+      <span class="badge">Region Image</span>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5">
+        <h3 class="text-white text-[20px] font-semibold">China</h3>
+        <p class="text-white/65 text-[12px]">East Asia</p>
+      </div>
+    </div>
+    <!-- Europe -->
+    <div class="relative img-ph rounded-2xl overflow-hidden col-span-2" style="height:220px;">
+      <span class="badge">Region Image</span>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5">
+        <h3 class="text-white text-[20px] font-semibold">Europe</h3>
+        <p class="text-white/65 text-[12px]">UK, Germany, France &amp; beyond</p>
+      </div>
+    </div>
+    <!-- Africa -->
+    <div class="relative img-ph rounded-2xl overflow-hidden" style="height:220px;">
+      <span class="badge">Region Image</span>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5">
+        <h3 class="text-white text-[20px] font-semibold">Africa</h3>
+        <p class="text-white/65 text-[12px]">Sub-Saharan &amp; East Africa</p>
+      </div>
+    </div>
+    <!-- United States -->
+    <div class="relative img-ph rounded-2xl overflow-hidden" style="height:220px;">
+      <span class="badge">Region Image</span>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-5">
+        <h3 class="text-white text-[20px] font-semibold">United States</h3>
+        <p class="text-white/65 text-[12px]">North America</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · CTA -->
+<section class="relative bg-[#f7f7f5] px-[120px] py-24">
+  <span class="badge">05 · CTA</span>
+  <div class="max-w-2xl">
+    <h2 class="text-black text-[44px] font-medium leading-[1.15] mb-8">Start Your Global Journey With the Chamber.</h2>
+    <div class="flex items-center gap-4 flex-wrap">
+      <a href="mailto:aa.alkhoori@adcci.gov.ae" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-[#006fd4] transition-colors">Request Export Support →</a>
+      <a href="chamber-corridors.html" class="inline-flex items-center gap-2 border border-black/20 text-black text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-black/5 transition-colors">View Upcoming Trade Missions →</a>
+    </div>
+    <p class="text-black/40 text-[13px] mt-6">Contact: aa.alkhoori@adcci.gov.ae</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

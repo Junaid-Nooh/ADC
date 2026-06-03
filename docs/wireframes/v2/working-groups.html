@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Working Groups (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="pt-28 pb-0 px-[120px] bg-white">
+  <div class="flex items-center gap-2 text-[12px] text-black/40">
+    <a href="home.html" class="no-underline text-black/40 hover:text-black/70 transition-colors">ADCCI</a>
+    <span>/</span>
+    <a href="policy-overview.html" class="no-underline text-black/40 hover:text-black/70 transition-colors">Policy Advocacy</a>
+    <span>/</span>
+    <span class="text-black/70 font-medium">Working Groups</span>
+  </div>
+</div>
+
+<!-- 01 · HERO -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
+  <div class="relative z-10 px-[120px] max-w-3xl">
+    <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-white/60 mb-4">Policy Advocacy</p>
+    <h1 class="text-[80px] font-medium leading-[1.0] text-white mb-6">Working Groups.</h1>
+    <p class="text-[20px] text-white/70 leading-relaxed">Sector-specific groups that shape Abu Dhabi's regulatory agenda.</p>
+  </div>
+</section>
+
+<!-- 02 · WHAT ARE WORKING GROUPS? -->
+<section class="relative px-[120px] py-24 bg-white">
+  <span class="badge">02 · What Are Working Groups?</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <div>
+      <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-black/30 mb-4">About</p>
+      <h2 class="text-[48px] font-medium leading-[1.1] mb-6">What Are Working Groups?</h2>
+      <p class="text-[17px] text-black/60 leading-relaxed mb-5">Working groups are structured forums that bring together business leaders, subject-matter experts, and Chamber representatives to collaborate on shared regulatory challenges and opportunities within specific industry sectors.</p>
+      <p class="text-[17px] text-black/60 leading-relaxed mb-5">Each group meets regularly to review regulatory developments, assess their business impact, and develop formal policy recommendations that the Chamber presents to relevant government entities and regulators.</p>
+      <p class="text-[17px] text-black/60 leading-relaxed mb-8">Membership in working groups is open to all ADCCI members in good standing. Participants gain access to exclusive policy briefings, pre-regulatory consultations, and a direct channel to influence Abu Dhabi's business environment.</p>
+      <div class="bg-black/[0.03] rounded-xl p-6">
+        <p class="text-[13px] font-semibold text-black/50 uppercase tracking-widest mb-3">Who Can Join?</p>
+        <p class="text-[15px] text-black/60 leading-relaxed">All current ADCCI members — individual professionals, SMEs, and large corporates — are eligible to apply for working group participation relevant to their sector.</p>
+      </div>
+    </div>
+    <div class="relative h-[540px] rounded-2xl overflow-hidden">
+      <div class="img-ph absolute inset-0"></div>
+      <span class="badge">Working Groups Image</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · KEY FOCUS AREAS -->
+<section class="relative px-[120px] py-24 bg-black/[0.02]">
+  <span class="badge">03 · Key Focus Areas</span>
+  <div class="mb-14">
+    <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-black/30 mb-3">Active Working Groups</p>
+    <h2 class="text-[48px] font-medium leading-[1.1]">What Our Working Groups Cover.</h2>
+    <p class="text-[16px] text-black/50 mt-4 max-w-2xl leading-relaxed">Source: abudhabichamber.ae/policy-advocacy/working-groups. Each group comprises government and private sector experts representing key economic sectors.</p>
+  </div>
+  <!-- 4-col grid: 10 confirmed (sourced from abudhabichamber.ae/policy-advocacy/working-groups) + 7 TBC = 17 total. Remaining 7 groups pending confirmation from ADCCI Policy team. -->
+  <div class="grid grid-cols-4 gap-5">
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Education</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Regulatory environment, quality standards, and workforce development for educational institutions and training providers.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Industry</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Manufacturing, industrial zones, and value chain development across Abu Dhabi's industrial sector.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Construction &amp; Building</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Contracting regulations, procurement standards, and sustainability requirements for the construction sector.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Worker Cities and Healthcare</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Workforce accommodation standards, occupational health, and healthcare service access for the private sector.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Travel &amp; Tourism</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Hospitality, tourism licensing, and destination competitiveness frameworks for Abu Dhabi's tourism sector.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Vehicle Agents &amp; Auto Parts Importers</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Dealer licensing, import standards, and after-market regulations for the automotive trade sector.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">SMEs, Startups, Banking &amp; Financial Services</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Access to finance, fintech regulation, SME support frameworks, and banking sector policy advocacy.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Trade and Logistics</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Trade facilitation, customs procedures, commercial regulations, supply chain management, and logistics infrastructure policies across Abu Dhabi's trading and logistics sectors.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug">Retail Trade</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1">Retail licensing, consumer protection, and commercial regulations for Abu Dhabi's retail and consumer goods sector.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col opacity-50">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug text-black/40">[Working Group — TBC]</h3>
+      <p class="text-[13px] text-black/30 leading-relaxed flex-1">[Group name and focus area to be confirmed by ADCCI Policy team]</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col opacity-50">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug text-black/40">[Working Group — TBC]</h3>
+      <p class="text-[13px] text-black/30 leading-relaxed flex-1">[Group name and focus area to be confirmed by ADCCI Policy team]</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col opacity-50">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug text-black/40">[Working Group — TBC]</h3>
+      <p class="text-[13px] text-black/30 leading-relaxed flex-1">[Group name and focus area to be confirmed by ADCCI Policy team]</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col opacity-50">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug text-black/40">[Working Group — TBC]</h3>
+      <p class="text-[13px] text-black/30 leading-relaxed flex-1">[Group name and focus area to be confirmed by ADCCI Policy team]</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col opacity-50">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug text-black/40">[Working Group — TBC]</h3>
+      <p class="text-[13px] text-black/30 leading-relaxed flex-1">[Group name and focus area to be confirmed by ADCCI Policy team]</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col opacity-50">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug text-black/40">[Working Group — TBC]</h3>
+      <p class="text-[13px] text-black/30 leading-relaxed flex-1">[Group name and focus area to be confirmed by ADCCI Policy team]</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col opacity-50">
+      <h3 class="text-[16px] font-semibold mb-2 leading-snug text-black/40">[Working Group — TBC]</h3>
+      <p class="text-[13px] text-black/30 leading-relaxed flex-1">[Group name and focus area to be confirmed by ADCCI Policy team]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · STATS BAR -->
+<section class="relative bg-black text-white">
+  <span class="badge badge-dark">04 · Stats Bar — Full-Bleed Dark</span>
+  <div class="grid grid-cols-4 divide-x divide-white/10">
+    <div class="px-12 py-16">
+      <div class="text-[56px] font-medium leading-none mb-2 text-white">17<span class="tbc-flag">⚑ TBC</span></div>
+      <div class="text-[14px] text-white/50 leading-snug">Active Working Groups</div>
+    </div>
+    <div class="px-12 py-16">
+      <div class="text-[56px] font-medium leading-none mb-2 text-white">[TBC]</div>
+      <div class="text-[14px] text-white/50 leading-snug">Participating Companies</div>
+    </div>
+    <div class="px-12 py-16">
+      <div class="text-[56px] font-medium leading-none mb-2 text-white">[TBC]</div>
+      <div class="text-[14px] text-white/50 leading-snug">Policy Recommendations</div>
+    </div>
+    <div class="px-12 py-16">
+      <div class="text-[56px] font-medium leading-none mb-2 text-white">[TBC]</div>
+      <div class="text-[14px] text-white/50 leading-snug">Regulatory Outcomes</div>
+    </div>
+  </div>
+</section>
+
+<section class="relative px-[120px] py-10">
+  <p class="text-[15px] font-light text-black/50">Working Groups are open to all ADCCI members. Contact the Policy team to apply.</p>
+</section>
+
+<!-- 05 · CTA -->
+<section class="relative bg-[#f7f7f5] px-[120px] py-24 text-black text-center">
+  <span class="badge">05 · CTA — Join a Working Group</span>
+  <div class="max-w-2xl mx-auto">
+    <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-black/30 mb-4">Get Involved</p>
+    <h2 class="text-[52px] font-medium leading-[1.1] mb-6">Join a Working Group.</h2>
+    <p class="text-[18px] text-black/60 leading-relaxed mb-10">Working group membership is open to all ADCCI members. Apply to join the group most relevant to your sector and start influencing the policies that shape your business environment.</p>
+    <div class="flex items-center justify-center gap-4 flex-wrap">
+      <a href="membership.html" class="bg-black text-white text-[14px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-black/90 transition-colors inline-flex items-center gap-2">
+        Apply to Join <span>→</span>
+      </a>
+      <a href="contact.html" class="border border-black/20 text-black text-[14px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-black/5 transition-colors inline-flex items-center gap-2">
+        Contact Our Policy Team <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Membership (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- 01 · FULL-BLEED HERO -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
+  <div class="relative z-10 px-[120px] w-full">
+    <div class="max-w-3xl">
+      <p class="text-[12px] font-semibold uppercase tracking-widest text-white/50 mb-4">MEMBERSHIP</p>
+      <h1 class="text-[72px] font-medium leading-[1.05] tracking-[-0.02em] text-white mb-6">Abu Dhabi's Most Connected Business Community.</h1>
+      <p class="text-[18px] text-white/75 leading-relaxed mb-10 max-w-2xl">With over 150,000 members and 55+ years of advocacy, ADCCI membership connects you to Abu Dhabi's business elite, government decision-makers, and international markets.</p>
+      <!-- Stats strip -->
+      <div class="flex items-center gap-12 mb-10">
+        <div>
+          <div class="text-[42px] font-semibold text-white leading-none">150K+</div>
+          <div class="text-[13px] text-white/55 mt-1">Active Members</div>
+        </div>
+        <div class="w-px h-14 bg-white/20"></div>
+        <div>
+          <div class="text-[42px] font-semibold text-white leading-none">55+</div>
+          <div class="text-[13px] text-white/55 mt-1">Years of Advocacy</div>
+        </div>
+        <div class="w-px h-14 bg-white/20"></div>
+        <div>
+          <div class="text-[42px] font-semibold text-white leading-none">300+</div>
+          <div class="text-[13px] text-white/55 mt-1">Annual Events</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="join-apply.html" class="bg-[#0082F0] text-white px-8 py-4 rounded-xl text-[15px] font-semibold no-underline hover:bg-[#0070d0] transition-colors">Join or Apply →</a>
+        <a href="#benefits" class="border border-white/30 text-white px-8 py-4 rounded-xl text-[15px] font-medium no-underline hover:bg-white/10 transition-colors">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · KEY BENEFITS -->
+<section id="benefits" class="relative px-[120px] py-20">
+  <span class="badge">02 · Key Benefits</span>
+  <p class="text-[12px] font-semibold uppercase tracking-widest text-black/40 mb-3">MEMBERSHIP BENEFITS</p>
+  <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em] mb-12">What Membership Gives You.</h2>
+  <div class="grid grid-cols-4 gap-6">
+
+    <!-- Benefit 1 -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+      <div class="w-12 h-12 img-ph rounded-xl mb-5 flex items-center justify-center text-[20px]">
+        <span class="text-black/30 text-[10px] uppercase tracking-widest">Icon</span>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3">Policy Advocacy</h3>
+      <p class="text-[13px] text-black/55 leading-relaxed">Your voice in shaping Abu Dhabi's business regulations, trade policies, and economic development agenda at the highest levels of government.</p>
+    </div>
+
+    <!-- Benefit 2 -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+      <div class="w-12 h-12 img-ph rounded-xl mb-5 flex items-center justify-center">
+        <span class="text-black/30 text-[10px] uppercase tracking-widest">Icon</span>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3">Market Access</h3>
+      <p class="text-[13px] text-black/55 leading-relaxed">Privileged access to Abu Dhabi's procurement ecosystem, government tender opportunities, trade delegations, and international market-entry programmes.</p>
+    </div>
+
+    <!-- Benefit 3 -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+      <div class="w-12 h-12 img-ph rounded-xl mb-5 flex items-center justify-center">
+        <span class="text-black/30 text-[10px] uppercase tracking-widest">Icon</span>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3">Networking &amp; Events</h3>
+      <p class="text-[13px] text-black/55 leading-relaxed">300+ annual events including industry forums, business matchmaking sessions, gala dinners, and CEO roundtables with government officials.</p>
+    </div>
+
+    <!-- Benefit 4 -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:shadow-lg transition-shadow">
+      <div class="w-12 h-12 img-ph rounded-xl mb-5 flex items-center justify-center">
+        <span class="text-black/30 text-[10px] uppercase tracking-widest">Icon</span>
+      </div>
+      <h3 class="text-[17px] font-semibold mb-3">Exclusive Services</h3>
+      <p class="text-[13px] text-black/55 leading-relaxed">Priority access to ADCCI's business services: certificates of origin, attestation, arbitration, business intelligence, and SME support programmes.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 03 · TANGIBLE OUTCOMES -->
+<section class="relative px-[120px] py-20 bg-[#F7F8FA]">
+  <span class="badge">03 · Tangible Outcomes</span>
+  <p class="text-[12px] font-semibold uppercase tracking-widest text-black/40 mb-3">OUTCOMES</p>
+  <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em] mb-12">What Members Gain.</h2>
+  <div class="grid grid-cols-3 gap-8">
+
+    <!-- Outcome 1 -->
+    <div class="relative overflow-hidden rounded-2xl">
+      <div class="img-ph h-48 w-full"></div>
+      <span class="badge">Image Placeholder</span>
+      <div class="bg-white border border-black/8 rounded-b-2xl p-6">
+        <h3 class="text-[20px] font-semibold mb-3">Credibility Boost</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed">ADCCI membership signals legitimacy and trustworthiness. Display your membership badge, issue authenticated certificates of origin, and gain recognition across Abu Dhabi's business ecosystem.</p>
+      </div>
+    </div>
+
+    <!-- Outcome 2 -->
+    <div class="relative overflow-hidden rounded-2xl">
+      <div class="img-ph h-48 w-full"></div>
+      <span class="badge">Image Placeholder</span>
+      <div class="bg-white border border-black/8 rounded-b-2xl p-6">
+        <h3 class="text-[20px] font-semibold mb-3">Government Relations</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed">Direct access to government briefings, policy consultations, and regulatory updates. ADCCI bridges the gap between business and government — ensuring your interests are heard.</p>
+      </div>
+    </div>
+
+    <!-- Outcome 3 -->
+    <div class="relative overflow-hidden rounded-2xl">
+      <div class="img-ph h-48 w-full"></div>
+      <span class="badge">Image Placeholder</span>
+      <div class="bg-white border border-black/8 rounded-b-2xl p-6">
+        <h3 class="text-[20px] font-semibold mb-3">Resource Access</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed">Unlock a curated library of business tools, market reports, templates, and intelligence resources — plus priority assistance from ADCCI's specialist advisory teams.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 04 · MEMBERSHIP TIERS -->
+<section class="relative px-[120px] py-20">
+  <span class="badge">04 · Membership Tiers</span>
+  <p class="text-[12px] font-semibold uppercase tracking-widest text-black/40 mb-3">MEMBERSHIP TIERS</p>
+  <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em] mb-3">Choose Your Membership.</h2>
+  <p class="text-[16px] text-black/50 mb-12">Pricing to be confirmed — contact the membership team for current rates.</p>
+
+  <div class="grid grid-cols-3 gap-8">
+
+    <!-- Tier 1 — Standard -->
+    <div class="border border-black/10 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+      <p class="text-[12px] font-semibold uppercase tracking-widest text-black/35 mb-2">Standard</p>
+      <h3 class="text-[26px] font-semibold mb-2">Standard Membership</h3>
+      <p class="text-[13px] text-black/50 mb-6">Ideal for individual businesses, startups, and entrepreneurs establishing their Abu Dhabi presence.</p>
+      <div class="bg-[#F7F8FA] rounded-xl p-4 mb-6">
+        <p class="text-[12px] font-semibold uppercase tracking-widest text-black/35 mb-1">Annual Fee</p>
+        <p class="text-[22px] font-semibold text-[#0082F0]">TBC</p>
+      </div>
+      <ul class="space-y-3 mb-8">
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Chamber membership certificate
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Access to ADCCI events and networking
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Publications and reports library
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Business directory listing
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Certificates of origin (standard)
+        </li>
+      </ul>
+      <a href="join-apply.html" class="block text-center border border-black/20 text-black py-3.5 rounded-xl text-[14px] font-semibold no-underline hover:border-[#0082F0] hover:text-[#0082F0] transition-colors">Apply for Standard</a>
+    </div>
+
+    <!-- Tier 2 — Advanced (highlighted) -->
+    <div class="border-2 border-[#0082F0] rounded-2xl p-8 relative shadow-xl">
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+        <span class="bg-[#0082F0] text-white text-[11px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">Most Popular</span>
+      </div>
+      <p class="text-[12px] font-semibold uppercase tracking-widest text-[#0082F0] mb-2">Advanced</p>
+      <h3 class="text-[26px] font-semibold mb-2">Advanced Membership</h3>
+      <p class="text-[13px] text-black/50 mb-6">Designed for growing businesses seeking deeper engagement with ADCCI's ecosystem and programmes.</p>
+      <div class="bg-[#0082F0]/8 rounded-xl p-4 mb-6">
+        <p class="text-[12px] font-semibold uppercase tracking-widest text-black/35 mb-1">Annual Fee</p>
+        <p class="text-[22px] font-semibold text-[#0082F0]">TBC</p>
+      </div>
+      <ul class="space-y-3 mb-8">
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          All Standard benefits
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Priority event registration
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Access to matchmaking programmes
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Members-only resources and toolkits
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Dedicated account manager
+        </li>
+      </ul>
+      <a href="join-apply.html" class="block text-center bg-[#0082F0] text-white py-3.5 rounded-xl text-[14px] font-semibold no-underline hover:bg-[#0070d0] transition-colors">Apply for Advanced</a>
+    </div>
+
+    <!-- Tier 3 — Corporate -->
+    <div class="border border-black/10 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+      <p class="text-[12px] font-semibold uppercase tracking-widest text-black/35 mb-2">Corporate</p>
+      <h3 class="text-[26px] font-semibold mb-2">Corporate Membership</h3>
+      <p class="text-[13px] text-black/50 mb-6">For established corporations and large enterprises seeking maximum engagement and visibility within ADCCI's ecosystem.</p>
+      <div class="bg-[#F7F8FA] rounded-xl p-4 mb-6">
+        <p class="text-[12px] font-semibold uppercase tracking-widest text-black/35 mb-1">Annual Fee</p>
+        <p class="text-[22px] font-semibold text-[#0082F0]">TBC</p>
+      </div>
+      <ul class="space-y-3 mb-8">
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          All Advanced benefits
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Board-level engagement and roundtables
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Custom research and sector reports
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Speaking opportunities at ADCCI events
+        </li>
+        <li class="flex items-start gap-3 text-[14px] text-black/65">
+          <span class="text-[#0082F0] mt-0.5 font-bold">✓</span>
+          Multi-entity membership options
+        </li>
+      </ul>
+      <a href="join-apply.html" class="block text-center border border-black/20 text-black py-3.5 rounded-xl text-[14px] font-semibold no-underline hover:border-[#0082F0] hover:text-[#0082F0] transition-colors">Apply for Corporate</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- 05 · TESTIMONIALS -->
+<section class="relative px-[120px] py-20 bg-[#F7F8FA]">
+  <span class="badge">05 · Testimonials</span>
+  <p class="text-[12px] font-semibold uppercase tracking-widest text-black/40 mb-3">MEMBER VOICES</p>
+  <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em] mb-12">Trusted by Abu Dhabi's Business Community.</h2>
+  <div class="grid grid-cols-3 gap-8">
+
+    <!-- Quote 1 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-8">
+      <div class="text-[40px] text-[#0082F0]/20 font-serif leading-none mb-4">"</div>
+      <p class="text-[16px] text-black/70 leading-relaxed mb-6 italic">"ADCCI membership opened doors we couldn't have accessed otherwise. The connections made at their networking events directly contributed to our most significant contracts in Abu Dhabi's infrastructure sector."</p>
+      <div class="flex items-center gap-4 pt-4 border-t border-black/8">
+        <div class="w-10 h-10 img-ph rounded-full"></div>
+        <div>
+          <p class="text-[14px] font-semibold">Khalid Al Marzouqi<span class="tbc-flag">⚑ TBC</span></p>
+          <p class="text-[12px] text-black/45">CEO, Al Marzouqi Construction Group</p>
+          <p class="text-[11px] text-[#0082F0] font-medium mt-0.5">Construction &amp; Infrastructure</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote 2 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-8">
+      <div class="text-[40px] text-[#0082F0]/20 font-serif leading-none mb-4">"</div>
+      <p class="text-[16px] text-black/70 leading-relaxed mb-6 italic">"The policy advocacy work ADCCI does on behalf of SMEs is invaluable. Regulations that once created barriers for our business have been addressed through ADCCI's direct engagement with government. That's real value."</p>
+      <div class="flex items-center gap-4 pt-4 border-t border-black/8">
+        <div class="w-10 h-10 img-ph rounded-full"></div>
+        <div>
+          <p class="text-[14px] font-semibold">Fatima Hassan Al Nuaimi<span class="tbc-flag">⚑ TBC</span></p>
+          <p class="text-[12px] text-black/45">Founder, NovaTech Solutions LLC</p>
+          <p class="text-[11px] text-[#0082F0] font-medium mt-0.5">Technology &amp; Innovation</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote 3 -->
+    <div class="bg-white border border-black/8 rounded-2xl p-8">
+      <div class="text-[40px] text-[#0082F0]/20 font-serif leading-none mb-4">"</div>
+      <p class="text-[16px] text-black/70 leading-relaxed mb-6 italic">"When we were looking to expand into Abu Dhabi from Singapore, ADCCI was our first call. Their trade facilitation team connected us with the right government contacts and business partners within weeks. Outstanding."</p>
+      <div class="flex items-center gap-4 pt-4 border-t border-black/8">
+        <div class="w-10 h-10 img-ph rounded-full"></div>
+        <div>
+          <p class="text-[14px] font-semibold">James Thornton<span class="tbc-flag">⚑ TBC</span></p>
+          <p class="text-[12px] text-black/45">Regional Director, Pacific Trade Co.</p>
+          <p class="text-[11px] text-[#0082F0] font-medium mt-0.5">International Trade</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 06 · HOW IT WORKS -->
+<section class="relative px-[120px] py-20">
+  <span class="badge">06 · How It Works</span>
+  <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em] mb-16">How to Join.</h2>
+  <div class="grid grid-cols-4 gap-8">
+
+    <!-- Step 1 -->
+    <div class="relative">
+      <div class="text-[80px] font-semibold text-[#0082F0]/10 leading-none mb-4">01</div>
+      <h3 class="text-[18px] font-semibold mb-3">Choose Your Membership Type</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Review our membership tiers and select the one that best matches your business size, goals, and level of engagement with ADCCI's ecosystem.</p>
+      <!-- Connector -->
+      <div class="hidden lg:block absolute top-8 -right-4 w-8 border-t-2 border-dashed border-black/15"></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="relative">
+      <div class="text-[80px] font-semibold text-[#0082F0]/10 leading-none mb-4">02</div>
+      <h3 class="text-[18px] font-semibold mb-3">Submit Your Application</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Complete the online application form with your company details, trade licence information, and contact information. The process takes around 10 minutes.</p>
+      <div class="hidden lg:block absolute top-8 -right-4 w-8 border-t-2 border-dashed border-black/15"></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="relative">
+      <div class="text-[80px] font-semibold text-[#0082F0]/10 leading-none mb-4">03</div>
+      <h3 class="text-[18px] font-semibold mb-3">Provide Documentation</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Upload required documents: valid trade licence, company profile, authorised signatory details, and any additional documents specific to your membership tier.</p>
+      <div class="hidden lg:block absolute top-8 -right-4 w-8 border-t-2 border-dashed border-black/15"></div>
+    </div>
+
+    <!-- Step 4 -->
+    <div>
+      <div class="text-[80px] font-semibold text-[#0082F0]/10 leading-none mb-4">04</div>
+      <h3 class="text-[18px] font-semibold mb-3">Get Approved and Activated</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Applications are typically reviewed within [Processing time — TBC]. Upon approval, your membership is activated and you receive full access to all ADCCI member benefits.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 07 · CTA -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">07 · CTA</span>
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] tracking-[-0.02em] text-black mb-4">Ready to Join?</h2>
+      <p class="text-[17px] text-black/60 max-w-xl">Become part of Abu Dhabi's most influential business community. Applications take 10 minutes and are reviewed within [Processing time — TBC].</p>
+    </div>
+    <div class="flex flex-col items-start gap-4 shrink-0">
+      <a href="join-apply.html" class="bg-[#0082F0] text-white px-8 py-4 rounded-lg text-[15px] font-semibold no-underline hover:bg-[#0070d0] transition-colors whitespace-nowrap">Join or Apply →</a>
+      <a href="contact.html" class="text-black/60 text-[14px] font-medium no-underline hover:text-black transition-colors">Have questions? Contact us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
