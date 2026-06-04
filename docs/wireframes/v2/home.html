@@ -109,30 +109,33 @@
 <section class="relative px-[120px] py-20 bg-white">
   <span class="badge">02 · Trusted Platform</span>
 
-  <div class="grid grid-cols-2 gap-20 items-center">
+  <!-- 3-col: narrow text | prominent image | floating tag -->
+  <div class="grid grid-cols-[2fr_2.5fr_auto] gap-12 items-start">
 
     <!-- Left: text -->
-    <div>
+    <div class="pt-2">
       <p class="text-[11px] font-bold uppercase tracking-[.18em] text-black/40 mb-4">Abu Dhabi's Trusted Business Platform</p>
       <h2 class="text-[38px] font-medium leading-[1.15] mb-6">
         Built To Back Business. For 55 Years And Counting.
       </h2>
-      <p class="text-[16px] text-black/60 leading-relaxed mb-8 max-w-[460px]">
+      <p class="text-[16px] text-black/60 leading-relaxed mb-8">
         We represent 150,000+ private sector businesses. From startup to enterprise, the Chamber delivers the programmes, intelligence and connections that turn ambition into results.
       </p>
-      <div class="flex items-center gap-4 flex-wrap">
-        <a href="about.html" class="inline-flex items-center gap-2 border border-black text-black font-semibold text-[14px] px-6 py-3 rounded-lg no-underline hover:bg-black hover:text-white transition-colors">
-          Show More
-        </a>
-        <a href="connect-and-grow.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">
-          Policy Advocacy <span class="text-[16px]">✦</span>
-        </a>
-      </div>
+      <a href="about.html" class="inline-flex items-center gap-2 border border-black text-black font-semibold text-[14px] px-6 py-3 rounded-lg no-underline hover:bg-black hover:text-white transition-colors">
+        Show More
+      </a>
     </div>
 
-    <!-- Right: image -->
+    <!-- Center: portrait image -->
     <div>
-      <div class="img-ph w-full h-96 rounded-2xl"></div>
+      <div class="img-ph w-full rounded-2xl" style="height:420px;"></div>
+    </div>
+
+    <!-- Right: floating programme tag -->
+    <div class="flex flex-col items-end gap-2 pt-2">
+      <a href="connect-and-grow.html" class="inline-flex items-center gap-2 border border-black/15 rounded-full px-4 py-2 text-[13px] font-semibold text-black/70 no-underline hover:border-[#0082F0] hover:text-[#0082F0] transition-colors bg-white shadow-sm">
+        Policy Advocacy <span class="text-[#0082F0]">✦</span>
+      </a>
     </div>
 
   </div>
@@ -179,39 +182,36 @@
         </div>
       </div>
 
-      <!-- Service list — right -->
-      <div class="flex flex-col gap-3">
-        <div onclick="setService(0)" class="svc-item cursor-pointer rounded-xl border border-white/30 bg-white/15 p-5 flex items-center justify-between transition-colors hover:bg-white/20 group" data-active="true">
-          <div>
-            <p class="text-[11px] text-white/50 font-medium uppercase tracking-wider mb-1">Centre of Excellence</p>
-            <p class="text-[15px] font-medium text-white">Certificate of Origin</p>
+      <!-- Right: single glass service card + nav -->
+      <div class="flex flex-col justify-between" style="min-height:420px;">
+
+        <!-- Glass detail card -->
+        <div class="rounded-2xl p-7 flex flex-col gap-5 flex-1" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);">
+          <!-- Icon placeholder -->
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background:rgba(255,255,255,0.15);">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="5" y="3" width="16" height="20" rx="2" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/><path d="M9 9h8M9 13h8M9 17h5" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round"/></svg>
           </div>
-          <span class="text-white/60 group-hover:text-white transition-colors">→</span>
-        </div>
-        <div onclick="setService(1)" class="svc-item cursor-pointer rounded-xl border border-white/15 bg-white/8 p-5 flex items-center justify-between transition-colors hover:bg-white/15 group">
           <div>
-            <p class="text-[11px] text-white/50 font-medium uppercase tracking-wider mb-1">Centre of Excellence</p>
-            <p class="text-[15px] font-medium text-white">Document Attestation</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-2" id="svc-cat">Centre of Excellence</p>
+            <h3 class="text-[22px] font-medium text-white leading-snug mb-3" id="svc-title">Certificate of Origin</h3>
+            <p class="text-[14px] text-white/65 leading-relaxed" id="svc-body">
+              Officially certify the origin of your goods for international trade. Issued through TAMM — fast, accurate, and compliant with UAE customs requirements.
+            </p>
           </div>
-          <span class="text-white/40 group-hover:text-white transition-colors">→</span>
+          <a href="services.html" class="mt-auto inline-flex items-center gap-2 text-[13px] font-semibold text-white/70 hover:text-white no-underline transition-colors">
+            Apply via TAMM →
+          </a>
         </div>
-        <div onclick="setService(2)" class="svc-item cursor-pointer rounded-xl border border-white/15 bg-white/8 p-5 flex items-center justify-between transition-colors hover:bg-white/15 group">
-          <div>
-            <p class="text-[11px] text-white/50 font-medium uppercase tracking-wider mb-1">Legal Consultancy</p>
-            <p class="text-[15px] font-medium text-white">Contract Legal Review</p>
+
+        <!-- Nav arrows + counter -->
+        <div class="flex items-center justify-between pt-4">
+          <span class="text-[12px] text-white/40" id="svc-counter">1 / 4</span>
+          <div class="flex items-center gap-2">
+            <button onclick="prevService()" class="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white text-[14px] hover:bg-white/10 transition-colors">←</button>
+            <button onclick="nextService()" class="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white text-[14px] hover:bg-white/10 transition-colors">→</button>
           </div>
-          <span class="text-white/40 group-hover:text-white transition-colors">→</span>
         </div>
-        <div onclick="setService(3)" class="svc-item cursor-pointer rounded-xl border border-white/15 bg-white/8 p-5 flex items-center justify-between transition-colors hover:bg-white/15 group">
-          <div>
-            <p class="text-[11px] text-white/50 font-medium uppercase tracking-wider mb-1">Market Intelligence</p>
-            <p class="text-[15px] font-medium text-white">BEI Sector Reports</p>
-          </div>
-          <span class="text-white/40 group-hover:text-white transition-colors">→</span>
-        </div>
-        <a href="services.html" class="mt-auto inline-flex items-center gap-2 text-[14px] font-semibold text-white/60 hover:text-white no-underline transition-colors pt-3">
-          View All Services →
-        </a>
+
       </div>
 
     </div>
@@ -434,13 +434,20 @@
     <div>
 
       <div id="gpanel-0">
+        <!-- Two tall portrait images side by side with caption chips overlaid at bottom -->
         <div class="grid grid-cols-2 gap-4 mb-5">
-          <div class="img-ph h-52 rounded-xl"></div>
-          <div class="img-ph h-52 rounded-xl"></div>
-        </div>
-        <div class="flex gap-2 mb-4">
-          <span class="text-[11px] font-semibold bg-black/8 border border-black/10 rounded px-3 py-1.5 text-black/60">Policy Advocacy</span>
-          <span class="text-[11px] font-semibold bg-black/8 border border-black/10 rounded px-3 py-1.5 text-black/60">Business Connect</span>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">Policy Advocacy</span>
+            </div>
+          </div>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">Business Connect</span>
+            </div>
+          </div>
         </div>
         <p class="text-[15px] text-black/60 leading-relaxed mb-5">
           Abu Dhabi's strength is its web of businesses, institutions, and affiliates working as one. We integrate your company into that ecosystem — unlocking partnerships, supply chains, and collaborations that would otherwise take years to build.
@@ -450,8 +457,18 @@
 
       <div id="gpanel-1" class="hidden">
         <div class="grid grid-cols-2 gap-4 mb-5">
-          <div class="img-ph h-52 rounded-xl"></div>
-          <div class="img-ph h-52 rounded-xl"></div>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">ADYBC</span>
+            </div>
+          </div>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">ADBWC</span>
+            </div>
+          </div>
         </div>
         <p class="text-[15px] text-black/60 leading-relaxed mb-5">
           Women-led. Youth-driven. Family-built. For businesses as diverse as Abu Dhabi's private sector, one size doesn't fit all. ADBWC, ADYBC, and ADFBC — dedicated programmes, targeted advocacy, real connections built for enterprises that need more than a membership.
@@ -461,8 +478,18 @@
 
       <div id="gpanel-2" class="hidden">
         <div class="grid grid-cols-2 gap-4 mb-5">
-          <div class="img-ph h-52 rounded-xl"></div>
-          <div class="img-ph h-52 rounded-xl"></div>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">Trade Missions</span>
+            </div>
+          </div>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">Global Tenders</span>
+            </div>
+          </div>
         </div>
         <p class="text-[15px] text-black/60 leading-relaxed mb-5">
           Trade missions, global tenders, international partnerships. Abu Dhabi Chamber opens up opportunities that otherwise take years to crack. Go further, go faster, with the region's most trusted business partner.
@@ -472,8 +499,18 @@
 
       <div id="gpanel-3" class="hidden">
         <div class="grid grid-cols-2 gap-4 mb-5">
-          <div class="img-ph h-52 rounded-xl"></div>
-          <div class="img-ph h-52 rounded-xl"></div>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">Digital Transformation</span>
+            </div>
+          </div>
+          <div class="relative rounded-xl overflow-hidden" style="height:320px;">
+            <div class="img-ph absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3" style="background:linear-gradient(to top,rgba(0,0,0,.5),transparent);">
+              <span class="text-[11px] font-semibold text-white bg-black/30 backdrop-blur-sm rounded px-2.5 py-1">Green Economy</span>
+            </div>
+          </div>
         </div>
         <p class="text-[15px] text-black/60 leading-relaxed mb-5">
           Digital transformation. Sustainability. The green economy. The new fundamentals of global business. The Chamber accelerates your transition with the tools, labels, and procurement pathways that count.
@@ -576,18 +613,28 @@
     </a>
   </div>
 
-  <!-- 5-col logo grid, 2 rows -->
-  <div class="grid grid-cols-5 gap-4">
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">UAE Academy</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">arbitrateAD</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">SKEA</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">ADYBC</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">ADBWC</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">EFA</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">ADSM</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">ADFBC</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">Hub71</div>
-    <div class="bg-white border border-black/8 rounded-xl h-20 flex items-center justify-center text-[11px] font-semibold text-black/40 uppercase tracking-wider hover:border-[#0082F0] transition-colors cursor-pointer">Khalifa Fund</div>
+  <!-- Single row of 5 logos -->
+  <div class="grid grid-cols-5 gap-6">
+    <div class="bg-white border border-black/8 rounded-xl h-24 flex flex-col items-center justify-center gap-2 hover:border-[#0082F0] transition-colors cursor-pointer">
+      <div class="w-10 h-6 bg-black/10 rounded-sm"></div>
+      <span class="text-[10px] font-semibold text-black/35 uppercase tracking-wider">UAE Academy</span>
+    </div>
+    <div class="bg-white border border-black/8 rounded-xl h-24 flex flex-col items-center justify-center gap-2 hover:border-[#0082F0] transition-colors cursor-pointer">
+      <div class="w-10 h-6 bg-black/10 rounded-sm"></div>
+      <span class="text-[10px] font-semibold text-black/35 uppercase tracking-wider">arbitrateAD</span>
+    </div>
+    <div class="bg-white border border-black/8 rounded-xl h-24 flex flex-col items-center justify-center gap-2 hover:border-[#0082F0] transition-colors cursor-pointer">
+      <div class="w-10 h-6 bg-black/10 rounded-sm"></div>
+      <span class="text-[10px] font-semibold text-black/35 uppercase tracking-wider">SKEA</span>
+    </div>
+    <div class="bg-white border border-black/8 rounded-xl h-24 flex flex-col items-center justify-center gap-2 hover:border-[#0082F0] transition-colors cursor-pointer">
+      <div class="w-10 h-6 bg-black/10 rounded-sm"></div>
+      <span class="text-[10px] font-semibold text-black/35 uppercase tracking-wider">ADYBC</span>
+    </div>
+    <div class="bg-white border border-black/8 rounded-xl h-24 flex flex-col items-center justify-center gap-2 hover:border-[#0082F0] transition-colors cursor-pointer">
+      <div class="w-10 h-6 bg-black/10 rounded-sm"></div>
+      <span class="text-[10px] font-semibold text-black/35 uppercase tracking-wider">ADBWC</span>
+    </div>
   </div>
 </section>
 
@@ -694,15 +741,8 @@ function setService(i) {
   document.getElementById('svc-cat').textContent = _services[i].cat;
   document.getElementById('svc-title').textContent = _services[i].title;
   document.getElementById('svc-body').textContent = _services[i].body;
-  document.querySelectorAll('.svc-item').forEach(function(el, idx) {
-    if (idx === i) {
-      el.style.background = 'rgba(255,255,255,0.15)';
-      el.style.borderColor = 'rgba(255,255,255,0.3)';
-    } else {
-      el.style.background = 'rgba(255,255,255,0.08)';
-      el.style.borderColor = 'rgba(255,255,255,0.15)';
-    }
-  });
+  var counter = document.getElementById('svc-counter');
+  if (counter) counter.textContent = (i + 1) + ' / ' + _services.length;
 }
 function prevService() { setService((_svcIdx - 1 + _services.length) % _services.length); }
 function nextService() { setService((_svcIdx + 1) % _services.length); }
