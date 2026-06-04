@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — About (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- 01 · FULL-BLEED HERO -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <!-- Background image placeholder -->
+  <div class="img-ph absolute inset-0"></div>
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
+  <!-- Hero content — bottom-left -->
+  <div class="relative z-10 px-[120px] max-w-3xl">
+    <p class="text-white/60 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">About ADCCI</p>
+    <h1 class="text-white text-[72px] font-medium leading-[1.05] mb-6">55 Years In. And Just Getting Started.</h1>
+    <p class="text-white/70 text-[18px] leading-relaxed mb-8 max-w-xl">One line on ADCCI as the private sector's most trusted institution since 1969.</p>
+    <a href="membership.html" class="inline-flex items-center gap-2 bg-white text-black text-[15px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-white/90 transition-colors">
+      Become a Member <span class="text-[18px]">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- 02 · FROM OUR CHAIRMAN — 2-col split -->
+<section class="relative px-[120px] py-24 overflow-hidden">
+  <span class="badge">02 · From Our Chairman</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Left: quote + attribution -->
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-6">From Our Chairman</p>
+      <blockquote class="text-[32px] font-light italic leading-[1.35] text-black mb-8">
+        "Abu Dhabi's private sector is the engine of our economic diversification. The Chamber's role is to ensure that every business, of every size, has the conditions, connections, and capabilities to succeed."
+      </blockquote>
+      <div class="mb-6">
+        <p class="text-[16px] font-semibold text-black">Ahmed Jasim Al Zaabi</p>
+        <p class="text-[14px] text-black/50">Chairman, Abu Dhabi Chamber of Commerce &amp; Industry</p>
+      </div>
+      <a href="chairmans-message.html" class="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0082F0] no-underline hover:underline">
+        Read Full Message <span>→</span>
+      </a>
+    </div>
+    <!-- Right: portrait placeholder -->
+    <div class="img-ph rounded-2xl h-[400px] w-full"></div>
+  </div>
+</section>
+
+<!-- 03 · CHAIRMAN'S MESSAGE — Full letter -->
+<section class="relative bg-[#F7F7F5] px-[120px] py-24 overflow-hidden">
+  <span class="badge">03 · Chairman's Message</span>
+  <div class="max-w-3xl mx-auto">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-4">Chairman's Message</p>
+    <p class="text-[22px] font-light text-black/60 mb-3">A Message From Our Chairman</p>
+    <h2 class="text-[52px] font-medium leading-[1.1] text-black mb-10">Every Business. Every Size. Every Ambition.</h2>
+
+    <!-- Letter body -->
+    <div class="space-y-6 text-[17px] leading-[1.75] text-black/75 mb-12">
+      <p>Members and Partners of the Abu Dhabi Chamber of Commerce and Industry,</p>
+      <p>
+        Abu Dhabi Chamber has, since its establishment in 1969, served as the institutional cornerstone of the emirate's private sector: advocating for business, shaping economic policy, and building the foundations upon which a generation of enterprise has flourished. That responsibility remains as consequential today as it has ever been.
+      </p>
+      <p>
+        The global economy is undergoing a period of profound structural transformation. Supply chains are being redrawn, technologies are redefining entire industries, and the expectations placed upon businesses &ndash; by markets, by governments, and by society &ndash; are evolving at pace and scale. It is precisely in this environment that the Chamber's role becomes most critical: to ensure that Abu Dhabi's private sector is not merely responsive to change, but strategically positioned to lead it.
+      </p>
+      <p>To that end, we are deepening our engagement across three strategic priorities.</p>
+      <p>
+        First, the cultivation of cross-border partnerships that extend the reach and influence of our members into new markets and new opportunities. Second, the active championing of policies that create the conditions for sustainable growth, developed in close consultation with the businesses they are designed to serve. And third, the delivery of rigorous economic intelligence that enables our members to make decisions with clarity and confidence.
+      </p>
+      <p>
+        Underpinning all of this is our commitment to innovation and entrepreneurship as the engines of Abu Dhabi's long-term prosperity. We are supporting businesses in their transition towards more digitally advanced, more sustainable, and more resilient operating models, aligned with the emirate's vision for a diversified and future-ready economy.
+      </p>
+      <p>
+        The Abu Dhabi Chamber enters this period from a position of considerable institutional strength. Our membership base, our affiliate network, and our international partnerships provide a platform that few comparable bodies in the region can match. It is a platform we intend to deploy with ambition and purpose.
+      </p>
+      <p>
+        We look forward to working alongside our members, partners, and the wider business community as we pursue the shared objective of cementing Abu Dhabi's standing as one of the world's foremost destinations for talent, investment, and enterprise.
+      </p>
+    </div>
+
+    <!-- Signature block -->
+    <div class="flex flex-col gap-4">
+      <div class="img-ph w-48 h-14 rounded"></div>
+      <div>
+        <p class="text-[16px] font-semibold text-black">Ahmed Jasim Al Zaabi</p>
+        <p class="text-[14px] text-black/50">Chairman, Abu Dhabi Chamber of Commerce &amp; Industry</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · VISION | MISSION | VALUES -->
+<section class="relative px-[120px] py-24 overflow-hidden">
+  <span class="badge">04 · Vision / Mission / Values</span>
+  <div class="mb-14">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-4">What We Stand For</p>
+    <h2 class="text-[52px] font-medium leading-[1.1] text-black max-w-2xl">What We Stand For. What We're Driving Towards.</h2>
+  </div>
+
+  <div class="grid grid-cols-3 gap-6 items-start">
+    <!-- Vision card -->
+    <div class="bg-black text-white rounded-xl p-8 flex flex-col gap-4 h-full">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40">Vision</p>
+      <h3 class="text-[26px] font-medium leading-[1.25]">To be the leading force advocating and cultivating a thriving and connected business community.</h3>
+      <p class="text-white/55 text-[15px] leading-relaxed mt-auto">Enabling every business in the emirate to reach its full potential on the regional and world stage.</p>
+    </div>
+
+    <!-- Mission card -->
+    <div class="bg-black/5 rounded-xl p-8 flex flex-col gap-4 h-full">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Mission</p>
+      <h3 class="text-[26px] font-medium leading-[1.25] text-black">To facilitate business growth by acting as the voice of business challenges – involving companies in policymaking, and enabling access to wider markets and best-in-class capabilities.</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed mt-auto">We represent businesses of all sizes, create the conditions for growth, and bridge the gap between enterprise and opportunity.</p>
+    </div>
+
+    <!-- Values — 4 stacked cards -->
+    <div class="flex flex-col gap-3">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-1">Our Values</p>
+      <!-- Value 1 -->
+      <div class="border border-black/10 rounded-lg p-4 flex items-start gap-3">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center text-[#0082F0] font-bold text-[13px] shrink-0">01</div>
+        <div>
+          <p class="text-[15px] font-semibold text-black mb-0.5">Teamwork</p>
+          <p class="text-[13px] text-black/50 leading-snug">Collaborative in everything we do, across every level.</p>
+        </div>
+      </div>
+      <!-- Value 2 -->
+      <div class="border border-black/10 rounded-lg p-4 flex items-start gap-3">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center text-[#0082F0] font-bold text-[13px] shrink-0">02</div>
+        <div>
+          <p class="text-[15px] font-semibold text-black mb-0.5">Creativity &amp; Innovation</p>
+          <p class="text-[13px] text-black/50 leading-snug">Continuously seeking smarter, bolder approaches.</p>
+        </div>
+      </div>
+      <!-- Value 3 -->
+      <div class="border border-black/10 rounded-lg p-4 flex items-start gap-3">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center text-[#0082F0] font-bold text-[13px] shrink-0">03</div>
+        <div>
+          <p class="text-[15px] font-semibold text-black mb-0.5">Empowerment</p>
+          <p class="text-[13px] text-black/50 leading-snug">Equipping members to lead, grow, and succeed.</p>
+        </div>
+      </div>
+      <!-- Value 4 -->
+      <div class="border border-black/10 rounded-lg p-4 flex items-start gap-3">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center text-[#0082F0] font-bold text-[13px] shrink-0">04</div>
+        <div>
+          <p class="text-[15px] font-semibold text-black mb-0.5">Customer Satisfaction</p>
+          <p class="text-[13px] text-black/50 leading-snug">Delivering excellence to every member, every time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="relative px-[120px] py-24">
+  <span class="badge">05 · Strategic Objectives — Tab Section</span>
+  <div class="grid grid-cols-[280px_1fr] gap-16 items-start">
+    <div class="flex flex-col gap-1 pt-2">
+      <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-6">STRATEGIC OBJECTIVES</p>
+      <button onclick="switchTab_obj(0)" id="obj-btn-0" class="text-left text-[24px] font-semibold text-black py-2 border-l-2 border-[#4A7AED] pl-4 leading-tight">Represent &amp; Influence</button>
+      <button onclick="switchTab_obj(1)" id="obj-btn-1" class="text-left text-[24px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">Connect &amp; Promote</button>
+      <button onclick="switchTab_obj(2)" id="obj-btn-2" class="text-left text-[24px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">Drive Operational Excellence</button>
+      <button onclick="switchTab_obj(3)" id="obj-btn-3" class="text-left text-[24px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">Enable Innovation &amp; Sustainability</button>
+      <button onclick="switchTab_obj(4)" id="obj-btn-4" class="text-left text-[24px] font-normal text-black/30 py-2 border-l-2 border-transparent pl-4 leading-tight hover:text-black/60">Deliver Member Value</button>
+    </div>
+    <div class="relative">
+      <div id="obj-panel-0">
+        <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">01</p>
+        <h3 class="text-[38px] font-medium leading-tight mb-5">Represent &amp; Influence</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Policy made without the private sector's voice misses the mark. The Chamber is in the room: at every table where regulation is written, legislation is shaped, and the rules of commerce are set. Your challenges become the agenda. Your ambitions become the plan.</p>
+      </div>
+      <div id="obj-panel-1" class="hidden">
+        <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">02</p>
+        <h3 class="text-[38px] font-medium leading-tight mb-5">Connect &amp; Promote</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Abu Dhabi's greatest commercial asset is its connectivity. We extend that reach on behalf of our members: building relationships, opening markets, and forging partnerships that no single business could access alone. Locally grounded. Globally oriented.</p>
+      </div>
+      <div id="obj-panel-2" class="hidden">
+        <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">03</p>
+        <h3 class="text-[38px] font-medium leading-tight mb-5">Drive Operational Excellence</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Competitive advantage is built, not inherited. We give businesses the frameworks, benchmarks, and expertise to raise their performance and stay on top. Because in the markets Abu Dhabi competes in, good enough never is.</p>
+      </div>
+      <div id="obj-panel-3" class="hidden">
+        <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">04</p>
+        <h3 class="text-[38px] font-medium leading-tight mb-5">Enable Innovation &amp; Sustainability</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">Digital transformation. The green economy. AI adoption. These are not trending buzzwords — they are current requirements. The Chamber helps businesses make the transition on their terms: with clarity, with support, and without being left behind.</p>
+      </div>
+      <div id="obj-panel-4" class="hidden">
+        <p class="text-[13px] uppercase tracking-[.14em] text-black/40 mb-4">05</p>
+        <h3 class="text-[38px] font-medium leading-tight mb-5">Deliver Member Value</h3>
+        <p class="text-[17px] font-light text-black/60 leading-relaxed mb-6">150,000+ businesses trust the Chamber. That number is not a statistic. It is a responsibility. Every programme, service, and engagement exists to earn that trust and turn it into something tangible. If it does not deliver, it does not belong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+function switchTab_obj(n) {
+  for (let i = 0; i < 5; i++) {
+    const btn = document.getElementById('obj-btn-' + i);
+    const panel = document.getElementById('obj-panel-' + i);
+    if (i === n) { btn.classList.add('font-semibold','text-black','border-[#4A7AED]'); btn.classList.remove('font-normal','text-black/30','border-transparent'); panel.classList.remove('hidden'); }
+    else { btn.classList.remove('font-semibold','text-black','border-[#4A7AED]'); btn.classList.add('font-normal','text-black/30','border-transparent'); panel.classList.add('hidden'); }
+  }
+}
+</script>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

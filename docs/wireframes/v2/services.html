@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Services (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white text-[12px] no-underline transition-colors font-semibold">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ─── 01 · FULL-BLEED HERO ─────────────────────────────────────────────── -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <!-- Background -->
+  <div class="absolute inset-0 img-ph"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10"></div>
+
+  <div class="relative z-10 px-[120px] w-full">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60 mb-4">Services</p>
+    <h1 class="text-[68px] font-medium leading-[1.0] text-white mb-4 max-w-[820px]">Your Gateway to Business Excellence in Abu Dhabi.</h1>
+    <p class="text-[18px] text-white/65 leading-relaxed mb-8 max-w-2xl">Access full-stack business support from registration and documentation to legal, market access, and development. Most services available online via TAMM.</p>
+    <a href="#" class="inline-flex items-center gap-2 bg-white text-black text-[14px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-white/90 transition-colors">Access Services on TAMM →</a>
+  </div>
+</section>
+
+<!-- ─── 02 · TAB NAVIGATION ───────────────────────────────────────────────── -->
+<section class="relative px-[120px] pt-16 pb-4 border-b border-black/10 sticky top-0 bg-white z-40">
+  <span class="badge">02 · Browse by Category — Tab Nav</span>
+  <div class="flex items-end gap-1">
+    <button class="px-5 py-3 text-[14px] font-semibold text-black border-b-2 border-black -mb-px">Trade &amp; Documentation</button>
+    <button class="px-5 py-3 text-[14px] font-medium text-black/40 border-b-2 border-transparent -mb-px hover:text-black/70 transition-colors">Membership</button>
+    <button class="px-5 py-3 text-[14px] font-medium text-black/40 border-b-2 border-transparent -mb-px hover:text-black/70 transition-colors">Legal</button>
+    <button class="px-5 py-3 text-[14px] font-medium text-black/40 border-b-2 border-transparent -mb-px hover:text-black/70 transition-colors">Business Development</button>
+    <button class="px-5 py-3 text-[14px] font-medium text-black/40 border-b-2 border-transparent -mb-px hover:text-black/70 transition-colors">Market Intelligence</button>
+    <button class="px-5 py-3 text-[14px] font-medium text-black/40 border-b-2 border-transparent -mb-px hover:text-black/70 transition-colors">Digital &amp; Innovation</button>
+  </div>
+</section>
+
+<!-- ─── 03 · TRADE & DOCUMENTATION (5 cards) ─────────────────────────────── -->
+<section class="relative px-[120px] py-16">
+  <span class="badge">03 · Trade &amp; Documentation — 5 Services</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Trade &amp; Documentation</p>
+      <h2 class="text-[38px] font-medium leading-[1.15]">Certify, Attest, and Document.</h2>
+    </div>
+    <a href="#" class="text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Access on TAMM →</a>
+  </div>
+  <div class="grid grid-cols-5 gap-5">
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Certificate of Origin</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Certify the origin of goods to support international trade documentation.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Document Attestation</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Official Chamber attestation for business certificates and commercial documents.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Certified Membership Translation</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Official AR/EN copy of your membership certificate for cross-border use.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">To Whom It May Concern</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Official membership information letter for government and institutional use.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Businessman Certificate</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Proof of registered Chamber memberships and business associations.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 04 · MEMBERSHIP (13 cards) ───────────────────────────────────────── -->
+<section class="relative px-[120px] py-16 bg-[#F7F7F5]">
+  <span class="badge">04 · Membership — 13 Services</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Membership</p>
+      <h2 class="text-[38px] font-medium leading-[1.15]">Register, Renew, and Manage.</h2>
+    </div>
+    <a href="#" class="text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Access on TAMM →</a>
+  </div>
+  <div class="grid grid-cols-4 gap-4">
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Membership Application</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Join ADCCI via the TAMM platform.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">TAMM–ADCCI Link</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Connect your TAMM account to Chamber membership.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Renewal (Free Zones)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Renew membership for Free Zone entities.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Renewal (Industrial Areas)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Renew membership for Industrial Area entities.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Registration (Free Zones)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">New Free Zone entity registration.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Registration (Industrial Areas)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">New Industrial Area entity registration.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Branch Registration (Industrial)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Register a new branch in Industrial Areas.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Update (Free Zones)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Update entity details for Free Zones.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Update (Industrial Areas)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Update entity details for Industrial Areas.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Cancellation (Free Zones)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Cancel membership for Free Zone entities.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Cancellation (Industrial Areas)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Cancel membership for Industrial Area entities.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Reactivate Cancelled (Industrial)</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Reinstate a previously cancelled Industrial Area membership.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Non-Membership Certificate</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed">Official certificate confirming non-membership status.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 · LEGAL (3 cards) ─────────────────────────────────────────────── -->
+<section class="relative px-[120px] py-16">
+  <span class="badge">05 · Legal — 3 Services</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Legal</p>
+      <h2 class="text-[38px] font-medium leading-[1.15]">Expert Legal Support for Abu Dhabi Businesses.</h2>
+    </div>
+    <a href="#" class="text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Learn More About Legal Services</a>
+  </div>
+  <div class="grid grid-cols-3 gap-6">
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[18px] font-semibold mb-3 leading-snug">Legal Consultancy</h3>
+      <p class="text-[14px] text-black/50 leading-relaxed flex-1 mb-5">Expert guidance on business matters in line with UAE commercial law. Available to ADCCI members.</p>
+      <a href="#" class="text-[13px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[18px] font-semibold mb-3 leading-snug">Contract Legal Review <span class="text-[12px] font-normal text-black/40">(Contract Guard)</span></h3>
+      <p class="text-[14px] text-black/50 leading-relaxed flex-1 mb-5">Submit business contracts for review by ADCCI's legal team to ensure commercial compliance and protection.</p>
+      <a href="#" class="text-[13px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-8 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[18px] font-semibold mb-3 leading-snug">Conciliation &amp; Mediation</h3>
+      <p class="text-[14px] text-black/50 leading-relaxed flex-1 mb-5">Resolve financial claims and commercial disputes through structured mediation. A structured alternative to litigation.</p>
+      <a href="#" class="text-[13px] font-semibold text-[#0082F0] no-underline">→ via TAMM</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 06 · BUSINESS DEVELOPMENT (10 cards) ────────────────────────────── -->
+<section class="relative px-[120px] py-16 bg-[#F7F7F5]">
+  <span class="badge">06 · Business Development — 10 Services</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Business Development</p>
+      <h2 class="text-[38px] font-medium leading-[1.15]">Programmes and Tools That Drive Growth.</h2>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="connect-and-grow.html" class="text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Explore All Programmes →</a>
+      <a href="membership.html" class="text-[14px] font-semibold bg-black text-white px-5 py-2.5 rounded-xl no-underline hover:bg-black/80 transition-colors">Become a Member</a>
+    </div>
+  </div>
+  <div class="grid grid-cols-5 gap-4">
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Business Matchmaking</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Curated B2B introductions with verified partners.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Chamber Boost</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Exclusive offers from strategic partner organisations.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Sustainability Label</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">ESG certification programme for Abu Dhabi businesses.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Global Tenders Hub</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Access to regional and international tender opportunities.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Procurement Hub</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Connect with procurement opportunities in priority sectors.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Expert Library</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Access ADCCI's network of subject matter experts on demand.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Flagship &amp; Sectorial Reports</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Annual publications and sector-specific intelligence reports.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Data Hub</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Structured economic datasets and member analytics.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Upskilling Programmes</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">Training tracks in AI, digital, sustainability, and operations.</p>
+    </div>
+    <div class="bg-white border border-black/10 rounded-xl p-5 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[14px] font-semibold mb-1.5 leading-snug">Business Development Advisory</h3>
+      <p class="text-[12px] text-black/45 leading-relaxed flex-1">One-to-one advisory sessions with Chamber business specialists.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 07 · MARKET INTELLIGENCE (4 cards) ──────────────────────────────── -->
+<section class="relative px-[120px] py-16">
+  <span class="badge">07 · Market Intelligence — 4 Services</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Market Intelligence</p>
+      <h2 class="text-[38px] font-medium leading-[1.15]">Insight to Inform Every Decision.</h2>
+    </div>
+    <a href="publications.html" class="text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Explore Publications →</a>
+  </div>
+  <div class="grid grid-cols-4 gap-6">
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Sector Briefings</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Concise intelligence notes on priority sectors across the Abu Dhabi economy.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Economic Outlooks</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Forward-looking forecasts and macroeconomic analysis for the Emirate.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Member Reports</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Tailored research and benchmarking reports available to ADCCI members.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Data Hub</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Structured economic datasets and member analytics in one place.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 08 · DIGITAL & INNOVATION (4 cards) ─────────────────────────────── -->
+<section class="relative px-[120px] py-16 bg-[#F7F7F5]">
+  <span class="badge">08 · Digital &amp; Innovation — 4 Services</span>
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Digital &amp; Innovation</p>
+      <h2 class="text-[38px] font-medium leading-[1.15]">Tools to Future-Proof Your Business.</h2>
+    </div>
+    <a href="connect-and-grow.html" class="text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Explore All Programmes →</a>
+  </div>
+  <div class="grid grid-cols-4 gap-6">
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Sustainability Label</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">ESG certification programme for Abu Dhabi businesses.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Chamber Boost</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Exclusive offers and digital tools from strategic partner organisations.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Upskilling</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Training tracks in AI, digital, sustainability, and operations.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+    <div class="bg-white border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <h3 class="text-[15px] font-semibold mb-2 leading-snug">Advisory Services</h3>
+      <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">One-to-one advisory sessions with Chamber digital and innovation specialists.</p>
+      <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline">→ Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

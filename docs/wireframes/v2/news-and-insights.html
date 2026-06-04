@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — News and Insights (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 01 · Full-Bleed Hero with Featured Article -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative min-h-screen bg-[#0A0A0A] flex flex-col items-start justify-end px-[120px] pb-16">
+  <span class="badge badge-dark">01 · Full-Bleed Hero + Featured Article</span>
+  <div class="absolute inset-0 img-ph opacity-5"></div>
+  <p class="text-white/40 text-[12px] font-semibold uppercase tracking-widest mb-4">News &amp; Insights</p>
+  <h1 class="text-white text-[68px] font-medium leading-[1.05] max-w-3xl mb-5">News and Insights from Abu Dhabi Chamber.</h1>
+  <p class="text-white/55 text-[17px] leading-relaxed max-w-2xl mb-12">The latest news, announcements, and commentary — covering chamber activity, business community developments, economic policy, and insights.</p>
+
+  <!-- Featured article card -->
+  <div class="w-full max-w-4xl bg-white/5 border border-white/10 rounded-2xl overflow-hidden backdrop-blur-sm">
+    <div class="flex items-stretch gap-0">
+      <!-- Image left -->
+      <div class="img-ph w-72 shrink-0 relative">
+        <span class="absolute top-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Featured</span>
+      </div>
+      <!-- Content right -->
+      <div class="flex-1 p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-[11px] font-semibold text-[#0082F0] uppercase tracking-wider">Economic Insights</span>
+            <span class="text-white/20">·</span>
+            <span class="text-[11px] text-white/40">2 June 2026</span>
+            <span class="text-white/20">·</span>
+            <span class="text-[11px] text-white/40">8 min read</span>
+          </div>
+          <h2 class="text-white text-[26px] font-semibold leading-snug mb-3">Abu Dhabi's Non-Oil GDP Reaches Record 72% — What It Means for Business<span class="tbc-flag">⚑ TBC</span></h2>
+          <p class="text-white/60 text-[14px] leading-relaxed">The latest data from the Department of Economic Development confirms a structural shift in Abu Dhabi's economic base, with significant implications for trade, investment, and SME growth strategy.</p>
+        </div>
+        <a href="#" class="text-[13px] font-semibold text-white no-underline hover:text-white/80 transition-colors mt-6 self-start">Read Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 02 · Filter / Category Bar -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative px-[120px] pt-16 pb-0 bg-white">
+  <span class="badge">02 · Filter / Category Bar</span>
+  <!-- Primary category tabs -->
+  <div class="flex items-center gap-1 flex-wrap border-b border-black/8 pb-0 overflow-x-auto">
+    <button class="px-4 py-3 text-[13px] font-semibold text-black border-b-2 border-black -mb-px">All</button>
+    <button class="px-4 py-3 text-[13px] font-medium text-black/45 hover:text-black/70 border-b-2 border-transparent -mb-px transition-colors">Chamber News</button>
+    <button class="px-4 py-3 text-[13px] font-medium text-black/45 hover:text-black/70 border-b-2 border-transparent -mb-px transition-colors">Press Releases</button>
+    <button class="px-4 py-3 text-[13px] font-medium text-black/45 hover:text-black/70 border-b-2 border-transparent -mb-px transition-colors">Economic Insights</button>
+    <button class="px-4 py-3 text-[13px] font-medium text-black/45 hover:text-black/70 border-b-2 border-transparent -mb-px transition-colors">Member Spotlights</button>
+    <button class="px-4 py-3 text-[13px] font-medium text-black/45 hover:text-black/70 border-b-2 border-transparent -mb-px transition-colors">Affiliate News</button>
+    <button class="px-4 py-3 text-[13px] font-medium text-black/45 hover:text-black/70 border-b-2 border-transparent -mb-px transition-colors">Policy &amp; Advocacy</button>
+    <button class="px-4 py-3 text-[13px] font-medium text-black/45 hover:text-black/70 border-b-2 border-transparent -mb-px transition-colors">Events Recap</button>
+  </div>
+  <!-- Secondary filter row -->
+  <div class="flex items-center gap-3 mt-5 pb-6">
+    <span class="text-[12px] font-medium text-black/40 mr-1">Refine:</span>
+    <div class="relative">
+      <select class="appearance-none border border-black/15 text-black/60 text-[12px] px-4 py-1.5 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+        <option>All Years</option>
+        <option>2026</option>
+        <option>2025</option>
+        <option>2024</option>
+      </select>
+      <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+    </div>
+    <div class="relative">
+      <select class="appearance-none border border-black/15 text-black/60 text-[12px] px-4 py-1.5 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+        <option>All Sectors</option>
+        <option>Technology</option>
+        <option>Finance</option>
+        <option>Manufacturing</option>
+        <option>Real Estate</option>
+        <option>Healthcare</option>
+      </select>
+      <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+    </div>
+    <div class="flex-1"></div>
+    <span class="text-[12px] text-black/35">142 articles<span class="tbc-flag">⚑ TBC</span></span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 03 · News Feed — 3-col card grid -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative px-[120px] pb-20 bg-white">
+  <span class="badge">03 · News Feed — 3-col Grid</span>
+  <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-black/30 mb-8">All News</p>
+
+  <div class="grid grid-cols-3 gap-6">
+
+    <!-- Article 1 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Economic Insights</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">2 Jun 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">8 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">Abu Dhabi's Non-Oil GDP Reaches Record 72%</h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">The latest data from the Department of Economic Development confirms a structural shift in the emirate's economic base.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 2 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-black text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Chamber News</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">30 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">4 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">ADCCI Signs MoU with Korean Chamber of Commerce</h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">A new memorandum of understanding will expand bilateral trade facilitation between Abu Dhabi and Seoul.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 3 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Member Spotlight</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">28 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">6 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">How Al Rayan Logistics Scaled to AED 200M in 4 Years<span class="tbc-flag">⚑ TBC</span></h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">Founder Sara Al Mansoori<span class="tbc-flag">⚑ TBC</span> on building a regional freight network, talent strategy, and what the chamber enabled.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 4 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-purple-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Press Release</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">25 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">2 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">ADCCI Launches New Digital Membership Portal</h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">Members can now access all services, certificates, and event registrations through a unified online platform.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 5 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Policy &amp; Advocacy</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">22 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">10 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">ADCCI Submits Recommendations on New Commercial Licensing Framework</h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">The chamber's policy team engaged DED on proposed reforms to streamline licensing for SMEs across all sectors.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 6 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-[#4A7AED] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Events Recap</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">18 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">5 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">Business Summit 2026 — Key Takeaways and Highlights</h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">A roundup of the most significant announcements, panel sessions, and networking moments from the annual summit.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 7 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-black text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Chamber News</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">14 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">3 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">ADCCI Joins Global Chambers Network — 180 Countries Covered<span class="tbc-flag">⚑ TBC</span></h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">The membership expands ADCCI's reach, giving Abu Dhabi businesses direct introductions to chambers worldwide.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 8 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Affiliate News</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">10 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">4 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">SKEA Announces 2026 Award Winners — 42 Business Leaders Recognised<span class="tbc-flag">⚑ TBC</span></h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">The Sheikh Khalifa Excellence Award ceremony celebrated organisations driving innovation and quality across Abu Dhabi.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+    <!-- Article 9 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-44 w-full relative">
+        <span class="absolute top-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Economic Insights</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] text-black/40">5 May 2026</span>
+          <span class="text-black/15">·</span>
+          <span class="text-[11px] text-black/40">12 min read</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">ADCCI Q1 Business Confidence Survey: Strongest Readings Since 2019</h3>
+        <p class="text-[12px] text-black/55 leading-relaxed mb-4">Over 1,200 member businesses<span class="tbc-flag">⚑ TBC</span> participated in the quarterly survey revealing record optimism across sectors.</p>
+        <a href="#" class="text-[12px] font-semibold text-[#0082F0] no-underline hover:underline">Read More →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex items-center justify-center gap-2 mt-16 pt-8 border-t border-black/8">
+    <button class="w-9 h-9 border border-black/15 rounded-lg flex items-center justify-center text-black/40 text-[13px]">←</button>
+    <button class="w-9 h-9 bg-black text-white rounded-lg flex items-center justify-center text-[13px] font-semibold">1</button>
+    <button class="w-9 h-9 border border-black/15 rounded-lg flex items-center justify-center text-[13px] text-black/60 hover:bg-black/5 transition-colors">2</button>
+    <button class="w-9 h-9 border border-black/15 rounded-lg flex items-center justify-center text-[13px] text-black/60 hover:bg-black/5 transition-colors">3</button>
+    <span class="text-black/30 text-[13px] px-1">···</span>
+    <button class="w-9 h-9 border border-black/15 rounded-lg flex items-center justify-center text-[13px] text-black/60 hover:bg-black/5 transition-colors">16</button>
+    <button class="w-9 h-9 border border-black/15 rounded-lg flex items-center justify-center text-black/40 text-[13px]">→</button>
+    <span class="text-[12px] text-black/30 ml-4">Page 1 of 16 · 142 articles<span class="tbc-flag">⚑ TBC</span></span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 04 · In Focus — Featured Insight Block (2-col) -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative px-[120px] py-24 bg-[#F7F7F7]">
+  <span class="badge">04 · In Focus — Featured Insight</span>
+  <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-black/30 mb-10">In Focus</p>
+  <div class="grid grid-cols-2 gap-16 items-center">
+    <!-- Left: large image -->
+    <div class="img-ph h-[420px] rounded-2xl relative">
+      <span class="absolute top-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Deep Dive</span>
+      <span class="absolute bottom-3 left-3 text-[10px] text-white/70 bg-black/40 px-2 py-1 rounded">Image placeholder</span>
+    </div>
+    <!-- Right: article info -->
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-[11px] font-semibold text-[#0082F0] uppercase tracking-wider">Economic Insights</span>
+        <span class="text-black/20">·</span>
+        <span class="text-[11px] text-black/40">2 June 2026</span>
+        <span class="text-black/20">·</span>
+        <span class="text-[11px] text-black/40">15 min read</span>
+      </div>
+      <h2 class="text-[36px] font-semibold leading-snug mb-5">The Rise of Abu Dhabi as a Global Arbitration Centre: What It Means for Business</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed mb-6">As international commercial disputes increasingly flow through Abu Dhabi's legal infrastructure, we examine the economic implications, the role of ArbitrateAD, and what businesses need to know about choosing Abu Dhabi as their dispute resolution seat.</p>
+      <p class="text-[14px] text-black/50 leading-relaxed mb-8">A collaboration between the ADCCI research team and legal experts from ArbitrateAD<span class="tbc-flag">⚑ TBC</span>, covering the regulatory environment, procedural efficiency benchmarks, and testimonials from businesses who have navigated the system.</p>
+      <a href="#" class="inline-flex items-center gap-2 bg-black text-white text-[14px] font-semibold px-6 py-3.5 rounded-xl no-underline hover:bg-black/80 transition-colors">Read More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 05 · Newsletter + Social CTA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative px-[120px] py-24 bg-[#f7f7f5]">
+  <span class="badge">05 · Newsletter + Social CTA</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Left: subscribe -->
+    <div>
+      <p class="text-black/40 text-[12px] font-semibold uppercase tracking-widest mb-4">Stay Informed</p>
+      <h2 class="text-black text-[52px] font-medium leading-[1.05] mb-5">Stay Informed.</h2>
+      <p class="text-black/60 text-[16px] leading-relaxed mb-8">Get the latest news, economic reports, and chamber announcements delivered directly to your inbox. Unsubscribe any time.</p>
+      <div class="flex items-center gap-4 mb-4">
+        <div class="flex-1 border border-black/15 rounded-xl px-5 py-4 bg-white">
+          <span class="text-black/35 text-[14px]">Your email address</span>
+        </div>
+        <button class="bg-black text-white text-[13px] font-semibold px-6 py-4 rounded-xl hover:bg-black/80 transition-colors shrink-0">Subscribe</button>
+      </div>
+      <p class="text-black/35 text-[11px]">Your privacy is protected. We do not share your data with third parties.</p>
+    </div>
+    <!-- Right: LinkedIn CTA -->
+    <div class="border border-black/10 rounded-2xl p-10 flex flex-col items-start gap-5 bg-white">
+      <div class="w-12 h-12 bg-[#0077B5] rounded-xl flex items-center justify-center">
+        <span class="text-white text-[18px] font-black">in</span>
+      </div>
+      <div>
+        <h3 class="text-black text-[24px] font-semibold mb-2">Follow Us on LinkedIn</h3>
+        <p class="text-black/55 text-[14px] leading-relaxed">Stay up to date with chamber announcements, economic commentary, and member success stories. 48,000+ followers.<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <a href="#" class="inline-flex items-center gap-2 border border-black/25 text-black text-[13px] font-semibold px-5 py-3 rounded-xl no-underline hover:border-black/40 hover:bg-black/5 transition-colors">Follow ADCCI on LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Chairman's Message (Wireframe)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .img-ph-dark { background: repeating-linear-gradient(135deg,#2a2a2a,#2a2a2a 1px,#333 1px,#333 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white font-semibold text-[12px] no-underline">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- SECTION 01: HERO — Chairman Photo & Title -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] pt-32 pb-20 px-[120px] flex items-end">
+  <span class="badge badge-dark">01 · Chairman Photo &amp; Title</span>
+
+  <!-- Background portrait placeholder -->
+  <div class="img-ph-dark absolute inset-0 opacity-30"></div>
+
+  <!-- Large portrait -->
+  <div class="absolute right-[120px] bottom-0 top-24 flex items-end">
+    <div class="img-ph w-64 h-96 rounded-t-xl opacity-60"></div>
+  </div>
+
+  <div class="relative z-10 max-w-xl">
+    <!-- ADCCI Logo placeholder -->
+    <div class="w-20 h-8 bg-white/20 border border-white/20 rounded flex items-center justify-center text-[9px] text-white/50 uppercase tracking-widest mb-8">Logo</div>
+
+    <p class="text-white/50 text-[13px] uppercase tracking-[0.2em] mb-3">Chairman's Message</p>
+    <h1 class="text-white text-[52px] font-medium leading-[1.08] mb-4">Ahmed Jasim<br/>Al Zaabi</h1>
+    <p class="text-white/60 text-[18px] font-light">Chairman, Abu Dhabi Chamber of Commerce &amp; Industry</p>
+  </div>
+</section>
+
+<!-- EXPLORE SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex">
+    <a href="about.html" class="text-[13px] text-black/40 hover:text-black pr-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">About</a>
+    <a href="chairmans-message.html" class="text-[13px] text-black font-medium px-6 py-3.5 border-b-2 border-black no-underline">Chairman's Message</a>
+    <a href="vision-and-mission.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Vision &amp; Mission</a>
+    <a href="our-history.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Our History</a>
+    <a href="leadership.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Leadership</a>
+    <a href="partners.html" class="text-[13px] text-black/40 hover:text-black px-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Partners</a>
+  </div>
+</div>
+
+<!-- SECTION 02: Chairman's Message -->
+<section class="relative bg-white px-[120px] py-24">
+  <span class="badge">02 · Chairman's Message</span>
+
+  <div class="grid grid-cols-[1fr_380px] gap-20 items-start">
+    <!-- Left: Message text -->
+    <div>
+      <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-4">A Message from Our Chairman</p>
+      <h2 class="text-[42px] font-medium leading-[1.1] mb-10">A Message from<br/>Our Chairman</h2>
+
+      <div class="space-y-6 text-[17px] leading-[1.75] text-black/75 max-w-2xl">
+        <p class="text-[16px] text-black/50 italic">Members and Partners of the Abu Dhabi Chamber of Commerce and Industry,</p>
+
+        <p>In line with our role in orchestrating efforts and initiatives to empower the private sector in Abu Dhabi, we remain committed to building on the achievements of ADCCI during its journey which began in 1969, and to reinforce its position and contributions to socio-economic development.</p>
+
+        <p>Reflecting our role as the voice of the private sector, we are proactively developing plans to enable our members enhance their resilience and adapt to mega shifts and challenges in the global economic and business landscape.</p>
+
+        <p>To this end, we are focusing on facilitating cross-border partnerships, championing policies that foster economic growth and a thriving business environment, and providing insights to drive business prosperity.</p>
+
+        <p>By supporting innovation and entrepreneurship, we empower businesses to reach new heights and contribute positively to Abu Dhabi's transition to a smart, diversified, and sustainable economy.</p>
+
+        <p>The Abu Dhabi Chamber is going from strength to strength, supported by our cooperation and strategic partners, and we trust in their vital role to achieve our ambitious strategic objectives.</p>
+
+        <p>Together, we can further solidify Abu Dhabi's stature as a leading global destination for talent, business, and investment — reinforcing its position as a pivotal hub for global trade, and the world's fastest-growing economic centre.</p>
+      </div>
+
+      <div class="mt-10 pt-10 border-t border-black/10">
+        <p class="text-[18px] font-semibold text-black">Ahmed Jasim Al Zaabi</p>
+        <p class="text-[15px] text-black/50 mt-1">Chairman, Abu Dhabi Chamber of Commerce and Industry</p>
+      </div>
+    </div>
+
+    <!-- Right: Portrait placeholder -->
+    <div class="sticky top-20">
+      <div class="img-ph w-full h-[520px] rounded-2xl"></div>
+      <div class="mt-4 text-center">
+        <p class="text-[13px] text-black/30 uppercase tracking-widest">Portrait Photo</p>
+        <p class="text-[12px] text-black/25">Ahmed Jasim Al Zaabi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: Strategic Priorities -->
+<section class="relative bg-gray-50 px-[120px] py-24">
+  <span class="badge">03 · Strategic Priorities</span>
+
+  <div class="mb-14">
+    <p class="text-[13px] text-black/40 uppercase tracking-[0.2em] mb-3">Looking Ahead</p>
+    <h2 class="text-[42px] font-medium leading-[1.1] max-w-xl">Our Focus for the Period Ahead</h2>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4">
+
+    <!-- Priority 1 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl px-8 py-7 flex items-start gap-8 hover:shadow-sm transition-shadow">
+      <div class="flex-shrink-0 w-14 h-14 bg-black rounded-xl flex items-center justify-center text-white text-[22px] font-medium">1</div>
+      <div class="flex-1">
+        <h3 class="text-[20px] font-semibold mb-2">Deepening Policy Influence</h3>
+        <p class="text-[15px] text-black/60 leading-relaxed">Working closely with government to ensure private sector perspectives are reflected in economic policy, regulation, and national priorities aligned with Abu Dhabi's long-term vision.</p>
+      </div>
+    </div>
+
+    <!-- Priority 2 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl px-8 py-7 flex items-start gap-8 hover:shadow-sm transition-shadow">
+      <div class="flex-shrink-0 w-14 h-14 bg-black rounded-xl flex items-center justify-center text-white text-[22px] font-medium">2</div>
+      <div class="flex-1">
+        <h3 class="text-[20px] font-semibold mb-2">Delivering Member Value at Scale</h3>
+        <p class="text-[15px] text-black/60 leading-relaxed">Expanding programmes and services so that membership translates into measurable impact for every business — from SMEs to major corporates.</p>
+      </div>
+    </div>
+
+    <!-- Priority 3 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl px-8 py-7 flex items-start gap-8 hover:shadow-sm transition-shadow">
+      <div class="flex-shrink-0 w-14 h-14 bg-black rounded-xl flex items-center justify-center text-white text-[22px] font-medium">3</div>
+      <div class="flex-1">
+        <h3 class="text-[20px] font-semibold mb-2">Accelerating Global Connectivity</h3>
+        <p class="text-[15px] text-black/60 leading-relaxed">Building stronger trade corridors and international partnerships that give Abu Dhabi businesses real access to global markets.</p>
+      </div>
+    </div>
+
+    <!-- Priority 4 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl px-8 py-7 flex items-start gap-8 hover:shadow-sm transition-shadow">
+      <div class="flex-shrink-0 w-14 h-14 bg-black rounded-xl flex items-center justify-center text-white text-[22px] font-medium">4</div>
+      <div class="flex-1">
+        <h3 class="text-[20px] font-semibold mb-2">Driving Digital Transformation</h3>
+        <p class="text-[15px] text-black/60 leading-relaxed">Modernising the Chamber's platforms and infrastructure to deliver a seamless, personalised digital experience that meets today's business expectations.</p>
+      </div>
+    </div>
+
+    <!-- Priority 5 -->
+    <div class="relative bg-white border border-black/8 rounded-2xl px-8 py-7 flex items-start gap-8 hover:shadow-sm transition-shadow">
+      <div class="flex-shrink-0 w-14 h-14 bg-black rounded-xl flex items-center justify-center text-white text-[22px] font-medium">5</div>
+      <div class="flex-1">
+        <h3 class="text-[20px] font-semibold mb-2">Championing Sustainability &amp; Innovation</h3>
+        <p class="text-[15px] text-black/60 leading-relaxed">Supporting businesses in building sustainable, future-ready operations — positioning Abu Dhabi as a regional leader in responsible, innovation-driven growth.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="mt-12 pt-10 border-t border-black/8">
+    <a href="connect-and-grow.html" class="inline-flex items-center gap-2 bg-black text-white text-[15px] font-semibold px-8 py-4 rounded-xl no-underline hover:bg-black/80 transition-colors">
+      Learn About Our Programmes
+      <span class="text-white/60">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

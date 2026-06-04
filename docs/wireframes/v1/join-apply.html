@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Join or Apply (Wireframe)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="join.html" class="text-white font-semibold text-[12px] no-underline">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="directory.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Directory</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <a href="faqs.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">FAQs</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="join.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- JOIN SUB-NAV -->
+<div class="sticky top-0 z-40 bg-white border-b border-black/8">
+  <div class="px-[120px] flex">
+    <a href="join.html" class="text-[13px] text-black/40 hover:text-black pr-6 py-3.5 border-b-2 border-transparent hover:border-black/20 transition-colors no-underline">Membership Overview</a>
+    <a href="join-apply.html" class="text-[13px] text-black font-medium px-6 py-3.5 border-b-2 border-black no-underline">Join or Apply</a>
+  </div>
+</div>
+
+<!-- SECTION 01: HERO -->
+<section class="relative bg-[#0A0A0A] min-h-[520px] px-[120px] pt-32 pb-20 flex flex-col justify-end">
+  <span class="badge badge-dark">01 · Hero</span>
+  <div class="max-w-3xl">
+    <div class="inline-block text-[11px] uppercase tracking-widest text-white/40 font-semibold mb-6 border border-white/15 rounded px-3 py-1">Membership Application</div>
+    <h1 class="text-[56px] font-medium leading-[1.1] text-white mb-6">Join Abu Dhabi Chamber —<br>Start Your Application</h1>
+    <p class="text-[18px] text-white/60 leading-relaxed max-w-xl">Becoming an ADCCI member takes minutes. Complete the online application, submit your documents, and our team will process your membership within 3–5 business days.</p>
+    <div class="flex items-center gap-4 mt-8">
+      <a href="#apply-form" class="bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-lg no-underline">Start Application →</a>
+      <a href="join.html" class="text-white/60 text-[14px] no-underline hover:text-white transition-colors">← Review Membership Tiers</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: APPLICATION PROCESS + CHECKLIST -->
+<section class="relative px-[120px] py-20 bg-[#F6F6F3]">
+  <span class="badge">02 · Application Process</span>
+  <div class="grid grid-cols-2 gap-16">
+    <!-- Left: Steps -->
+    <div>
+      <h2 class="text-[36px] font-medium leading-tight mb-2">How to Apply</h2>
+      <p class="text-[16px] text-black/50 mb-10">Follow these four steps to complete your ADCCI membership application.</p>
+      <div class="space-y-6">
+        <!-- Step 1 -->
+        <div class="flex gap-5 items-start">
+          <div class="w-10 h-10 rounded-full bg-[#0082F0] text-white flex items-center justify-center text-[14px] font-bold flex-shrink-0">1</div>
+          <div>
+            <h3 class="text-[17px] font-semibold mb-1">Select Membership Tier</h3>
+            <p class="text-[14px] text-black/55 leading-relaxed">Choose the tier that matches your business — Sole Proprietor, SME, or Corporate. Each tier offers a different fee structure and benefit level.</p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="flex gap-5 items-start">
+          <div class="w-10 h-10 rounded-full bg-[#0082F0] text-white flex items-center justify-center text-[14px] font-bold flex-shrink-0">2</div>
+          <div>
+            <h3 class="text-[17px] font-semibold mb-1">Complete Online Form</h3>
+            <p class="text-[14px] text-black/55 leading-relaxed">Fill in your company details, contact information, and business description using the secure online application form below.</p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="flex gap-5 items-start">
+          <div class="w-10 h-10 rounded-full bg-[#0082F0] text-white flex items-center justify-center text-[14px] font-bold flex-shrink-0">3</div>
+          <div>
+            <h3 class="text-[17px] font-semibold mb-1">Submit Documents</h3>
+            <p class="text-[14px] text-black/55 leading-relaxed">Upload your supporting documents directly through the application form. Accepted formats: PDF, JPG, PNG. Max file size: 5 MB each.</p>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="flex gap-5 items-start">
+          <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center text-[14px] font-bold flex-shrink-0">4</div>
+          <div>
+            <h3 class="text-[17px] font-semibold mb-1">Approval &amp; Activation</h3>
+            <p class="text-[14px] text-black/55 leading-relaxed">ADCCI reviews your application within 3–5 business days. On approval, you'll receive your membership certificate and access to the Member Portal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Right: Checklist -->
+    <div>
+      <div class="bg-white border border-black/8 rounded-2xl p-8 sticky top-20">
+        <h3 class="text-[20px] font-semibold mb-2">What You'll Need</h3>
+        <p class="text-[14px] text-black/45 mb-7">Prepare the following documents before starting your application.</p>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 p-4 bg-[#F6F6F3] rounded-xl">
+            <div class="w-5 h-5 rounded border-2 border-[#0082F0] bg-[#0082F0] flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <div class="text-[14px] font-semibold text-black">Trade Licence Copy</div>
+              <div class="text-[12px] text-black/45 mt-0.5">Valid UAE trade licence issued by the relevant authority</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 p-4 bg-[#F6F6F3] rounded-xl">
+            <div class="w-5 h-5 rounded border-2 border-[#0082F0] bg-[#0082F0] flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <div class="text-[14px] font-semibold text-black">Emirates ID</div>
+              <div class="text-[12px] text-black/45 mt-0.5">Owner or authorised signatory's Emirates ID (front and back)</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 p-4 bg-[#F6F6F3] rounded-xl">
+            <div class="w-5 h-5 rounded border-2 border-[#0082F0] bg-[#0082F0] flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <div class="text-[14px] font-semibold text-black">Contact Details</div>
+              <div class="text-[12px] text-black/45 mt-0.5">Primary contact email, phone number, and registered business address</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 p-4 bg-[#F6F6F3] rounded-xl">
+            <div class="w-5 h-5 rounded border-2 border-[#0082F0] bg-[#0082F0] flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <div class="text-[14px] font-semibold text-black">Business Description</div>
+              <div class="text-[12px] text-black/45 mt-0.5">Brief overview of your business activities, sector, and services offered</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 p-4 bg-blue-50 border border-blue-100 rounded-xl">
+          <p class="text-[12px] text-blue-700 leading-relaxed"><strong>Need help?</strong> Call our Membership team on <span class="font-semibold">800-ADCCI</span> or email <span class="font-semibold">membership@adcci.gov.ae</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: TIER REMINDER -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">03 · Membership Tiers</span>
+  <div class="mb-10">
+    <h2 class="text-[36px] font-medium leading-tight mb-2">Choose Your Membership Tier</h2>
+    <p class="text-[16px] text-black/50">Select the tier that best reflects your business size and needs. You'll confirm your selection in the form below.</p>
+  </div>
+  <div class="grid grid-cols-3 gap-6">
+    <!-- Tier 1: Sole Proprietor -->
+    <div class="border border-black/10 rounded-2xl p-8 hover:border-[#0082F0] hover:shadow-lg transition-all cursor-pointer">
+      <div class="text-[11px] uppercase tracking-widest text-black/40 font-semibold mb-4">Tier 1</div>
+      <h3 class="text-[24px] font-semibold mb-2">Sole Proprietor</h3>
+      <p class="text-[14px] text-black/50 mb-6">For individual business owners and freelancers operating in Abu Dhabi.</p>
+      <div class="mb-6">
+        <div class="text-[13px] text-black/40 mb-1">Annual membership fee</div>
+        <div class="text-[32px] font-bold text-black">AED [—]</div>
+      </div>
+      <ul class="space-y-2 text-[13px] text-black/60 mb-8">
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Member Portal access</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Event discounts</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Business directory listing</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Monthly newsletter</li>
+      </ul>
+      <button class="w-full border border-[#0082F0] text-[#0082F0] text-[14px] font-semibold py-3 rounded-xl hover:bg-[#0082F0] hover:text-white transition-colors">Select Tier</button>
+    </div>
+    <!-- Tier 2: SME -->
+    <div class="border-2 border-[#0082F0] rounded-2xl p-8 shadow-lg relative">
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">Most Popular</div>
+      <div class="text-[11px] uppercase tracking-widest text-[#0082F0] font-semibold mb-4">Tier 2</div>
+      <h3 class="text-[24px] font-semibold mb-2">SME</h3>
+      <p class="text-[14px] text-black/50 mb-6">For small and medium enterprises with up to 250 employees operating in Abu Dhabi.</p>
+      <div class="mb-6">
+        <div class="text-[13px] text-black/40 mb-1">Annual membership fee</div>
+        <div class="text-[32px] font-bold text-black">AED [—]</div>
+      </div>
+      <ul class="space-y-2 text-[13px] text-black/60 mb-8">
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> All Sole Proprietor benefits</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> 3 staff member passes</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Networking event invitations</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Trade mission eligibility</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Advisory support access</li>
+      </ul>
+      <button class="w-full bg-[#0082F0] text-white text-[14px] font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors">Select Tier</button>
+    </div>
+    <!-- Tier 3: Corporate -->
+    <div class="border border-black/10 rounded-2xl p-8 hover:border-[#0082F0] hover:shadow-lg transition-all cursor-pointer">
+      <div class="text-[11px] uppercase tracking-widest text-black/40 font-semibold mb-4">Tier 3</div>
+      <h3 class="text-[24px] font-semibold mb-2">Corporate</h3>
+      <p class="text-[14px] text-black/50 mb-6">For large enterprises and multinationals with significant operations in Abu Dhabi.</p>
+      <div class="mb-6">
+        <div class="text-[13px] text-black/40 mb-1">Annual membership fee</div>
+        <div class="text-[32px] font-bold text-black">AED [—]</div>
+      </div>
+      <ul class="space-y-2 text-[13px] text-black/60 mb-8">
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> All SME benefits</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Unlimited staff passes</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Priority event registration</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Dedicated account manager</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Co-branding opportunities</li>
+        <li class="flex gap-2 items-start"><span class="text-[#0082F0] mt-0.5">✓</span> Board committee eligibility</li>
+      </ul>
+      <button class="w-full border border-[#0082F0] text-[#0082F0] text-[14px] font-semibold py-3 rounded-xl hover:bg-[#0082F0] hover:text-white transition-colors">Select Tier</button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: APPLICATION FORM -->
+<section id="apply-form" class="relative px-[120px] py-20 bg-[#F6F6F3]">
+  <span class="badge">04 · Application Form</span>
+  <div class="max-w-3xl">
+    <h2 class="text-[36px] font-medium leading-tight mb-2">Application Form</h2>
+    <p class="text-[16px] text-black/50 mb-10">All fields are required unless marked optional. Your information is handled in accordance with ADCCI's Privacy Policy.</p>
+
+    <div class="bg-white border border-black/8 rounded-2xl p-10 space-y-6">
+      <!-- Company Name -->
+      <div>
+        <label class="block text-[13px] font-semibold text-black/70 mb-2 uppercase tracking-wide">Company Name</label>
+        <div class="h-12 bg-[#F6F6F3] border border-black/10 rounded-xl flex items-center px-4">
+          <span class="text-[14px] text-black/30">Enter your registered company name</span>
+        </div>
+      </div>
+      <!-- Trade Licence No. -->
+      <div>
+        <label class="block text-[13px] font-semibold text-black/70 mb-2 uppercase tracking-wide">Trade Licence Number</label>
+        <div class="h-12 bg-[#F6F6F3] border border-black/10 rounded-xl flex items-center px-4">
+          <span class="text-[14px] text-black/30">e.g. CN-1234567</span>
+        </div>
+      </div>
+      <!-- Sector Dropdown -->
+      <div>
+        <label class="block text-[13px] font-semibold text-black/70 mb-2 uppercase tracking-wide">Business Sector</label>
+        <div class="h-12 bg-[#F6F6F3] border border-black/10 rounded-xl flex items-center justify-between px-4">
+          <span class="text-[14px] text-black/30">Select your primary sector</span>
+          <span class="text-black/30 text-lg">▾</span>
+        </div>
+        <div class="mt-1 text-[11px] text-black/30">Options: Manufacturing / Financial Services / Tourism / Technology / Retail / Real Estate / Logistics / Other</div>
+      </div>
+      <!-- Contact Name + Email (2-col) -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[13px] font-semibold text-black/70 mb-2 uppercase tracking-wide">Contact Name</label>
+          <div class="h-12 bg-[#F6F6F3] border border-black/10 rounded-xl flex items-center px-4">
+            <span class="text-[14px] text-black/30">Full name</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[13px] font-semibold text-black/70 mb-2 uppercase tracking-wide">Email Address</label>
+          <div class="h-12 bg-[#F6F6F3] border border-black/10 rounded-xl flex items-center px-4">
+            <span class="text-[14px] text-black/30">business@company.ae</span>
+          </div>
+        </div>
+      </div>
+      <!-- Phone -->
+      <div>
+        <label class="block text-[13px] font-semibold text-black/70 mb-2 uppercase tracking-wide">Phone Number</label>
+        <div class="h-12 bg-[#F6F6F3] border border-black/10 rounded-xl flex items-center px-4">
+          <span class="text-[14px] text-black/30">+971 — —</span>
+        </div>
+      </div>
+      <!-- Membership Tier Radio -->
+      <div>
+        <label class="block text-[13px] font-semibold text-black/70 mb-3 uppercase tracking-wide">Select Membership Tier</label>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 h-12 bg-[#F6F6F3] border border-black/10 rounded-xl px-4">
+            <div class="w-4 h-4 rounded-full border-2 border-black/20 flex items-center justify-center flex-shrink-0"></div>
+            <span class="text-[14px] text-black/60">Sole Proprietor — AED [—] / year</span>
+          </div>
+          <div class="flex items-center gap-3 h-12 bg-[#EBF5FF] border-2 border-[#0082F0] rounded-xl px-4">
+            <div class="w-4 h-4 rounded-full border-2 border-[#0082F0] bg-[#0082F0] flex items-center justify-center flex-shrink-0">
+              <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+            </div>
+            <span class="text-[14px] text-black font-medium">SME — AED [—] / year <span class="text-[#0082F0] font-semibold ml-1">· Most Popular</span></span>
+          </div>
+          <div class="flex items-center gap-3 h-12 bg-[#F6F6F3] border border-black/10 rounded-xl px-4">
+            <div class="w-4 h-4 rounded-full border-2 border-black/20 flex items-center justify-center flex-shrink-0"></div>
+            <span class="text-[14px] text-black/60">Corporate — AED [—] / year</span>
+          </div>
+        </div>
+      </div>
+      <!-- Document Uploads -->
+      <div>
+        <label class="block text-[13px] font-semibold text-black/70 mb-2 uppercase tracking-wide">Upload Documents</label>
+        <div class="border-2 border-dashed border-black/15 rounded-xl p-6 text-center bg-[#F6F6F3]">
+          <div class="text-[32px] mb-2"></div>
+          <div class="text-[14px] text-black/50 mb-1">Drag files here or <span class="text-[#0082F0] font-medium">browse</span></div>
+          <div class="text-[12px] text-black/30">Trade licence + Emirates ID required · PDF, JPG, PNG · Max 5 MB each</div>
+        </div>
+      </div>
+      <!-- Submit -->
+      <div class="pt-4 flex items-center gap-4">
+        <button class="bg-[#0082F0] text-white text-[15px] font-semibold px-8 py-4 rounded-xl hover:bg-blue-700 transition-colors">Submit Application →</button>
+        <span class="text-[12px] text-black/35">By submitting you agree to ADCCI's Terms and Privacy Policy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Get In Touch</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Media</a></div>
+        <div><a href="join.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="directory.html" class="text-white/80 no-underline hover:text-white transition-colors">Commercial Directory</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
