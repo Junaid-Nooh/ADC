@@ -6,10 +6,10 @@ const IMAGES = [
   '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png',
   '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png',
   '/images/arbitrateAD/events/event-business-connect-london-118928.png',
-  '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png',
-  '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png',
-  '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png',
-  '/images/arbitrateAD/events/event-business-connect-london-118928.png',
+  // '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png',
+  // '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png',
+  // '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png',
+  // '/images/arbitrateAD/events/event-business-connect-london-118928.png',
 ] as const;
 
 interface GlobalLatestNewsEventsProps {

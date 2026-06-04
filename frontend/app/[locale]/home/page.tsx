@@ -1,18 +1,22 @@
-import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
-import StatsBar from '@/components/blocks/StatsBar';
-import Card from '@/components/Card';
-import ImagePlaceholder from '@/components/ImagePlaceholder';
-import Button from '@/components/Button';
-import HomeTabSection from './HomeTabSection';
+import { getTranslations } from "next-intl/server";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import PageHero from "@/components/blocks/PageHero";
+import HomeTabSection from "./HomeTabSection";
+import HomeAboutSection from "@/components/blocks/HomeAboutSection";
+import HomeServicesSection from "@/components/blocks/HomeServicesSection";
+import EconomicOutlookSection from "@/components/blocks/EconomicOutlookSection";
+import HomeImpactStoriesSection from "@/components/blocks/HomeImpactStoriesSection";
+import GlobalLatestNewsEvents from "@/components/blocks/GlobalLatestNewsEvents";
+import NetworkAffiliatesStrip from "@/components/blocks/NetworkAffiliatesStrip";
 
-export default async function HomePage() {
-  const t = await getTranslations('home');
-  const tNav = await getTranslations('nav');
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "home" });
 
   return (
     <>
@@ -20,122 +24,196 @@ export default async function HomePage() {
 
       {/* Hero */}
       <PageHero
-        title={t('hero.title')}
-        cta={{ label: t('hero.cta'), href: '/about' }}
+        title={t("hero.title")}
+        cta={{ label: t("hero.cta"), href: "/about" }}
         size="full"
         imageLabel="Abu Dhabi City — Full Bleed"
+        body="Your trusted hub for business services, trade support, and investment opportunities in Abu Dhabi. Discover everything you need to start, grow, or expand your business in one of the worlds most dynamic and fast-growing economies."
+        videoSrc="/videos/video_bg.mp4"
+        locale={locale}
       />
 
-      {/* About 2-col */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-          <ImagePlaceholder className="h-[520px] rounded-lg" label="About ADCCI" />
-          <div>
-            <SectionHeader
-              eyebrow={t('about.eyebrow')}
-              title={t('about.title')}
-              body={t('about.body')}
-            />
-            <Button variant="outline-dark" size="md" href="/about" className="mt-8">
-              {t('about.cta')}
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Services 4-col */}
-      <section className="relative py-24 border-b border-black/8">
-        <div className="page-x mb-10">
-          <SectionHeader eyebrow={t('services.eyebrow')} title={t('services.title')} />
-        </div>
-        <div className="page-x grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-0 divide-x divide-black/10">
-          {([0, 1, 2, 3] as const).map((i) => (
-            <div key={i} className={i === 0 ? 'pe-6' : i === 3 ? 'ps-6' : 'px-6'}>
-              <Card
-                badge={t(`services.s${i}Badge`)}
-                title={t(`services.s${i}Title`)}
-                body={t(`services.s${i}Body`)}
-                imageLabel={t(`services.s${i}Badge`)}
-                href="/services"
-              />
-            </div>
-          ))}
-        </div>
-        <div className="page-x mt-8">
-          <Button variant="outline-dark" size="md" href="/services">
-            {t('services.cta')}
-          </Button>
-        </div>
-      </section>
-
-      {/* Tab section — How We Support You */}
-      <HomeTabSection />
-
-      {/* Events 3-col */}
-      <section className="relative page-x py-24 border-t border-black/8">
-        <div className="flex items-end justify-between mb-10">
-          <SectionHeader eyebrow={t('events.eyebrow')} title={t('events.title')} />
-          <Button variant="outline-dark" size="sm" href="/events">
-            {t('events.cta')}
-          </Button>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[0, 1, 2].map((i) => (
-            <Card
-              key={i}
-              variant="event"
-              badge="Event"
-              title={`${tNav('whatsOn')} ${i + 1}`}
-              date="May 2025"
-              location="Abu Dhabi"
-              href="/events"
-              imageLabel="Event"
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Stats bar */}
-      <StatsBar
-        variant="dark"
-        stats={[
-          { label: t('stats.s0Label'), value: t('stats.s0Value'), desc: t('stats.s0Desc') },
-          { label: t('stats.s1Label'), value: t('stats.s1Value'), desc: t('stats.s1Desc') },
-          { label: t('stats.s2Label'), value: t('stats.s2Value'), desc: t('stats.s2Desc') },
-          { label: t('stats.s3Label'), value: t('stats.s3Value'), desc: t('stats.s3Desc') },
+      {/* About — tabbed section */}
+      <HomeAboutSection
+        tabs={[
+          {
+            id: "policy",
+            label: t("about.tab0Label"),
+            title: t("about.tab0Title"),
+            body: t("about.tab0Body"),
+            ctaLabel: t("about.tab0Cta"),
+            ctaHref: `/${locale}/about`,
+            imageSrc: "/images/about/about-page-01.png",
+            imageAlt: t("about.tab0Label"),
+          },
+          {
+            id: "intelligence",
+            label: t("about.tab1Label"),
+            title: t("about.tab1Title"),
+            body: t("about.tab1Body"),
+            ctaLabel: t("about.tab1Cta"),
+            ctaHref: `/${locale}/services`,
+            imageSrc: "/images/home/event-summit-01.png",
+            imageAlt: t("about.tab1Label"),
+          },
+          {
+            id: "ecosystem",
+            label: t("about.tab2Label"),
+            title: t("about.tab2Title"),
+            body: t("about.tab2Body"),
+            ctaLabel: t("about.tab2Cta"),
+            ctaHref: `/${locale}/affiliates-hub`,
+            imageSrc: "/images/home/event-summit-02.png",
+            imageAlt: t("about.tab2Label"),
+          },
+          {
+            id: "innovation",
+            label: t("about.tab3Label"),
+            title: t("about.tab3Title"),
+            body: t("about.tab3Body"),
+            ctaLabel: t("about.tab3Cta"),
+            ctaHref: `/${locale}/grow`,
+            imageSrc: "/images/home/event-summit-03.png",
+            imageAlt: t("about.tab3Label"),
+          },
         ]}
       />
 
-      {/* Network */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="flex items-end justify-between mb-10">
-          <SectionHeader
-            eyebrow={t('network.eyebrow')}
-            title={t('network.title')}
-            body={t('network.body')}
-          />
-          <Button variant="outline-dark" size="sm" href="/network">
-            {t('network.cta')}
-          </Button>
-        </div>
-        {/* Logo marquee */}
-        <div className="flex gap-4 overflow-x-auto pb-2">
-          {['arbitrateAD', 'SKEA', 'ADYBC', 'ADBWC', 'EFA', 'ADSM & UAE Academy', 'ADFBC'].map((name) => (
-            <div
-              key={name}
-              className="shrink-0 w-36 h-16 bg-black/5 border border-black/10 rounded-lg flex items-center justify-center text-[11px] text-black/30 uppercase tracking-wider"
-            >
-              {name}
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Services — animated carousel */}
+      <HomeServicesSection
+        eyebrow={t("services.eyebrow")}
+        sectionTitle={t("services.title")}
+        locale={locale}
+        items={[
+          {
+            id: "s0",
+            badge: t("services.s0Badge"),
+            title: t("services.s0Title"),
+            body: t("services.s0Body"),
+          },
+          {
+            id: "s1",
+            badge: t("services.s1Badge"),
+            title: t("services.s1Title"),
+            body: t("services.s1Body"),
+          },
+          {
+            id: "s2",
+            badge: t("services.s2Badge"),
+            title: t("services.s2Title"),
+            body: t("services.s2Body"),
+          },
+          {
+            id: "s3",
+            badge: t("services.s3Badge"),
+            title: t("services.s3Title"),
+            body: t("services.s3Body"),
+          },
+        ]}
+      />
 
-      {/* CTA */}
-      <CTABanner
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinCta'), href: '/join' }}
-        secondaryCta={{ label: t('cta.servicesCta'), href: '/services' }}
+      {/* Tab section — How We Support You */}
+      <GlobalLatestNewsEvents locale={locale} eyebrow={t("events.eyebrow")} />
+
+      {/* Economic Outlook — card carousel */}
+      <EconomicOutlookSection
+        locale={locale}
+        slides={[
+          {
+            id: "s0",
+            title: t("outlook.slide0Title"),
+            body: t("outlook.slide0Body"),
+          },
+          {
+            id: "s1",
+            title: t("outlook.slide1Title"),
+            body: t("outlook.slide1Body"),
+          },
+          {
+            id: "s2",
+            title: t("outlook.slide2Title"),
+            body: t("outlook.slide2Body"),
+          },
+          {
+            id: "s3",
+            title: t("outlook.slide3Title"),
+            body: t("outlook.slide3Body"),
+          },
+        ]}
+      />
+      <HomeTabSection />
+
+      {/* Impact stories */}
+      <HomeImpactStoriesSection
+        title={t("impact.title")}
+        cta={t("impact.cta")}
+        ctaHref={`/${locale}/news`}
+        items={[
+          {
+            id: "s0",
+            category: t("impact.s0Category"),
+            headline: t("impact.s0Title"),
+            imageSrc: "/images/home/event-summit-01.png",
+            href: `/${locale}/news`,
+          },
+          {
+            id: "s1",
+            category: t("impact.s1Category"),
+            headline: t("impact.s1Title"),
+            imageSrc: "/images/home/event-summit-02.png",
+            href: `/${locale}/news`,
+          },
+          {
+            id: "s2",
+            category: t("impact.s2Category"),
+            headline: t("impact.s2Title"),
+            imageSrc: "/images/home/event-summit-03.png",
+            href: `/${locale}/news`,
+          },
+        ]}
+      />
+
+
+
+      {/* Affiliated institutions strip */}
+      <NetworkAffiliatesStrip
+        eyebrow={t("network.eyebrow")}
+        title={t("network.title")}
+        items={[
+          {
+            key: "arbitratead",
+            href: `/${locale}/network/arbitratead`,
+            name: t("network.aff0Name"),
+            logoSrc: "/images/affiliates/arbitratead.png",
+            logoAlt: t("network.aff0Alt"),
+            logoWidth: 200,
+            logoHeight: 78,
+          },
+          {
+            key: "skea",
+            href: `/${locale}/network/skea`,
+            name: t("network.aff1Name"),
+            desc: t("network.aff1Desc"),
+          },
+          {
+            key: "efa",
+            href: `/${locale}/network/efa`,
+            name: t("network.aff2Name"),
+            logoSrc: "/images/affiliates/emirates-franchise.png",
+            logoAlt: t("network.aff2Alt"),
+            logoWidth: 196,
+            logoHeight: 78,
+          },
+          {
+            key: "adsm",
+            href: `/${locale}/network/adsm-uae-academy`,
+            name: t("network.aff3Name"),
+            logoSrc: "/images/affiliates/adsm.png",
+            logoAlt: t("network.aff3Alt"),
+            logoWidth: 271,
+            logoHeight: 78,
+          },
+        ]}
       />
 
       <Footer />

@@ -1,12 +1,13 @@
-import Image from 'next/image';
-import MotionBeam from './MotionBeam';
+import Image from "next/image";
+import MotionBeam from "./MotionBeam";
 
 export interface CrosshairMotifProps {
   /**
    * Locale string — used for RTL detection.
    */
   locale?: string;
-
+  showLeftHorizontal?: boolean;
+  showRightHorizontal?: boolean;
   /**
    * Distance from the logical end edge as a simple CSS percentage (e.g. '15%').
    * In LTR this is from the right; in RTL from the left.
@@ -59,15 +60,17 @@ export interface CrosshairMotifProps {
  * endOffset + isRTL.
  */
 export default function CrosshairMotif({
-  locale = 'en',
-  endOffset = '15%',
-  verticalCenter = '50%',
-  starSrc = '/svg/arbAD-star-motif.svg',
+  locale = "en",
+  endOffset = "15%",
+  verticalCenter = "50%",
+  starSrc = "/svg/arbAD-star-motif.svg",
   starSize = 56,
   extend = false,
-  zClass = 'z-20',
+  zClass = "z-20",
+  showLeftHorizontal = true,
+  showRightHorizontal = true,
 }: CrosshairMotifProps) {
-  const isRTL = locale === 'ar';
+  const isRTL = locale === "ar";
   const half = starSize / 2;
   const endPct = parseFloat(endOffset);
 
@@ -94,7 +97,7 @@ export default function CrosshairMotif({
     `  transparent calc(${starFromLeft} - ${half}px),`,
     `  transparent calc(${starFromLeft} + ${half}px),`,
     `  black calc(${starFromLeft} + ${half}px))`,
-  ].join('');
+  ].join("");
 
   const maskBeamV = [
     `linear-gradient(to bottom,`,
@@ -102,10 +105,12 @@ export default function CrosshairMotif({
     `  transparent calc(${verticalCenter} - ${half}px),`,
     `  transparent calc(${verticalCenter} + ${half}px),`,
     `  black calc(${verticalCenter} + ${half}px))`,
-  ].join('');
+  ].join("");
 
-  const vHeight = extend ? '200vh' : '100%';
-  const beamVTo = extend ? 'calc(200vh + 200px)' : 'calc(100% + 200px)';
+  const vHeight = extend ? "200vh" : "100%";
+  // Use viewport units so the beam always sweeps the full visible length regardless
+  // of the element's own dimensions (calc(100%) would only be the beam's 60px width).
+  const beamVTo = extend ? "calc(200vh + 200px)" : "calc(100vh + 200px)";
 
   const base = `absolute ${zClass} pointer-events-none`;
 
@@ -114,43 +119,56 @@ export default function CrosshairMotif({
       {/* ══ HORIZONTAL ══════════════════════════════════════════════════════════ */}
 
       {/* Animated beam — full width, masked at star gap */}
-      <div
-        className={`${base} h-0.5 overflow-hidden`}
-        style={{
-          top: hTop,
-          insetInlineStart: 0,
-          insetInlineEnd: 0,
-          maskImage: maskBeamH,
-          WebkitMaskImage: maskBeamH,
-        }}
-      >
-        <MotionBeam
-          axis="x"
-          from={-200}
-          to="calc(100% + 200px)"
-          className="top-0 h-full w-[240px] bg-beam-h"
-        />
-      </div>
-
+      {showLeftHorizontal && showRightHorizontal && (
+        <div
+          className={`${base} h-0.5 overflow-hidden`}
+          style={{
+            top: hTop,
+            insetInlineStart: 0,
+            insetInlineEnd: 0,
+            maskImage: maskBeamH,
+            WebkitMaskImage: maskBeamH,
+          }}
+        >
+          <MotionBeam
+            axis="x"
+            from={-200}
+            to="calc(100vw + 200px)"
+            duration={1.5}
+            className="top-0 h-full w-15"
+            style={{
+              background:
+                "linear-gradient(to right, transparent, white 50%, transparent)",
+            }}
+          />
+        </div>
+      )}
       {/* Static track — from start to star tip */}
-      <div
-        className={`${base} h-0.5 bg-white/25`}
-        style={{
-          top: hTop,
-          insetInlineStart: 0,
-          width: `calc(${starFromStart} - ${half}px)`,
-        }}
-      />
+      {showLeftHorizontal && (
+        <div
+          className={`${base} h-0.5 bg-white/25`}
+          style={{
+            top: hTop,
+            insetInlineStart: 0,
+            width: `calc(${starFromStart} - ${half}px)`,
+            backgroundColor: "rgba(168, 168, 168, 0.35)",
+          }}
+        />
+      )}
 
       {/* Static track — from star tip to end */}
-      <div
-        className={`${base} h-0.5 bg-white/25`}
-        style={{
-          top: hTop,
-          insetInlineEnd: 0,
-          width: `calc(${endOffset} - ${half}px)`,
-        }}
-      />
+
+      {showRightHorizontal && (
+        <div
+          className={`${base} h-0.5 bg-white/25`}
+          style={{
+            top: hTop,
+            insetInlineEnd: 0,
+            width: `calc(${endOffset} - ${half}px)`,
+            backgroundColor: "rgba(168, 168, 168, 0.35)",
+          }}
+        />
+      )}
 
       {/* ══ VERTICAL ════════════════════════════════════════════════════════════ */}
 
@@ -169,7 +187,12 @@ export default function CrosshairMotif({
           axis="y"
           from={-200}
           to={beamVTo}
-          className="start-0 w-full h-[240px] bg-beam-v"
+          duration={1.5}
+          className="start-0 w-full h-15"
+          style={{
+            background:
+              "linear-gradient(to bottom, transparent, white 50%, transparent)",
+          }}
         />
       </div>
 
@@ -180,6 +203,7 @@ export default function CrosshairMotif({
           insetInlineEnd: vEnd,
           top: 0,
           height: `calc(${verticalCenter} - ${half}px)`,
+          backgroundColor: "rgba(168, 168, 168, 0.35)",
         }}
       />
 
@@ -189,7 +213,10 @@ export default function CrosshairMotif({
         style={{
           insetInlineEnd: vEnd,
           top: `calc(${verticalCenter} + ${half}px)`,
-          height: extend ? '200vh' : `calc(${100 - parseFloat(verticalCenter)}% - ${half}px)`,
+          height: extend
+            ? "200vh"
+            : `calc(${100 - parseFloat(verticalCenter)}% - ${half}px)`,
+          backgroundColor: "rgba(168, 168, 168, 0.35)",
         }}
       />
 
@@ -211,7 +238,7 @@ export default function CrosshairMotif({
             alt=""
             width={starSize}
             height={starSize}
-            style={{ display: 'block' }}
+            style={{ display: "block" }}
             aria-hidden="true"
           />
         </div>

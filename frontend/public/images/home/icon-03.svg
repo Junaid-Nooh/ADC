@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="253" height="256" viewBox="0 0 253 256" fill="none">
+    <path
+        d="M200.559 246.124C227.683 246.124 249.672 224.132 249.672 197.003C249.672 169.874 227.683 147.882 200.559 147.882C173.434 147.882 151.445 169.874 151.445 197.003C151.445 224.132 173.434 246.124 200.559 246.124Z"
+        stroke="white" stroke-width="6" stroke-miterlimit="10" />
+    <path d="M180.149 197.003L199.758 177.191C200.204 176.745 200.927 176.739 201.372 177.184L222.408 197.991"
+        stroke="white" stroke-width="6" stroke-miterlimit="10" />
+    <path d="M200.559 181.039V225.531" stroke="white" stroke-width="6" stroke-miterlimit="10" />
+    <path d="M230.928 158.708V60.8864L116.228 3.36035L3 60.8864V194.253L116.228 251.773L161.856 228.222" stroke="white"
+        stroke-width="6" stroke-miterlimit="10" />
+    <path d="M3 60.8862L116.228 119.329L230.928 60.8862" stroke="white" stroke-width="6" stroke-miterlimit="10" />
+    <path d="M116.228 119.329V247.938" stroke="white" stroke-width="6" stroke-miterlimit="10" />
+    <path d="M59.6143 90.1046L172.507 31.5845" stroke="white" stroke-width="6" stroke-miterlimit="10" />
+</svg>

@@ -99,10 +99,22 @@
       "cta": "[TRANSLATE] Know More →"
     },
     "about": {
-      "eyebrow": "[TRANSLATE] About Us",
-      "title": "[TRANSLATE] The Voice of Abu Dhabi's Private Sector Since 1969",
-      "body": "[TRANSLATE] Abu Dhabi Chamber of Commerce and Industry advocates for businesses, shapes policy, and enables access to markets and capabilities that drive growth across the emirate.",
-      "cta": "[TRANSLATE] Know More →"
+      "tab0Label": "[TRANSLATE] Policy Advocacy",
+      "tab0Title": "[TRANSLATE] Abu Dhabi's trusted business platform",
+      "tab0Body": "[TRANSLATE] For over 55 years, the Abu Dhabi Chamber has championed the private sector. Today we represent 150,000+ businesses with programmes, market intelligence, and global connections to help you succeed.",
+      "tab0Cta": "[TRANSLATE] Know more",
+      "tab1Label": "[TRANSLATE] Market Intelligence",
+      "tab1Title": "[TRANSLATE] Intelligence that drives better decisions",
+      "tab1Body": "[TRANSLATE] Access market research, sector data, and economic intelligence designed to help Abu Dhabi businesses move faster, target smarter, and grow with confidence.",
+      "tab1Cta": "[TRANSLATE] Explore insights",
+      "tab2Label": "[TRANSLATE] Ecosystem",
+      "tab2Title": "[TRANSLATE] Connected to every layer of the ecosystem",
+      "tab2Body": "[TRANSLATE] From government entities to global corporations, ADCCI's network spans every sector and market — giving you the connections and support to operate and expand across Abu Dhabi.",
+      "tab2Cta": "[TRANSLATE] Discover the network",
+      "tab3Label": "[TRANSLATE] Innovation",
+      "tab3Title": "[TRANSLATE] Built for the businesses of tomorrow",
+      "tab3Body": "[TRANSLATE] Through accelerators, sustainability programmes, and digital transformation support, ADCCI equips Abu Dhabi's private sector with the tools, partners, and strategies to lead.",
+      "tab3Cta": "[TRANSLATE] Start innovating"
     },
     "services": {
       "eyebrow": "[TRANSLATE] Services",
@@ -146,7 +158,10 @@
       "panel4Cta": "[TRANSLATE] Join the Chamber →",
       "panel5Title": "[TRANSLATE] Grow Through Innovation",
       "panel5Body": "[TRANSLATE] From the Sustainability Label to Chamber Boost accelerator — ADCCI provides structured innovation support for companies ready to move to their next stage of growth.",
-      "panel5Cta": "[TRANSLATE] Innovate →"
+      "panel5Cta": "[TRANSLATE] Innovate →",
+      "chip0": "[TRANSLATE] Working Group",
+      "chip1": "[TRANSLATE] Policy Agenda",
+      "chip2": "[TRANSLATE] Business Council"
     },
     "events": {
       "eyebrow": "[TRANSLATE] What's On",
@@ -162,7 +177,15 @@
       "eyebrow": "[TRANSLATE] Our Network",
       "title": "[TRANSLATE] A Network Built for Business",
       "body": "[TRANSLATE] Seven affiliated institutions — each a specialist. Together, covering every dimension of Abu Dhabi's business landscape.",
-      "cta": "[TRANSLATE] Explore the Network →"
+      "cta": "[TRANSLATE] Explore the Network →",
+      "aff0Name": "[TRANSLATE] ArbitrateAD",
+      "aff0Alt": "[TRANSLATE] ArbitrateAD — Abu Dhabi Commercial Arbitration Centre",
+      "aff1Name": "[TRANSLATE] SKEA",
+      "aff1Desc": "[TRANSLATE] Sheikh Khalifa Excellence Award",
+      "aff2Name": "[TRANSLATE] Emirates Franchise Association",
+      "aff2Alt": "[TRANSLATE] Emirates Franchise Association",
+      "aff3Name": "[TRANSLATE] ADSM",
+      "aff3Alt": "[TRANSLATE] Abu Dhabi School of Management"
     },
     "stats": {
       "s0Label": "[TRANSLATE] Founded",
@@ -182,6 +205,26 @@
       "title": "[TRANSLATE] Your Growth Starts Here",
       "joinCta": "[TRANSLATE] Become a Member →",
       "servicesCta": "[TRANSLATE] Explore Services →"
+    },
+    "outlook": {
+      "slide0Title": "[TRANSLATE] Economic Outlook",
+      "slide0Body": "[TRANSLATE] Non-oil GDP is accelerating diversification across key sectors — a comprehensive data-driven overview of Abu Dhabi's economic trajectory.",
+      "slide1Title": "[TRANSLATE] Trade Growth",
+      "slide1Body": "[TRANSLATE] Abu Dhabi's trade corridors span 170+ markets, supported by bilateral agreements and facilitated through ADCCI's global business network.",
+      "slide2Title": "[TRANSLATE] Business Climate",
+      "slide2Body": "[TRANSLATE] The emirate consistently ranks among the top destinations for company formation, with fast-tracked licensing and a business-friendly regulatory environment.",
+      "slide3Title": "[TRANSLATE] Innovation & Growth",
+      "slide3Body": "[TRANSLATE] From fintech to sustainability, Abu Dhabi's diversification strategy is backed by structured innovation programmes, accelerators, and government incentives."
+    },
+    "impact": {
+      "title": "[TRANSLATE] Impact stories",
+      "cta": "[TRANSLATE] View More Stories",
+      "s0Category": "[TRANSLATE] Young Entrepreneur",
+      "s0Title": "[TRANSLATE] From idea to AED 500K revenue in 18 months",
+      "s1Category": "[TRANSLATE] Family Business",
+      "s1Title": "[TRANSLATE] Three generations, one vision: Al Fahim Group's next chapter",
+      "s2Category": "[TRANSLATE] Trade Mission",
+      "s2Title": "[TRANSLATE] Seoul delegation delivers — 14 SMEs sign AED 120M partnerships"
     }
   },
   "about": {

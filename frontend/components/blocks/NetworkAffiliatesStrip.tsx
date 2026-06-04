@@ -60,8 +60,8 @@ export default function NetworkAffiliatesStrip({
   return (
     <section className="page-x section-y-md" aria-labelledby="affiliates-strip-heading">
       <div className="mb-10">
-        <p className="text-body-sm text-foreground-subtle mb-2">{eyebrow}</p>
-        <h2 id="affiliates-strip-heading" className="text-display-2 text-foreground">
+        {/* <p className="text-body-sm text-foreground-subtle mb-2">{eyebrow}</p> */}
+        <h2 id="affiliates-strip-heading" className="text-4xl font-bold text-foreground">
           {title}
         </h2>
       </div>
@@ -73,7 +73,7 @@ export default function NetworkAffiliatesStrip({
         sm (≥640px): 4 cols — all 4 items in one row, no spacers
         mobile:      2 cols — items in two rows
       */}
-      <div className="relative overflow-hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 lg:grid-rows-[96px_160px_96px]">
+      <div className="relative overflow-hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 lg:grid-rows-[96px_160px_96px] h-100 ">
 
         {/* Gradient masks — grid lines dissolve into background at top/bottom (lg only) */}
         <div className="absolute inset-x-0 top-0 h-24 pointer-events-none z-30 hidden lg:block bg-gradient-to-b from-surface to-transparent" />
@@ -155,7 +155,7 @@ export default function NetworkAffiliatesStrip({
         {([0, 1, 2, 3, 4, 5] as const).map((i) => (
           <div
             key={`bot-${i}`}
-            className={`relative hidden lg:block${i < 5 ? ' border-e border-divider' : ''}`}
+            className={`h-75 relative hidden lg:block${i < 5 ? ' border-e border-divider' : ''}`}
           >
             <Corners />
           </div>
