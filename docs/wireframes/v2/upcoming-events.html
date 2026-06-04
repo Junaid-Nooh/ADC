@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Upcoming Events (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 01 · Full-Bleed Hero -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative min-h-screen bg-[#0A0A0A] flex flex-col items-start justify-end px-[120px] pb-16">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph opacity-5"></div>
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-white/30 text-[12px] mb-6">
+    <a href="events-calendar.html" class="text-white/30 no-underline hover:text-white/50 transition-colors">Events</a>
+    <span>/</span>
+    <span class="text-white/60">Upcoming Events</span>
+  </div>
+  <p class="text-white/40 text-[12px] font-semibold uppercase tracking-widest mb-4">What's Coming Up</p>
+  <h1 class="text-white text-[72px] font-medium leading-[1.05] max-w-3xl">What's Coming Up.</h1>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 02 · Events Grid with Filters -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative px-[120px] py-20 bg-white">
+  <span class="badge">02 · Events Grid + Filters</span>
+
+  <!-- Filter bar -->
+  <div class="flex items-center gap-3 flex-wrap mb-3 pb-5 border-b border-black/8">
+    <!-- Time filters -->
+    <button class="bg-black text-white px-4 py-1.5 rounded-full text-[12px] font-semibold">All</button>
+    <button class="border border-black/15 text-black/50 px-4 py-1.5 rounded-full text-[12px] hover:border-black/30 hover:text-black/70 transition-colors">This Week</button>
+    <button class="border border-black/15 text-black/50 px-4 py-1.5 rounded-full text-[12px] hover:border-black/30 hover:text-black/70 transition-colors">This Month</button>
+    <button class="border border-black/15 text-black/50 px-4 py-1.5 rounded-full text-[12px] hover:border-black/30 hover:text-black/70 transition-colors">Next 3 Months</button>
+    <!-- Spacer -->
+    <div class="flex-1"></div>
+    <!-- Dropdowns -->
+    <div class="relative">
+      <select class="appearance-none border border-black/15 text-black/60 text-[12px] px-4 py-1.5 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+        <option>By Type</option>
+        <option>Conference</option>
+        <option>Trade Mission</option>
+        <option>Workshop</option>
+        <option>Networking</option>
+        <option>Roundtable</option>
+      </select>
+      <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+    </div>
+    <div class="relative">
+      <select class="appearance-none border border-black/15 text-black/60 text-[12px] px-4 py-1.5 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+        <option>By Sector</option>
+        <option>Technology</option>
+        <option>Finance</option>
+        <option>Manufacturing</option>
+        <option>Real Estate</option>
+        <option>Healthcare</option>
+        <option>Tourism</option>
+      </select>
+      <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+    </div>
+    <div class="relative">
+      <select class="appearance-none border border-black/15 text-black/60 text-[12px] px-4 py-1.5 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+        <option>By Location</option>
+        <option>Abu Dhabi</option>
+        <option>ADCCI HQ</option>
+        <option>Yas Island</option>
+        <option>Online</option>
+        <option>International</option>
+      </select>
+      <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+    </div>
+    <div class="relative">
+      <select class="appearance-none border border-black/15 text-black/60 text-[12px] px-4 py-1.5 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+        <option>By Organiser / Affiliate</option>
+        <option>ADCCI</option>
+        <option>ADYBC</option>
+        <option>ADBWC</option>
+        <option>EFA</option>
+        <option>arbitrateAD</option>
+        <option>SKEA</option>
+      </select>
+      <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+    </div>
+    <div class="relative">
+      <select class="appearance-none border border-black/15 text-black/60 text-[12px] px-4 py-1.5 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+        <option>Sort: Soonest first</option>
+        <option>Sort: Alphabetical</option>
+        <option>Sort: Most popular</option>
+      </select>
+      <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+    </div>
+    <!-- Result count -->
+    <span class="text-[12px] text-black/35 ml-2">43 events<span class="tbc-flag">⚑ TBC</span></span>
+  </div>
+
+  <!-- 3-col event card grid -->
+  <div class="grid grid-cols-3 gap-6 mt-8">
+
+    <!-- Card 1 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Conference</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">12–13 Jun 2026<span class="tbc-flag">⚑ TBC</span></p>
+          <span class="text-black/15">·</span>
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">Abu Dhabi</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">Abu Dhabi Economic Forum 2026</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADCCI</span>
+          <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">42 seats remaining</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">Regional leaders and policymakers shape the economic agenda for the next decade.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">Free · Members</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Trade Mission</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">[Date TBC]</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">[Trade Mission — Destination TBC]</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADCCI</span>
+          <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">Limited seats</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">Explore bilateral trade opportunities with international partners.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">Members Only</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Workshop</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">24 Jun 2026<span class="tbc-flag">⚑ TBC</span></p>
+          <span class="text-black/15">·</span>
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">ADCCI HQ</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">SME Growth Accelerator Workshop Series</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADCCI</span>
+          <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">18 seats remaining</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">Hands-on training covering market entry, digital finance, and regional expansion strategy.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">[Registration details TBC]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-purple-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Networking</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">28 Jun 2026<span class="tbc-flag">⚑ TBC</span></p>
+          <span class="text-black/15">·</span>
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">Grand Hyatt AD</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">Business Leaders Networking Evening</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADCCI</span>
+          <span class="text-[10px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-full px-2 py-0.5">Fully booked</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">An exclusive gathering for senior executives and chamber members to exchange insights.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">Invitation Only</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Roundtable</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">3 Jul 2026<span class="tbc-flag">⚑ TBC</span></p>
+          <span class="text-black/15">·</span>
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">ADCCI HQ</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">Private Sector Policy Roundtable — Q3</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADCCI</span>
+          <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">6 seats remaining</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">Senior business leaders engage directly with regulators on upcoming legislative reforms.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">Limited Seats</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Workshop</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">8 Jul 2026<span class="tbc-flag">⚑ TBC</span></p>
+          <span class="text-black/15">·</span>
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">Online</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">Intellectual Property Essentials for Startups</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">arbitrateAD</span>
+          <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">Seats available</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">Navigate UAE IP law, trademarks, and patent strategy — live, with Q&amp;A. Conducted online.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">Free</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Trade Mission</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">[Date TBC]</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">[Trade Mission — Destination TBC]</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADCCI</span>
+          <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">Limited seats</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">Delegation exploring tech partnerships and innovation ecosystem ties.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">Members Only</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Conference</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">22–23 Jul 2026<span class="tbc-flag">⚑ TBC</span></p>
+          <span class="text-black/15">·</span>
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">Abu Dhabi</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">FinTech &amp; Digital Economy Summit</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADCCI</span>
+          <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">120 seats remaining</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">The region's leading gathering on digital banking, payments, and emerging financial technologies.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">[Registration details TBC]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="relative border border-black/8 rounded-xl overflow-hidden group cursor-pointer">
+      <div class="img-ph h-48 w-full relative">
+        <span class="absolute bottom-3 left-3 bg-purple-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Networking</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">29 Jul 2026<span class="tbc-flag">⚑ TBC</span></p>
+          <span class="text-black/15">·</span>
+          <p class="text-[11px] text-black/40 font-medium uppercase tracking-wider">Yas Island</p>
+        </div>
+        <h3 class="text-[17px] font-semibold leading-snug mb-3">Young Entrepreneurs Networking Mixer</h3>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[10px] font-semibold text-black/45 border border-black/10 rounded-full px-2 py-0.5">ADYBC</span>
+          <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">Seats available</span>
+        </div>
+        <p class="text-[13px] text-black/55 leading-relaxed mb-4">Monthly mixer for ADYBC members and young business owners under 40. Relaxed, open-door format.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold text-[#0082F0]">Register →</span>
+          <span class="text-[10px] text-black/30 border border-black/10 rounded-full px-2 py-0.5">Free</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- 03 · Load More -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="flex flex-col items-center gap-3 mt-16 pt-8">
+    <button class="inline-flex items-center gap-2 border border-black/15 text-black/70 text-[14px] font-semibold px-7 py-3 rounded-xl hover:bg-black/5 transition-colors">Load more ↓</button>
+    <span class="text-[12px] text-black/30">Showing 9 of 43 events · 12 per view<span class="tbc-flag">⚑ TBC</span></span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 03 · Key Events This Season -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative px-[120px] py-24 bg-[#F7F7F5]">
+  <span class="badge">03 · Key Events This Season</span>
+  <div class="mb-12">
+    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-black/30 mb-3">Not to Be Missed</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] max-w-2xl">Key Events This Season.</h2>
+  </div>
+  <!-- 2-col wide-card layout for flagship events -->
+  <div class="grid grid-cols-2 gap-8">
+    <!-- Flagship Card 1 -->
+    <div class="relative border border-black/10 rounded-2xl overflow-hidden flex flex-col">
+      <div class="relative h-64 img-ph">
+        <span class="badge">Flagship Event Image</span>
+        <div class="absolute top-4 left-4">
+          <span class="bg-[#0082F0] text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Flagship Forum</span>
+        </div>
+      </div>
+      <div class="p-8 flex flex-col flex-1">
+        <p class="text-[12px] text-black/40 font-medium uppercase tracking-wider mb-3">[Date TBC] · Abu Dhabi</p>
+        <h3 class="text-[24px] font-semibold leading-snug mb-3">[Flagship Forum Name — TBC from ADCCI Events Team]</h3>
+        <p class="text-[15px] text-black/55 leading-relaxed flex-1 mb-6">[2–3 line description of the flagship event. To be populated from ADCCI CMS once confirmed.]</p>
+        <a href="#" class="self-start inline-flex items-center gap-2 bg-black text-white text-[14px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-black/80 transition-colors">Reserve Your Place →</a>
+      </div>
+    </div>
+    <!-- Flagship Card 2 -->
+    <div class="relative border border-black/10 rounded-2xl overflow-hidden flex flex-col">
+      <div class="relative h-64 img-ph">
+        <span class="badge">Flagship Event Image</span>
+        <div class="absolute top-4 left-4">
+          <span class="bg-amber-500 text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Awards Ceremony</span>
+        </div>
+      </div>
+      <div class="p-8 flex flex-col flex-1">
+        <p class="text-[12px] text-black/40 font-medium uppercase tracking-wider mb-3">[Date TBC] · Abu Dhabi</p>
+        <h3 class="text-[24px] font-semibold leading-snug mb-3">[Awards Ceremony Name — TBC from ADCCI Events Team]</h3>
+        <p class="text-[15px] text-black/55 leading-relaxed flex-1 mb-6">[2–3 line description of the awards ceremony. To be populated from ADCCI CMS once confirmed.]</p>
+        <a href="#" class="self-start inline-flex items-center gap-2 bg-black text-white text-[14px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-black/80 transition-colors">Reserve Your Place →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 04 · Be First to Know — CTA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative px-[120px] py-20 bg-[#F7F7F5] text-black text-center">
+  <span class="badge">04 · CTA — Be First to Know</span>
+  <div class="max-w-xl mx-auto">
+    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-black/30 mb-4">Event Alerts</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] mb-5">Be First to Know.</h2>
+    <p class="text-[17px] text-black/55 leading-relaxed mb-10">Register for tailored event alerts matched to your industry, interests, and programme participation. Members receive exclusive invitations and early-bird access.</p>
+    <div class="flex items-center justify-center gap-4 flex-wrap">
+      <a href="#" class="inline-flex items-center gap-2 bg-black text-white text-[14px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-black/80 transition-colors">Set Up Event Alerts →</a>
+      <a href="events-calendar.html" class="inline-flex items-center gap-2 border border-black/15 text-black text-[14px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-black/5 transition-colors">View Full Calendar</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

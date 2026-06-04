@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Partners (Wireframe v2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="about.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="connect-and-grow.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="events-calendar.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     01 · FULL-BLEED HERO
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <!-- Background image placeholder -->
+  <div class="absolute inset-0 img-ph"></div>
+  <!-- Dark gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/75"></div>
+  <!-- Content -->
+  <div class="relative z-10 px-[120px] max-w-[820px]">
+    <p class="text-white/60 text-[11px] font-semibold uppercase tracking-[0.2em] mb-5">Our Partners</p>
+    <h1 class="text-white text-[72px] font-medium leading-[1.05] tracking-[-0.02em] mb-6">
+      Our Network<br/>Is Yours.
+    </h1>
+    <p class="text-white/70 text-[18px] leading-[1.7] max-w-[580px]">
+      Abu Dhabi Chamber's impact is amplified through strategic partnerships, opening new doors for member businesses.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     02 · STRONGER TOGETHER — WHY WE PARTNER
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="relative py-24 px-[120px] bg-white overflow-hidden">
+  <span class="badge">02 · Stronger Together</span>
+
+  <div class="grid grid-cols-2 gap-20 items-center">
+
+    <!-- Left: text -->
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Why We Partner</p>
+      <h2 class="text-[52px] font-medium leading-[1.1] tracking-[-0.02em] mb-6">
+        Stronger Together.
+      </h2>
+      <p class="text-[17px] text-black/60 leading-[1.75] mb-6">
+        No chamber achieves its potential alone. Through strategic alliances with government bodies, international organisations, academic institutions, and private sector leaders, ADCCI creates a multiplier effect — turning individual strengths into shared advantage.
+      </p>
+      <p class="text-[17px] text-black/60 leading-[1.75] mb-8">
+        Each partnership is built on a clear mandate: expand opportunity, reduce friction, and connect Abu Dhabi's private sector to the global economy. Together, we build an ecosystem where every member benefits from the collective strength of the network.
+      </p>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-[#0082F0]"></div>
+          <span class="text-[13px] text-black/60 font-medium">Government Aligned</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-[#4A7AED]"></div>
+          <span class="text-[13px] text-black/60 font-medium">Globally Connected</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-black/30"></div>
+          <span class="text-[13px] text-black/60 font-medium">Business First</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: 2×2 partner type tile grid -->
+    <div class="grid grid-cols-2 gap-4">
+
+      <div class="bg-[#f7f7f5] border border-black/[0.06] rounded-2xl p-6 flex flex-col gap-3">
+        <div class="w-10 h-10 bg-[#0082F0]/15 rounded-xl flex items-center justify-center">
+          <div class="w-5 h-5 rounded-sm bg-[#0082F0]/50"></div>
+        </div>
+        <h3 class="text-[15px] font-semibold">Government Partners</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed">Strategic alignment with Abu Dhabi's key regulatory and developmental authorities.</p>
+      </div>
+
+      <div class="bg-[#f7f7f5] border border-black/[0.06] rounded-2xl p-6 flex flex-col gap-3">
+        <div class="w-10 h-10 bg-[#4A7AED]/15 rounded-xl flex items-center justify-center">
+          <div class="w-5 h-5 rounded-sm bg-[#4A7AED]/50"></div>
+        </div>
+        <h3 class="text-[15px] font-semibold">International Partners</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed">Bilateral chambers, trade bodies, and global economic organisations across 6 regions.</p>
+      </div>
+
+      <div class="bg-[#f7f7f5] border border-black/[0.06] rounded-2xl p-6 flex flex-col gap-3">
+        <div class="w-10 h-10 bg-black/[0.06] rounded-xl flex items-center justify-center">
+          <div class="w-5 h-5 rounded-sm bg-black/20"></div>
+        </div>
+        <h3 class="text-[15px] font-semibold">Academic Partners</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed">Universities and research institutions advancing knowledge transfer and talent pipelines.</p>
+      </div>
+
+      <div class="bg-[#f7f7f5] border border-black/[0.06] rounded-2xl p-6 flex flex-col gap-3">
+        <div class="w-10 h-10 bg-[#0082F0]/10 rounded-xl flex items-center justify-center">
+          <div class="w-5 h-5 rounded-sm bg-[#0082F0]/30"></div>
+        </div>
+        <h3 class="text-[15px] font-semibold">Private Sector Partners</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed">Corporate partners co-creating programmes, platforms, and services for member businesses.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     03 · PARTNERS DIRECTORY
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="relative py-24 px-[120px] bg-[#f7f7f5]">
+  <span class="badge">03 · Partners Directory</span>
+
+  <!-- Section header -->
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Our Partners</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] tracking-[-0.02em]">Partners Directory</h2>
+  </div>
+
+  <!-- Horizontal marquee logo strip -->
+  <div class="relative overflow-hidden">
+    <!-- Fading left/right edges -->
+    <div class="absolute inset-y-0 left-0 w-32 z-10 pointer-events-none" style="background: linear-gradient(to right, #f7f7f5, rgba(247,247,245,0));"></div>
+    <div class="absolute inset-y-0 right-0 w-32 z-10 pointer-events-none" style="background: linear-gradient(to left, #f7f7f5, rgba(247,247,245,0));"></div>
+
+    <div class="flex gap-6 w-max marquee-track">
+      <!-- Set A -->
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <!-- Set B (duplicate for seamless loop) -->
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+      <div class="w-44 h-20 bg-white border border-black/[0.08] rounded-xl img-ph flex items-center justify-center shrink-0">
+        <span class="text-[11px] text-black/30 font-medium">Partner Logo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     04 · GOVERNMENT & INSTITUTIONAL NETWORK
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="relative py-24 px-[120px] bg-white">
+  <span class="badge">04 · Government &amp; Institutional Network</span>
+
+  <!-- Section header -->
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Government &amp; Institutional Network</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] tracking-[-0.02em] max-w-[680px]">
+      Our Government &amp; Institutional Network
+    </h2>
+  </div>
+
+  <!-- 4-col card grid — 8 cards total -->
+  <div class="grid grid-cols-4 gap-5">
+
+    <div class="border border-black/10 rounded-xl p-5 flex flex-col gap-3 hover:shadow-sm transition-shadow">
+      <div class="h-12 img-ph rounded-lg"></div>
+      <h3 class="text-[14px] font-semibold leading-snug">Abu Dhabi Department of Economic Development</h3>
+      <p class="text-[12px] text-black/50 font-medium">ADDED</p>
+    </div>
+
+    <div class="border border-black/10 rounded-xl p-5 flex flex-col gap-3 hover:shadow-sm transition-shadow">
+      <div class="h-12 img-ph rounded-lg"></div>
+      <h3 class="text-[14px] font-semibold leading-snug">Abu Dhabi Investment Office</h3>
+      <p class="text-[12px] text-black/50 font-medium">ADIO</p>
+    </div>
+
+    <div class="border border-black/10 rounded-xl p-5 flex flex-col gap-3 hover:shadow-sm transition-shadow">
+      <div class="h-12 img-ph rounded-lg"></div>
+      <h3 class="text-[14px] font-semibold leading-snug">Khalifa Fund for Enterprise Development</h3>
+      <p class="text-[12px] text-black/50 font-medium">Khalifa Fund</p>
+    </div>
+
+    <div class="border border-black/10 rounded-xl p-5 flex flex-col gap-3 hover:shadow-sm transition-shadow">
+      <div class="h-12 img-ph rounded-lg"></div>
+      <h3 class="text-[14px] font-semibold leading-snug">Hub71</h3>
+      <p class="text-[12px] text-black/50 font-medium">Tech Ecosystem</p>
+    </div>
+
+    <div class="border border-black/10 rounded-xl p-5 flex flex-col gap-3 hover:shadow-sm transition-shadow">
+      <div class="h-12 img-ph rounded-lg"></div>
+      <h3 class="text-[14px] font-semibold leading-snug">Abu Dhabi Global Market</h3>
+      <p class="text-[12px] text-black/50 font-medium">ADGM</p>
+    </div>
+
+    <div class="border border-black/10 rounded-xl p-5 flex flex-col gap-3 hover:shadow-sm transition-shadow">
+      <div class="h-12 img-ph rounded-lg"></div>
+      <h3 class="text-[14px] font-semibold leading-snug">Federal Competitiveness and Statistics Centre</h3>
+      <p class="text-[12px] text-black/50 font-medium">FCSC</p>
+    </div>
+
+    <div class="border border-black/[0.06] rounded-xl p-5 flex flex-col gap-3 bg-[#f7f7f5]">
+      <div class="h-12 img-ph rounded-lg opacity-50"></div>
+      <h3 class="text-[14px] font-semibold leading-snug text-black/40">[Partner Placeholder]</h3>
+      <p class="text-[12px] text-black/30 font-medium">Coming Soon</p>
+    </div>
+
+    <div class="border border-black/[0.06] rounded-xl p-5 flex flex-col gap-3 bg-[#f7f7f5]">
+      <div class="h-12 img-ph rounded-lg opacity-50"></div>
+      <h3 class="text-[14px] font-semibold leading-snug text-black/40">[Partner Placeholder]</h3>
+      <p class="text-[12px] text-black/30 font-medium">Coming Soon</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STATS BAR
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="relative bg-black text-white px-[120px] py-14">
+  <span class="badge badge-dark">Stats Bar</span>
+  <div class="grid grid-cols-3 gap-12">
+    <div>
+      <p class="text-[48px] font-medium leading-none mb-2">8</p>
+      <p class="text-[14px] text-white/50">Affiliated Institutions</p>
+    </div>
+    <div>
+      <p class="text-[48px] font-medium leading-none mb-2">23</p>
+      <p class="text-[14px] text-white/50">Active Business Councils</p>
+    </div>
+    <div>
+      <p class="text-[48px] font-medium leading-none mb-2">6</p>
+      <p class="text-[14px] text-white/50">Global Regions Covered<span class="tbc-flag">⚑ TBC</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TRANSITION — STATS → GLOBAL CHAMBER NETWORK
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="relative px-[120px] py-12">
+  <div class="flex items-center justify-between">
+    <p class="text-[15px] text-black/40 font-light">Abu Dhabi Chamber's partner network spans government, international chambers, and the private sector.</p>
+    <a href="contact.html" class="text-[14px] text-[#4A7AED] no-underline hover:underline">Partner With Us →</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     05 · GLOBAL CHAMBER NETWORK
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="relative py-24 px-[120px] overflow-hidden bg-[#f7f7f5]">
+  <span class="badge">05 · Global Chamber Network</span>
+
+  <!-- Background world map placeholder -->
+  <div class="absolute inset-0 opacity-[0.06]" style="background: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,0,0,0.1) 40px, rgba(0,0,0,0.1) 41px), repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0,0,0,0.1) 60px, rgba(0,0,0,0.1) 61px);"></div>
+
+  <div class="relative z-10">
+    <!-- Section header -->
+    <div class="mb-10">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Global Chamber Network</p>
+      <h2 class="text-[52px] font-medium leading-[1.1] tracking-[-0.02em] text-black max-w-[600px] mb-6">
+        Our Global Chamber Network
+      </h2>
+      <p class="text-[17px] text-black/60 leading-[1.7] max-w-[620px] mb-10">
+        ADCCI maintains an active network of bilateral business councils and chamber partnerships spanning six world regions — facilitating trade, investment, and cross-border business introductions for members.
+      </p>
+    </div>
+
+    <!-- World region tags -->
+    <div class="flex flex-wrap gap-3 mb-14">
+      <span class="px-5 py-2.5 bg-black/[0.04] border border-black/10 rounded-full text-[13px] font-semibold text-black/70">GCC</span>
+      <span class="px-5 py-2.5 bg-[#0082F0]/15 border border-[#0082F0]/40 rounded-full text-[13px] font-semibold text-[#0082F0]">Middle East</span>
+      <span class="px-5 py-2.5 bg-black/[0.04] border border-black/10 rounded-full text-[13px] font-semibold text-black/70">Asia-Pacific</span>
+      <span class="px-5 py-2.5 bg-black/[0.04] border border-black/10 rounded-full text-[13px] font-semibold text-black/70">Europe</span>
+      <span class="px-5 py-2.5 bg-black/[0.04] border border-black/10 rounded-full text-[13px] font-semibold text-black/70">Americas</span>
+      <span class="px-5 py-2.5 bg-black/[0.04] border border-black/10 rounded-full text-[13px] font-semibold text-black/70">Africa</span>
+    </div>
+
+    <!-- Inline stats -->
+    <div class="flex items-center gap-16">
+      <div class="flex items-center gap-4">
+        <span class="text-[56px] font-medium text-black leading-none">23</span>
+        <div>
+          <p class="text-[14px] font-semibold text-black">Active Bilateral</p>
+          <p class="text-[14px] text-black/50">Partnerships</p>
+        </div>
+      </div>
+      <div class="w-px h-14 bg-black/15"></div>
+      <div class="flex items-center gap-4">
+        <span class="text-[56px] font-medium text-black leading-none">23</span>
+        <div>
+          <p class="text-[14px] font-semibold text-black">Active Business</p>
+          <p class="text-[14px] text-black/50">Councils</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     06 · PARTNER WITH US — CTA
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="relative py-24 px-[120px] bg-[#f7f7f5]">
+  <span class="badge">06 · Partner With Us</span>
+
+  <div class="grid grid-cols-2 gap-20 items-center">
+
+    <!-- Left: content -->
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Partner With Us</p>
+      <h2 class="text-[48px] font-medium leading-[1.1] tracking-[-0.02em] mb-6">
+        Partner With Abu Dhabi's Private Sector.
+      </h2>
+      <p class="text-[17px] text-black/60 leading-[1.75] mb-8">
+        What ADCCI seeks in partners and how to connect. We welcome enquiries from organisations that can expand opportunity, add value to our members, or strengthen Abu Dhabi's position as a global business hub.
+      </p>
+
+      <!-- Contact info -->
+      <div class="flex items-center gap-3 mb-8 p-4 bg-white border border-black/[0.08] rounded-xl w-fit">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center">
+          <div class="w-4 h-3 rounded-sm bg-[#0082F0]/50"></div>
+        </div>
+        <div>
+          <p class="text-[12px] text-black/40 mb-0.5">Partnership Enquiries</p>
+          <p class="text-[14px] font-semibold text-black">contact.us@adcci.gov.ae</p>
+        </div>
+      </div>
+
+      <!-- CTA button -->
+      <a href="contact.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[15px] font-semibold px-7 py-4 rounded-xl no-underline hover:bg-[#0072d6] transition-colors">
+        Submit a Partnership Enquiry →
+      </a>
+    </div>
+
+    <!-- Right: partnership criteria tiles -->
+    <div class="flex flex-col gap-4">
+      <div class="bg-white border border-black/[0.08] rounded-xl p-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+          <div class="w-4 h-4 rounded-sm bg-[#0082F0]/40"></div>
+        </div>
+        <div>
+          <h3 class="text-[15px] font-semibold mb-1">Strategic Alignment<span class="tbc-flag">⚑ TBC</span></h3>
+          <p class="text-[13px] text-black/55 leading-relaxed">Partners whose mission complements Abu Dhabi's economic vision and ADCCI's mandate to support private sector growth.</p>
+        </div>
+      </div>
+      <div class="bg-white border border-black/[0.08] rounded-xl p-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+          <div class="w-4 h-4 rounded-sm bg-[#0082F0]/40"></div>
+        </div>
+        <div>
+          <h3 class="text-[15px] font-semibold mb-1">Member Value<span class="tbc-flag">⚑ TBC</span></h3>
+          <p class="text-[13px] text-black/55 leading-relaxed">Partnerships that create tangible, measurable benefit for ADCCI's 150,000+ member businesses across sectors.</p>
+        </div>
+      </div>
+      <div class="bg-white border border-black/[0.08] rounded-xl p-5 flex items-start gap-4">
+        <div class="w-8 h-8 bg-[#0082F0]/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+          <div class="w-4 h-4 rounded-sm bg-[#0082F0]/40"></div>
+        </div>
+        <div>
+          <h3 class="text-[15px] font-semibold mb-1">Long-term Commitment<span class="tbc-flag">⚑ TBC</span></h3>
+          <p class="text-[13px] text-black/55 leading-relaxed">We build partnerships for the long term — not one-off engagements. A shared vision and willingness to invest in the relationship is essential.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="about.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="connect-and-grow.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="news-and-insights.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="events-calendar.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faqs.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
