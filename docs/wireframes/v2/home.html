@@ -67,39 +67,6 @@
     </a>
   </div>
 
-  <!-- Slide 2 -->
-  <div id="slide-2" class="hidden absolute inset-0 flex items-end pb-16 px-[120px]">
-    <div class="max-w-[680px]">
-      <h1 class="text-[52px] font-medium leading-[1.1] text-white mb-4">Join Abu Dhabi's largest business community.</h1>
-      <p class="text-[18px] font-light text-white/80 leading-relaxed mb-6">Access programmes, services, and connections that move your business forward.</p>
-      <a href="membership.html" class="inline-flex items-center gap-2 border border-white/40 text-white text-[16px] px-8 py-3.5 rounded-lg backdrop-blur-sm no-underline hover:bg-white/10 transition-colors">Become a Member →</a>
-    </div>
-  </div>
-
-  <!-- Slide 3 -->
-  <div id="slide-3" class="hidden absolute inset-0 flex items-end pb-16 px-[120px]">
-    <div class="max-w-[680px]">
-      <h1 class="text-[52px] font-medium leading-[1.1] text-white mb-4">Abu Dhabi Business Week. Where global business meets local ambition.</h1>
-      <p class="text-[18px] font-light text-white/80 leading-relaxed mb-6">Forums, trade missions, exhibitions and partnerships — all in one week.</p>
-      <a href="events-calendar.html" class="inline-flex items-center gap-2 border border-white/40 text-white text-[16px] px-8 py-3.5 rounded-lg backdrop-blur-sm no-underline hover:bg-white/10 transition-colors">Learn More →</a>
-    </div>
-  </div>
-
-  <!-- Slide dots -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4">
-    <div onclick="goSlide(1)" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-      <span class="text-white/50 text-[10px] font-medium tracking-wide whitespace-nowrap group-hover:text-white/80 transition-colors">Abu Dhabi Does Business Differently</span>
-      <div id="dot-1" class="w-6 h-1 rounded-full bg-white"></div>
-    </div>
-    <div onclick="goSlide(2)" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-      <span class="text-white/30 text-[10px] font-medium tracking-wide whitespace-nowrap group-hover:text-white/60 transition-colors">Join the community</span>
-      <div id="dot-2" class="w-2 h-1 rounded-full bg-white/40"></div>
-    </div>
-    <div onclick="goSlide(3)" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-      <span class="text-white/30 text-[10px] font-medium tracking-wide whitespace-nowrap group-hover:text-white/60 transition-colors">Abu Dhabi Business Week</span>
-      <div id="dot-3" class="w-2 h-1 rounded-full bg-white/40"></div>
-    </div>
-  </div>
 </section>
 
 <!-- ============================================================ -->
@@ -111,16 +78,19 @@
 <section class="relative px-[120px] py-20 bg-white">
   <span class="badge">02 · Trusted Platform</span>
 
+  <p class="text-[11px] font-bold uppercase tracking-[.18em] text-black/40 mb-4">Abu Dhabi's Trusted Platform</p>
+  <h2 class="text-[38px] font-medium leading-[1.2] mb-5">Built To Back Business. For 55 Years And Counting.</h2>
+  <p class="text-[15px] text-black/60 leading-relaxed mb-12 max-w-[620px]">We represent 150,000+ private sector businesses. From startup to enterprise, the Chamber delivers the programmes, intelligence and connections that turn ambition into results.</p>
+
   <div class="grid grid-cols-[2fr_1.5fr_1fr] gap-12 items-start">
 
     <!-- Left: dynamic text (updates on tab click) -->
     <div>
-      <p class="text-[11px] font-bold uppercase tracking-[.18em] text-black/40 mb-4">Abu Dhabi's Trusted Business Platform</p>
       <h2 class="text-[32px] font-medium leading-[1.2] mb-5" id="tp-heading">
         Your Voice. In The Room That Matters.
       </h2>
       <p class="text-[15px] text-black/60 leading-relaxed mb-8" id="tp-body">
-        Regulations change. Policy shapes everything. Abu Dhabi Chamber puts the private sector at the table — turning your challenges into legislative action and your ambitions into economic plans.
+        Regulations change. Policy shapes everything. Abu Dhabi Chamber puts the private sector at the table. Turning your challenges into legislative action and your ambitions into economic plans.
       </p>
       <a href="about.html" class="inline-flex items-center gap-2 border border-black text-black font-semibold text-[14px] px-5 py-2.5 rounded-lg no-underline hover:bg-black hover:text-white transition-colors">
         Show More
@@ -145,6 +115,10 @@
         class="w-full text-center py-3 text-[15px] font-normal text-black/30 hover:text-black/60 transition-colors">Ecosystem</button>
       <button onclick="switchTP(3)" id="tptab-3"
         class="w-full text-center py-3 text-[15px] font-normal text-black/30 hover:text-black/60 transition-colors">Innovation</button>
+      <button onclick="switchTP(4)" id="tptab-4"
+        class="w-full text-center py-3 text-[15px] font-normal text-black/30 hover:text-black/60 transition-colors">Diverse Voices</button>
+      <button onclick="switchTP(5)" id="tptab-5"
+        class="w-full text-center py-3 text-[15px] font-normal text-black/30 hover:text-black/60 transition-colors">Go Global</button>
     </div>
 
   </div>
@@ -189,7 +163,7 @@
             <p class="text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-1" id="svc-cat">Centre of Excellence</p>
             <h3 class="text-[20px] font-medium text-white leading-snug mb-2" id="svc-title">Certificate of Origin</h3>
             <p class="text-[14px] text-white/60 leading-relaxed" id="svc-body">
-              Officially certify the origin of your goods for international trade. Issued through TAMM — fast, accurate, and compliant with UAE customs requirements.
+              Certificates, attestations, trade documentation. Our Centre of Excellence makes sure that the paperwork never slows you down. So you can focus on what really matters: Your business.
             </p>
           </div>
           <a href="services.html" class="text-[13px] font-semibold text-white/70 hover:text-white no-underline transition-colors mt-auto">
@@ -305,7 +279,7 @@
 <!-- Copy source: home-page-rohit-v2.docx (Know What Matters)     -->
 <!-- ============================================================ -->
 <section class="relative py-20 overflow-hidden" style="background:linear-gradient(160deg,#091525 0%,#0d1f3c 55%,#0e2347 100%);">
-  <span class="badge badge-dark">05 · Economic Outlook</span>
+  <span class="badge badge-dark">05 · Know What Matters / BEI Reports</span>
 
   <div class="px-[120px]">
     <div class="grid grid-cols-[1fr_1.6fr] gap-16 items-start">
@@ -314,13 +288,13 @@
       <div>
         <p class="text-[11px] font-bold uppercase tracking-[.18em] text-white/40 mb-4">Know What Matters</p>
         <h2 class="text-[48px] font-medium leading-[1.1] text-white mb-6">
-          Economic Outlook
+          First To Know. First To Act.
         </h2>
         <p class="text-[16px] text-white/60 leading-relaxed mb-8">
-          Decide With Data. Drive With Confidence. We track Abu Dhabi's economy so you don't have to — sector reports, economic forecasts, and real-time business intelligence. Everything to give you visibility on what's coming, and how to move next.
+          The Chamber's Business Economic Intelligence reports track the sectors that are shaping the economy. From Construction to F&amp;B, energy to retail. Know what matters, lead the conversation.
         </p>
         <a href="publications.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-white/60 hover:text-white no-underline transition-colors">
-          First To Know. First To Act. →
+          Browse BEI Reports →
         </a>
         <div class="flex items-center gap-2 mt-12">
           <div class="w-6 h-1.5 rounded-full bg-white"></div>
@@ -431,7 +405,7 @@
           </div>
         </div>
         <p class="text-[15px] text-black/60 leading-relaxed mb-5">
-          Abu Dhabi's strength is its web of businesses, institutions, and affiliates working as one. We integrate your company into that ecosystem — unlocking partnerships, supply chains, and collaborations that would otherwise take years to build.
+          Abu Dhabi's strength is its web of businesses, institutions, and affiliates working as one. We integrate your company into that ecosystem. Unlocking partnerships, supply chains, and collaborations.
         </p>
         <a href="connect-and-grow.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Explore the Ecosystem →</a>
       </div>
@@ -452,7 +426,7 @@
           </div>
         </div>
         <p class="text-[15px] text-black/60 leading-relaxed mb-5">
-          Women-led. Youth-driven. Family-built. For businesses as diverse as Abu Dhabi's private sector, one size doesn't fit all. ADBWC, ADYBC, and ADFBC — dedicated programmes, targeted advocacy, real connections built for enterprises that need more than a membership.
+          Women-led. Youth-driven. Family-built. For businesses as diverse as that, one size doesn't fit all. For these voices, the Chamber created ADBWC, ADYBC, and ADFBC. Dedicated programmes. Targeted advocacy. Real connections. Built for Abu Dhabi enterprises that need more than a membership. They need outcomes on the ground.
         </p>
         <a href="connect-and-grow.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline hover:underline">Explore Programmes →</a>
       </div>
@@ -690,30 +664,12 @@
 <!-- SCRIPTS                                                       -->
 <!-- ============================================================ -->
 
-<!-- Hero carousel -->
-<script>
-var _slide = 1;
-function goSlide(n) {
-  [1,2,3].forEach(function(i) {
-    var p = document.getElementById('slide-' + i);
-    if (p) p.classList.toggle('hidden', i !== n);
-    var d = document.getElementById('dot-' + i);
-    if (d) {
-      if (i === n) { d.classList.remove('w-2','bg-white/40'); d.classList.add('w-6','bg-white'); }
-      else { d.classList.remove('w-6','bg-white'); d.classList.add('w-2','bg-white/40'); }
-    }
-  });
-  _slide = n;
-}
-setInterval(function() { goSlide(_slide === 3 ? 1 : _slide + 1); }, 5000);
-</script>
-
 <!-- Services carousel -->
 <script>
 var _services = [
-  { cat: 'Centre of Excellence', title: 'Certificate of Origin', body: 'Officially certify the origin of your goods for international trade. Issued through TAMM — fast, accurate, and compliant with UAE customs requirements.' },
-  { cat: 'Centre of Excellence', title: 'Document Attestation', body: 'Authenticate commercial and personal documents for use in the UAE and internationally. Same-day processing available through TAMM.' },
-  { cat: 'Legal Consultancy', title: 'Contract Legal Review', body: 'Expert review of commercial contracts, NDAs, and partnership agreements. Protect what you\'ve built and pursue what you\'re after — without the uncertainty.' },
+  { cat: 'Centre of Excellence', title: 'Certificate of Origin', body: "Certificates, attestations, trade documentation. Our Centre of Excellence makes sure that the paperwork never slows you down. So you can focus on what really matters: Your business." },
+  { cat: 'Centre of Excellence', title: 'Document Attestation', body: "Certificates, attestations, trade documentation. Our Centre of Excellence makes sure that the paperwork never slows you down. So you can focus on what really matters: Your business." },
+  { cat: 'Legal Consultancy', title: 'Legal Clarity. Commercial Confidence.', body: 'Everything from contracts to disputes to compliance. The Chamber\'s Legal Consultancy offers expert guidance to protect what you\'ve built. And pursue what you\'re after. Without the uncertainty.' },
   { cat: 'Market Intelligence', title: 'BEI Sector Reports', body: 'Business Economic Intelligence reports covering Construction, F&B, Energy, Retail and more. Know what matters — lead the conversation.' }
 ];
 var _svcIdx = 0;
@@ -733,15 +689,17 @@ function nextService() { setService((_svcIdx + 1) % _services.length); }
 <!-- Trusted platform tabs -->
 <script>
 var _tpData = [
-  { heading: 'Your Voice. In The Room That Matters.', body: 'Regulations change. Policy shapes everything. Abu Dhabi Chamber puts the private sector at the table — turning your challenges into legislative action and your ambitions into economic plans.' },
+  { heading: 'Your Voice. In The Room That Matters.', body: 'Regulations change. Policy shapes everything. Abu Dhabi Chamber puts the private sector at the table. Turning your challenges into legislative action and your ambitions into economic plans.' },
   { heading: 'Decide With Data. Drive With Confidence.', body: "We track Abu Dhabi's economy, so you don't have to. Sector reports, economic forecasts, and real-time business intelligence — everything to give you visibility on what's coming, and how to move next." },
-  { heading: "Plug Into The Region's Most Connected Economy.", body: "Abu Dhabi's strength is its web of businesses, institutions, and affiliates working as one. We integrate your company into that ecosystem — unlocking partnerships, supply chains, and collaborations." },
-  { heading: 'Future-Proof Your Business. Start Now.', body: 'Digital transformation. Sustainability. The green economy. The Chamber accelerates your transition with the tools, labels, and procurement pathways that count.' }
+  { heading: "Plug Into The Region's Most Connected Economy.", body: "Abu Dhabi's strength is its web of businesses, institutions, and affiliates working as one. We integrate your company into that ecosystem. Unlocking partnerships, supply chains, and collaborations." },
+  { heading: 'Future-Proof Your Business. Start Now.', body: 'Digital transformation. Sustainability. The green economy. The new fundamentals of global business. The Chamber accelerates your transition with the tools, labels, and procurement pathways that count.' },
+  { heading: 'Giving Every Business A Voice Of Its Own.', body: "Women-led. Youth-driven. Family-built. For businesses as diverse as that, one size doesn't fit all. For these voices, the Chamber created ADBWC, ADYBC, and ADFBC. Dedicated programmes. Targeted advocacy. Real connections. Built for Abu Dhabi enterprises that need more than a membership. They need outcomes on the ground." },
+  { heading: 'Your Launchpad For World Markets.', body: "Trade missions, global tenders, international partnerships. Abu Dhabi Chamber opens up opportunities that otherwise take years to crack. Go further, go faster, with the region's most trusted business partner." }
 ];
 function switchTP(i) {
   document.getElementById('tp-heading').textContent = _tpData[i].heading;
   document.getElementById('tp-body').textContent = _tpData[i].body;
-  for (var j = 0; j < 4; j++) {
+  for (var j = 0; j < 6; j++) {
     var t = document.getElementById('tptab-' + j);
     if (j === i) {
       t.className = 'w-full text-center py-3 text-[15px] font-semibold text-[#0082F0]';
