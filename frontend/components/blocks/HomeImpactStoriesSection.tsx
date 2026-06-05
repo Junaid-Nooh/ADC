@@ -52,7 +52,7 @@ function StoryRow({
       transition={
         reduced ? { duration: 0 } : { ...transitions.modal, delay: index * 0.1 }
       }
-      className={`flex gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
+      className={`flex  gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
     >
       {/* ── Category label ──────────────────────────────── */}
       <div className="w-36 shrink-0">
@@ -83,7 +83,7 @@ function StoryRow({
       {/* max-w-[340px]: Figma-specified cap to prevent wide headlines from colliding with the arrow button */}
       <div className="flex-1 max-w-[340px] flex flex-col justify-between">
         <Link href={item.href} className="group focus-visible:outline-none">
-          <h3 className="text-heading-1 text-foreground group-hover:text-brand transition-colors duration-200">
+          <h3 className="text-[16px] sm:text-[20px] text-foreground group-hover:text-brand transition-colors duration-200">
             {item.headline}
           </h3>
         </Link>
@@ -153,7 +153,7 @@ export default function HomeImpactStoriesSection({
         }
         className="flex justify-end mt-10"
       >
-        <Button variant="outline-dark" size="md" href={ctaHref}>
+        <Button variant="outline-dark" size="md" href={ctaHref} className="w-full sm:w-52" >
           {cta}
         </Button>
       </motion.div>
