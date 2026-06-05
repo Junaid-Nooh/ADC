@@ -1,5 +1,11 @@
 import Image from "next/image";
 import MotionBeam from "./MotionBeam";
+import {
+  CROSSHAIR_END_OFFSET,
+  CROSSHAIR_STAR_SIZE,
+  CROSSHAIR_STAR_SRC,
+  CROSSHAIR_TRACK_CLASS,
+} from "@/lib/crosshair";
 
 export interface CrosshairMotifProps {
   /**
@@ -8,6 +14,12 @@ export interface CrosshairMotifProps {
   locale?: string;
   showLeftHorizontal?: boolean;
   showRightHorizontal?: boolean;
+  /**
+   * Tailwind bg utility for the static track lines.
+   * Default 'bg-white/20' — correct for dark-background sections.
+   * Pass 'bg-foreground/10' for light-background sections.
+   */
+  trackClassName?: string;
   /**
    * Distance from the logical end edge as a simple CSS percentage (e.g. '15%').
    * In LTR this is from the right; in RTL from the left.
@@ -41,6 +53,13 @@ export interface CrosshairMotifProps {
 
   /** Tailwind z-index class. Default 'z-20'. */
   zClass?: string;
+
+  /**
+   * Whether to render the vertical track + animated beam. Default true.
+   * Set false when the page provides a single global vertical line so this
+   * component only renders horizontal tracks + star.
+   */
+  showVertical?: boolean;
 }
 
 /**
@@ -61,14 +80,16 @@ export interface CrosshairMotifProps {
  */
 export default function CrosshairMotif({
   locale = "en",
-  endOffset = "15%",
+  endOffset = CROSSHAIR_END_OFFSET,
   verticalCenter = "50%",
-  starSrc = "/svg/arbAD-star-motif.svg",
-  starSize = 56,
+  starSrc = CROSSHAIR_STAR_SRC,
+  starSize = CROSSHAIR_STAR_SIZE,
   extend = false,
   zClass = "z-20",
   showLeftHorizontal = true,
   showRightHorizontal = true,
+  showVertical = true,
+  trackClassName = CROSSHAIR_TRACK_CLASS,
 }: CrosshairMotifProps) {
   const isRTL = locale === "ar";
   const half = starSize / 2;
@@ -146,85 +167,85 @@ export default function CrosshairMotif({
       {/* Static track — from start to star tip */}
       {showLeftHorizontal && (
         <div
-          className={`${base} h-0.5 bg-white/25`}
+          className={`${base} h-0.5 ${trackClassName}`}
           style={{
             top: hTop,
             insetInlineStart: 0,
             width: `calc(${starFromStart} - ${half}px)`,
-            backgroundColor: "rgba(168, 168, 168, 0.35)",
           }}
         />
       )}
 
       {/* Static track — from star tip to end */}
-
       {showRightHorizontal && (
         <div
-          className={`${base} h-0.5 bg-white/25`}
+          className={`${base} h-0.5 ${trackClassName}`}
           style={{
             top: hTop,
             insetInlineEnd: 0,
             width: `calc(${endOffset} - ${half}px)`,
-            backgroundColor: "rgba(168, 168, 168, 0.35)",
           }}
         />
       )}
 
       {/* ══ VERTICAL ════════════════════════════════════════════════════════════ */}
 
-      {/* Animated beam — full height (or extended), masked at star gap */}
-      <div
-        className={`${base} w-0.5 overflow-hidden`}
-        style={{
-          insetInlineEnd: vEnd,
-          top: 0,
-          height: vHeight,
-          maskImage: maskBeamV,
-          WebkitMaskImage: maskBeamV,
-        }}
-      >
-        <MotionBeam
-          axis="y"
-          from={-200}
-          to={beamVTo}
-          duration={1.5}
-          className="start-0 w-full h-15"
-          style={{
-            background:
-              "linear-gradient(to bottom, transparent, white 50%, transparent)",
-          }}
-        />
-      </div>
+      {showVertical && (
+        <>
+          {/* Animated beam — full height (or extended), masked at star gap */}
+          <div
+            className={`${base} w-0.5 overflow-hidden`}
+            style={{
+              insetInlineEnd: vEnd,
+              top: 0,
+              height: vHeight,
+              maskImage: maskBeamV,
+              WebkitMaskImage: maskBeamV,
+            }}
+          >
+            <MotionBeam
+              axis="y"
+              from={-200}
+              to={beamVTo}
+              duration={1.5}
+              className="start-0 w-full h-15"
+              style={{
+                background:
+                  "linear-gradient(to bottom, transparent, white 50%, transparent)",
+              }}
+            />
+          </div>
 
-      {/* Static track — from top to star tip */}
-      <div
-        className={`${base} w-0.5 bg-white/25`}
-        style={{
-          insetInlineEnd: vEnd,
-          top: 0,
-          height: `calc(${verticalCenter} - ${half}px)`,
-          backgroundColor: "rgba(168, 168, 168, 0.35)",
-        }}
-      />
+          {/* Static track — from top to star tip */}
+          <div
+            className={`${base} w-0.5 ${trackClassName}`}
+            style={{
+              insetInlineEnd: vEnd,
+              top: 0,
+              height: `calc(${verticalCenter} - ${half}px)`,
+            }}
+          />
 
-      {/* Static track — from star tip to bottom (or 200vh if extending) */}
-      <div
-        className={`${base} w-0.5 bg-white/25`}
-        style={{
-          insetInlineEnd: vEnd,
-          top: `calc(${verticalCenter} + ${half}px)`,
-          height: extend
-            ? "200vh"
-            : `calc(${100 - parseFloat(verticalCenter)}% - ${half}px)`,
-          backgroundColor: "rgba(168, 168, 168, 0.35)",
-        }}
-      />
+          {/* Static track — from star tip to bottom (or 200vh if extending) */}
+          <div
+            className={`${base} w-0.5 ${trackClassName}`}
+            style={{
+              insetInlineEnd: vEnd,
+              top: `calc(${verticalCenter} + ${half}px)`,
+              height: extend
+                ? "200vh"
+                : `calc(${100 - parseFloat(verticalCenter)}% - ${half}px)`,
+            }}
+          />
+        </>
+      )}
 
       {/* ══ STAR ════════════════════════════════════════════════════════════════ */}
 
       {starSrc && (
         <div
           className={`${base}`}
+          data-global-line-star="true"
           style={{
             width: `${starSize}px`,
             height: `${starSize}px`,

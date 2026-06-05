@@ -9,6 +9,8 @@ import EconomicOutlookSection from "@/components/blocks/EconomicOutlookSection";
 import HomeImpactStoriesSection from "@/components/blocks/HomeImpactStoriesSection";
 import GlobalLatestNewsEvents from "@/components/blocks/GlobalLatestNewsEvents";
 import NetworkAffiliatesStrip from "@/components/blocks/NetworkAffiliatesStrip";
+import GlobalLineBeam from "./GlobalLineBeam";
+import GlobalLineTrack from "./GlobalLineTrack";
 
 export default async function HomePage({
   params,
@@ -19,7 +21,11 @@ export default async function HomePage({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return (
-    <>
+    <div className="relative">
+      {/* ── Global vertical line — full-page track with star-gap masking + fixed beam ── */}
+      <GlobalLineTrack />
+      <GlobalLineBeam />
+
       <Navbar />
 
       {/* Hero */}
@@ -217,6 +223,6 @@ export default async function HomePage({
       />
 
       <Footer />
-    </>
+    </div>
   );
 }

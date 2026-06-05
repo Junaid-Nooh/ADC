@@ -3,8 +3,8 @@
 import { useState, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import MotionBeam from "@/components/primitives/MotionBeam";
 import { transitions, spring } from "@/lib/motion";
+import { CROSSHAIR_TRACK_INSET } from "@/lib/crosshair";
 
 // ── Card dimensions — kept in sync with Tailwind classes below ─────────────
 const CARD_W = 440; // w-110
@@ -19,53 +19,23 @@ const ICON_SRCS = [
   "/images/home/icon-03.svg",
 ];
 
-function SectionLine({ reduced }: { reduced: boolean | null }) {
+function SectionLine() {
   return (
+    // Horizontal bracket arm — extends from the global vertical line toward the content.
+    // Inline-end edge aligns with the global line at 15% from the page end.
     <div
-      className="self-stretch flex flex-col  absolute"
+      aria-hidden="true"
+      className="absolute pointer-events-none"
       style={{
-        top: 120,
-        background: "transparent", // debug
-        height: "100%",
-        right: "30%",
-        width: "70px",
+        top: "120px",
+        insetInlineEnd: CROSSHAIR_TRACK_INSET,
+        width: "240px",
+        height: "80px",
+        borderStartEndRadius: "15px",
+        borderBlockStart: "2px solid rgba(255,255,255,0.25)",
+        borderInlineEnd: "2px solid rgba(255,255,255,0.25)",
       }}
-    >
-      {/* Quarter-circle hook — horizontal line curving into the vertical */}
-      {/* <div className="w-full h-4 border-t border-e border-surface/30 rounded-se-full" /> */}
-
-      <div
-        className="w-px flex-1 bg-surface/20 "
-        style={{
-          background: "transparent", // debug
-          height: "100%",
-          right: "31.8%",
-          width: "70px",
-          borderTopLeftRadius: "15px",
-          borderLeft: "2px solid #fff",
-          borderTop: "2px solid #fff",
-          position: "absolute",
-          marginTop: "-2px",
-        }}
-      ></div>
-      {/* Vertical track — MotionBeam clips to the 1px track */}
-      <div
-        className="w-px flex-1 bg-surface/20 "
-        style={{
-          position: "absolute",
-          width: "377px",
-          height: "120px",
-          borderBottomRightRadius: "25px",
-          borderRightWidth: "2px",
-          border: "none",
-          borderRight: "2px solid #fff",
-          borderBottom: "2px solid #fff",
-          background: "transparent",
-          top: -120,
-          marginRight: "-50px",
-        }}
-      ></div>
-    </div>
+    />
   );
 }
 
@@ -201,8 +171,8 @@ export default function EconomicOutlookSection({
           </div>
         </div>
 
-        {/* ── Curved-top vertical beam separator ─────────────── */}
-        <SectionLine reduced={reduced} />
+        {/* ── Bracket decoration — aligns with global vertical line ── */}
+        <SectionLine />
 
         {/* ── Card carousel — overflow hides cards outside view ── */}
         <div className="flex-1 overflow-hidden min-w-0 z-10">

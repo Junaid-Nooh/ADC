@@ -48,6 +48,7 @@ export default function LatestNewsEventsSection({
       <CrosshairMotif
         verticalCenter="63%"
         showLeftHorizontal={false}
+        showVertical={false}
         starSrc="/svg/arbAD-start-blue-motif.svg"
       />
 
