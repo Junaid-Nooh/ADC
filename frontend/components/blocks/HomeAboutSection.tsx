@@ -34,7 +34,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
 
   return (
     <section className="page-x section-y-md min-h-screen flex items-center relative">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pr-28">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-28">
         {/* ── Left: animated content per tab ─────────────────── */}
         <div>
           <AnimatePresence mode="wait" initial={false}>
@@ -106,7 +106,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
         </div>
 
         {/* ── Center: all images pre-rendered; active slides up, others wait below ── */}
-        <div className="relative overflow-hidden rounded-2xl h-[700px]">
+        <div className="relative overflow-hidden rounded-pill h-[700px]">
           {tabs.map((tab, i) => (
             <motion.div
               key={tab.id}
@@ -135,14 +135,13 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
           className="absolute flex flex-col gap-4 justify-center h-full"
           style={{ insetInlineEnd: "calc(15% - 22.5px)" }}
         >
-
           {tabs.map((tab, i) => {
             const isActive = i === activeIndex;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveIndex(i)}
-                aria-current={isActive ? "true" : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className="flex items-center justify-end gap-4 w-full min-h-11 group text-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
               >
                 <span

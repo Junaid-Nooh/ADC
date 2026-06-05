@@ -20,9 +20,7 @@ const ICON_SRCS = [
   "/images/home/icon-03.svg",
 ];
 
-// ChevronLeft/Right removed — use <IconArrow direction="start/end"> from @/components/IconArrow
-
-function SectionLine({ reduced }: { reduced: boolean | null }) {
+function SectionLine(_: { reduced: boolean | null }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [sectionW, setSectionW] = useState(0);
   const [sectionH, setSectionH] = useState(0);
@@ -211,7 +209,7 @@ export default function EconomicOutlookSection({
                   transition={reduced ? { duration: 0 } : transitions.modal}
                   aria-current={isActive ? "true" : undefined}
                   aria-label={slide.title}
-                  className="relative overflow-hidden rounded-3xl w-110 h-110 shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20 "
+                  className="relative overflow-hidden rounded-feature w-110 h-110 shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20"
                 >
                   {/* Card background glow texture */}
                   <Image

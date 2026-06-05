@@ -96,7 +96,8 @@
   "home": {
     "hero": {
       "title": "Empowering Business Growth Across Abu Dhabi",
-      "cta": "Know More →"
+      "cta": "Know More →",
+      "body": "Your trusted hub for business services, trade support, and investment opportunities in Abu Dhabi. Discover everything you need to start, grow, or expand your business in one of the world's most dynamic and fast-growing economies."
     },
     "about": {
       "tab0Label": "Policy Advocacy",
@@ -161,7 +162,8 @@
       "panel5Cta": "Innovate →",
       "chip0": "Working Group",
       "chip1": "Policy Agenda",
-      "chip2": "Business Council"
+      "chip2": "Business Council",
+      "title": "Supporting your next stage of growth"
     },
     "events": {
       "eyebrow": "What's On",

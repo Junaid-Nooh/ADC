@@ -12,50 +12,14 @@ import {
 import CrosshairMotif from "@/components/primitives/CrosshairMotif";
 import CrosshairSplitLayout from "@/components/primitives/CrosshairSplitLayout";
 import MotionBeam from "@/components/primitives/MotionBeam";
+import NavIconButton from "@/components/primitives/NavIconButton";
+import IconArrow from "@/components/IconArrow";
 
 const AUTO_MS = 5000;
 const SERVICE_IMAGE = "/images/home/services-bg.png";
 
 // pe-15 (60px) + max-w-desc (280px) = left edge of description column from star axis
 const DESC_ZONE_OFFSET = 340; // px — distance from CROSSHAIR_END_OFFSET to description left edge
-
-// ── Nav arrow icons ────────────────────────────────────────────────────────
-
-function ChevronLeft() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 11L5 7l4-4" />
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 11l4-4-4-4" />
-    </svg>
-  );
-}
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -76,6 +40,7 @@ interface HomeServicesSectionProps {
 // ── Section ────────────────────────────────────────────────────────────────
 
 export default function HomeServicesSection({
+  eyebrow,
   sectionTitle,
   items,
   locale = "en",
@@ -124,12 +89,15 @@ export default function HomeServicesSection({
       }}
     >
       {/* ── Heading + image ──────────────────────────────────────────────── */}
-      <div className="relative z-20 page-x flex flex-col gap-10 w-[85%] pr-0">
+      <div className="relative z-20 page-x flex flex-col gap-10 w-[85%] pe-0">
         <div>
+          {eyebrow && (
+            <p className="text-body-md font-light text-surface/60 mb-3">{eyebrow}</p>
+          )}
           <h2 className="text-display-2 text-surface w-50">{sectionTitle}</h2>
         </div>
 
-        <div className="relative rounded-xl h-107.5 mr-[50px]">
+        <div className="relative rounded-media h-107.5 me-12">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeIndex}
@@ -235,20 +203,12 @@ export default function HomeServicesSection({
         className="relative z-20 mt-10"
         gutter={
           <div className="flex items-center gap-2">
-            <button
-              onClick={prev}
-              aria-label="Previous service"
-              className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
-            >
-              <ChevronLeft />
-            </button>
-            <button
-              onClick={next}
-              aria-label="Next service"
-              className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
-            >
-              <ChevronRight />
-            </button>
+            <NavIconButton onClick={prev} ariaLabel="Previous service" variant="ghost-dark">
+              <IconArrow direction="start" size={14} />
+            </NavIconButton>
+            <NavIconButton onClick={next} ariaLabel="Next service" variant="ghost-dark">
+              <IconArrow direction="end" size={14} />
+            </NavIconButton>
           </div>
         }
       >
@@ -266,7 +226,7 @@ export default function HomeServicesSection({
             </motion.div>
           </AnimatePresence>
 
-          <div className="shrink-0 max-w-[280px]">
+          <div className="shrink-0 max-w-70">
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={`body-${activeIndex}`}

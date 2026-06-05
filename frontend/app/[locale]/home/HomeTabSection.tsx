@@ -41,7 +41,6 @@ function SectionExitLine({
 
   const r = 32;
   const cX = dims.w * 0.85; // global line position (15% from right)
-  // Place the exit 60px from the section bottom (inside the section-y-md bottom padding).
   const exitY = dims.h - 60;
 
   const d = [
@@ -55,13 +54,12 @@ function SectionExitLine({
     <svg
       width={dims.w + 20}
       height={dims.h}
-      className="absolute top-0 start-0 pointer-events-none"
-      style={{ zIndex: 0 }}
+      className="absolute top-0 start-0 pointer-events-none z-0 text-foreground"
       aria-hidden="true"
     >
       <path
         d={d}
-        stroke="var(--color-foreground)"
+        stroke="currentColor"
         strokeOpacity="0.15"
         strokeWidth="2"
         fill="none"
@@ -87,13 +85,13 @@ export default function HomeTabSection() {
   return (
     <div ref={sectionRef} className="relative z-[20] bg-white page-x section-y-md min-h-screen flex flex-col justify-center">
       <SectionExitLine sectionRef={sectionRef} />
-      <h2 className="mb-12 text-4xl font-bold">
-        Supporting your next <br /> stage of growth
+      <h2 className="mb-12 text-display-0">
+        {t("title")}
       </h2>
       <section className="relative z-[20] flex min-h-[60vh] overflow-hidden w-full">
         {/* ── Left panel: bg image + glass card ─────────────── */}
         <div
-          className="relative page-x  flex items-center shrink-0"
+          className="relative page-x flex items-center shrink-0"
           style={{
             backgroundImage: "url('/images/home/support-left-side-bg.png')",
             backgroundSize: "cover",
@@ -102,11 +100,6 @@ export default function HomeTabSection() {
         >
           {/* Glass card — exact spec from Figma */}
           <div className="px-8 py-8">
-            {/* Section eyebrow */}
-            {/* <p className="text-body-sm text-foreground-muted mb-6 uppercase tracking-wider">
-              {t("eyebrow")}
-            </p> */}
-
             {/* Tab list */}
             <nav aria-label={t("eyebrow")}>
               <ul className="flex flex-col gap-1" role="list">
@@ -120,13 +113,13 @@ export default function HomeTabSection() {
                         className="flex items-center gap-3 text-start w-full min-h-[44px] py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                       >
                         {/* Reserved slot keeps alignment stable when star is absent */}
-                        <span className="w-[28px] h-[28px] shrink-0 flex items-center justify-center">
+                        <span className="w-7 h-7 shrink-0 flex items-center justify-center">
                           {isActive && (
                             <motion.span
                               layoutId="support-tab-star"
                               data-global-line-star="true"
                               transition={reduced ? { duration: 0 } : spring}
-                              className="block w-[28px] h-[28px]"
+                              className="block w-7 h-7"
                             >
                               <Image
                                 src="/svg/arbAD-start-blue-motif.svg"
