@@ -12,8 +12,9 @@ export default function GlobalLineTrack() {
   const [mask, setMask] = useState<string | undefined>(undefined);
 
   useEffect(() => {
+    const wrapper = trackRef.current?.parentElement;
+
     const update = () => {
-      const wrapper = trackRef.current?.parentElement;
       if (!wrapper) return;
 
       const totalHeight = wrapper.scrollHeight;
@@ -60,17 +61,51 @@ export default function GlobalLineTrack() {
       setMask(`linear-gradient(to bottom, ${stops.join(", ")})`);
     };
 
+    // Re-attach style observers whenever stars enter/leave the DOM.
+    // Framer Motion layout animations mutate the `style` attribute (transform),
+    // so observing style changes on each star keeps the gap in sync mid-animation.
+    const styleObserver = new MutationObserver(update);
+
+    const observeStarStyles = () => {
+      styleObserver.disconnect();
+      document
+        .querySelectorAll<HTMLElement>("[data-global-line-star]")
+        .forEach((el) => {
+          styleObserver.observe(el, {
+            attributes: true,
+            attributeFilter: ["style"],
+          });
+        });
+    };
+
+    // Watch for stars being added/removed OR gaining/losing the attribute
+    // (e.g. the tab section moves the attribute between sibling elements).
+    const domObserver = new MutationObserver(() => {
+      observeStarStyles();
+      update();
+    });
+    if (wrapper) {
+      domObserver.observe(wrapper, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["data-global-line-star"],
+      });
+    }
+
     update();
+    observeStarStyles();
 
     window.addEventListener("resize", update);
 
-    const wrapper = trackRef.current?.parentElement;
     const ro = new ResizeObserver(update);
     if (wrapper) ro.observe(wrapper);
 
     return () => {
       window.removeEventListener("resize", update);
       ro.disconnect();
+      styleObserver.disconnect();
+      domObserver.disconnect();
     };
   }, []);
 

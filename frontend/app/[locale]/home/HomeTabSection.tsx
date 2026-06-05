@@ -72,6 +72,7 @@ export default function HomeTabSection() {
                           {isActive && (
                             <motion.span
                               layoutId="support-tab-star"
+                              data-global-line-star="true"
                               transition={reduced ? { duration: 0 } : spring}
                               className="block w-[28px] h-[28px]"
                             >

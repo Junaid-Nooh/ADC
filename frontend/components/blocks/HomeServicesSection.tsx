@@ -6,12 +6,18 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { transitions, EASING } from "@/lib/motion";
 import {
   CROSSHAIR_END_OFFSET,
+  CROSSHAIR_STAR_HALF,
   CROSSHAIR_TRACK_CLASS,
 } from "@/lib/crosshair";
-import CrosshairStarBar from "@/components/primitives/CrosshairStarBar";
+import CrosshairMotif from "@/components/primitives/CrosshairMotif";
+import CrosshairSplitLayout from "@/components/primitives/CrosshairSplitLayout";
+import MotionBeam from "@/components/primitives/MotionBeam";
 
 const AUTO_MS = 5000;
 const SERVICE_IMAGE = "/images/home/services-bg.png";
+
+// pe-15 (60px) + max-w-desc (280px) = left edge of description column from star axis
+const DESC_ZONE_OFFSET = 340; // px — distance from CROSSHAIR_END_OFFSET to description left edge
 
 // ── Nav arrow icons ────────────────────────────────────────────────────────
 
@@ -65,104 +71,6 @@ interface HomeServicesSectionProps {
   sectionTitle: string;
   items: HomeServiceItem[];
   locale?: string;
-}
-
-// ── Crosshair bar ──────────────────────────────────────────────────────────
-//
-// Full-width flex row. Math proof that the star always lands at CROSSHAIR_END_OFFSET
-// from the right: the two flex-1 zones (pagination + connector via CrosshairStarBar)
-// together fill exactly (100% - page-x - arrows - starSize - rightTrack), so:
-//
-//   star_center = page-x + flex1_total + arrows + starSize/2
-//               = page-x + (85% - page-x - arrows - 28) + arrows + 28
-//               = 85%  ✓
-//
-// This means the star aligns with the global vertical line at any viewport.
-
-interface ServicesCrosshairBarProps {
-  items: HomeServiceItem[];
-  activeIndex: number;
-  tick: number;
-  onGoTo: (i: number) => void;
-  onPrev: () => void;
-  onNext: () => void;
-  reduced: boolean;
-  sectionTitle: string;
-}
-
-function ServicesCrosshairBar({
-  items,
-  activeIndex,
-  tick,
-  onGoTo,
-  onPrev,
-  onNext,
-  reduced,
-  sectionTitle,
-}: ServicesCrosshairBarProps) {
-  return (
-    // paddingInlineStart aligns pagination bars with the heading/image above (page-x)
-    <div
-      className="relative flex items-center w-full z-20"
-      style={{ paddingInlineStart: "var(--spacing-page-x)" }}
-    >
-      {/* Pagination indicators */}
-      <div className="flex gap-3 flex-1" role="tablist" aria-label={sectionTitle}>
-        {items.map((item, i) => (
-          <button
-            key={item.id}
-            role="tab"
-            aria-selected={i === activeIndex}
-            aria-label={item.title}
-            onClick={() => onGoTo(i)}
-            className={`relative h-0.5 flex-1 ${CROSSHAIR_TRACK_CLASS} overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-surface/60`}
-          >
-            {i === activeIndex && (
-              <motion.div
-                key={tick}
-                className="absolute inset-y-0 start-0 bg-surface"
-                initial={{ width: "0%" }}
-                animate={{ width: "100%" }}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { duration: AUTO_MS / 1000, ease: "linear" }
-                }
-              />
-            )}
-          </button>
-        ))}
-      </div>
-
-      {/* Horizontal crosshair: connector → star at 15% from end → right track */}
-      <CrosshairStarBar />
-
-      {/* Navigation arrows — absolute, in the right gutter between star and end edge */}
-      <div
-        className="absolute flex items-center gap-2"
-        style={{
-          insetInlineEnd: `calc(${CROSSHAIR_END_OFFSET} / 2 - 44px)`,
-          top: "50%",
-          transform: "translateY(-50%)",
-        }}
-      >
-        <button
-          onClick={onPrev}
-          aria-label="Previous service"
-          className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
-        >
-          <ChevronLeft />
-        </button>
-        <button
-          onClick={onNext}
-          aria-label="Next service"
-          className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
-        >
-          <ChevronRight />
-        </button>
-      </div>
-    </div>
-  );
 }
 
 // ── Section ────────────────────────────────────────────────────────────────
@@ -244,22 +152,106 @@ export default function HomeServicesSection({
         </div>
       </div>
 
-      {/* ── Full-width crosshair bar ─────────────────────────────────────── */}
-      <div className="mt-10">
-        <ServicesCrosshairBar
-          items={items}
-          activeIndex={activeIndex}
-          tick={tick}
-          onGoTo={goTo}
-          onPrev={prev}
-          onNext={next}
-          reduced={reduced ?? false}
-          sectionTitle={sectionTitle}
-        />
+      {/* ── Crosshair bar ────────────────────────────────────────────────── */}
+      {/*
+        Layout: [pagination — title zone] [track+beam — description zone] [star] [right track]
+
+        Pagination ends at the description column's left edge:
+          insetInlineEnd = CROSSHAIR_END_OFFSET + DESC_ZONE_OFFSET
+          = 15% + (pe-15:60 + max-w-desc:280) = 15% + 340px
+
+        Description-zone track fills from description left edge to star left tip:
+          width = DESC_ZONE_OFFSET - CROSSHAIR_STAR_HALF = 340 - 28 = 312px
+          insetInlineEnd = CROSSHAIR_END_OFFSET + CROSSHAIR_STAR_HALF = 15% + 28px
+
+        CrosshairMotif (showLeftHorizontal=false) provides only the star + right track.
+      */}
+      <div className="relative mt-10 h-14">
+        <CrosshairMotif locale={locale} showVertical={false} showLeftHorizontal={false} />
+
+        {/* Pagination tabs — title-column zone only */}
+        <div
+          className="absolute inset-y-0 flex items-center"
+          style={{
+            insetInlineStart: "var(--spacing-page-x)",
+            insetInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${DESC_ZONE_OFFSET}px)`,
+          }}
+        >
+          <div className="flex gap-3 w-full" role="tablist" aria-label={sectionTitle}>
+            {items.map((item, i) => (
+              <button
+                key={item.id}
+                role="tab"
+                aria-selected={i === activeIndex}
+                aria-label={item.title}
+                onClick={() => goTo(i)}
+                className={`relative h-0.5 flex-1 ${CROSSHAIR_TRACK_CLASS} overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-surface/60`}
+              >
+                {i === activeIndex && (
+                  <motion.div
+                    key={tick}
+                    className="absolute inset-y-0 start-0 bg-surface"
+                    initial={{ width: "0%" }}
+                    animate={{ width: "100%" }}
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { duration: AUTO_MS / 1000, ease: "linear" }
+                    }
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Description-zone horizontal track with animated beam */}
+        <div
+          className="absolute inset-y-0 flex items-center"
+          style={{
+            insetInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${CROSSHAIR_STAR_HALF}px)`,
+            width: `${DESC_ZONE_OFFSET - CROSSHAIR_STAR_HALF}px`,
+          }}
+          aria-hidden="true"
+        >
+          <div className={`relative w-full h-0.5 overflow-hidden ${CROSSHAIR_TRACK_CLASS}`}>
+            <MotionBeam
+              axis="x"
+              from={-200}
+              to="calc(100% + 200px)"
+              duration={1.5}
+              className="top-0 h-full w-15"
+              style={{
+                background:
+                  "linear-gradient(to right, transparent, white 50%, transparent)",
+              }}
+            />
+          </div>
+        </div>
       </div>
 
       {/* ── Service info ─────────────────────────────────────────────────── */}
-      <div className="relative z-20 page-x w-[85%] pr-0 mt-10">
+      <CrosshairSplitLayout
+        className="relative z-20 mt-10"
+        gutter={
+          <div className="flex items-center gap-2">
+            <button
+              onClick={prev}
+              aria-label="Previous service"
+              className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              onClick={next}
+              aria-label="Next service"
+              className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
+            >
+              <ChevronRight />
+            </button>
+          </div>
+        }
+      >
         <div className="flex items-start justify-between gap-12 pe-15">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -274,7 +266,7 @@ export default function HomeServicesSection({
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex flex-col items-end gap-4 shrink-0 max-w-[280px]">
+          <div className="shrink-0 max-w-[280px]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={`body-${activeIndex}`}
@@ -293,7 +285,7 @@ export default function HomeServicesSection({
             </AnimatePresence>
           </div>
         </div>
-      </div>
+      </CrosshairSplitLayout>
     </motion.section>
   );
 }

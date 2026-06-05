@@ -155,11 +155,12 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
                   {tab.label}
                 </span>
 
-                {/* Fixed 45×45 slot — always present so layout never shifts; relative z-10 keeps it above the line */}
+                {/* Fixed 45×45 slot — always present so layout never shifts; relative z-10 keeps it above the line. */}
                 <span className="relative z-10 shrink-0 w-[45px] h-[45px] flex items-center justify-center">
                   {isActive && (
                     <motion.span
                       layoutId="home-about-star"
+                      data-global-line-star="true"
                       transition={reduced ? { duration: 0 } : spring}
                       className="flex items-center justify-center w-[45px] h-[45px] bg-background"
                     >
