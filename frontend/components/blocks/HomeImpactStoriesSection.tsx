@@ -72,37 +72,41 @@ function StoryRow({
       transition={
         reduced ? { duration: 0 } : { ...transitions.modal, delay: index * 0.1 }
       }
-      className={`flex gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
+      className={`flex  gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
     >
       {/* ── Category label ──────────────────────────────── */}
-      <div className="w-35 shrink-0">
-        <p className="text-body-sm text-foreground-muted leading-snug">
-          {item.category}
-        </p>
+      <div className="flex flex-col sm:flex-row gap-5">
+
+        <div className="w-35 shrink-0">
+          <p className="text-body-sm text-foreground-muted leading-snug">
+            {item.category}
+          </p>
+        </div>
+
+        {/* ── Expandable image ────────────────────────────── */}
+        <motion.div
+          onMouseEnter={() => setImageHovered(true)}
+          onMouseLeave={() => setImageHovered(false)}
+          animate={{
+            width: !reduced && imageHovered ? IMG_W_HOVER : IMG_W_DEFAULT,
+          }}
+          transition={reduced ? { duration: 0 } : spring}
+          className="relative h-44 shrink-0 overflow-hidden rounded-xl cursor-pointer"
+        >
+          <Image
+            src={item.imageSrc}
+            alt={item.headline}
+            fill
+            className="object-cover object-center"
+          />
+        </motion.div>
       </div>
 
-      {/* ── Expandable image ────────────────────────────── */}
-      <motion.div
-        onMouseEnter={() => setImageHovered(true)}
-        onMouseLeave={() => setImageHovered(false)}
-        animate={{
-          width: !reduced && imageHovered ? IMG_W_HOVER : IMG_W_DEFAULT,
-        }}
-        transition={reduced ? { duration: 0 } : spring}
-        className="relative h-44 shrink-0 overflow-hidden rounded-xl cursor-pointer"
-      >
-        <Image
-          src={item.imageSrc}
-          alt={item.headline}
-          fill
-          className="object-cover object-center"
-        />
-      </motion.div>
 
       {/* ── Story headline ──────────────────────────────── */}
-      <div className="flex-1 max-w-[340px] flex justify-between flex-col ">
+      <div className="flex-1 max-w-[340px] flex justify-around sm:justify-between flex-col ">
         <Link href={item.href} className="group focus-visible:outline-none">
-          <h3 className="text-heading-1 text-foreground group-hover:text-brand transition-colors duration-200">
+          <h3 className="text-[16px] sm:text-[20px] text-foreground group-hover:text-brand transition-colors duration-200">
             {item.headline}
           </h3>
         </Link>
@@ -172,7 +176,7 @@ export default function HomeImpactStoriesSection({
         }
         className="flex justify-end mt-10"
       >
-        <Button variant="outline-dark" size="md" href={ctaHref}>
+        <Button variant="outline-dark" size="md" href={ctaHref} className="w-full sm:w-52" >
           {cta}
         </Button>
       </motion.div>

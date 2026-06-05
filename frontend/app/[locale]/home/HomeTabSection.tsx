@@ -34,14 +34,14 @@ export default function HomeTabSection() {
   const reduced = useReducedMotion();
 
   return (
-    <div className="page-x min-h-screen flex flex-col justify-center ">
+    <div className="page-x mt-10 min-h-screen flex flex-col justify-center ">
       <h2 className="mb-8 text-4xl font-bold ">
         Supporting your next <br /> stage of growth
       </h2>
-      <section className="relative flex min-h-[60vh] overflow-hidden w-full ">
+      <section className="relative flex min-h-[60vh] sm:flex-1 overflow-hidden w-full ">
         {/* ── Left panel: bg image + glass card ─────────────── */}
         <div
-          className="relative page-x  flex items-center shrink-0"
+          className="relative  flex items-center shrink-0 "
           style={{
             backgroundImage: "url('/images/home/support-left-side-bg.png')",
             backgroundSize: "cover",
@@ -49,7 +49,7 @@ export default function HomeTabSection() {
           }}
         >
           {/* Glass card — exact spec from Figma */}
-          <div className="px-8 py-8">
+          <div className="px-5 sm:px-24 py-8">
             {/* Section eyebrow */}
             {/* <p className="text-body-sm text-foreground-muted mb-6 uppercase tracking-wider">
               {t("eyebrow")}

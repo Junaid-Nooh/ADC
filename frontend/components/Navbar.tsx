@@ -30,7 +30,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="absolute top-0 inset-x-0 z-50 flex justify-between items-center px-10 pt-15 pointer-events-none">
+    <nav className="absolute top-0 inset-x-0 z-50 flex justify-between items-center px-10 pt-15 pointer-events-none ">
       {/* Logo */}
       <div className="pointer-events-auto">
         <Link href={`/${locale}`} style={{ width: "286px", height: "72px" }}>
@@ -45,7 +45,7 @@ export default function Navbar() {
       </div>
 
       {/* Nav pill */}
-      <div className="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+      <div className="pointer-events-auto hidden sm:flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
         {navItems.map(({ href, label, active }) =>
           active ? (
             <Link

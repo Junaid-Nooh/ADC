@@ -114,7 +114,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
         </div>
 
         {/* ── Center: all images pre-rendered; active slides up, others wait below ── */}
-        <div className="relative overflow-hidden rounded-2xl h-[700px]">
+        <div className="relative overflow-hidden rounded-2xl h-92.5 sm:h-175 ">
           {tabs.map((tab, i) => (
             <motion.div
               key={tab.id}
@@ -138,7 +138,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
         </div>
 
         {/* ── Right: vertical line + tab selector + moving star ── */}
-        <div className="absolute right-[13.9%] flex flex-col gap-4 justify-center h-full ">
+        <div className="absolute right-[4%] sm:right-[13.9%] flex flex-col gap-4 justify-center h-full ">
           {/* Vertical line with white flash beam */}
           {/* <div
             className="absolute end-2.5 w-px bg-foreground/10 top-[-100px] left-[91.5%] h-[1111px] overflow-hidden"

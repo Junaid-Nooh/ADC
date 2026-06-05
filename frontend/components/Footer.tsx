@@ -87,7 +87,8 @@ export default async function Footer() {
           <div className="pointer-events-auto relative">
             <Link
               href={`/${locale}`}
-              style={{ width: "250px", height: "62px", display: "block" }}
+              style={{  height: "62px", display: "block" }}
+              className="w-35 sm:w-60"
             >
               <Image 
                 src="/svg/logo.svg"
