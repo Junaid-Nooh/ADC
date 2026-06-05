@@ -280,6 +280,29 @@
   background-image: radial-gradient(circle at 50% 50%, rgba(3, 8, 125, 1) 0%, rgba(3, 8, 125, 0) 100%);
 }
 
+/* Card left-edge depth fade — overlays the inline-start portion of dark icon-card carousels
+   to blend cards into the section background. RTL-aware. z-[15] = global line track;
+   full-bleed sections that replace the track with their own bg use z-[20] on the <section>. */
+@utility card-fade-inset {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+  background: linear-gradient(
+    to right,
+    rgba(6, 12, 38, 0.88) 0%,
+    transparent 38%
+  );
+}
+[dir="rtl"] .card-fade-inset {
+  background: linear-gradient(
+    to left,
+    rgba(6, 12, 38, 0.88) 0%,
+    transparent 38%
+  );
+}
+
 /* =============================================================================
    Letter-spacing additions for display and badge tokens.
    Plain CSS rules (not @utility) so they cascade-add to the auto-generated

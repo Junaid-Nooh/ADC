@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { transitions, spring } from "@/lib/motion";
@@ -19,23 +19,60 @@ const ICON_SRCS = [
   "/images/home/icon-03.svg",
 ];
 
-function SectionLine() {
+function SectionLine({ reduced }: { reduced: boolean | null }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [sectionW, setSectionW] = useState(0);
+
+  useEffect(() => {
+    // Measure the section element width so x % values become precise pixels.
+    const section = wrapRef.current?.closest("section") as HTMLElement | null;
+    if (!section) return;
+    const ro = new ResizeObserver(() => setSectionW(section.offsetWidth));
+    ro.observe(section);
+    setSectionW(section.offsetWidth);
+    return () => ro.disconnect();
+  }, []);
+
+  const r = 22;      // corner radius px
+  const turnY = 200; // px from section top where the line turns
+  const depth = 900; // how far down the left vertical extends
+
+  // CROSSHAIR ≈ 15% from right = 85% from left.
+  // Left arm at ~62%: page-x + w-90 + PEEK + half-card ≈ 942px at 1440px viewport.
+  const cX = sectionW * 0.85;
+  const lX = sectionW * 0.62;
+
+  // Two rounded corners: top-right (vertical → horizontal) and bottom-left (horizontal → vertical).
+  const d = sectionW
+    ? [
+        `M ${cX} 0`,
+        `L ${cX} ${turnY - r}`,
+        `Q ${cX} ${turnY} ${cX - r} ${turnY}`,
+        `L ${lX + r} ${turnY}`,
+        `Q ${lX} ${turnY} ${lX} ${turnY + r}`,
+        `L ${lX} ${turnY + depth}`,
+      ].join(" ")
+    : "";
+
   return (
-    // Horizontal bracket arm — extends from the global vertical line toward the content.
-    // Inline-end edge aligns with the global line at 15% from the page end.
-    <div
-      aria-hidden="true"
-      className="absolute pointer-events-none"
-      style={{
-        top: "120px",
-        insetInlineEnd: CROSSHAIR_TRACK_INSET,
-        width: "240px",
-        height: "80px",
-        borderStartEndRadius: "15px",
-        borderBlockStart: "2px solid rgba(255,255,255,0.25)",
-        borderInlineEnd: "2px solid rgba(255,255,255,0.25)",
-      }}
-    />
+    <div ref={wrapRef} className="absolute inset-0 pointer-events-none z-[1]">
+      {d && (
+        <svg
+          aria-hidden="true"
+          className="absolute top-0 start-0 pointer-events-none"
+          width={sectionW}
+          height={turnY + depth}
+        >
+          <path
+            d={d}
+            stroke="rgba(255,255,255,0.55)"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
+    </div>
   );
 }
 
@@ -122,7 +159,7 @@ export default function EconomicOutlookSection({
 
   return (
     <section
-      className="relative overflow-hidden section-y-md min-h-screen"
+      className="relative z-[20] overflow-hidden section-y-md min-h-screen"
       style={{
         backgroundImage: "url('/images/home/economic-outlook-bg.png')",
         backgroundSize: "cover",
@@ -131,51 +168,91 @@ export default function EconomicOutlookSection({
         display: "flex",
       }}
     >
-      <div className="page-x-start flex items-center h-full">
+      {/* Top-entry fade — smooth transition from the white section above */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 pointer-events-none z-[3]"
+        style={{
+          height: "320px",
+          background:
+            "linear-gradient(to bottom, var(--color-surface) 0%, transparent 100%)",
+        }}
+      />
+
+      {/* Left-side blur panel — sits above cards, below text; blurs cards as they slide under */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none z-[15]"
+        style={{
+          backdropFilter: "blur(var(--blur-overlay))",
+          WebkitBackdropFilter: "blur(var(--blur-overlay))",
+          background: isRTL
+            ? "linear-gradient(to left, rgba(6,12,38,0.55) 0%, rgba(6,12,38,0.3) 26%, transparent 48%)"
+            : "linear-gradient(to right, rgba(6,12,38,0.55) 0%, rgba(6,12,38,0.3) 26%, transparent 48%)",
+          maskImage: isRTL
+            ? "linear-gradient(to left, black 0%, black 26%, transparent 48%)"
+            : "linear-gradient(to right, black 0%, black 26%, transparent 48%)",
+          WebkitMaskImage: isRTL
+            ? "linear-gradient(to left, black 0%, black 26%, transparent 48%)"
+            : "linear-gradient(to right, black 0%, black 26%, transparent 48%)",
+        }}
+      />
+
+      <div className="page-x-start flex items-start h-full pt-24">
         {/* ── Left: counter + animated text + arrows ─────────── */}
-        <div className="w-90 shrink-0 flex gap-6 pe-8">
-          <p className="text-ui-md text-surface/40 tabular-nums">
+        <div className="w-90 shrink-0 flex gap-6 items-start z-20">
+          <p className="text-heading-1 text-surface/40 tabular-nums leading-none pt-1">
             {pad(activeIndex + 1)}/{pad(total)}
           </p>
-          <div>
+          <div className="flex flex-col gap-4">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-                animate={{ opacity: 1, y: 0 }}
+              <motion.h2
+                key={`title-${activeIndex}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={reduced ? { duration: 0 } : transitions.modal}
-                className="flex flex-col gap-4"
+                className="text-display-1 text-surface"
               >
-                <h2 className="text-display-1 text-surface">{active.title}</h2>
+                {active.title}
+              </motion.h2>
+            </AnimatePresence>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`body-${activeIndex}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={reduced ? { duration: 0 } : transitions.modal}
+                className="flex flex-col gap-8"
+              >
                 <p className="text-body-md text-surface/70">{active.body}</p>
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={prev}
+                    aria-label="Previous slide"
+                    className="w-11 h-11 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  >
+                    <ChevronLeft />
+                  </button>
+                  <button
+                    onClick={next}
+                    aria-label="Next slide"
+                    className="w-11 h-11 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  >
+                    <ChevronRight />
+                  </button>
+                </div>
               </motion.div>
             </AnimatePresence>
-
-            <div className="flex items-center gap-2 mt-2">
-              <button
-                onClick={prev}
-                aria-label="Previous slide"
-                className="w-8 h-8 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <ChevronLeft />
-              </button>
-              <button
-                onClick={next}
-                aria-label="Next slide"
-                className="w-8 h-8 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <ChevronRight />
-              </button>
-            </div>
           </div>
         </div>
 
-        {/* ── Bracket decoration — aligns with global vertical line ── */}
-        <SectionLine />
+        {/* ── Curved-top vertical beam separator ─────────────── */}
+        <SectionLine reduced={reduced} />
 
-        {/* ── Card carousel — overflow hides cards outside view ── */}
-        <div className="flex-1 overflow-hidden min-w-0 z-10">
+        {/* ── Card carousel — cards slide under the text column ── */}
+        <div className="flex-1 min-w-0 z-10 self-start pt-8">
           <motion.div
             className="flex gap-6 z-20"
             animate={{ x: reduced ? 0 : cardsX }}
@@ -187,10 +264,8 @@ export default function EconomicOutlookSection({
               const isPrev = offset === -1;
               const isNext = offset === 1;
 
-              // opacity: active=full, previous=faded (matches "fade as the card on the left"),
-              // next=partially visible, beyond±1=hidden
-              const opacity = 1;
-              // const opacity = isActive ? 1 : isPrev ? 0.25 : isNext ? 0.55 : 0;
+              // opacity: active=full, previous=faded, next=partially visible, beyond±1=hidden
+              const opacity = isActive ? 1 : isPrev ? 0.25 : isNext ? 0.55 : 0;
 
               return (
                 <motion.button
@@ -210,6 +285,9 @@ export default function EconomicOutlookSection({
                     className="object-cover"
                     aria-hidden="true"
                   />
+
+                  {/* Left-edge depth fade — blends card start into section background */}
+                  <div aria-hidden="true" className="card-fade-inset" />
 
                   {/* Icon */}
                   <div className="relative z-10 flex items-center justify-center p-10">
