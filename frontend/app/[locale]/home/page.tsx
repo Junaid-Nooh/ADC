@@ -21,7 +21,7 @@ export default async function HomePage({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return (
-    <div className="relative">
+    <div className="relative overflow-x-clip">
       {/* ── Global vertical line — full-page track with star-gap masking + fixed beam ── */}
       <GlobalLineTrack />
       <GlobalLineBeam />
