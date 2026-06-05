@@ -3,50 +3,23 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import CrosshairMotif from "@/components/primitives/CrosshairMotif";
 import { transitions, EASING } from "@/lib/motion";
+import {
+  CROSSHAIR_END_OFFSET,
+  CROSSHAIR_STAR_HALF,
+  CROSSHAIR_TRACK_CLASS,
+} from "@/lib/crosshair";
+import CrosshairMotif from "@/components/primitives/CrosshairMotif";
+import CrosshairSplitLayout from "@/components/primitives/CrosshairSplitLayout";
+import MotionBeam from "@/components/primitives/MotionBeam";
+import NavIconButton from "@/components/primitives/NavIconButton";
+import IconArrow from "@/components/IconArrow";
 
 const AUTO_MS = 5000;
-
 const SERVICE_IMAGE = "/images/home/services-bg.png";
 
-// ── Nav arrow icons ────────────────────────────────────────────────────────
-
-function ChevronLeft() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 11L5 7l4-4" />
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 11l4-4-4-4" />
-    </svg>
-  );
-}
+// pe-15 (60px) + max-w-desc (280px) = left edge of description column from star axis
+const DESC_ZONE_OFFSET = 340; // px — distance from CROSSHAIR_END_OFFSET to description left edge
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -64,9 +37,10 @@ interface HomeServicesSectionProps {
   locale?: string;
 }
 
-// ── Component ──────────────────────────────────────────────────────────────
+// ── Section ────────────────────────────────────────────────────────────────
 
 export default function HomeServicesSection({
+  eyebrow,
   sectionTitle,
   items,
   locale = "en",
@@ -87,7 +61,7 @@ export default function HomeServicesSection({
   const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
-  // Auto-advance: resets whenever `tick` changes (navigation or timeout completion)
+  // Auto-advance
   useEffect(() => {
     if (reduced) return;
     const id = setTimeout(() => {
@@ -102,36 +76,28 @@ export default function HomeServicesSection({
       initial={{ y: reduced ? 0 : 60 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={reduced ? { duration: 0 } : { type: "tween", ease: EASING.out, duration: 0.7 }}
-      className="relative overflow-hidden section-y-md min-h-screen flex items-center"
+      transition={
+        reduced
+          ? { duration: 0 }
+          : { type: "tween", ease: EASING.out, duration: 0.7 }
+      }
+      className="relative overflow-hidden section-y-md min-h-screen"
       style={{
         backgroundImage: "url('/images/home/economic-outlook-bg.png')",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
     >
-      {/* CrosshairMotif — far right, vertically aligned with the progress indicators (~90% from top) */}
-      <CrosshairMotif
-        locale={locale}
-        showLeftHorizontal={false}
-        // endOffset="4%"
-        verticalCenter="70.9%"
-        // zClass="z-10"
-      />
-
-      <div className="relative z-20 page-x flex flex-col gap-10 w-[85%] pr-0 ">
-        {/* ── Section header ──────────────────────────────────── */}
+      {/* ── Heading + image ──────────────────────────────────────────────── */}
+      <div className="relative z-20 page-x flex flex-col gap-10 w-[85%] pe-0">
         <div>
-          {/* {eyebrow && (
-            <p className="text-body-sm text-surface/50 mb-2 uppercase tracking-wider">
-              {eyebrow}
-            </p>
-          )} */}
-          <h2 className="text-display-2 text-surface w-50 ">{sectionTitle}</h2>
+          {eyebrow && (
+            <p className="text-body-md font-light text-surface/60 mb-3">{eyebrow}</p>
+          )}
+          <h2 className="text-display-2 text-surface w-50">{sectionTitle}</h2>
         </div>
 
-        {/* ── Slide image — full width, slides on advance ────── */}
-        <div className="relative rounded-xl h-107.5 mr-[50px] ">
+        <div className="relative rounded-media h-107.5 me-12">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeIndex}
@@ -152,38 +118,101 @@ export default function HomeServicesSection({
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
 
-        {/* ── Progress indicators ─────────────────────────────── */}
-        <div className="flex gap-3" role="tablist" aria-label={sectionTitle}>
-          {items.map((item, i) => (
-            <button
-              key={item.id}
-              role="tab"
-              aria-selected={i === activeIndex}
-              aria-label={item.title}
-              onClick={() => goTo(i)}
-              className="relative h-0.5 flex-1 bg-surface/20 overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-surface/60"
-            >
-              {i === activeIndex && (
-                <motion.div
-                  key={tick}
-                  className="absolute inset-y-0 start-0 bg-surface"
-                  initial={{ width: "0%" }}
-                  animate={{ width: "100%" }}
-                  transition={
-                    reduced
-                      ? { duration: 0 }
-                      : { duration: AUTO_MS / 1000, ease: "linear" }
-                  }
-                />
-              )}
-            </button>
-          ))}
+      {/* ── Crosshair bar ────────────────────────────────────────────────── */}
+      {/*
+        Layout: [pagination — title zone] [track+beam — description zone] [star] [right track]
+
+        Pagination ends at the description column's left edge:
+          insetInlineEnd = CROSSHAIR_END_OFFSET + DESC_ZONE_OFFSET
+          = 15% + (pe-15:60 + max-w-desc:280) = 15% + 340px
+
+        Description-zone track fills from description left edge to star left tip:
+          width = DESC_ZONE_OFFSET - CROSSHAIR_STAR_HALF = 340 - 28 = 312px
+          insetInlineEnd = CROSSHAIR_END_OFFSET + CROSSHAIR_STAR_HALF = 15% + 28px
+
+        CrosshairMotif (showLeftHorizontal=false) provides only the star + right track.
+      */}
+      <div className="relative mt-10 h-14">
+        <CrosshairMotif locale={locale} showVertical={false} showLeftHorizontal={false} />
+
+        {/* Pagination tabs — title-column zone only */}
+        <div
+          className="absolute inset-y-0 flex items-center"
+          style={{
+            insetInlineStart: "var(--spacing-page-x)",
+            insetInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${DESC_ZONE_OFFSET}px)`,
+          }}
+        >
+          <div className="flex gap-3 w-full" role="tablist" aria-label={sectionTitle}>
+            {items.map((item, i) => (
+              <button
+                key={item.id}
+                role="tab"
+                aria-selected={i === activeIndex}
+                aria-label={item.title}
+                onClick={() => goTo(i)}
+                className={`relative h-0.5 flex-1 ${CROSSHAIR_TRACK_CLASS} overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-surface/60`}
+              >
+                {i === activeIndex && (
+                  <motion.div
+                    key={tick}
+                    className="absolute inset-y-0 start-0 bg-surface"
+                    initial={{ width: "0%" }}
+                    animate={{ width: "100%" }}
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { duration: AUTO_MS / 1000, ease: "linear" }
+                    }
+                  />
+                )}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* ── Service info + navigation ───────────────────────── */}
-        <div className="flex items-start justify-between gap-12 pr-15 ">
-          {/* Service name (left) */}
+        {/* Description-zone horizontal track with animated beam */}
+        <div
+          className="absolute inset-y-0 flex items-center"
+          style={{
+            insetInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${CROSSHAIR_STAR_HALF}px)`,
+            width: `${DESC_ZONE_OFFSET - CROSSHAIR_STAR_HALF}px`,
+          }}
+          aria-hidden="true"
+        >
+          <div className={`relative w-full h-0.5 overflow-hidden ${CROSSHAIR_TRACK_CLASS}`}>
+            <MotionBeam
+              axis="x"
+              from={-200}
+              to="calc(100% + 200px)"
+              duration={1.5}
+              className="top-0 h-full w-15"
+              style={{
+                background:
+                  "linear-gradient(to right, transparent, white 50%, transparent)",
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* ── Service info ─────────────────────────────────────────────────── */}
+      <CrosshairSplitLayout
+        className="relative z-20 mt-10"
+        gutter={
+          <div className="flex items-center gap-2">
+            <NavIconButton onClick={prev} ariaLabel="Previous service" variant="ghost-dark">
+              <IconArrow direction="start" size={14} />
+            </NavIconButton>
+            <NavIconButton onClick={next} ariaLabel="Next service" variant="ghost-dark">
+              <IconArrow direction="end" size={14} />
+            </NavIconButton>
+          </div>
+        }
+      >
+        <div className="flex items-start justify-between gap-12 pe-15">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`title-${activeIndex}`}
@@ -193,15 +222,11 @@ export default function HomeServicesSection({
               transition={reduced ? { duration: 0 } : transitions.modal}
               className="flex flex-col gap-1"
             >
-              {/* <p className="text-body-sm text-surface/50 uppercase tracking-wider">
-                {active.badge}
-              </p> */}
               <h3 className="text-display-2 text-surface">{active.title}</h3>
             </motion.div>
           </AnimatePresence>
 
-          {/* Description + arrows (right) */}
-          <div className="flex flex-col items-end gap-4 shrink-0 max-w-[280px]">
+          <div className="shrink-0 max-w-70">
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={`body-${activeIndex}`}
@@ -220,24 +245,7 @@ export default function HomeServicesSection({
             </AnimatePresence>
           </div>
         </div>
-      </div>
-      {/* Navigation arrows */}
-      <div className="flex items-center gap-2 absolute  bottom-[100px] right-[150px]">
-        <button
-          onClick={prev}
-          aria-label="Previous service"
-          className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
-        >
-          <ChevronLeft />
-        </button>
-        <button
-          onClick={next}
-          aria-label="Next service"
-          className="w-9 h-9 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
-        >
-          <ChevronRight />
-        </button>
-      </div>
+      </CrosshairSplitLayout>
     </motion.section>
   );
 }

@@ -1,7 +1,13 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { forwardRef, useImperativeHandle, useRef, type ReactNode } from "react";
 import IconArrow from "./IconArrow";
+import NavIconButton from "./primitives/NavIconButton";
+
+export interface CarouselHandle {
+  scrollPrev: () => void;
+  scrollNext: () => void;
+}
 
 interface CarouselProps {
   children: ReactNode;
@@ -9,17 +15,26 @@ interface CarouselProps {
   prevAriaLabel: string;
   nextAriaLabel: string;
   itemWidth?: number;
+  /** Tailwind gap class for the scroll container. Default: "gap-6". */
+  gap?: string;
+  /** Hide the built-in nav buttons when you supply external controls (e.g. in a CrosshairSplitLayout gutter). */
+  hideNav?: boolean;
   className?: string;
 }
 
-export default function Carousel({
-  children,
-  ariaLabel,
-  prevAriaLabel,
-  nextAriaLabel,
-  itemWidth = 280,
-  className = "",
-}: CarouselProps) {
+const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carousel(
+  {
+    children,
+    ariaLabel,
+    prevAriaLabel,
+    nextAriaLabel,
+    itemWidth = 280,
+    gap = "gap-6",
+    hideNav = false,
+    className = "",
+  },
+  ref,
+) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "start" | "end") => {
@@ -31,6 +46,11 @@ export default function Carousel({
     el.scrollBy({ left: physicalDirection * itemWidth, behavior: "smooth" });
   };
 
+  useImperativeHandle(ref, () => ({
+    scrollPrev: () => scroll("start"),
+    scrollNext: () => scroll("end"),
+  }));
+
   return (
     <div
       className={className}
@@ -39,30 +59,24 @@ export default function Carousel({
     >
       <div
         ref={scrollRef}
-        className="flex gap-6 overflow-x-auto pb-2 carousel-bleed snap-x snap-mandatory scrollbar-none"
+        className={`flex ${gap} overflow-x-auto pb-2 carousel-bleed snap-x snap-mandatory scrollbar-none`}
       >
         {children}
         <div className="carousel-trail" aria-hidden="true" />
       </div>
 
-      <div className="flex justify-end gap-2 mb-4">
-        <button
-          type="button"
-          onClick={() => scroll("start")}
-          aria-label={prevAriaLabel}
-          className="w-9 h-9 rounded-full border border-divider flex items-center justify-center text-foreground-subtle hover:border-foreground hover:text-foreground transition-colors"
-        >
-          <IconArrow direction="start" />
-        </button>
-        <button
-          type="button"
-          onClick={() => scroll("end")}
-          aria-label={nextAriaLabel}
-          className="w-9 h-9 rounded-full border border-divider flex items-center justify-center text-foreground-subtle hover:border-foreground hover:text-foreground transition-colors"
-        >
-          <IconArrow direction="end" />
-        </button>
-      </div>
+      {!hideNav && (
+        <div className="flex justify-end gap-2 mb-4">
+          <NavIconButton onClick={() => scroll("start")} ariaLabel={prevAriaLabel}>
+            <IconArrow direction="start" />
+          </NavIconButton>
+          <NavIconButton onClick={() => scroll("end")} ariaLabel={nextAriaLabel}>
+            <IconArrow direction="end" />
+          </NavIconButton>
+        </div>
+      )}
     </div>
   );
-}
+});
+
+export default Carousel;

@@ -30,7 +30,7 @@ export default function ProcessStepsSection({
         title={title}
         size="xl"
         titleClassName="max-w-[520px]"
-        className="mb-16"
+        className="mb-12"
       />
 
       <ScrollCarousel>

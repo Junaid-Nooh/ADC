@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect, type RefObject } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -20,6 +20,55 @@ const TAB_IMAGES: Record<number, string> = {
 
 const CHIPS = ["chip0", "chip1", "chip2"] as const;
 
+function SectionExitLine({
+  sectionRef,
+}: {
+  sectionRef: RefObject<HTMLDivElement | null>;
+}) {
+  const [dims, setDims] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const update = () => setDims({ w: el.offsetWidth, h: el.offsetHeight });
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [sectionRef]);
+
+  if (!dims.w || !dims.h) return null;
+
+  const r = 32;
+  const cX = dims.w * 0.85; // global line position (15% from right)
+  const exitY = dims.h - 60;
+
+  const d = [
+    `M ${cX} 0`,
+    `L ${cX} ${exitY - r}`,
+    `Q ${cX} ${exitY} ${cX + r} ${exitY}`,
+    `L ${dims.w + 20} ${exitY}`,
+  ].join(" ");
+
+  return (
+    <svg
+      width={dims.w + 20}
+      height={dims.h}
+      className="absolute top-0 start-0 pointer-events-none z-0 text-foreground"
+      aria-hidden="true"
+    >
+      <path
+        d={d}
+        stroke="currentColor"
+        strokeOpacity="0.15"
+        strokeWidth="2"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 // Opacity based on distance from active tab — creates a depth/proximity fade effect.
 function tabOpacity(index: number, active: number): number {
   const d = Math.abs(index - active);
@@ -32,16 +81,17 @@ export default function HomeTabSection() {
   const t = useTranslations("home.support");
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
-
+  const sectionRef = useRef<HTMLDivElement>(null);
   return (
-    <div className="page-x mt-10 min-h-screen flex flex-col justify-center ">
-      <h2 className="mb-8 text-4xl font-bold ">
-        Supporting your next <br /> stage of growth
+    <div ref={sectionRef} className="relative z-[20] bg-white page-x section-y-md min-h-screen flex flex-col justify-center">
+      <SectionExitLine sectionRef={sectionRef} />
+      <h2 className="mb-12 text-display-0">
+        {t("title")}
       </h2>
-      <section className="relative flex min-h-[60vh] sm:flex-1 overflow-hidden w-full ">
+      <section className="relative z-[20] flex min-h-[60vh] overflow-hidden w-full">
         {/* ── Left panel: bg image + glass card ─────────────── */}
         <div
-          className="relative  flex items-center shrink-0 "
+          className="relative page-x flex items-center shrink-0"
           style={{
             backgroundImage: "url('/images/home/support-left-side-bg.png')",
             backgroundSize: "cover",
@@ -49,12 +99,7 @@ export default function HomeTabSection() {
           }}
         >
           {/* Glass card — exact spec from Figma */}
-          <div className="px-5 sm:px-24 py-8">
-            {/* Section eyebrow */}
-            {/* <p className="text-body-sm text-foreground-muted mb-6 uppercase tracking-wider">
-              {t("eyebrow")}
-            </p> */}
-
+          <div className="px-8 py-8">
             {/* Tab list */}
             <nav aria-label={t("eyebrow")}>
               <ul className="flex flex-col gap-1" role="list">
@@ -68,12 +113,13 @@ export default function HomeTabSection() {
                         className="flex items-center gap-3 text-start w-full min-h-[44px] py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                       >
                         {/* Reserved slot keeps alignment stable when star is absent */}
-                        <span className="w-[28px] h-[28px] shrink-0 flex items-center justify-center">
+                        <span className="w-7 h-7 shrink-0 flex items-center justify-center">
                           {isActive && (
                             <motion.span
                               layoutId="support-tab-star"
+                              data-global-line-star="true"
                               transition={reduced ? { duration: 0 } : spring}
-                              className="block w-[28px] h-[28px]"
+                              className="block w-7 h-7"
                             >
                               <Image
                                 src="/svg/arbAD-start-blue-motif.svg"

@@ -4,9 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Button from "@/components/Button";
-import MotionBeam from "@/components/primitives/MotionBeam";
 import { transitions, spring, EASING } from "@/lib/motion";
-import CrosshairMotif from "../primitives/CrosshairMotif";
 
 export interface HomeAboutTab {
   id: string;
@@ -36,13 +34,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
 
   return (
     <section className="page-x section-y-md min-h-screen flex items-center relative">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pr-28">
-        <CrosshairMotif
-          // locale={locale}
-          showLeftHorizontal={false}
-          showRightHorizontal={false}
-          zClass="z-10"
-        />
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-28">
         {/* ── Left: animated content per tab ─────────────────── */}
         <div>
           <AnimatePresence mode="wait" initial={false}>
@@ -114,7 +106,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
         </div>
 
         {/* ── Center: all images pre-rendered; active slides up, others wait below ── */}
-        <div className="relative overflow-hidden rounded-2xl h-92.5 sm:h-175 ">
+        <div className="relative overflow-hidden rounded-pill h-[700px]">
           {tabs.map((tab, i) => (
             <motion.div
               key={tab.id}
@@ -137,37 +129,23 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
           ))}
         </div>
 
-        {/* ── Right: vertical line + tab selector + moving star ── */}
-        <div className="absolute right-[4%] sm:right-[13.9%] flex flex-col gap-4 justify-center h-full ">
-          {/* Vertical line with white flash beam */}
-          {/* <div
-            className="absolute end-2.5 w-px bg-foreground/10 top-[-100px] left-[91.5%] h-[1111px] overflow-hidden"
-            aria-hidden="true"
-          >
-            <MotionBeam
-              axis="y"
-              from={-200}
-              to="calc(100vh + 200px)"
-              duration={1.5}
-              className="inset-s-0 w-full h-15"
-              style={{
-                background:
-                  "linear-gradient(to bottom, transparent, white 50%, transparent)",
-              }}
-            />
-          </div> */}
-
+        {/* ── Right: tab selector + moving star — aligned to global vertical line ── */}
+        {/* insetInlineEnd: calc(CROSSHAIR_END_OFFSET - 22.5px) where 22.5px = half of the 45px about-star */}
+        <div
+          className="absolute flex flex-col gap-4 justify-center h-full"
+          style={{ insetInlineEnd: "calc(15% - 22.5px)" }}
+        >
           {tabs.map((tab, i) => {
             const isActive = i === activeIndex;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveIndex(i)}
-                aria-current={isActive ? "true" : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className="flex items-center justify-end gap-4 w-full min-h-11 group text-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
               >
                 <span
-                  className={`text-body-md transition-colors duration-200 pr-3  ${
+                  className={`text-body-md transition-colors duration-200 pe-3 ${
                     isActive
                       ? "text-brand font-medium"
                       : "text-foreground-muted group-hover:text-foreground"
@@ -176,13 +154,14 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
                   {tab.label}
                 </span>
 
-                {/* Fixed-size slot keeps layout stable across tabs; star animates inside it */}
-                <span className="shrink-0 flex items-center justify-center">
+                {/* Fixed 45×45 slot — always present so layout never shifts; relative z-10 keeps it above the line. */}
+                <span className="relative z-10 shrink-0 w-[45px] h-[45px] flex items-center justify-center">
                   {isActive && (
                     <motion.span
                       layoutId="home-about-star"
+                      data-global-line-star="true"
                       transition={reduced ? { duration: 0 } : spring}
-                      className="block"
+                      className="flex items-center justify-center w-[45px] h-[45px] bg-background"
                     >
                       <Image
                         src="/svg/arbAD-start-blue-motif.svg"

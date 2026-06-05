@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import MotionBeam from "@/components/primitives/MotionBeam";
 import { transitions, spring } from "@/lib/motion";
+import IconArrow from "@/components/IconArrow";
+import NavIconButton from "@/components/primitives/NavIconButton";
 
 // ── Card dimensions — kept in sync with Tailwind classes below ─────────────
 const CARD_W = 440; // w-110
@@ -19,91 +20,69 @@ const ICON_SRCS = [
   "/images/home/icon-03.svg",
 ];
 
-function SectionLine({ reduced }: { reduced: boolean | null }) {
-  return (
-    <div
-      className="self-stretch flex flex-col  absolute"
-      style={{
-        top: 120,
-        background: "transparent", // debug
-        height: "100%",
-        right: "30%",
-        width: "70px",
-      }}
-    >
-      {/* Quarter-circle hook — horizontal line curving into the vertical */}
-      {/* <div className="w-full h-4 border-t border-e border-surface/30 rounded-se-full" /> */}
+function SectionLine(_: { reduced: boolean | null }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [sectionW, setSectionW] = useState(0);
+  const [sectionH, setSectionH] = useState(0);
 
-      <div
-        className="w-px flex-1 bg-surface/20 "
-        style={{
-          background: "transparent", // debug
-          height: "100%",
-          right: "31.8%",
-          width: "70px",
-          borderTopLeftRadius: "15px",
-          borderLeft: "2px solid #fff",
-          borderTop: "2px solid #fff",
-          position: "absolute",
-          marginTop: "-2px",
-        }}
-      ></div>
-      {/* Vertical track — MotionBeam clips to the 1px track */}
-      <div
-        className="w-px flex-1 bg-surface/20 "
-        style={{
-          position: "absolute",
-          width: "377px",
-          height: "120px",
-          borderBottomRightRadius: "25px",
-          borderRightWidth: "2px",
-          border: "none",
-          borderRight: "2px solid #fff",
-          borderBottom: "2px solid #fff",
-          background: "transparent",
-          top: -120,
-          marginRight: "-50px",
-        }}
-      ></div>
+  useEffect(() => {
+    const section = wrapRef.current?.closest("section") as HTMLElement | null;
+    if (!section) return;
+    const update = () => {
+      setSectionW(section.offsetWidth);
+      setSectionH(section.offsetHeight);
+    };
+    const ro = new ResizeObserver(update);
+    ro.observe(section);
+    update();
+    return () => ro.disconnect();
+  }, []);
+
+  const r = 22;
+  const turnY = 200; // px from section top where the line turns left
+
+  const cX = sectionW * 0.85; // global line position (15% from right)
+  const lX = sectionW * 0.62; // left arm position
+
+  // Close the loop ~60px from the section bottom so the reconnect is visible
+  // within the dark section before GlobalLineTrack takes over below.
+  const closingY = sectionH > 0 ? sectionH - 60 : turnY + 700;
+
+  const d =
+    sectionW && sectionH
+      ? [
+          `M ${cX} 0`,
+          `L ${cX} ${turnY - r}`,
+          `Q ${cX} ${turnY} ${cX - r} ${turnY}`,
+          `L ${lX + r} ${turnY}`,
+          `Q ${lX} ${turnY} ${lX} ${turnY + r}`,
+          `L ${lX} ${closingY - r}`,
+          `Q ${lX} ${closingY} ${lX + r} ${closingY}`,
+          `L ${cX - r} ${closingY}`,
+          `Q ${cX} ${closingY} ${cX} ${closingY + r}`,
+          `L ${cX} ${sectionH}`,
+        ].join(" ")
+      : "";
+
+  return (
+    <div ref={wrapRef} className="absolute inset-0 pointer-events-none z-[1]">
+      {d && (
+        <svg
+          aria-hidden="true"
+          className="absolute top-0 start-0 pointer-events-none text-surface/55"
+          width={sectionW}
+          height={sectionH}
+        >
+          <path
+            d={d}
+            stroke="currentColor"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
     </div>
-  );
-}
-
-// ── Arrow icons ────────────────────────────────────────────────────────────
-
-function ChevronLeft() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 11L5 7l4-4" />
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 11l4-4-4-4" />
-    </svg>
   );
 }
 
@@ -152,60 +131,62 @@ export default function EconomicOutlookSection({
 
   return (
     <section
-      className="relative overflow-hidden section-y-md min-h-screen"
-      style={{
-        backgroundImage: "url('/images/home/economic-outlook-bg.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        alignItems: "center",
-        display: "flex",
-      }}
+      className="relative z-[20] overflow-hidden section-y-md min-h-screen flex items-center bg-cover bg-center"
+      style={{ backgroundImage: "url('/images/home/economic-outlook-bg.png')" }}
     >
-      <div className="page-x-start flex items-center h-full">
+      {/* Top-entry fade — smooth transition from the white section above */}
+      <div aria-hidden="true" className="section-fade-top z-[3]" />
+
+      {/* Left-side blur panel — blurs carousel cards as they slide under the text column */}
+      <div aria-hidden="true" className="blur-panel-start z-[15]" />
+
+      <div className="page-x-start flex items-start h-full pt-24">
         {/* ── Left: counter + animated text + arrows ─────────── */}
-        <div className="w-90 shrink-0 flex gap-6 pe-8">
-          <p className="text-ui-md text-surface/40 tabular-nums">
+        <div className="w-90 shrink-0 flex gap-6 items-start z-20">
+          <p className="text-heading-1 text-surface/40 tabular-nums leading-none pt-1">
             {pad(activeIndex + 1)}/{pad(total)}
           </p>
-          <div>
+          <div className="flex flex-col gap-4">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-                animate={{ opacity: 1, y: 0 }}
+              <motion.h2
+                key={`title-${activeIndex}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={reduced ? { duration: 0 } : transitions.modal}
-                className="flex flex-col gap-4"
+                className="text-display-1 text-surface"
               >
-                <h2 className="text-display-1 text-surface">{active.title}</h2>
+                {active.title}
+              </motion.h2>
+            </AnimatePresence>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`body-${activeIndex}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={reduced ? { duration: 0 } : transitions.modal}
+                className="flex flex-col gap-8"
+              >
                 <p className="text-body-md text-surface/70">{active.body}</p>
+                <div className="flex items-center gap-4">
+                  <NavIconButton onClick={prev} ariaLabel="Previous slide" variant="ghost-dark">
+                    <IconArrow direction="start" size={14} />
+                  </NavIconButton>
+                  <NavIconButton onClick={next} ariaLabel="Next slide" variant="ghost-dark">
+                    <IconArrow direction="end" size={14} />
+                  </NavIconButton>
+                </div>
               </motion.div>
             </AnimatePresence>
-
-            <div className="flex items-center gap-2 mt-2">
-              <button
-                onClick={prev}
-                aria-label="Previous slide"
-                className="w-8 h-8 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <ChevronLeft />
-              </button>
-              <button
-                onClick={next}
-                aria-label="Next slide"
-                className="w-8 h-8 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <ChevronRight />
-              </button>
-            </div>
           </div>
         </div>
 
         {/* ── Curved-top vertical beam separator ─────────────── */}
         <SectionLine reduced={reduced} />
 
-        {/* ── Card carousel — overflow hides cards outside view ── */}
-        <div className="flex-1 overflow-hidden min-w-0 z-10">
+        {/* ── Card carousel — cards slide under the text column ── */}
+        <div className="flex-1 min-w-0 z-10 self-start pt-8">
           <motion.div
             className="flex gap-6 z-20"
             animate={{ x: reduced ? 0 : cardsX }}
@@ -217,10 +198,8 @@ export default function EconomicOutlookSection({
               const isPrev = offset === -1;
               const isNext = offset === 1;
 
-              // opacity: active=full, previous=faded (matches "fade as the card on the left"),
-              // next=partially visible, beyond±1=hidden
-              const opacity = 1;
-              // const opacity = isActive ? 1 : isPrev ? 0.25 : isNext ? 0.55 : 0;
+              // opacity: active=full, previous=faded, next=partially visible, beyond±1=hidden
+              const opacity = isActive ? 1 : isPrev ? 0.25 : isNext ? 0.55 : 0;
 
               return (
                 <motion.button
@@ -230,7 +209,7 @@ export default function EconomicOutlookSection({
                   transition={reduced ? { duration: 0 } : transitions.modal}
                   aria-current={isActive ? "true" : undefined}
                   aria-label={slide.title}
-                  className="relative overflow-hidden rounded-3xl w-110 h-110 shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20 "
+                  className="relative overflow-hidden rounded-feature w-110 h-110 shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20"
                 >
                   {/* Card background glow texture */}
                   <Image
@@ -240,6 +219,9 @@ export default function EconomicOutlookSection({
                     className="object-cover"
                     aria-hidden="true"
                   />
+
+                  {/* Left-edge depth fade — blends card start into section background */}
+                  <div aria-hidden="true" className="card-fade-inset" />
 
                   {/* Icon */}
                   <div className="relative z-10 flex items-center justify-center p-10">

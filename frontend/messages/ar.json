@@ -96,7 +96,8 @@
   "home": {
     "hero": {
       "title": "[TRANSLATE] Empowering Business Growth Across Abu Dhabi",
-      "cta": "[TRANSLATE] Know More →"
+      "cta": "[TRANSLATE] Know More →",
+      "body": "[TRANSLATE] Your trusted hub for business services, trade support, and investment opportunities in Abu Dhabi."
     },
     "about": {
       "tab0Label": "[TRANSLATE] Policy Advocacy",
@@ -161,7 +162,8 @@
       "panel5Cta": "[TRANSLATE] Innovate →",
       "chip0": "[TRANSLATE] Working Group",
       "chip1": "[TRANSLATE] Policy Agenda",
-      "chip2": "[TRANSLATE] Business Council"
+      "chip2": "[TRANSLATE] Business Council",
+      "title": "[TRANSLATE] Supporting your next stage of growth"
     },
     "events": {
       "eyebrow": "[TRANSLATE] What's On",

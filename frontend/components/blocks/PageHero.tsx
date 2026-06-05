@@ -67,7 +67,7 @@ export default function PageHero({
       {dark && (
         <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-scrim-40 to-transparent pointer-events-none z-10" />
       )}
-      {hasCrosshair && <CrosshairMotif locale={locale} />}
+      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={false} />}
       <div className="relative z-30 page-x max-w-[680px]">
         {breadcrumb && breadcrumb.length > 0 && (
           <div className="mb-6">

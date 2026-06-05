@@ -35,9 +35,7 @@ export default function CardGrid({
   return (
     <section className="page-x section-y-md">
       {header && (
-        <div className="mb-10">
-          <SectionHeader {...header} />
-        </div>
+        <SectionHeader {...header} className="mb-12" />
       )}
       <Grid cols={1} mdCols={2} lgCols={columns} gap={8}>
         {items.map((item) => (

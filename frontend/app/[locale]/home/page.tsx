@@ -9,6 +9,8 @@ import EconomicOutlookSection from "@/components/blocks/EconomicOutlookSection";
 import HomeImpactStoriesSection from "@/components/blocks/HomeImpactStoriesSection";
 import GlobalLatestNewsEvents from "@/components/blocks/GlobalLatestNewsEvents";
 import NetworkAffiliatesStrip from "@/components/blocks/NetworkAffiliatesStrip";
+import GlobalLineBeam from "./GlobalLineBeam";
+import GlobalLineTrack from "./GlobalLineTrack";
 
 export default async function HomePage({
   params,
@@ -19,7 +21,11 @@ export default async function HomePage({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return (
-    <>
+    <div className="relative overflow-x-clip">
+      {/* ── Global vertical line — full-page track with star-gap masking + fixed beam ── */}
+      <GlobalLineTrack />
+      <GlobalLineBeam />
+
       <Navbar />
 
       {/* Hero */}
@@ -28,7 +34,7 @@ export default async function HomePage({
         cta={{ label: t("hero.cta"), href: "/about" }}
         size="full"
         imageLabel="Abu Dhabi City — Full Bleed"
-        body="Your trusted hub for business services, trade support, and investment opportunities in Abu Dhabi. Discover everything you need to start, grow, or expand your business in one of the worlds most dynamic and fast-growing economies."
+        body={t("hero.body")}
         videoSrc="/videos/video_bg.mp4"
         locale={locale}
       />
@@ -173,8 +179,6 @@ export default async function HomePage({
         ]}
       />
 
-
-
       {/* Affiliated institutions strip */}
       <NetworkAffiliatesStrip
         eyebrow={t("network.eyebrow")}
@@ -217,6 +221,6 @@ export default async function HomePage({
       />
 
       <Footer />
-    </>
+    </div>
   );
 }

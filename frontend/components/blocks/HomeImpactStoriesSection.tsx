@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import Button from "@/components/Button";
+import IconArrow from "@/components/IconArrow";
 import { spring, transitions } from "@/lib/motion";
 
 export interface ImpactStoryItem {
@@ -20,27 +21,6 @@ interface HomeImpactStoriesSectionProps {
   cta: string;
   ctaHref?: string;
   items: ImpactStoryItem[];
-}
-
-// ── Arrow icon ─────────────────────────────────────────────────────────────
-
-function ArrowRight({ className }: { className?: string }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M3 8h10M9 4l4 4-4 4" />
-    </svg>
-  );
 }
 
 // ── Single story row ───────────────────────────────────────────────────────
@@ -75,36 +55,33 @@ function StoryRow({
       className={`flex  gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
     >
       {/* ── Category label ──────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row gap-5">
-
-        <div className="w-35 shrink-0">
-          <p className="text-body-sm text-foreground-muted leading-snug">
-            {item.category}
-          </p>
-        </div>
-
-        {/* ── Expandable image ────────────────────────────── */}
-        <motion.div
-          onMouseEnter={() => setImageHovered(true)}
-          onMouseLeave={() => setImageHovered(false)}
-          animate={{
-            width: !reduced && imageHovered ? IMG_W_HOVER : IMG_W_DEFAULT,
-          }}
-          transition={reduced ? { duration: 0 } : spring}
-          className="relative h-44 shrink-0 overflow-hidden rounded-xl cursor-pointer"
-        >
-          <Image
-            src={item.imageSrc}
-            alt={item.headline}
-            fill
-            className="object-cover object-center"
-          />
-        </motion.div>
+      <div className="w-36 shrink-0">
+        <p className="text-body-sm text-foreground-muted leading-snug">
+          {item.category}
+        </p>
       </div>
 
+      {/* ── Expandable image ────────────────────────────── */}
+      <motion.div
+        onMouseEnter={() => setImageHovered(true)}
+        onMouseLeave={() => setImageHovered(false)}
+        animate={{
+          width: !reduced && imageHovered ? IMG_W_HOVER : IMG_W_DEFAULT,
+        }}
+        transition={reduced ? { duration: 0 } : spring}
+        className="relative h-44 shrink-0 overflow-hidden rounded-media cursor-pointer"
+      >
+        <Image
+          src={item.imageSrc}
+          alt={item.headline}
+          fill
+          className="object-cover object-center"
+        />
+      </motion.div>
 
       {/* ── Story headline ──────────────────────────────── */}
-      <div className="flex-1 max-w-[340px] flex justify-around sm:justify-between flex-col ">
+      {/* max-w-[340px]: Figma-specified cap to prevent wide headlines from colliding with the arrow button */}
+      <div className="flex-1 max-w-[340px] flex flex-col justify-between">
         <Link href={item.href} className="group focus-visible:outline-none">
           <h3 className="text-[16px] sm:text-[20px] text-foreground group-hover:text-brand transition-colors duration-200">
             {item.headline}
@@ -121,7 +98,7 @@ function StoryRow({
             className="absolute inset-0 bg-brand opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-full"
             aria-hidden="true"
           />
-          <ArrowRight className="relative z-10 text-foreground group-hover:text-surface transition-colors duration-200" />
+          <IconArrow direction="end" size={16} className="relative z-10 text-foreground group-hover:text-surface transition-colors" />
         </Link>
       </div>
     </motion.div>
@@ -139,14 +116,14 @@ export default function HomeImpactStoriesSection({
   const reduced = useReducedMotion();
 
   return (
-    <section className="page-x section-y-md">
+    <section className="relative z-[20] bg-white page-x section-y-md">
       {/* Section title */}
       <motion.h2
         initial={{ opacity: 0, y: reduced ? 0 : 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={reduced ? { duration: 0 } : transitions.modal}
-        className="text-4xl font-bold text-foreground mb-12"
+        className="text-display-0 text-foreground mb-12"
       >
         {title}
       </motion.h2>
