@@ -33,6 +33,9 @@
   --color-brand: #0082F0;
   --color-brand-deep: rgb(3, 8, 125);
 
+  /* Section dark background — full-bleed dark sections (economic outlook, etc.) */
+  --color-section-dark: #060C26;
+
   /* Glass / scrim / overlay tokens */
   --color-scrim-5: rgba(0, 0, 0, 0.05);
   --color-scrim-10: rgba(0, 0, 0, 0.10);
@@ -291,16 +294,55 @@
   border-radius: inherit;
   background: linear-gradient(
     to right,
-    rgba(6, 12, 38, 0.88) 0%,
+    color-mix(in srgb, var(--color-section-dark) 88%, transparent) 0%,
     transparent 38%
   );
 }
 [dir="rtl"] .card-fade-inset {
   background: linear-gradient(
     to left,
-    rgba(6, 12, 38, 0.88) 0%,
+    color-mix(in srgb, var(--color-section-dark) 88%, transparent) 0%,
     transparent 38%
   );
+}
+
+/* Top-entry section fade — smooth bleed from a white section above into a dark full-bleed section.
+   Apply to the first child of the dark section. RTL-neutral (vertical gradient). */
+@utility section-fade-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 20rem; /* 320px */
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--color-surface) 0%, transparent 100%);
+}
+
+/* Half-section backdrop-blur + dark gradient — obscures carousel cards sliding under the text
+   column on dark full-bleed sections. Covers ~48% from the inline-start edge. RTL-aware. */
+@utility blur-panel-start {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: blur(var(--blur-overlay));
+  -webkit-backdrop-filter: blur(var(--blur-overlay));
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-section-dark) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-section-dark) 30%, transparent) 26%,
+    transparent 48%
+  );
+  mask-image: linear-gradient(to right, black 0%, black 26%, transparent 48%);
+  -webkit-mask-image: linear-gradient(to right, black 0%, black 26%, transparent 48%);
+}
+[dir="rtl"] .blur-panel-start {
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--color-section-dark) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-section-dark) 30%, transparent) 26%,
+    transparent 48%
+  );
+  mask-image: linear-gradient(to left, black 0%, black 26%, transparent 48%);
+  -webkit-mask-image: linear-gradient(to left, black 0%, black 26%, transparent 48%);
 }
 
 /* =============================================================================

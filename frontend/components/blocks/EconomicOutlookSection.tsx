@@ -4,7 +4,8 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { transitions, spring } from "@/lib/motion";
-import { CROSSHAIR_TRACK_INSET } from "@/lib/crosshair";
+import IconArrow from "@/components/IconArrow";
+import NavIconButton from "@/components/primitives/NavIconButton";
 
 // ── Card dimensions — kept in sync with Tailwind classes below ─────────────
 const CARD_W = 440; // w-110
@@ -18,6 +19,8 @@ const ICON_SRCS = [
   "/images/home/icon-02.png",
   "/images/home/icon-03.svg",
 ];
+
+// ChevronLeft/Right removed — use <IconArrow direction="start/end"> from @/components/IconArrow
 
 function SectionLine({ reduced }: { reduced: boolean | null }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -59,13 +62,13 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
       {d && (
         <svg
           aria-hidden="true"
-          className="absolute top-0 start-0 pointer-events-none"
+          className="absolute top-0 start-0 pointer-events-none text-surface/55"
           width={sectionW}
           height={turnY + depth}
         >
           <path
             d={d}
-            stroke="rgba(255,255,255,0.55)"
+            stroke="currentColor"
             strokeWidth="2"
             fill="none"
             strokeLinecap="round"
@@ -73,44 +76,6 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
         </svg>
       )}
     </div>
-  );
-}
-
-// ── Arrow icons ────────────────────────────────────────────────────────────
-
-function ChevronLeft() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 11L5 7l4-4" />
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 11l4-4-4-4" />
-    </svg>
   );
 }
 
@@ -159,44 +124,14 @@ export default function EconomicOutlookSection({
 
   return (
     <section
-      className="relative z-[20] overflow-hidden section-y-md min-h-screen"
-      style={{
-        backgroundImage: "url('/images/home/economic-outlook-bg.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        alignItems: "center",
-        display: "flex",
-      }}
+      className="relative z-[20] overflow-hidden section-y-md min-h-screen flex items-center bg-cover bg-center"
+      style={{ backgroundImage: "url('/images/home/economic-outlook-bg.png')" }}
     >
       {/* Top-entry fade — smooth transition from the white section above */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 pointer-events-none z-[3]"
-        style={{
-          height: "320px",
-          background:
-            "linear-gradient(to bottom, var(--color-surface) 0%, transparent 100%)",
-        }}
-      />
+      <div aria-hidden="true" className="section-fade-top z-[3]" />
 
-      {/* Left-side blur panel — sits above cards, below text; blurs cards as they slide under */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none z-[15]"
-        style={{
-          backdropFilter: "blur(var(--blur-overlay))",
-          WebkitBackdropFilter: "blur(var(--blur-overlay))",
-          background: isRTL
-            ? "linear-gradient(to left, rgba(6,12,38,0.55) 0%, rgba(6,12,38,0.3) 26%, transparent 48%)"
-            : "linear-gradient(to right, rgba(6,12,38,0.55) 0%, rgba(6,12,38,0.3) 26%, transparent 48%)",
-          maskImage: isRTL
-            ? "linear-gradient(to left, black 0%, black 26%, transparent 48%)"
-            : "linear-gradient(to right, black 0%, black 26%, transparent 48%)",
-          WebkitMaskImage: isRTL
-            ? "linear-gradient(to left, black 0%, black 26%, transparent 48%)"
-            : "linear-gradient(to right, black 0%, black 26%, transparent 48%)",
-        }}
-      />
+      {/* Left-side blur panel — blurs carousel cards as they slide under the text column */}
+      <div aria-hidden="true" className="blur-panel-start z-[15]" />
 
       <div className="page-x-start flex items-start h-full pt-24">
         {/* ── Left: counter + animated text + arrows ─────────── */}
@@ -228,20 +163,12 @@ export default function EconomicOutlookSection({
               >
                 <p className="text-body-md text-surface/70">{active.body}</p>
                 <div className="flex items-center gap-4">
-                  <button
-                    onClick={prev}
-                    aria-label="Previous slide"
-                    className="w-11 h-11 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-                  >
-                    <ChevronLeft />
-                  </button>
-                  <button
-                    onClick={next}
-                    aria-label="Next slide"
-                    className="w-11 h-11 rounded-full bg-surface/10 hover:bg-surface/20 flex items-center justify-center text-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-                  >
-                    <ChevronRight />
-                  </button>
+                  <NavIconButton onClick={prev} ariaLabel="Previous slide" variant="ghost-dark">
+                    <IconArrow direction="start" size={14} />
+                  </NavIconButton>
+                  <NavIconButton onClick={next} ariaLabel="Next slide" variant="ghost-dark">
+                    <IconArrow direction="end" size={14} />
+                  </NavIconButton>
                 </div>
               </motion.div>
             </AnimatePresence>
