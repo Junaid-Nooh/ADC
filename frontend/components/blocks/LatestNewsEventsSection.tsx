@@ -52,7 +52,7 @@ export default function LatestNewsEventsSection({
       />
 
       {/* Header — full width with page-x padding */}
-      <div className="relative z-30 page-x flex items-center justify-between mb-4">
+      <div className="relative z-30 page-x flex items-center justify-between mb-12">
         <h2 className="text-display-1 font-bold">{eyebrow}</h2>
         {viewAllHref && (
           <Button variant="outline-dark" size="sm" href={viewAllHref}>

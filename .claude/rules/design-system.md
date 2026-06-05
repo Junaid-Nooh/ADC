@@ -96,6 +96,22 @@ The three section-y utilities are pre-approved and all on-grid:
 
 Use `section-y-lg` for feature sections that deserve grand treatment (hero exits, CTA banners). Use `section-y-md` for standard content sections. `section-y-sm` for tight utility strips (affiliates, footer-adjacent).
 
+### Standard header-to-content gap
+
+Every `<SectionHeader>` must carry `className="mb-12"` (48px) as its bottom spacing unless the block explicitly justifies a different value with an inline comment.
+
+```tsx
+// ✓
+<SectionHeader eyebrow={eyebrow} title={title} className="mb-12" />
+
+// ✗ — all of these drift the standard
+<SectionHeader ... className="mb-10" />   // too tight
+<SectionHeader ... className="mb-16" />   // too loose
+<SectionHeader ... />                     // collapses title into content
+```
+
+Exception: when `SectionHeader` sits beside its content in a grid column (e.g. `FAQSection`) the header-to-content gap is defined by the grid column gap, not `mb-*`.
+
 ## Elevation through borders, not shadows
 
 Cards use a 1px border and background contrast. Reserve shadows for true overlays (popovers, dropdowns, drawers).

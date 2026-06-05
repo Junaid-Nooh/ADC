@@ -59,7 +59,7 @@ export default function NetworkAffiliatesStrip({
 }: NetworkAffiliatesStripProps) {
   return (
     <section className="page-x section-y-md" aria-labelledby="affiliates-strip-heading">
-      <div className="mb-10">
+      <div className="mb-12">
         {/* <p className="text-body-sm text-foreground-subtle mb-2">{eyebrow}</p> */}
         <h2 id="affiliates-strip-heading" className="text-4xl font-bold text-foreground">
           {title}

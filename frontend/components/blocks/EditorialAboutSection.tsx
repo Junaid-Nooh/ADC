@@ -54,7 +54,7 @@ export default function EditorialAboutSection({
         title={title}
         align="center"
         size="xl"
-        className="max-w-[620px] mx-auto mb-16"
+        className="max-w-[620px] mx-auto mb-12"
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-20">

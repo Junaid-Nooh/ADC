@@ -34,8 +34,8 @@ export default function HomeTabSection() {
   const reduced = useReducedMotion();
 
   return (
-    <div className="page-x min-h-screen flex flex-col justify-center ">
-      <h2 className="mb-8 text-4xl font-bold ">
+    <div className="page-x section-y-md min-h-screen flex flex-col justify-center">
+      <h2 className="mb-12 text-4xl font-bold">
         Supporting your next <br /> stage of growth
       </h2>
       <section className="relative flex min-h-[60vh] overflow-hidden w-full ">

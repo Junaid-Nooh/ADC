@@ -30,7 +30,7 @@ export default function OfferingsTab() {
         title={t('title')}
         size="xl"
         titleClassName=""
-        className="mb-10"
+        className="mb-12"
       />
       <ImageAccordion items={items} />
     </section>
