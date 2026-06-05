@@ -7,7 +7,7 @@ export default async function Footer() {
   const locale = await getLocale();
 
   return (
-    <footer className="bg-brand-blue text-white page-x pt-20 pb-12 min-h-screen flex flex-col justify-between">
+    <footer className="relative z-[20] bg-brand-blue text-white page-x pt-20 pb-12 min-h-screen flex flex-col justify-between">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16 flex justify-between">
         {/* Column 1 — headline + email */}
         <div>

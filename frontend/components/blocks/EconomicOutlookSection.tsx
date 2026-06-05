@@ -25,37 +25,46 @@ const ICON_SRCS = [
 function SectionLine({ reduced }: { reduced: boolean | null }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [sectionW, setSectionW] = useState(0);
+  const [sectionH, setSectionH] = useState(0);
 
   useEffect(() => {
-    // Measure the section element width so x % values become precise pixels.
     const section = wrapRef.current?.closest("section") as HTMLElement | null;
     if (!section) return;
-    const ro = new ResizeObserver(() => setSectionW(section.offsetWidth));
+    const update = () => {
+      setSectionW(section.offsetWidth);
+      setSectionH(section.offsetHeight);
+    };
+    const ro = new ResizeObserver(update);
     ro.observe(section);
-    setSectionW(section.offsetWidth);
+    update();
     return () => ro.disconnect();
   }, []);
 
-  const r = 22;      // corner radius px
-  const turnY = 200; // px from section top where the line turns
-  const depth = 900; // how far down the left vertical extends
+  const r = 22;
+  const turnY = 200; // px from section top where the line turns left
 
-  // CROSSHAIR ≈ 15% from right = 85% from left.
-  // Left arm at ~62%: page-x + w-90 + PEEK + half-card ≈ 942px at 1440px viewport.
-  const cX = sectionW * 0.85;
-  const lX = sectionW * 0.62;
+  const cX = sectionW * 0.85; // global line position (15% from right)
+  const lX = sectionW * 0.62; // left arm position
 
-  // Two rounded corners: top-right (vertical → horizontal) and bottom-left (horizontal → vertical).
-  const d = sectionW
-    ? [
-        `M ${cX} 0`,
-        `L ${cX} ${turnY - r}`,
-        `Q ${cX} ${turnY} ${cX - r} ${turnY}`,
-        `L ${lX + r} ${turnY}`,
-        `Q ${lX} ${turnY} ${lX} ${turnY + r}`,
-        `L ${lX} ${turnY + depth}`,
-      ].join(" ")
-    : "";
+  // Close the loop ~60px from the section bottom so the reconnect is visible
+  // within the dark section before GlobalLineTrack takes over below.
+  const closingY = sectionH > 0 ? sectionH - 60 : turnY + 700;
+
+  const d =
+    sectionW && sectionH
+      ? [
+          `M ${cX} 0`,
+          `L ${cX} ${turnY - r}`,
+          `Q ${cX} ${turnY} ${cX - r} ${turnY}`,
+          `L ${lX + r} ${turnY}`,
+          `Q ${lX} ${turnY} ${lX} ${turnY + r}`,
+          `L ${lX} ${closingY - r}`,
+          `Q ${lX} ${closingY} ${lX + r} ${closingY}`,
+          `L ${cX - r} ${closingY}`,
+          `Q ${cX} ${closingY} ${cX} ${closingY + r}`,
+          `L ${cX} ${sectionH}`,
+        ].join(" ")
+      : "";
 
   return (
     <div ref={wrapRef} className="absolute inset-0 pointer-events-none z-[1]">
@@ -64,7 +73,7 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
           aria-hidden="true"
           className="absolute top-0 start-0 pointer-events-none text-surface/55"
           width={sectionW}
-          height={turnY + depth}
+          height={sectionH}
         >
           <path
             d={d}

@@ -135,7 +135,7 @@ export default function HomeImpactStoriesSection({
   const reduced = useReducedMotion();
 
   return (
-    <section className="page-x section-y-md">
+    <section className="relative z-[20] bg-white page-x section-y-md">
       {/* Section title */}
       <motion.h2
         initial={{ opacity: 0, y: reduced ? 0 : 16 }}
