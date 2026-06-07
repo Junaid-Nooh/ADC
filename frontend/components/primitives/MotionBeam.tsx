@@ -1,5 +1,6 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import type { CSSProperties } from 'react';
 // continuous loop — linear easing exception per animation rules (@/lib/motion)
 
@@ -32,7 +33,11 @@ export default function MotionBeam({
   style,
 }: MotionBeamProps) {
   const reducedMotion = useReducedMotion();
-  if (reducedMotion) return null;
+  // Mount guard: server renders null; client initial render matches; beam appears after hydration.
+  // Prevents mismatch when useReducedMotion() returns null on server but true on client.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  if (!mounted || reducedMotion) return null;
 
   return (
     <motion.div

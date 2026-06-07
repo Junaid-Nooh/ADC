@@ -72,8 +72,17 @@ export default function HomeServicesSection({
   }, [tick, reduced, items.length]);
 
   return (
-    <motion.section
-      initial={{ y: reduced ? 0 : 60 }}
+    <section className="relative overflow-hidden section-y-md min-h-screen">
+      {/* Background separated from motion element — framer-motion serialises inline styles
+          as kebab-case in SSR (background-image) but React expects camelCase (backgroundImage),
+          causing an attribute hydration mismatch. Plain elements have no such issue. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/home/economic-outlook-bg.png')" }}
+      />
+    <motion.div
+      initial={{ y: 60 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={
@@ -81,12 +90,7 @@ export default function HomeServicesSection({
           ? { duration: 0 }
           : { type: "tween", ease: EASING.out, duration: 0.7 }
       }
-      className="relative overflow-hidden section-y-md min-h-screen"
-      style={{
-        backgroundImage: "url('/images/home/economic-outlook-bg.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+      className="relative"
     >
       {/* ── Heading + image ──────────────────────────────────────────────── */}
       <div className="relative z-20 page-x flex flex-col gap-10 w-[85%] pe-0">
@@ -246,6 +250,7 @@ export default function HomeServicesSection({
           </div>
         </div>
       </CrosshairSplitLayout>
-    </motion.section>
+    </motion.div>
+    </section>
   );
 }

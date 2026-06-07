@@ -96,11 +96,11 @@ export default function LatestNewsEventsSection({
               <motion.div
                 key={i}
                 className="shrink-0 w-64 snap-start"
-                initial={{ y: reduced ? 0 : 40, opacity: 0 }}
+                initial={{ y: 40, opacity: 0 }}
                 animate={
                   isInView
                     ? { y: 0, opacity: 1 }
-                    : { y: reduced ? 0 : 40, opacity: 0 }
+                    : { y: 40, opacity: 0 }
                 }
                 transition={
                   reduced

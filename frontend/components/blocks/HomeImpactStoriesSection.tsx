@@ -46,13 +46,13 @@ function StoryRow({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduced ? 0 : 24 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={
         reduced ? { duration: 0 } : { ...transitions.modal, delay: index * 0.1 }
       }
-      className={`flex  gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
+      className={`flex flex-col sm:flex-row  gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
     >
       {/* ── Category label ──────────────────────────────── */}
       <div className="w-36 shrink-0">
@@ -119,7 +119,7 @@ export default function HomeImpactStoriesSection({
     <section className="relative z-[20] bg-white page-x section-y-md">
       {/* Section title */}
       <motion.h2
-        initial={{ opacity: 0, y: reduced ? 0 : 16 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={reduced ? { duration: 0 } : transitions.modal}

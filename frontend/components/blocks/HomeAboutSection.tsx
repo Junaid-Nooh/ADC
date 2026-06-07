@@ -34,7 +34,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
 
   return (
     <section className="page-x section-y-md min-h-screen flex items-center relative">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-28">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-0 sm:pe-28">
         {/* ── Left: animated content per tab ─────────────────── */}
         <div>
           <AnimatePresence mode="wait" initial={false}>
@@ -106,7 +106,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
         </div>
 
         {/* ── Center: all images pre-rendered; active slides up, others wait below ── */}
-        <div className="relative overflow-hidden rounded-pill h-[700px]">
+        <div className="relative overflow-hidden rounded-pill h-175 z-[-1]">
           {tabs.map((tab, i) => (
             <motion.div
               key={tab.id}

@@ -85,10 +85,10 @@ export default function HomeTabSection() {
   return (
     <div ref={sectionRef} className="relative z-[20] bg-white page-x section-y-md min-h-screen flex flex-col justify-center">
       <SectionExitLine sectionRef={sectionRef} />
-      <h2 className="mb-12 text-display-0">
+      <h2 className="mb-12 text-display-2 sm:text-display-0 ">
         {t("title")}
       </h2>
-      <section className="relative z-[20] flex min-h-[60vh] overflow-hidden w-full">
+      <section className="relative z-[20] flex flex-col sm:flex-row min-h-[60vh] overflow-hidden w-full">
         {/* ── Left panel: bg image + glass card ─────────────── */}
         <div
           className="relative page-x flex items-center shrink-0"
@@ -99,7 +99,7 @@ export default function HomeTabSection() {
           }}
         >
           {/* Glass card — exact spec from Figma */}
-          <div className="px-8 py-8">
+          <div className="px-0 sm:px-8 py-8">
             {/* Tab list */}
             <nav aria-label={t("eyebrow")}>
               <ul className="flex flex-col gap-1" role="list">
