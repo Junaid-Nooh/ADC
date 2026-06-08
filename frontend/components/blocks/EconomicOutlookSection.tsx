@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { transitions, spring } from "@/lib/motion";
+import { transitions, spring, EASING } from "@/lib/motion";
 import IconArrow from "@/components/IconArrow";
 import NavIconButton from "@/components/primitives/NavIconButton";
 
@@ -20,7 +20,7 @@ const ICON_SRCS = [
   "/images/home/icon-03.svg",
 ];
 
-function SectionLine(_: { reduced: boolean | null }) {
+function SectionLine({ reduced }: { reduced: boolean | null }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [sectionW, setSectionW] = useState(0);
   const [sectionH, setSectionH] = useState(0);
@@ -73,12 +73,24 @@ function SectionLine(_: { reduced: boolean | null }) {
           width={sectionW}
           height={sectionH}
         >
-          <path
+          <motion.path
+            key={d}
             d={d}
             stroke="currentColor"
             strokeWidth="2"
             fill="none"
             strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={
+              reduced
+                ? { duration: 0 }
+                : {
+                    pathLength: { type: 'tween', ease: EASING.smooth, duration: 1.6, delay: 0.35 },
+                    opacity: { duration: 0.3, delay: 0.2 },
+                  }
+            }
           />
         </svg>
       )}
@@ -142,7 +154,13 @@ export default function EconomicOutlookSection({
 
       <div className="page-x-start flex items-start h-full pt-24">
         {/* ── Left: counter + animated text + arrows ─────────── */}
-        <div className="w-90 shrink-0 flex gap-6 items-start z-20">
+        <motion.div
+          className="w-90 shrink-0 flex gap-6 items-start z-20"
+          initial={{ opacity: 0, x: reduced ? 0 : -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={reduced ? { duration: 0 } : { type: 'tween', ease: EASING.smooth, duration: 0.9 }}
+        >
           <p className="text-heading-1 text-surface/40 tabular-nums leading-none pt-1">
             {pad(activeIndex + 1)}/{pad(total)}
           </p>
@@ -180,13 +198,19 @@ export default function EconomicOutlookSection({
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
 
         {/* ── Curved-top vertical beam separator ─────────────── */}
         <SectionLine reduced={reduced} />
 
         {/* ── Card carousel — cards slide under the text column ── */}
-        <div className="flex-1 min-w-0 z-10 self-start pt-8">
+        <motion.div
+          className="flex-1 min-w-0 z-10 self-start pt-8"
+          initial={{ opacity: 0, x: reduced ? 0 : 80 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={reduced ? { duration: 0 } : { type: 'tween', ease: EASING.smooth, duration: 0.9, delay: 0.2 }}
+        >
           <motion.div
             className="flex gap-6 z-20"
             animate={{ x: reduced ? 0 : cardsX }}
@@ -238,7 +262,7 @@ export default function EconomicOutlookSection({
               );
             })}
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

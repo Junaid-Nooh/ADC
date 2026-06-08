@@ -81,15 +81,18 @@ export default function HomeServicesSection({
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/images/home/economic-outlook-bg.png')" }}
       />
+    {/* Perspective frustum — wraps all content so rotateX renders in 3-D */}
+    <div style={{ perspective: '1000px' }}>
     <motion.div
-      initial={{ y: 60 }}
-      whileInView={{ y: 0 }}
+      initial={{ opacity: 0, y: 60, rotateX: reduced ? 0 : 12 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={
         reduced
           ? { duration: 0 }
-          : { type: "tween", ease: EASING.out, duration: 0.7 }
+          : { type: "tween", ease: EASING.smooth, duration: 0.95 }
       }
+      style={{ transformOrigin: '50% 100%' }}
       className="relative"
     >
       {/* ── Heading + image ──────────────────────────────────────────────── */}
@@ -162,7 +165,7 @@ export default function HomeServicesSection({
                 {i === activeIndex && (
                   <motion.div
                     key={tick}
-                    className="absolute inset-y-0 start-0 bg-surface"
+                    className="absolute inset-y-0 inset-s-0 bg-surface"
                     initial={{ width: "0%" }}
                     animate={{ width: "100%" }}
                     transition={
@@ -251,6 +254,7 @@ export default function HomeServicesSection({
         </div>
       </CrosshairSplitLayout>
     </motion.div>
+    </div>{/* /perspective */}
     </section>
   );
 }

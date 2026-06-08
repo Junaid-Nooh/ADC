@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, type RefObject } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { transitions, spring } from "@/lib/motion";
+import { transitions, spring, EASING } from "@/lib/motion";
 
 const TABS = [0, 1, 2, 3, 4, 5] as const;
 
@@ -20,10 +20,43 @@ const TAB_IMAGES: Record<number, string> = {
 
 const CHIPS = ["chip0", "chip1", "chip2"] as const;
 
+// ── Entrance variants — module-level for stable references ────────────────
+
+const headingV = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.75 } },
+};
+
+const leftV = {
+  hidden: { opacity: 0, x: -44 },
+  visible: { opacity: 1, x: 0, transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.8, delay: 0.15 } },
+};
+
+const rightV = {
+  hidden: { opacity: 0, scale: 0.97 },
+  visible: { opacity: 1, scale: 1, transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.9, delay: 0.25 } },
+};
+
+const chipsV = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.55 } },
+};
+
+const chipV = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: transitions.base },
+};
+
+const VIEWPORT = { once: true, margin: '-80px' as const };
+
+// ── Section exit-line SVG ─────────────────────────────────────────────────
+
 function SectionExitLine({
   sectionRef,
+  reduced,
 }: {
   sectionRef: RefObject<HTMLDivElement | null>;
+  reduced: boolean | null;
 }) {
   const [dims, setDims] = useState({ w: 0, h: 0 });
 
@@ -57,13 +90,25 @@ function SectionExitLine({
       className="absolute top-0 start-0 pointer-events-none z-0 text-foreground"
       aria-hidden="true"
     >
-      <path
+      <motion.path
+        key={d}
         d={d}
         stroke="currentColor"
         strokeOpacity="0.15"
         strokeWidth="2"
         fill="none"
         strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={VIEWPORT}
+        transition={
+          reduced
+            ? { duration: 0 }
+            : {
+                pathLength: { type: 'tween', ease: EASING.smooth, duration: 1.8, delay: 0.4 },
+                opacity: { duration: 0.3, delay: 0.3 },
+              }
+        }
       />
     </svg>
   );
@@ -84,14 +129,27 @@ export default function HomeTabSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   return (
     <div ref={sectionRef} className="relative z-[20] bg-white page-x section-y-md min-h-screen flex flex-col justify-center">
-      <SectionExitLine sectionRef={sectionRef} />
-      <h2 className="mb-12 text-display-2 sm:text-display-0 ">
+      <SectionExitLine sectionRef={sectionRef} reduced={reduced} />
+
+      {/* Heading — rises in first */}
+      <motion.h2
+        className="mb-12 text-display-2 sm:text-display-0"
+        variants={headingV}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+      >
         {t("title")}
-      </h2>
+      </motion.h2>
+
       <section className="relative z-[20] flex flex-col sm:flex-row min-h-[60vh] overflow-hidden w-full">
-        {/* ── Left panel: bg image + glass card ─────────────── */}
-        <div
+        {/* ── Left panel: slides in from start edge ──────── */}
+        <motion.div
           className="relative page-x flex items-center shrink-0"
+          variants={leftV}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
           style={{
             backgroundImage: "url('/images/home/support-left-side-bg.png')",
             backgroundSize: "cover",
@@ -155,10 +213,16 @@ export default function HomeTabSection() {
               </ul>
             </nav>
           </div>
-        </div>
+        </motion.div>
 
-        {/* ── Right panel: full-bleed image ─────────────────── */}
-        <div className="flex-1 relative min-w-0">
+        {/* ── Right panel: scales up + fades in ─────────────── */}
+        <motion.div
+          className="flex-1 relative min-w-0"
+          variants={rightV}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+        >
           <AnimatePresence mode="sync" initial={false}>
             <motion.div
               key={active}
@@ -184,18 +248,25 @@ export default function HomeTabSection() {
             aria-hidden="true"
           />
 
-          {/* Chips — bottom end corner */}
-          <div className="absolute bottom-6 end-6 flex gap-2 flex-wrap z-10">
+          {/* Chips — stagger in from bottom-end corner */}
+          <motion.div
+            className="absolute bottom-6 inset-e-6 flex gap-2 flex-wrap z-10"
+            variants={chipsV}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT}
+          >
             {CHIPS.map((key) => (
-              <span
+              <motion.span
                 key={key}
+                variants={chipV}
                 className="px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-badge text-surface text-body-sm"
               >
                 {t(key)}
-              </span>
+              </motion.span>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
     </div>
   );

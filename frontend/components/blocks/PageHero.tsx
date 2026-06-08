@@ -1,7 +1,11 @@
+'use client';
+
+import { motion, useReducedMotion } from 'framer-motion';
 import ImagePlaceholder from "../ImagePlaceholder";
 import Button from "../Button";
 import Breadcrumb from "../Breadcrumb";
 import CrosshairMotif from "../primitives/CrosshairMotif";
+import { EASING, transitions } from '@/lib/motion';
 
 type HeroSize = "sm" | "md" | "full";
 
@@ -10,6 +14,56 @@ const SIZE_CLASSES: Record<HeroSize, string> = {
   md: "min-h-[60vh]",
   full: "min-h-screen",
 };
+
+// ── Variants — module-level so references are stable across renders ────────
+
+// Background: Ken Burns depth zoom
+const mediaV = {
+  hidden: { scale: 1.08 },
+  visible: {
+    scale: 1,
+    transition: { type: 'tween' as const, ease: EASING.smooth, duration: 2.2 },
+  },
+};
+
+// Content block: 3-D perspective tilt entrance
+const blockV = {
+  hidden: { opacity: 0, y: 60, rotateX: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.95, delay: 0.1 },
+  },
+};
+
+// Title h1: orchestrates word stagger (children inherit "hidden"/"visible")
+const titleV = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.055, delayChildren: 0.28 } },
+};
+
+// Each word span
+const wordV = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: transitions.base },
+};
+
+// Body paragraph (relative to when parent block becomes "visible")
+const bodyV = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { ...transitions.modal, delay: 0.55 } },
+};
+
+// CTA row
+const ctaV = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { ...transitions.base, delay: 0.72 } },
+};
+
+const VIEWPORT = { once: true, amount: 0.01 as const };
+
+// ── Component ──────────────────────────────────────────────────────────────
 
 interface PageHeroProps {
   eyebrow?: string;
@@ -42,13 +96,23 @@ export default function PageHero({
   locale = "en",
   showCrosshair,
 }: PageHeroProps) {
+  const reduced = useReducedMotion();
   const hasCrosshair = showCrosshair ?? !!videoSrc;
+
+  const noMotion = { hidden: {}, visible: {} };
 
   return (
     <section
       className={`relative ${SIZE_CLASSES[size]} flex items-end pb-16 overflow-hidden`}
     >
-      <div className="absolute inset-0">
+      {/* ── Background media — Ken Burns zoom ─────────────── */}
+      <motion.div
+        className="absolute inset-0"
+        variants={reduced ? noMotion : mediaV}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+      >
         {videoSrc ? (
           <video
             src={videoSrc}
@@ -63,30 +127,82 @@ export default function PageHero({
         ) : (
           <ImagePlaceholder className="h-full w-full" label={imageLabel} />
         )}
-      </div>
+      </motion.div>
+
+      {/* ── Gradient vignette ─────────────────────────────── */}
       {dark && (
-        <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-scrim-40 to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-x-0 bottom-0 h-[60%] bg-linear-to-t from-scrim-40 to-transparent pointer-events-none z-10" />
       )}
+
       {hasCrosshair && <CrosshairMotif locale={locale} showVertical={false} />}
-      <div className="relative z-30 page-x max-w-[680px]">
-        {breadcrumb && breadcrumb.length > 0 && (
-          <div className="mb-6">
-            <Breadcrumb
-              items={breadcrumb}
-              navAriaLabel={breadcrumbNavAriaLabel}
-              light
-            />
-          </div>
-        )}
-        {eyebrow && (
-          <p className="text-body-md font-light text-surface/60 mb-4">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="text-display-1 text-surface mb-6">{title}</h1>
-        {body && (
-          <p className="text-body-lg font-light text-surface/70 mb-8">{body}</p>
-        )}
+
+      {/* ── Content — 3-D perspective entrance ────────────── */}
+      {/* Outer div supplies the perspective frustum; child rotates inside it */}
+      <div className="relative z-30 page-x max-w-170" style={{ perspective: '1000px' }}>
+        <motion.div
+          variants={reduced ? noMotion : blockV}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          style={{ transformOrigin: '50% 100%' }}
+        >
+          {breadcrumb && breadcrumb.length > 0 && (
+            <div className="mb-6">
+              <Breadcrumb
+                items={breadcrumb}
+                navAriaLabel={breadcrumbNavAriaLabel}
+                light
+              />
+            </div>
+          )}
+
+          {eyebrow && (
+            <p className="text-body-md font-light text-surface/60 mb-4">{eyebrow}</p>
+          )}
+
+          {/* Title — stagger via variant propagation through titleV → wordV */}
+          <motion.h1
+            variants={reduced ? noMotion : titleV}
+            className="text-display-1 text-surface mb-6"
+          >
+            {title.split(' ').map((word, i) => (
+              <motion.span
+                key={i}
+                variants={reduced ? noMotion : wordV}
+                className="inline-block me-[0.28em]"
+              >
+                {word}
+              </motion.span>
+            ))}
+          </motion.h1>
+
+          {body && (
+            <motion.p
+              variants={reduced ? noMotion : bodyV}
+              className="text-body-lg font-light text-surface/70 mb-8"
+            >
+              {body}
+            </motion.p>
+          )}
+
+          {(cta || secondaryCta) && (
+            <motion.div
+              variants={reduced ? noMotion : ctaV}
+              className="flex items-center gap-4 flex-wrap"
+            >
+              {cta && (
+                <Button variant="outline-dark" size="lg" href={cta.href} className="self-start">
+                  {cta.label}
+                </Button>
+              )}
+              {secondaryCta && (
+                <Button variant="outline-dark" size="lg" href={secondaryCta.href} className="self-start">
+                  {secondaryCta.label}
+                </Button>
+              )}
+            </motion.div>
+          )}
+        </motion.div>
       </div>
     </section>
   );
