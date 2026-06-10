@@ -1,4 +1,9 @@
+export { default as AboutPageVisionComponent } from './AboutPageVisionComponent';
 export { default as AsymmetricImageGrid } from './AsymmetricImageGrid';
+export { default as ChairmanMessageSection } from './ChairmanMessageSection';
+export type { ChairmanMessageSectionProps } from './ChairmanMessageSection';
+export { default as OurJourneySection } from './OurJourneySection';
+export type { OurJourneySectionProps } from './OurJourneySection';
 export { default as CalendarGrid } from './CalendarGrid';
 export { default as CardGrid } from './CardGrid';
 export { default as CTABanner } from './CTABanner';

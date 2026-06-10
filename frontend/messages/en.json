@@ -331,7 +331,7 @@
   "about": {
     "hero": {
       "eyebrow": "About Us",
-      "title": "Guided by Conviction. Driven by Purpose.",
+      "title": "The Abu Dhabi Chamber serves as an advocate, delivering the private sector's present and future aspirations to the concerned authorities",
       "body": "Since 1969, Abu Dhabi Chamber has been the institutional voice of the emirate's private sector — connecting businesses to policy, markets, and capability."
     },
     "history": {
@@ -346,7 +346,9 @@
       "visionLabel": "Vision",
       "visionText": "To be the leading business chamber in the world, driving the growth and prosperity of Abu Dhabi's economy.",
       "missionLabel": "Mission",
-      "missionText": "To champion Abu Dhabi's private sector by providing access to services, advocacy, markets, and capabilities that enable businesses to grow and thrive."
+      "missionText": "To champion Abu Dhabi's private sector by providing access to services, advocacy, markets, and capabilities that enable businesses to grow and thrive.",
+      "visionBody": "Our vision is to be the foremost advocate for Abu Dhabi's private sector, creating connections and opportunities that enable businesses to thrive globally.",
+      "missionBody": "We champion the private sector through advocacy, services, and international connections that empower businesses across Abu Dhabi and beyond."
     },
     "stats": {
       "s0Label": "Founded",
@@ -368,12 +370,72 @@
       "eyebrow": "Our Network",
       "title": "Stronger Together",
       "body": "Seven affiliated institutions — each a specialist in their domain. Together, covering every dimension of Abu Dhabi's business landscape.",
-      "cta": "Explore All Affiliates →"
+      "cta": "Explore All Affiliates →",
+      "aff0Name": "ArbitrateAD",
+      "aff0Alt": "ArbitrateAD — Abu Dhabi Commercial Arbitration Centre",
+      "aff1Name": "SKEA",
+      "aff1Desc": "Sheikh Khalifa Excellence Award",
+      "aff2Name": "Emirates Franchise Association",
+      "aff2Alt": "Emirates Franchise Association",
+      "aff3Name": "ADSM",
+      "aff3Alt": "Abu Dhabi School of Management"
     },
     "cta": {
       "title": "Your Growth Starts Here",
       "joinCta": "Become a Member →",
       "servicesCta": "Explore Services →"
+    },
+    "intro": {
+      "body1": "In addition, we are keen to support the growth of the business sector and promote its competitiveness by introducing supporting and innovative initiatives and services that align with the highest international standards to meet the needs of the private sector.",
+      "body2": "Furthermore, the Chamber plays a key role in advancing economic collaboration, promoting trade exchange, and attracting FDIs as it adopts an ambitious vision that adapts to the evolving global economy and contributes to building a sustainable knowledge-based economy in Abu Dhabi."
+    },
+    "chairman": {
+      "eyebrow": "From Our Chairman",
+      "greeting": "Members and Partners of the Abu Dhabi Chamber of Commerce and Industry,",
+      "body": "In line with our role in orchestrating efforts and initiatives to empower the private sector in Abu Dhabi, we remain committed to build on the achievements of the Abu Dhabi Chamber of Commerce and Industry (ADCCI) during its journey, which began in 1969, and reinforce its position and contributions to socio-economic development.",
+      "highlight": "Reflecting our role as the voice of the private sector, we are proactively developing plans to enable our members enhance their resilience and adapt to mega shifts and challenges in the global economic and business landscape.",
+      "name": "Ahmed Jasim Al Zaabi",
+      "role": "Chairman of the Abu Dhabi Chamber of Commerce and Industry",
+      "readMoreCta": "Read Full Message"
+    },
+    "journey": {
+      "eyebrow": "Our Journey",
+      "title": "Serving the Business Community Since 1969",
+      "body": "The Abu Dhabi Chamber stands as a testament to the visions of the late Sheikh Zayed, embodying his legacy and aspirations for a prosperous future.\n\nSince its establishment in 1969, the Chamber has been able to position itself as the voice of the private sector, playing a crucial role in drawing policies and strategies that have promoted the business environment, and its instrumental role in supporting the growth of the private sector and bolstering its competitiveness globally."
+    },
+    "board": {
+      "eyebrow": "Leadership",
+      "title": "Fueled by Conviction",
+      "body": "We believe that capturing the generational market opportunity we see at the intersection of energy and technology will require exceptional intellect, discernment, and grit.",
+      "leadershipLabel": "Leadership",
+      "boardLabel": "Board Members",
+      "viewProfile": "View Profile",
+      "m0Name": "H.E Ahmed Jasim Al Zaabi",
+      "m0Role": "Chairman",
+      "m1Name": "Dr. Ali Saeed bin Harmal Al Dhaheri",
+      "m1Role": "First Vice Chairman",
+      "m2Name": "H.E Shamis Ali Khalfan Al Dhaheri",
+      "m2Role": "Vice Chairman",
+      "m3Name": "Masood Rahma Al Masaood",
+      "m3Role": "Treasurer",
+      "m4Name": "Humaid Matar Al Dhaheri",
+      "m4Role": "Vice-Treasurer",
+      "m5Name": "Badr Al-Olama",
+      "m5Role": "Board Member",
+      "m6Name": "Khaled Abdul Karim Al Fahim",
+      "m6Role": "Board Member",
+      "m7Name": "Amer Fayez Kakish",
+      "m7Role": "Board Member",
+      "m8Name": "Yussuf Ali Musalim Abdul Kader",
+      "m8Role": "Board Member"
+    },
+    "affiliates": {
+      "eyebrow": "Our Network",
+      "title": "Our Affiliates & Institutional Partners"
+    },
+    "vision": {
+      "eyebrow": "Our Vision",
+      "body": "To be the leading force advocating and cultivating a thriving and connected business community."
     }
   },
   "ourHistory": {

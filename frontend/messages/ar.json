@@ -331,7 +331,7 @@
   "about": {
     "hero": {
       "eyebrow": "[TRANSLATE] About Us",
-      "title": "[TRANSLATE] Guided by Conviction. Driven by Purpose.",
+      "title": "[TRANSLATE] The Abu Dhabi Chamber serves as an advocate, delivering the private sector's present and future aspirations to the concerned authorities",
       "body": "[TRANSLATE] Since 1969, Abu Dhabi Chamber has been the institutional voice of the emirate's private sector — connecting businesses to policy, markets, and capability."
     },
     "history": {
@@ -346,7 +346,9 @@
       "visionLabel": "[TRANSLATE] Vision",
       "visionText": "[TRANSLATE] To be the leading business chamber in the world, driving the growth and prosperity of Abu Dhabi's economy.",
       "missionLabel": "[TRANSLATE] Mission",
-      "missionText": "[TRANSLATE] To champion Abu Dhabi's private sector by providing access to services, advocacy, markets, and capabilities that enable businesses to grow and thrive."
+      "missionText": "[TRANSLATE] To champion Abu Dhabi's private sector by providing access to services, advocacy, markets, and capabilities that enable businesses to grow and thrive.",
+      "visionBody": "[TRANSLATE] Our vision is to be the foremost advocate for Abu Dhabi's private sector, creating connections and opportunities that enable businesses to thrive globally.",
+      "missionBody": "[TRANSLATE] We champion the private sector through advocacy, services, and international connections that empower businesses across Abu Dhabi and beyond."
     },
     "stats": {
       "s0Label": "[TRANSLATE] Founded",
@@ -368,12 +370,72 @@
       "eyebrow": "[TRANSLATE] Our Network",
       "title": "[TRANSLATE] Stronger Together",
       "body": "[TRANSLATE] Seven affiliated institutions — each a specialist in their domain. Together, covering every dimension of Abu Dhabi's business landscape.",
-      "cta": "[TRANSLATE] Explore All Affiliates →"
+      "cta": "[TRANSLATE] Explore All Affiliates →",
+      "aff0Name": "[TRANSLATE] ArbitrateAD",
+      "aff0Alt": "[TRANSLATE] ArbitrateAD — Abu Dhabi Commercial Arbitration Centre",
+      "aff1Name": "[TRANSLATE] SKEA",
+      "aff1Desc": "[TRANSLATE] Sheikh Khalifa Excellence Award",
+      "aff2Name": "[TRANSLATE] Emirates Franchise Association",
+      "aff2Alt": "[TRANSLATE] Emirates Franchise Association",
+      "aff3Name": "[TRANSLATE] ADSM",
+      "aff3Alt": "[TRANSLATE] Abu Dhabi School of Management"
     },
     "cta": {
       "title": "[TRANSLATE] Your Growth Starts Here",
       "joinCta": "[TRANSLATE] Become a Member →",
       "servicesCta": "[TRANSLATE] Explore Services →"
+    },
+    "intro": {
+      "body1": "[TRANSLATE] In addition, we are keen to support the growth of the business sector and promote its competitiveness by introducing supporting and innovative initiatives and services that align with the highest international standards to meet the needs of the private sector.",
+      "body2": "[TRANSLATE] Furthermore, the Chamber plays a key role in advancing economic collaboration, promoting trade exchange, and attracting FDIs as it adopts an ambitious vision that adapts to the evolving global economy and contributes to building a sustainable knowledge-based economy in Abu Dhabi."
+    },
+    "chairman": {
+      "eyebrow": "[TRANSLATE] From Our Chairman",
+      "greeting": "[TRANSLATE] Members and Partners of the Abu Dhabi Chamber of Commerce and Industry,",
+      "body": "[TRANSLATE] In line with our role in orchestrating efforts and initiatives to empower the private sector in Abu Dhabi, we remain committed to build on the achievements of the Abu Dhabi Chamber of Commerce and Industry (ADCCI) during its journey, which began in 1969, and reinforce its position and contributions to socio-economic development.",
+      "highlight": "[TRANSLATE] Reflecting our role as the voice of the private sector, we are proactively developing plans to enable our members enhance their resilience and adapt to mega shifts and challenges in the global economic and business landscape.",
+      "name": "Ahmed Jasim Al Zaabi",
+      "role": "[TRANSLATE] Chairman of the Abu Dhabi Chamber of Commerce and Industry",
+      "readMoreCta": "[TRANSLATE] Read Full Message"
+    },
+    "journey": {
+      "eyebrow": "[TRANSLATE] Our Journey",
+      "title": "[TRANSLATE] Serving the Business Community Since 1969",
+      "body": "[TRANSLATE] The Abu Dhabi Chamber stands as a testament to the visions of the late Sheikh Zayed, embodying his legacy and aspirations for a prosperous future.\n\nSince its establishment in 1969, the Chamber has been able to position itself as the voice of the private sector, playing a crucial role in drawing policies and strategies that have promoted the business environment, and its instrumental role in supporting the growth of the private sector and bolstering its competitiveness globally."
+    },
+    "board": {
+      "eyebrow": "[TRANSLATE] Leadership",
+      "title": "[TRANSLATE] Fueled by Conviction",
+      "body": "[TRANSLATE] We believe that capturing the generational market opportunity we see at the intersection of energy and technology will require exceptional intellect, discernment, and grit.",
+      "leadershipLabel": "[TRANSLATE] Leadership",
+      "boardLabel": "[TRANSLATE] Board Members",
+      "viewProfile": "[TRANSLATE] View Profile",
+      "m0Name": "H.E Ahmed Jasim Al Zaabi",
+      "m0Role": "[TRANSLATE] Chairman",
+      "m1Name": "Dr. Ali Saeed bin Harmal Al Dhaheri",
+      "m1Role": "[TRANSLATE] First Vice Chairman",
+      "m2Name": "H.E Shamis Ali Khalfan Al Dhaheri",
+      "m2Role": "[TRANSLATE] Vice Chairman",
+      "m3Name": "Masood Rahma Al Masaood",
+      "m3Role": "[TRANSLATE] Treasurer",
+      "m4Name": "Humaid Matar Al Dhaheri",
+      "m4Role": "[TRANSLATE] Vice-Treasurer",
+      "m5Name": "Badr Al-Olama",
+      "m5Role": "[TRANSLATE] Board Member",
+      "m6Name": "Khaled Abdul Karim Al Fahim",
+      "m6Role": "[TRANSLATE] Board Member",
+      "m7Name": "Amer Fayez Kakish",
+      "m7Role": "[TRANSLATE] Board Member",
+      "m8Name": "Yussuf Ali Musalim Abdul Kader",
+      "m8Role": "[TRANSLATE] Board Member"
+    },
+    "affiliates": {
+      "eyebrow": "[TRANSLATE] Our Network",
+      "title": "[TRANSLATE] Our Affiliates & Institutional Partners"
+    },
+    "vision": {
+      "eyebrow": "[TRANSLATE] Our Vision",
+      "body": "[TRANSLATE] To be the leading force advocating and cultivating a thriving and connected business community."
     }
   },
   "ourHistory": {
