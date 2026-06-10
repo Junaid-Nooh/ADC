@@ -7,6 +7,8 @@ import Button from "../Button";
 import IconArrow from "../IconArrow";
 import CrosshairMotif from "../primitives/CrosshairMotif";
 import CrosshairSplitLayout from "../primitives/CrosshairSplitLayout";
+import LocalLineTrack from "../primitives/LocalLineTrack";
+import { STAR_ON_LIGHT } from "../primitives/StarMotif";
 import NavIconButton from "../primitives/NavIconButton";
 import NewsEventCard, { type NewsEventCardProps } from "../NewsEventCard";
 import { transitions } from "@/lib/motion";
@@ -39,6 +41,7 @@ export default function LatestNewsEventsSection({
 
   return (
     <section className="relative section-y-md min-h-screen flex flex-col justify-center">
+      <LocalLineTrack />
       {/*
         Star aligned with card border-t divider (~72% down the section).
         showLeftHorizontal=false — the card's own border-t provides the left visual line.
@@ -48,7 +51,8 @@ export default function LatestNewsEventsSection({
         verticalCenter="72%"
         showLeftHorizontal={false}
         showVertical={false}
-        starSrc="/svg/arbAD-start-blue-motif.svg"
+        starStroke={STAR_ON_LIGHT.stroke}
+        starStrokeOpacity={STAR_ON_LIGHT.strokeOpacity}
       />
 
       {/* Header — full width with page-x padding */}

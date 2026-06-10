@@ -1,6 +1,6 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import type { CSSProperties } from 'react';
 // continuous loop — linear easing exception per animation rules (@/lib/motion)
 
@@ -33,10 +33,9 @@ export default function MotionBeam({
   style,
 }: MotionBeamProps) {
   const reducedMotion = useReducedMotion();
-  // Mount guard: server renders null; client initial render matches; beam appears after hydration.
-  // Prevents mismatch when useReducedMotion() returns null on server but true on client.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  // useSyncExternalStore SSR guard: server snapshot → false, client snapshot → true.
+  // Avoids setState-in-effect and eliminates the hydration mismatch from useReducedMotion().
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   if (!mounted || reducedMotion) return null;
 
   return (

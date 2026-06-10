@@ -5,7 +5,6 @@
 export const CROSSHAIR_END_OFFSET = "15%";
 export const CROSSHAIR_STAR_SIZE = 56; // px — standard 4-pointed white/gold star
 export const CROSSHAIR_STAR_HALF = CROSSHAIR_STAR_SIZE / 2; // 28
-export const CROSSHAIR_STAR_SRC = "/svg/arbAD-star-motif.svg";
 export const CROSSHAIR_TRACK_CLASS = "bg-white/20"; // both vertical + horizontal tracks
 
 // ── Derived CSS values ────────────────────────────────────────────────────────

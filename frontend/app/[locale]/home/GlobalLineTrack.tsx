@@ -30,11 +30,28 @@ export default function GlobalLineTrack() {
       }
 
       // Compute gap positions as % of total document height, sorted top → bottom.
+      // Strip inline transforms from every ancestor before measuring so we always
+      // read the star's final layout position — not its in-animation screen position.
+      // Framer Motion entry animations apply transform via inline style on a parent
+      // div; removing them temporarily gives the settled CSS position with no lag.
       const gaps = stars
         .map((el) => {
+          const saved: Array<{ node: HTMLElement; transform: string }> = [];
+          let anc = el.parentElement;
+          while (anc && anc !== wrapper) {
+            if (anc.style.transform) {
+              saved.push({ node: anc, transform: anc.style.transform });
+              anc.style.transform = "";
+            }
+            anc = anc.parentElement;
+          }
+
           const rect = el.getBoundingClientRect();
           const absTop = rect.top + window.scrollY;
           const absBottom = rect.bottom + window.scrollY;
+
+          saved.forEach(({ node, transform }) => { node.style.transform = transform; });
+
           return {
             top: (absTop / totalHeight) * 100,
             bottom: (absBottom / totalHeight) * 100,
@@ -61,9 +78,9 @@ export default function GlobalLineTrack() {
       setMask(`linear-gradient(to bottom, ${stops.join(", ")})`);
     };
 
-    // Re-attach style observers whenever stars enter/leave the DOM.
-    // Framer Motion layout animations mutate the `style` attribute (transform),
-    // so observing style changes on each star keeps the gap in sync mid-animation.
+    // Observe style changes on star elements only — layout animations (layoutId) mutate
+    // the star's own style attribute. Entry animations on parent motion.divs are handled
+    // by the transform-stripping in update(), so ancestor observation isn't needed.
     const styleObserver = new MutationObserver(update);
 
     const observeStarStyles = () => {
@@ -71,10 +88,7 @@ export default function GlobalLineTrack() {
       document
         .querySelectorAll<HTMLElement>("[data-global-line-star]")
         .forEach((el) => {
-          styleObserver.observe(el, {
-            attributes: true,
-            attributeFilter: ["style"],
-          });
+          styleObserver.observe(el, { attributes: true, attributeFilter: ["style"] });
         });
     };
 
@@ -116,22 +130,11 @@ export default function GlobalLineTrack() {
   };
 
   return (
-    <>
-      {/* Primary layer — matches CrosshairMotif horizontal tracks on dark sections */}
-      <div
-        ref={trackRef}
-        aria-hidden="true"
-        className={`absolute top-0 bottom-0 w-0.5 pointer-events-none z-[15] ${CROSSHAIR_TRACK_CLASS}`}
-        style={trackStyle}
-      />
-      {/* Light-section layer — pure black at 12% with multiply blend.
-          On dark: multiply of near-black on dark ≈ imperceptible.
-          On white: 12% black = subtle gray line. Avoids the navy-tint of bg-foreground. */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 bottom-0 w-0.5 pointer-events-none z-[15] bg-black/12 mix-blend-multiply"
-        style={trackStyle}
-      />
-    </>
+    <div
+      ref={trackRef}
+      aria-hidden="true"
+      className={`absolute top-0 bottom-0 w-0.5 pointer-events-none z-[15] ${CROSSHAIR_TRACK_CLASS}`}
+      style={trackStyle}
+    />
   );
 }

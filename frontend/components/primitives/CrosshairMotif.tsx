@@ -1,9 +1,8 @@
-import Image from "next/image";
 import MotionBeam from "./MotionBeam";
+import StarMotif, { STAR_ON_DARK } from "./StarMotif";
 import {
   CROSSHAIR_END_OFFSET,
   CROSSHAIR_STAR_SIZE,
-  CROSSHAIR_STAR_SRC,
   CROSSHAIR_TRACK_CLASS,
 } from "@/lib/crosshair";
 
@@ -34,14 +33,18 @@ export interface CrosshairMotifProps {
   verticalCenter?: string;
 
   /**
-   * Path to the star SVG placed at the intersection.
-   * Pass null to render bare crosshair lines with no star.
-   * Default '/svg/arbAD-star-motif.svg'
+   * false — render bare crosshair lines with no star. Default true.
    */
-  starSrc?: string | null;
+  showStar?: boolean;
 
-  /** Width/height of the star image in CSS px. Default 56. */
+  /** Width/height of the star in CSS px. Default 56. */
   starSize?: number;
+
+  /** Stroke colour for the star. Default 'white' (STAR_ON_DARK). */
+  starStroke?: string;
+
+  /** Stroke opacity for the star (0–1). Default 0.2 (STAR_ON_DARK). */
+  starStrokeOpacity?: number;
 
   /**
    * false (default) — vertical track is contained within the component's parent.
@@ -82,8 +85,10 @@ export default function CrosshairMotif({
   locale = "en",
   endOffset = CROSSHAIR_END_OFFSET,
   verticalCenter = "50%",
-  starSrc = CROSSHAIR_STAR_SRC,
+  showStar = true,
   starSize = CROSSHAIR_STAR_SIZE,
+  starStroke = STAR_ON_DARK.stroke,
+  starStrokeOpacity = STAR_ON_DARK.strokeOpacity,
   extend = false,
   zClass = "z-20",
   showLeftHorizontal = true,
@@ -242,7 +247,7 @@ export default function CrosshairMotif({
 
       {/* ══ STAR ════════════════════════════════════════════════════════════════ */}
 
-      {starSrc && (
+      {showStar && (
         <div
           className={`${base}`}
           data-global-line-star="true"
@@ -254,14 +259,7 @@ export default function CrosshairMotif({
           }}
           aria-hidden="true"
         >
-          <Image
-            src={starSrc}
-            alt=""
-            width={starSize}
-            height={starSize}
-            style={{ display: "block" }}
-            aria-hidden="true"
-          />
+          <StarMotif size={starSize} stroke={starStroke} strokeOpacity={starStrokeOpacity} />
         </div>
       )}
     </>

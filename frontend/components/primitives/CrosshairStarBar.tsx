@@ -1,10 +1,8 @@
-import Image from "next/image";
+import StarMotif, { STAR_ON_DARK } from "./StarMotif";
 import {
   CROSSHAIR_END_OFFSET,
   CROSSHAIR_RIGHT_TRACK_W,
-  CROSSHAIR_STAR_HALF,
   CROSSHAIR_STAR_SIZE,
-  CROSSHAIR_STAR_SRC,
   CROSSHAIR_TRACK_CLASS,
 } from "@/lib/crosshair";
 
@@ -18,10 +16,12 @@ interface CrosshairStarBarProps {
   variant?: "bar" | "star";
   /** Tailwind class for track colour. Default: CROSSHAIR_TRACK_CLASS ("bg-white/20"). */
   trackClass?: string;
-  /** Star SVG path. Default: CROSSHAIR_STAR_SRC. */
-  starSrc?: string;
   /** Star size in px. Default: CROSSHAIR_STAR_SIZE (56). */
   starSize?: number;
+  /** Stroke colour for the star. Default 'white' (STAR_ON_DARK). */
+  starStroke?: string;
+  /** Stroke opacity for the star (0–1). Default 0.2 (STAR_ON_DARK). */
+  starStrokeOpacity?: number;
   /**
    * "star" variant only — vertical centre as a CSS percentage from the container
    * top (e.g. "50%"). Default: "50%" (vertically centred).
@@ -32,8 +32,9 @@ interface CrosshairStarBarProps {
 export default function CrosshairStarBar({
   variant = "bar",
   trackClass = CROSSHAIR_TRACK_CLASS,
-  starSrc = CROSSHAIR_STAR_SRC,
   starSize = CROSSHAIR_STAR_SIZE,
+  starStroke = STAR_ON_DARK.stroke,
+  starStrokeOpacity = STAR_ON_DARK.strokeOpacity,
   verticalCenter = "50%",
 }: CrosshairStarBarProps) {
   const half = starSize / 2;
@@ -51,7 +52,7 @@ export default function CrosshairStarBar({
           insetBlockStart: `calc(${verticalCenter} - ${half}px)`,
         }}
       >
-        <Image src={starSrc} alt="" width={starSize} height={starSize} style={{ display: "block" }} aria-hidden="true" />
+        <StarMotif size={starSize} stroke={starStroke} strokeOpacity={starStrokeOpacity} />
       </div>
     );
   }
@@ -69,7 +70,7 @@ export default function CrosshairStarBar({
         style={{ width: `${starSize}px`, height: `${starSize}px` }}
         aria-hidden="true"
       >
-        <Image src={starSrc} alt="" width={starSize} height={starSize} style={{ display: "block" }} aria-hidden="true" />
+        <StarMotif size={starSize} stroke={starStroke} strokeOpacity={starStrokeOpacity} />
       </div>
 
       {/* Right track — from star tip to logical end edge */}

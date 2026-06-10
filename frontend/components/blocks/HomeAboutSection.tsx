@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Button from "@/components/Button";
+import LocalLineTrack from "@/components/primitives/LocalLineTrack";
+import StarMotif, { STAR_ON_LIGHT } from "@/components/primitives/StarMotif";
 import { transitions, spring, EASING } from "@/lib/motion";
 
 export interface HomeAboutTab {
@@ -34,6 +36,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
 
   return (
     <section className="page-x section-y-md min-h-screen flex items-center relative">
+      <LocalLineTrack />
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-0 sm:pe-28">
         {/* ── Left: animated content per tab ─────────────────── */}
         <div>
@@ -163,13 +166,7 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
                       transition={reduced ? { duration: 0 } : spring}
                       className="flex items-center justify-center w-[45px] h-[45px] bg-background"
                     >
-                      <Image
-                        src="/svg/arbAD-start-blue-motif.svg"
-                        alt=""
-                        width={45}
-                        height={45}
-                        aria-hidden="true"
-                      />
+                      <StarMotif size={45} {...STAR_ON_LIGHT} />
                     </motion.span>
                   )}
                 </span>

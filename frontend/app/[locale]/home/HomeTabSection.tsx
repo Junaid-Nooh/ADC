@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, type RefObject } from "react";
 import Image from "next/image";
+import StarMotif, { STAR_ON_LIGHT } from "@/components/primitives/StarMotif";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { transitions, spring, EASING } from "@/lib/motion";
@@ -179,13 +180,7 @@ export default function HomeTabSection() {
                               transition={reduced ? { duration: 0 } : spring}
                               className="block w-7 h-7"
                             >
-                              <Image
-                                src="/svg/arbAD-start-blue-motif.svg"
-                                alt=""
-                                width={28}
-                                height={28}
-                                aria-hidden="true"
-                              />
+                              <StarMotif size={28} {...STAR_ON_LIGHT} />
                             </motion.span>
                           )}
                         </span>
