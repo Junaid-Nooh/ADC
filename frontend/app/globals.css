@@ -164,6 +164,20 @@
   --breakpoint-nav-full:  1640px;
 }
 
+/* Explicit @variant declarations so Turbopack generates the responsive modifiers.
+   --breakpoint-* in @theme is sufficient for PostCSS but Turbopack requires this. */
+@variant nav-split {
+  @media (min-width: 1240px) {
+    @slot;
+  }
+}
+
+@variant nav-full {
+  @media (min-width: 1640px) {
+    @slot;
+  }
+}
+
 /* =============================================================================
    Keyframes — referenced by --animate-* tokens above
    ============================================================================= */
