@@ -31,7 +31,6 @@ export default async function HomePage({
       {/* Hero */}
       <PageHero
         title={t("hero.title")}
-        cta={{ label: t("hero.cta"), href: "/about" }}
         size="full"
         imageLabel="Abu Dhabi City — Full Bleed"
         body={t("hero.body")}
