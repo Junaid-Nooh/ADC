@@ -1,119 +1,200 @@
-import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
-import StatsBar from '@/components/blocks/StatsBar';
-import ImagePlaceholder from '@/components/ImagePlaceholder';
-import Button from '@/components/Button';
+import { getTranslations } from "next-intl/server";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import PageHero from "@/components/blocks/PageHero";
+import ChairmanMessageSection from "@/components/blocks/ChairmanMessageSection";
+import AboutPageVisionComponent from "@/components/blocks/AboutPageVisionComponent";
+import OurJourneySection from "@/components/blocks/OurJourneySection";
+import LeadershipGrid from "@/components/blocks/LeadershipGrid";
+import GlobalLineTrack from "../home/GlobalLineTrack";
+import GlobalLineBeam from "../home/GlobalLineBeam";
+import { NetworkAffiliatesStrip } from "@/components/blocks";
+import AboutIntroSection from "./AboutIntroSection";
 
-export default async function AboutPage() {
-  const t = await getTranslations('about');
+interface Props {
+  params: Promise<{ locale: string }>;
+}
+
+export default async function AboutPage({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "about" });
+
+  const leadershipGroup = {
+    id: "leadership",
+    label: t("board.leadershipLabel"),
+    people: [
+      {
+        id: "m0",
+        name: t("board.m0Name"),
+        role: t("board.m0Role"),
+        href: `/${locale}/about/leadership`,
+        imageSrc:
+          "/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png",
+      },
+      {
+        id: "m1",
+        name: t("board.m1Name"),
+        role: t("board.m1Role"),
+        href: `/${locale}/about/leadership`,
+        imageSrc:
+          "/images/arbitrateAD/leadership/leadership-ali-saeed-al-dhaheri-35bc12.png",
+      },
+      {
+        id: "m2",
+        name: t("board.m2Name"),
+        role: t("board.m2Role"),
+        href: `/${locale}/about/leadership`,
+        imageSrc:
+          "/images/arbitrateAD/leadership/leadership-shamis-ali-al-dhaheri-35bc12.png",
+      },
+    ],
+  };
+
+  const boardGroup = {
+    id: "board",
+    label: t("board.boardLabel"),
+    people: [
+      {
+        id: "m3",
+        name: t("board.m3Name"),
+        role: t("board.m3Role"),
+        href: `/${locale}/about/leadership`,
+      },
+      {
+        id: "m4",
+        name: t("board.m4Name"),
+        role: t("board.m4Role"),
+        href: `/${locale}/about/leadership`,
+      },
+      {
+        id: "m5",
+        name: t("board.m5Name"),
+        role: t("board.m5Role"),
+        href: `/${locale}/about/leadership`,
+      },
+      {
+        id: "m6",
+        name: t("board.m6Name"),
+        role: t("board.m6Role"),
+        href: `/${locale}/about/leadership`,
+      },
+      {
+        id: "m7",
+        name: t("board.m7Name"),
+        role: t("board.m7Role"),
+        href: `/${locale}/about/leadership`,
+      },
+      {
+        id: "m8",
+        name: t("board.m8Name"),
+        role: t("board.m8Role"),
+        href: `/${locale}/about/leadership`,
+      },
+    ],
+  };
 
   return (
-    <>
+    <div className="relative overflow-x-clip">
+      <GlobalLineTrack />
+      <GlobalLineBeam />
       <Navbar />
 
+      {/* Hero */}
       <PageHero
-        eyebrow={t('hero.eyebrow')}
-        title={t('hero.title')}
-        body={t('hero.body')}
+        title={t("hero.title")}
         size="full"
         imageLabel="Abu Dhabi Chamber — About"
+        imageSrc="/images/about/about-page-bg.png"
+        showCrosshair
+        locale={locale}
       />
 
-      {/* History 2-col */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-          <div>
-            <SectionHeader
-              eyebrow={t('history.eyebrow')}
-              title={t('history.title')}
-              body={t('history.body')}
-            />
-            <Button variant="outline-dark" size="md" href="/about/our-history" className="mt-8">
-              {t('history.cta')}
-            </Button>
-          </div>
-          <ImagePlaceholder className="h-[480px] rounded-lg" label="ADCCI History" />
-        </div>
-      </section>
+      {/* Intro — animated two-column body text */}
+      <AboutIntroSection body1={t("intro.body1")} body2={t("intro.body2")} />
 
-      {/* Vision & Mission */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader eyebrow={t('vm.eyebrow')} title={t('vm.title')} className="mb-10" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {[
-            { label: t('vm.visionLabel'), text: t('vm.visionText') },
-            { label: t('vm.missionLabel'), text: t('vm.missionText') },
-          ].map((card) => (
-            <div key={card.label} className="border border-black/8 rounded-lg p-8">
-              <p className="text-[12px] uppercase tracking-widest text-black/40 mb-3">{card.label}</p>
-              <p className="text-[22px] font-medium leading-snug">{card.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* From Our Chairman */}
+      <ChairmanMessageSection
+        eyebrow={t("chairman.eyebrow")}
+        greeting={t("chairman.greeting")}
+        body={t("chairman.body")}
+        highlight={t("chairman.highlight")}
+        name={t("chairman.name")}
+        role={t("chairman.role")}
+        ctaLabel={t("chairman.readMoreCta")}
+        ctaHref={`/${locale}/about/chairmans-message`}
+        imageSrc="/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png"
+      />
 
-      {/* Stats */}
-      <StatsBar
-        variant="dark"
-        stats={[
-          { label: t('stats.s0Label'), value: t('stats.s0Value') },
-          { label: t('stats.s1Label'), value: t('stats.s1Value') },
-          { label: t('stats.s2Label'), value: t('stats.s2Value') },
-          { label: t('stats.s3Label'), value: t('stats.s3Value') },
+      {/* Vision */}
+      <AboutPageVisionComponent
+        eyebrow={t("vision.eyebrow")}
+        body={t("vision.body")}
+        bgImage="/images/about/about-vision.png"
+        contentBgImage="/images/about/about-vision-content-bg.png"
+      />
+
+      {/* Our Journey */}
+      <OurJourneySection
+        eyebrow={t("journey.eyebrow")}
+        title={t("journey.title")}
+        body={t("journey.body")}
+        image1Src="/images/about/about-page-02.png"
+        image2Src="/images/arbitrateAD/arbitrate-about-2.png"
+      />
+
+      {/* Leadership */}
+      <LeadershipGrid
+        header={{
+          eyebrow: t("board.eyebrow"),
+          title: t("board.title"),
+          body: t("board.body"),
+        }}
+        groups={[leadershipGroup, boardGroup]}
+        ctaLabel={t("board.viewProfile")}
+      />
+
+      {/* Affiliates & Partners */}
+      <NetworkAffiliatesStrip
+        eyebrow={t("network.eyebrow")}
+        title={t("network.title")}
+        items={[
+          {
+            key: "arbitratead",
+            href: `/${locale}/network/arbitratead`,
+            name: t("network.aff0Name"),
+            logoSrc: "/images/affiliates/arbitratead.png",
+            logoAlt: t("network.aff0Alt"),
+            logoWidth: 200,
+            logoHeight: 78,
+          },
+          {
+            key: "skea",
+            href: `/${locale}/network/skea`,
+            name: t("network.aff1Name"),
+            desc: t("network.aff1Desc"),
+          },
+          {
+            key: "efa",
+            href: `/${locale}/network/efa`,
+            name: t("network.aff2Name"),
+            logoSrc: "/images/affiliates/emirates-franchise.png",
+            logoAlt: t("network.aff2Alt"),
+            logoWidth: 196,
+            logoHeight: 78,
+          },
+          {
+            key: "adsm",
+            href: `/${locale}/network/adsm-uae-academy`,
+            name: t("network.aff3Name"),
+            logoSrc: "/images/affiliates/adsm.png",
+            logoAlt: t("network.aff3Alt"),
+            logoWidth: 271,
+            logoHeight: 78,
+          },
         ]}
       />
 
-      {/* Governance */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-          <ImagePlaceholder className="h-[420px] rounded-lg" label="Governance" />
-          <div>
-            <SectionHeader
-              eyebrow={t('governance.eyebrow')}
-              title={t('governance.title')}
-              body={t('governance.body')}
-            />
-            <Button variant="outline-dark" size="md" href="/about/leadership" className="mt-8">
-              {t('governance.cta')}
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Network */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader
-          eyebrow={t('network.eyebrow')}
-          title={t('network.title')}
-          body={t('network.body')}
-          className="mb-10"
-        />
-        <div className="flex gap-4 overflow-x-auto pb-2">
-          {['arbitrateAD', 'SKEA', 'ADYBC', 'ADBWC', 'EFA', 'ADSM & UAE Academy', 'ADFBC'].map((name) => (
-            <div
-              key={name}
-              className="shrink-0 w-36 h-16 bg-black/5 border border-black/10 rounded-lg flex items-center justify-center text-[11px] text-black/30 uppercase tracking-wider"
-            >
-              {name}
-            </div>
-          ))}
-        </div>
-        <Button variant="outline-dark" size="md" href="/network" className="mt-8">
-          {t('network.cta')}
-        </Button>
-      </section>
-
-      <CTABanner
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinCta'), href: '/join' }}
-        secondaryCta={{ label: t('cta.servicesCta'), href: '/services' }}
-      />
-
       <Footer />
-    </>
+    </div>
   );
 }

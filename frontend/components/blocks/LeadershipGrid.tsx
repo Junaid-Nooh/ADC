@@ -1,9 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import PersonCard from '../PersonCard';
-import Grid from '../primitives/Grid';
-import Stack from '../primitives/Stack';
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import PersonCard from "../PersonCard";
+import Grid from "../primitives/Grid";
+import { transitions } from "@/lib/motion";
 
 interface Person {
   id: string;
@@ -22,72 +23,141 @@ interface Group {
 
 interface LeadershipGridProps {
   header?: { eyebrow?: string; title: string; body?: string };
-  groups: Group[]; // multiple → renders tabs; single → just the grid
+  groups: Group[];
   ctaLabel?: string;
 }
 
 export default function LeadershipGrid({
   header,
   groups,
-  ctaLabel = 'View profile',
+  ctaLabel = "View profile",
 }: LeadershipGridProps) {
-  const [active, setActive] = useState(groups[0]?.id);
-  const current = groups.find((g) => g.id === active) ?? groups[0];
+  const [openGroups, setOpenGroups] = useState<Set<string>>(
+    () => new Set(groups.map((g) => g.id)),
+  );
+  const reduced = useReducedMotion();
+
+  const toggle = (id: string) => {
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   return (
     <section className="page-x section-y-md">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12">
-        {header && <h2 className="text-display-1 self-start">{header.title}</h2>}
-        <Stack gap={24}>
-          {header?.body && (
-            <p className="text-body-lg font-light text-foreground-muted">{header.body}</p>
-          )}
+      {/* ── Header: title left + body right ─────────────────── */}
+      {header && (
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 mb-16">
+          <h2 className="text-display-1 text-foreground">{header.title}</h2>
           <div>
-            {groups.length === 1 && header?.eyebrow ? (
-              <Stack direction="row" align="center" gap={6} className="mb-12">
-                <span className="text-heading-1 font-medium text-foreground whitespace-nowrap">
-                  {header.eyebrow}
-                </span>
-                <div className="flex-1 h-px bg-divider" />
-              </Stack>
-            ) : groups.length > 1 ? (
-              <div role="tablist" aria-orientation="horizontal" className="flex flex-wrap gap-2 mb-8">
-                {groups.map((g) => {
-                  const isActive = g.id === active;
-                  return (
+            {header.body && (
+              <p className="text-body-lg font-light text-foreground-muted lg:self-end">
+                {header.body}
+              </p>
+            )}
+            {/* ── Accordion groups ─────────────────────────────────── */}
+            <div className="flex flex-col">
+              {groups.map((group) => {
+                const isOpen = openGroups.has(group.id);
+
+                return (
+                  <div key={group.id}>
+                    {/* Group label row: label | line | toggle */}
                     <button
-                      key={g.id}
-                      role="tab"
                       type="button"
-                      aria-selected={isActive}
-                      onClick={() => setActive(g.id)}
-                      className={`text-body-sm px-4 py-1.5 rounded-pill border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
-                        isActive
-                          ? 'bg-foreground text-surface border-foreground'
-                          : 'border-divider text-foreground-muted hover:border-foreground'
-                      }`}
+                      onClick={() => toggle(group.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={`group-panel-${group.id}`}
+                      className="w-full flex items-center gap-5 py-6 border-b border-divider group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset justify-between "
                     >
-                      {g.label}
+                      <span className="text-heading-1 font-medium text-foreground whitespace-nowrap">
+                        {group.label}
+                      </span>
+
+                      {/* Expanding line */}
+                      {/* <span
+                        className="flex-1 h-px bg-divider"
+                        aria-hidden="true"
+                      /> */}
+
+                      {/* Toggle icon */}
+                      {isOpen ? (
+                        /* Open state: bare dash, no circle */
+                        <span
+                          aria-hidden="true"
+                          className="flex-none text-body-lg font-light text-foreground-subtle w-8 h-8 flex items-center justify-center"
+                        >
+                          —
+                        </span>
+                      ) : (
+                        /* Closed state: blue filled circle with + */
+                        <span
+                          aria-hidden="true"
+                          className="flex-none w-8 h-8 rounded-full bg-brand flex items-center justify-center text-surface text-body-md font-medium"
+                        >
+                          +
+                        </span>
+                      )}
                     </button>
-                  );
-                })}
-              </div>
-            ) : null}
-            <Grid cols={1} mdCols={2} lgCols={3} gap={8}>
-              {current?.people.map((person) => (
-                <PersonCard
-                  key={person.id}
-                  name={person.name}
-                  role={person.role}
-                  href={person.href}
-                  ctaLabel={ctaLabel}
-                  imageSrc={person.imageSrc}
-                />
-              ))}
-            </Grid>
+
+                    {/* Accordion panel */}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={`group-panel-${group.id}`}
+                          role="region"
+                          aria-label={group.label}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{
+                            height: "auto",
+                            opacity: 1,
+                            transition: reduced
+                              ? { duration: 0 }
+                              : transitions.reveal,
+                          }}
+                          exit={{
+                            height: 0,
+                            opacity: 0,
+                            transition: reduced
+                              ? { duration: 0 }
+                              : transitions.exit,
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <Grid
+                            cols={1}
+                            mdCols={2}
+                            lgCols={3}
+                            gap={8}
+                            className="py-8"
+                          >
+                            {group.people.map((person) => (
+                              <PersonCard
+                                key={person.id}
+                                name={person.name}
+                                role={person.role}
+                                href={person.href}
+                                ctaLabel={ctaLabel}
+                                imageSrc={person.imageSrc}
+                              />
+                            ))}
+                          </Grid>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+
+              {/* Bottom border */}
+              <div className="border-t border-divider" />
+            </div>
           </div>
-        </Stack>
-      </div>
+        </div>
+      )}
     </section>
   );
 }

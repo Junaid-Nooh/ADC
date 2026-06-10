@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import Image from 'next/image';
 import ImagePlaceholder from "../ImagePlaceholder";
 import Button from "../Button";
 import Breadcrumb from "../Breadcrumb";
@@ -77,6 +78,7 @@ interface PageHeroProps {
   breadcrumbNavAriaLabel?: string;
   dark?: boolean;
   videoSrc?: string;
+  imageSrc?: string;
   locale?: string;
   showCrosshair?: boolean;
 }
@@ -93,6 +95,7 @@ export default function PageHero({
   breadcrumbNavAriaLabel,
   dark = true,
   videoSrc,
+  imageSrc,
   locale = "en",
   showCrosshair,
 }: PageHeroProps) {
@@ -123,6 +126,16 @@ export default function PageHero({
             className="h-full w-full object-cover"
             aria-hidden="true"
             controls={false}
+          />
+        ) : imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt=""
+            fill
+            priority
+            className="object-cover object-center"
+            aria-hidden="true"
+            sizes="100vw"
           />
         ) : (
           <ImagePlaceholder className="h-full w-full" label={imageLabel} />
