@@ -34,6 +34,10 @@ export const transitions = {
   // "pushed then snaps back" artefact caused by mismatched open/close timings.
   // Height-only (no opacity) for a clean panel-slide feel.
   accordionSwap: { type: 'tween', ease: EASING.inOut, duration: 0.4 },
+  // Drawer / off-canvas panel slide — slightly longer than modal to convey physical travel.
+  drawer: { type: 'tween', ease: EASING.out, duration: 0.32 },
+  // Mega nav panel enter — apple easing for premium feel; opacity/transform only (no height).
+  panel:  { type: 'tween', ease: EASING.apple, duration: DURATION.medium },
 } as const;
 
 // Use only when a physical interaction genuinely warrants spring (drag, swipe).

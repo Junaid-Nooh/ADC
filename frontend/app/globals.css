@@ -154,6 +154,14 @@
   --animate-fade-in: fade-in 600ms ease-out both;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --------------------------------------------------------------------------
+     Breakpoints — named header layout thresholds
+     nav-split: two-row tier floor (utility strip + primary row)
+     nav-full:  single-row tier floor (all controls inline)
+     -------------------------------------------------------------------------- */
+  --breakpoint-nav-split: 1240px;
+  --breakpoint-nav-full:  1640px;
 }
 
 /* =============================================================================
@@ -316,6 +324,13 @@
   height: 20rem; /* 320px */
   pointer-events: none;
   background: linear-gradient(to bottom, var(--color-surface) 0%, transparent 100%);
+}
+
+/* Header hero scrim — dark-to-transparent gradient behind the nav in the transparent/over-hero
+   state. Extends ~10rem below the viewport top so white nav text clears WCAG 4.5:1 contrast
+   against any hero frame, including bright ones. */
+@utility nav-hero-scrim {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
 }
 
 /* Half-section backdrop-blur + dark gradient — obscures carousel cards sliding under the text

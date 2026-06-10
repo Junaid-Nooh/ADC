@@ -127,3 +127,36 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** Across ~10 wireframes, placeholder CMS content (news articles, reports, publications, gallery captions, event names/dates, archive stats) is flagged `⚑ TBC`. Confirm whether placeholders are acceptable for sign-off or whether real CMS-fed content is needed before frontend build.
 - **Affects:** `home`, `news-and-insights`, `reports`, `publications`, `gallery`, `events-calendar`, `upcoming-events`, `past-events`, `business-councils`, `policy-agenda`.
 - **Owner:** ADCCI content lead.
+
+### [SITE HEADER] Member portal login URL
+- **What:** The login link in the site header points to `/member-portal` as a placeholder. Replace with the real member portal URL once the portal is live.
+- **Affects:** `frontend/components/nav/DesktopNav.tsx` (login link href), `frontend/components/nav/MobileMenu.tsx` (login link href).
+- **Owner:** ADCCI IT / portal team.
+
+### [SITE HEADER] "What We Offer" sub-navigation children
+- **What:** The "What We Offer" dropdown currently only shows "Services Overview" and "Browse all services". Product has not yet defined the service sub-categories.
+- **Affects:** `frontend/components/nav/NavConfig.ts` (services group links).
+- **Owner:** ADCCI product / content lead.
+
+### [SITE HEADER] Full affiliate list in "Our Network" dropdown
+- **What:** The "Our Network" dropdown shows arbitrateAD, SKEA, and Affiliates Hub. The remaining affiliates (ADYBC, ADBWC, EFA, ADSM, ADFBC) should be added once UX confirms how many to surface in the nav vs. linking to the hub.
+- **Affects:** `frontend/components/nav/NavConfig.ts` (network group links).
+- **Owner:** ADCCI product lead.
+
+### [SITE HEADER] Business Councils route
+- **What:** The "Grow Your Business" mega panel links Business Councils to `/grow` as a fallback — no dedicated route exists yet.
+- **Affects:** `frontend/components/nav/NavConfig.ts` (grow.businessCouncils href).
+- **Owner:** ADCCI content lead.
+
+### [SITE HEADER] Hero image contrast validation
+- **What:** Verify that the hero image + scrim combination provides WCAG 4.5:1 contrast for the white nav text in the transparent header state.
+- **Affects:** `frontend/app/[locale]/home/page.tsx` hero section.
+- **Owner:** ADCCI design lead + accessibility reviewer.
+
+### [NAV] Create `/grow/shape-policy` page route
+- **What:** The "Shape Policy" heading in the Grow mega panel links to `/${locale}/grow/shape-policy`. This route does not exist yet. The v2 wireframe is `policy-overview.html` and the CSV section is "Shape Policy". Scaffold the page.
+- **Owner:** Frontend dev.
+
+### [NAV] Create `/grow/business-councils` page route
+- **What:** The "Business Councils" heading in the Grow mega panel links to `/${locale}/grow/business-councils`. This route does not exist yet. The v2 wireframe is `business-councils.html`. Scaffold the page.
+- **Owner:** Frontend dev.
