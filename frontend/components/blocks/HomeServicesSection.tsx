@@ -10,10 +10,8 @@ import {
   CROSSHAIR_TRACK_CLASS,
 } from "@/lib/crosshair";
 import CrosshairMotif from "@/components/primitives/CrosshairMotif";
-import CrosshairSplitLayout from "@/components/primitives/CrosshairSplitLayout";
+import CarouselNav from "@/components/primitives/CarouselNav";
 import MotionBeam from "@/components/primitives/MotionBeam";
-import NavIconButton from "@/components/primitives/NavIconButton";
-import IconArrow from "@/components/IconArrow";
 
 const AUTO_MS = 5000;
 const SERVICE_IMAGE = "/images/home/services-bg.png";
@@ -35,6 +33,8 @@ interface HomeServicesSectionProps {
   sectionTitle: string;
   items: HomeServiceItem[];
   locale?: string;
+  prevAriaLabel?: string;
+  nextAriaLabel?: string;
 }
 
 // ── Section ────────────────────────────────────────────────────────────────
@@ -44,6 +44,8 @@ export default function HomeServicesSection({
   sectionTitle,
   items,
   locale = "en",
+  prevAriaLabel = "Previous service",
+  nextAriaLabel = "Next service",
 }: HomeServicesSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [tick, setTick] = useState(0);
@@ -206,53 +208,49 @@ export default function HomeServicesSection({
       </div>
 
       {/* ── Service info ─────────────────────────────────────────────────── */}
-      <CrosshairSplitLayout
-        className="relative z-20 mt-10"
-        gutter={
-          <div className="flex items-center gap-2">
-            <NavIconButton onClick={prev} ariaLabel="Previous service" variant="ghost-dark">
-              <IconArrow direction="start" size={14} />
-            </NavIconButton>
-            <NavIconButton onClick={next} ariaLabel="Next service" variant="ghost-dark">
-              <IconArrow direction="end" size={14} />
-            </NavIconButton>
-          </div>
-        }
-      >
-        <div className="flex items-start justify-between gap-12 pe-15">
+      <div className="relative z-20 mt-10 page-x flex items-start gap-12">
+        {/* Title — start column */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`title-${activeIndex}`}
+            initial={{ opacity: 0, y: reduced ? 0 : 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={reduced ? { duration: 0 } : transitions.modal}
+            className="shrink-0 w-[38%]"
+          >
+            <h3 className="text-display-2 text-surface">{active.title}</h3>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Body + nav — end column */}
+        <div className="flex flex-col gap-6">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`title-${activeIndex}`}
-              initial={{ opacity: 0, y: reduced ? 0 : 8 }}
-              animate={{ opacity: 1, y: 0 }}
+            <motion.p
+              key={`body-${activeIndex}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={reduced ? { duration: 0 } : transitions.modal}
-              className="flex flex-col gap-1"
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : { ...transitions.modal, delay: 0.08 }
+              }
+              className="text-body-md text-surface/60 max-w-sm"
             >
-              <h3 className="text-display-2 text-surface">{active.title}</h3>
-            </motion.div>
+              {active.body}
+            </motion.p>
           </AnimatePresence>
 
-          <div className="shrink-0 max-w-70">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.p
-                key={`body-${activeIndex}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { ...transitions.modal, delay: 0.08 }
-                }
-                className="text-body-md text-surface/60 text-end"
-              >
-                {active.body}
-              </motion.p>
-            </AnimatePresence>
-          </div>
+          <CarouselNav
+            onPrev={prev}
+            onNext={next}
+            prevAriaLabel={prevAriaLabel}
+            nextAriaLabel={nextAriaLabel}
+            variant="ghost-dark"
+          />
         </div>
-      </CrosshairSplitLayout>
+      </div>
     </motion.div>
     </div>{/* /perspective */}
     </section>

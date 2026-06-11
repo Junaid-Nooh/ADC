@@ -347,6 +347,7 @@
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
 }
 
+
 /* Half-section backdrop-blur + dark gradient — obscures carousel cards sliding under the text
    column on dark full-bleed sections. Covers ~48% from the inline-start edge. RTL-aware. */
 @utility blur-panel-start {

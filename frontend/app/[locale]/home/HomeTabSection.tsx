@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { transitions, spring, EASING } from "@/lib/motion";
 
-const TABS = [0, 1, 2, 3, 4, 5] as const;
+const TABS = [0, 1, 2, 3] as const;
 
 // One image per tab — first is the hero shot, rest use available placeholder images.
 const TAB_IMAGES: Record<number, string> = {
@@ -15,11 +15,9 @@ const TAB_IMAGES: Record<number, string> = {
   1: "/images/arbitrateAD/arbitrate-about-1.png",
   2: "/images/arbitrateAD/arbitrate-about-2.png",
   3: "/images/arbitrateAD/background.png",
-  4: "/images/about/about-page-01.png",
-  5: "/images/home/services-bg.png",
 };
 
-const CHIPS = ["chip0", "chip1", "chip2"] as const;
+const CHIPS = ["chip0", "chip1"] as const;
 
 // ── Entrance variants — module-level for stable references ────────────────
 
@@ -129,7 +127,7 @@ export default function HomeTabSection() {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLDivElement>(null);
   return (
-    <div ref={sectionRef} className="relative z-[20] bg-white page-x section-y-md min-h-screen flex flex-col justify-center">
+    <div ref={sectionRef} className="relative z-[20] bg-surface page-x section-y-md min-h-screen flex flex-col justify-center">
       <SectionExitLine sectionRef={sectionRef} reduced={reduced} />
 
       {/* Heading — rises in first */}

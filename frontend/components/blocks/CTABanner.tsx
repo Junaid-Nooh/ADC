@@ -29,7 +29,7 @@ export default function CTABanner({
   const bodyColor = isLight ? 'text-foreground-muted' : 'text-surface/60';
 
   return (
-    <section className={`relative page-x py-24 ${BG[variant]}`}>
+    <section className={`relative z-[20] page-x py-24 ${BG[variant]}`}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div>
           {eyebrow && (

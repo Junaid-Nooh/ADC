@@ -4,8 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { transitions, spring, EASING } from "@/lib/motion";
-import IconArrow from "@/components/IconArrow";
-import NavIconButton from "@/components/primitives/NavIconButton";
+import CarouselNav from "@/components/primitives/CarouselNav";
 
 // ── Card dimensions — kept in sync with Tailwind classes below ─────────────
 const CARD_W = 440; // w-110
@@ -109,6 +108,8 @@ export interface EconomicSlide {
 interface EconomicOutlookSectionProps {
   slides: EconomicSlide[];
   locale?: string;
+  prevAriaLabel?: string;
+  nextAriaLabel?: string;
 }
 
 // ── Component ──────────────────────────────────────────────────────────────
@@ -116,6 +117,8 @@ interface EconomicOutlookSectionProps {
 export default function EconomicOutlookSection({
   slides,
   locale = "en",
+  prevAriaLabel = "Previous slide",
+  nextAriaLabel = "Next slide",
 }: EconomicOutlookSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
@@ -187,14 +190,13 @@ export default function EconomicOutlookSection({
                 className="flex flex-col gap-8"
               >
                 <p className="text-body-md text-surface/70">{active.body}</p>
-                <div className="flex items-center gap-4">
-                  <NavIconButton onClick={prev} ariaLabel="Previous slide" variant="ghost-dark">
-                    <IconArrow direction="start" size={14} />
-                  </NavIconButton>
-                  <NavIconButton onClick={next} ariaLabel="Next slide" variant="ghost-dark">
-                    <IconArrow direction="end" size={14} />
-                  </NavIconButton>
-                </div>
+                <CarouselNav
+                  onPrev={prev}
+                  onNext={next}
+                  prevAriaLabel={prevAriaLabel}
+                  nextAriaLabel={nextAriaLabel}
+                  variant="ghost-dark"
+                />
               </motion.div>
             </AnimatePresence>
           </div>

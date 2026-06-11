@@ -46,7 +46,7 @@ function StoryRow({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: reduced ? 0 : 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={
@@ -116,17 +116,22 @@ export default function HomeImpactStoriesSection({
   const reduced = useReducedMotion();
 
   return (
-    <section className="relative z-[20] bg-white page-x section-y-md">
-      {/* Section title */}
-      <motion.h2
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={reduced ? { duration: 0 } : transitions.modal}
-        className="text-display-0 text-foreground mb-12"
-      >
-        {title}
-      </motion.h2>
+    <section className="relative z-[20] bg-surface page-x section-y-md">
+      {/* Section header — title left, CTA right */}
+      <div className="flex items-center justify-between mb-12">
+        <motion.h2
+          initial={{ opacity: 0, y: reduced ? 0 : 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={reduced ? { duration: 0 } : transitions.modal}
+          className="text-display-0 text-foreground"
+        >
+          {title}
+        </motion.h2>
+        <Button variant="outline-dark" size="sm" href={ctaHref}>
+          {cta}
+        </Button>
+      </div>
 
       {/* Story rows */}
       <div>
@@ -140,23 +145,6 @@ export default function HomeImpactStoriesSection({
           />
         ))}
       </div>
-
-      {/* CTA — right-aligned */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={
-          reduced
-            ? { duration: 0 }
-            : { ...transitions.base, delay: items.length * 0.1 + 0.1 }
-        }
-        className="flex justify-end mt-10"
-      >
-        <Button variant="outline-dark" size="md" href={ctaHref} className="w-full sm:w-52" >
-          {cta}
-        </Button>
-      </motion.div>
     </section>
   );
 }

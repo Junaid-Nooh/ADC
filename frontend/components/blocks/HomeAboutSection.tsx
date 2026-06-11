@@ -21,9 +21,12 @@ export interface HomeAboutTab {
 
 interface HomeAboutSectionProps {
   tabs: HomeAboutTab[];
+  eyebrow?: string;
+  sectionTitle?: string;
+  sectionBody?: string;
 }
 
-export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
+export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionBody }: HomeAboutSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
   const active = tabs[activeIndex];
@@ -35,8 +38,21 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
   } as const;
 
   return (
-    <section className="page-x section-y-md min-h-screen flex items-center relative">
+    <section className="page-x section-y-md min-h-screen flex flex-col justify-center relative">
       <LocalLineTrack />
+      {(eyebrow || sectionTitle || sectionBody) && (
+        <div className="mb-16 max-w-2xl">
+          {eyebrow && (
+            <p className="text-body-md font-light text-foreground-muted mb-3">{eyebrow}</p>
+          )}
+          {sectionTitle && (
+            <h2 className="text-display-1 text-foreground mb-4">{sectionTitle}</h2>
+          )}
+          {sectionBody && (
+            <p className="text-body-lg font-light text-foreground-muted">{sectionBody}</p>
+          )}
+        </div>
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-0 sm:pe-28">
         {/* ── Left: animated content per tab ─────────────────── */}
         <div>

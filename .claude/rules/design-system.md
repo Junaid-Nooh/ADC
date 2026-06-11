@@ -294,6 +294,54 @@ One `<h1>` per page (hero title). Sections use `<h2>`. Sub-elements within a sec
 ✗ h3 in a standalone section at the same DOM depth as h2 sections
 ```
 
+## Carousel section layout — canonical pattern
+
+Every carousel section on this site follows the same three-zone structure. Do not deviate.
+
+```
+[Header row]   title (start)                    view-all CTA (end, if present)
+[Content row]  carousel / card grid — full width with page-x padding
+[Footer row]   <CarouselNav> aligned start       (empty end)
+```
+
+**Rules:**
+
+- **`<CarouselNav>` always lives at the bottom-start** of the section, in its own row after the content. Never in the header row, never in a gutter column.
+- **"View All" / secondary CTA always lives at the top-end** of the header row, opposite the title. Never below the content.
+- In **LTR (EN)**: nav buttons are bottom-left, CTA is top-right.
+- In **RTL (AR)**: both flip automatically — `start`/`end` logical classes handle it. No manual `isRTL` conditionals.
+
+**Primitive to use:** `<CarouselNav>` at `frontend/components/primitives/CarouselNav.tsx`. Never duplicate the `NavIconButton` pair inline.
+
+```tsx
+// ✓ Canonical carousel section
+<section className="page-x section-y-md">
+  <div className="flex items-center justify-between mb-12">
+    <h2 className="text-display-1">{title}</h2>
+    {viewAllHref && <Button variant="outline-dark" size="sm" href={viewAllHref}>{viewAllLabel}</Button>}
+  </div>
+
+  <Carousel ref={carouselRef} hideNav ...>
+    {items.map(...)}
+  </Carousel>
+
+  <div className="mt-8">
+    <CarouselNav onPrev={...} onNext={...} prevAriaLabel={...} nextAriaLabel={...} />
+  </div>
+</section>
+
+// ✗ Nav in header row — breaks the bottom-left anchor
+<div className="flex justify-between">
+  <h2>{title}</h2>
+  <div><CarouselNav .../><Button>View All</Button></div>
+</div>
+
+// ✗ Nav in crosshair gutter — disconnected from content
+<CrosshairSplitLayout gutter={<CarouselNav .../>}>
+  <Carousel .../>
+</CrosshairSplitLayout>
+```
+
 ## What the `/ds-check` skill enforces
 
 - No hex codes, named Tailwind colors, or arbitrary pixel utilities outside the tokens file.

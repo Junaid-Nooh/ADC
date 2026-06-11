@@ -8,6 +8,7 @@ import HomeServicesSection from "@/components/blocks/HomeServicesSection";
 import EconomicOutlookSection from "@/components/blocks/EconomicOutlookSection";
 import HomeImpactStoriesSection from "@/components/blocks/HomeImpactStoriesSection";
 import GlobalLatestNewsEvents from "@/components/blocks/GlobalLatestNewsEvents";
+import AISearchSection from "@/components/blocks/AISearchSection";
 import NetworkAffiliatesStrip from "@/components/blocks/NetworkAffiliatesStrip";
 import GlobalLineBeam from "@/components/GlobalLineBeam";
 import GlobalLineTrack from "@/components/GlobalLineTrack";
@@ -40,6 +41,9 @@ export default async function HomePage({
 
       {/* About — tabbed section */}
       <HomeAboutSection
+        eyebrow={t("about.eyebrow")}
+        sectionTitle={t("about.sectionTitle")}
+        sectionBody={t("about.sectionBody")}
         tabs={[
           {
             id: "policy",
@@ -72,6 +76,26 @@ export default async function HomePage({
             imageAlt: t("about.tab2Label"),
           },
           {
+            id: "diverse-voices",
+            label: t("about.tab4Label"),
+            title: t("about.tab4Title"),
+            body: t("about.tab4Body"),
+            ctaLabel: t("about.tab4Cta"),
+            ctaHref: `/${locale}/affiliates-hub`,
+            imageSrc: "/images/home/event-summit-01.png",
+            imageAlt: t("about.tab4Label"),
+          },
+          {
+            id: "go-global",
+            label: t("about.tab5Label"),
+            title: t("about.tab5Title"),
+            body: t("about.tab5Body"),
+            ctaLabel: t("about.tab5Cta"),
+            ctaHref: `/${locale}/grow`,
+            imageSrc: "/images/home/event-summit-02.png",
+            imageAlt: t("about.tab5Label"),
+          },
+          {
             id: "innovation",
             label: t("about.tab3Label"),
             title: t("about.tab3Title"),
@@ -89,6 +113,8 @@ export default async function HomePage({
         eyebrow={t("services.eyebrow")}
         sectionTitle={t("services.title")}
         locale={locale}
+        prevAriaLabel={t("services.prevAriaLabel")}
+        nextAriaLabel={t("services.nextAriaLabel")}
         items={[
           {
             id: "s0",
@@ -117,35 +143,22 @@ export default async function HomePage({
         ]}
       />
 
-      {/* Tab section — How We Support You */}
+      {/* What's On — events carousel */}
       <GlobalLatestNewsEvents locale={locale} eyebrow={t("events.eyebrow")} />
 
-      {/* Economic Outlook — card carousel */}
+      {/* Know What Matters — BEI reports */}
       <EconomicOutlookSection
         locale={locale}
+        prevAriaLabel={t("bei.prevAriaLabel")}
+        nextAriaLabel={t("bei.nextAriaLabel")}
         slides={[
-          {
-            id: "s0",
-            title: t("outlook.slide0Title"),
-            body: t("outlook.slide0Body"),
-          },
-          {
-            id: "s1",
-            title: t("outlook.slide1Title"),
-            body: t("outlook.slide1Body"),
-          },
-          {
-            id: "s2",
-            title: t("outlook.slide2Title"),
-            body: t("outlook.slide2Body"),
-          },
-          {
-            id: "s3",
-            title: t("outlook.slide3Title"),
-            body: t("outlook.slide3Body"),
-          },
+          { id: "s0", title: t("bei.slide0Title"), body: t("bei.slide0Body") },
+          { id: "s1", title: t("bei.slide1Title"), body: t("bei.slide1Body") },
+          { id: "s2", title: t("bei.slide2Title"), body: t("bei.slide2Body") },
         ]}
       />
+
+      {/* Grow With A Tailored Ecosystem — support tabs */}
       <HomeTabSection />
 
       {/* Impact stories */}
@@ -177,6 +190,30 @@ export default async function HomePage({
           },
         ]}
       />
+
+      {/* AI sector search */}
+      <AISearchSection
+        locale={locale}
+        eyebrow={t("aiSearch.eyebrow")}
+        title={t("aiSearch.title")}
+        searchPlaceholder={t("aiSearch.searchPlaceholder")}
+        searchAriaLabel={t("aiSearch.searchAriaLabel")}
+        sendAriaLabel={t("aiSearch.sendAriaLabel")}
+        suggestions={[
+          { id: "s0", label: t("aiSearch.suggestion0") },
+          { id: "s1", label: t("aiSearch.suggestion1") },
+          { id: "s2", label: t("aiSearch.suggestion2") },
+          { id: "s3", label: t("aiSearch.suggestion3") },
+          { id: "s4", label: t("aiSearch.suggestion4") },
+        ]}
+        chips={[
+          { id: "c0", label: t("aiSearch.chip0") },
+          { id: "c1", label: t("aiSearch.chip1") },
+          { id: "c2", label: t("aiSearch.chip2") },
+          { id: "c3", label: t("aiSearch.chip3") },
+        ]}
+      />
+
 
       {/* Affiliated institutions strip */}
       <NetworkAffiliatesStrip

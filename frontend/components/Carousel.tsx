@@ -1,8 +1,7 @@
 "use client";
 
 import { forwardRef, useImperativeHandle, useRef, type ReactNode } from "react";
-import IconArrow from "./IconArrow";
-import NavIconButton from "./primitives/NavIconButton";
+import CarouselNav from "./primitives/CarouselNav";
 
 export interface CarouselHandle {
   scrollPrev: () => void;
@@ -17,7 +16,7 @@ interface CarouselProps {
   itemWidth?: number;
   /** Tailwind gap class for the scroll container. Default: "gap-6". */
   gap?: string;
-  /** Hide the built-in nav buttons when you supply external controls (e.g. in a CrosshairSplitLayout gutter). */
+  /** Hide the built-in nav buttons when you supply external controls via CarouselNav. */
   hideNav?: boolean;
   className?: string;
 }
@@ -66,13 +65,13 @@ const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carousel(
       </div>
 
       {!hideNav && (
-        <div className="flex justify-end gap-2 mb-4">
-          <NavIconButton onClick={() => scroll("start")} ariaLabel={prevAriaLabel}>
-            <IconArrow direction="start" />
-          </NavIconButton>
-          <NavIconButton onClick={() => scroll("end")} ariaLabel={nextAriaLabel}>
-            <IconArrow direction="end" />
-          </NavIconButton>
+        <div className="mt-8">
+          <CarouselNav
+            onPrev={() => scroll("start")}
+            onNext={() => scroll("end")}
+            prevAriaLabel={prevAriaLabel}
+            nextAriaLabel={nextAriaLabel}
+          />
         </div>
       )}
     </div>

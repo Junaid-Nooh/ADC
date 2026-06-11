@@ -1,17 +1,19 @@
-.PHONY: dev stop restart build lint typecheck i18n rtl ds help
+.PHONY: dev stop restart build lint typecheck check help
+
+PORT ?= 3000
 
 # Start the dev server
 dev:
-	cd frontend && npm run dev
+	cd frontend && npm run dev -- -p $(PORT)
 
-# Kill anything on port 3000
+# Kill anything on PORT
 stop:
-	@lsof -ti:3000 | xargs kill -9 2>/dev/null && echo "Stopped." || echo "Nothing running on :3000."
+	@lsof -ti:$(PORT) | xargs kill -9 2>/dev/null && echo "Stopped :$(PORT)." || echo "Nothing running on :$(PORT)."
 
 # Kill then restart
 restart: stop
 	@sleep 0.5
-	cd frontend && npm run dev
+	cd frontend && npm run dev -- -p $(PORT)
 
 # Production build
 build:
@@ -31,11 +33,13 @@ check: lint typecheck
 
 help:
 	@echo ""
-	@echo "  make dev        Start dev server (localhost:3000)"
-	@echo "  make stop       Kill dev server"
-	@echo "  make restart    Kill and restart dev server"
-	@echo "  make build      Production build"
-	@echo "  make lint       ESLint"
-	@echo "  make typecheck  TypeScript check"
-	@echo "  make check      lint + typecheck"
+	@echo "  make dev              Start dev server (default :3000)"
+	@echo "  make dev PORT=3001    Start dev server on :3001"
+	@echo "  make stop             Kill dev server on PORT"
+	@echo "  make stop PORT=3001   Kill dev server on :3001"
+	@echo "  make restart          Kill and restart (respects PORT)"
+	@echo "  make build            Production build"
+	@echo "  make lint             ESLint"
+	@echo "  make typecheck        TypeScript check"
+	@echo "  make check            lint + typecheck"
 	@echo ""
