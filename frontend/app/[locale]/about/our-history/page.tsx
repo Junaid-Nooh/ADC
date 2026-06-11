@@ -41,6 +41,9 @@ export default async function OurHistoryPage({ params }: Props) {
 
       <ExploreSubNav locale={locale} />
 
+      {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
+      <div className="relative z-[20] bg-surface">
+
       {/* Intro two-column */}
       <section className="page-x section-y-md">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -128,6 +131,7 @@ export default async function OurHistoryPage({ params }: Props) {
       />
 
       <Footer />
+      </div>
     </div>
   );
 }

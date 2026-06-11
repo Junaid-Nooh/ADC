@@ -109,6 +109,9 @@ export default async function AboutPage({ params }: Props) {
         locale={locale}
       />
 
+      {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
+      <div className="relative z-[20] bg-surface">
+
       {/* Intro — animated two-column body text */}
       <TwoColumnBodySection body1={t("intro.body1")} body2={t("intro.body2")} />
 
@@ -196,6 +199,7 @@ export default async function AboutPage({ params }: Props) {
       />
 
       <Footer />
+      </div>
     </div>
   );
 }
