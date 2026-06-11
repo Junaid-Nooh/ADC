@@ -547,7 +547,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
               <Button
                 variant={isTransparent ? "solid-light" : "brand"}
                 size="sm"
-                href={`/${locale}/join`}
+                href={`/${locale}/membership`}
               >
                 <span className="hidden sm:inline">{t("becomeMember")}</span>
                 <span className="sm:hidden">{t("joinShort")}</span>

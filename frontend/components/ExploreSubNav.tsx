@@ -13,12 +13,10 @@ export default function ExploreSubNav({ locale }: Props) {
   const t = useTranslations('nav.panels.explore');
 
   const items = [
-    { key: 'about', href: `/${locale}/about`, label: t('about') },
-    { key: 'chairmansMessage', href: `/${locale}/about/chairmans-message`, label: t('chairmansMessage') },
-    { key: 'visionMission', href: `/${locale}/about/vision-and-mission`, label: t('visionMission') },
-    { key: 'ourHistory', href: `/${locale}/about/our-history`, label: t('ourHistory') },
-    { key: 'leadership', href: `/${locale}/about/leadership`, label: t('leadership') },
-    { key: 'partners', href: `/${locale}/about/partners`, label: t('partners') },
+    { key: 'about', href: `/${locale}/explore/about-us`, label: t('about') },
+    { key: 'ourHistory', href: `/${locale}/explore/history`, label: t('ourHistory') },
+    { key: 'leadership', href: `/${locale}/explore/leadership`, label: t('leadership') },
+    { key: 'partners', href: `/${locale}/explore/partners`, label: t('partners') },
   ];
 
   return (

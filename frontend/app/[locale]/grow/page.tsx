@@ -90,7 +90,7 @@ export default async function ConnectAndGrowPage() {
             <div key={i} className="border border-black/8 rounded-lg p-6">
               <h3 className="text-[18px] font-semibold mb-3">{t(`getConnected.a${i}Title`)}</h3>
               <p className="text-[13px] text-black/45 leading-relaxed mb-6">{t(`getConnected.a${i}Body`)}</p>
-              <Button variant="outline-dark" size="sm" href={['/grow/business-matchmaking', '/directory', '/contact'][i]}>
+              <Button variant="outline-dark" size="sm" href={['/grow/connect/matchmaking', '/directory', '/contact'][i]}>
                 {t(`getConnected.a${i}Cta`)}
               </Button>
             </div>
@@ -98,7 +98,7 @@ export default async function ConnectAndGrowPage() {
         </div>
         <div className="mt-8 border border-black/8 rounded-lg p-6 flex flex-wrap items-center gap-4">
           <p className="text-[15px] font-semibold">{t('getConnected.memberNote')}</p>
-          <Button variant="solid-dark" size="sm" href="/join">
+          <Button variant="solid-dark" size="sm" href="/membership">
             {t('getConnected.memberCta')}
           </Button>
         </div>
@@ -106,7 +106,7 @@ export default async function ConnectAndGrowPage() {
 
       <CTABanner
         title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinCta'), href: '/join' }}
+        primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}
       />
 

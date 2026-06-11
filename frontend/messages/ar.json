@@ -539,40 +539,6 @@
       "aboutLabel": "[TRANSLATE] About ADCCI"
     }
   },
-  "visionMission": {
-    "hero": {
-      "eyebrow": "[TRANSLATE] Our Direction",
-      "title": "[TRANSLATE] Vision and Mission",
-      "body": "[TRANSLATE] A clear direction, grounded in purpose."
-    },
-    "vision": {
-      "label": "[TRANSLATE] Vision",
-      "title": "[TRANSLATE] To be the leading business chamber in the world, driving the growth and prosperity of Abu Dhabi's economy.",
-      "body": "[TRANSLATE] We set our sights on global leadership — not as an ambition, but as the standard by which we measure every programme, partnership, and outcome we deliver for Abu Dhabi's business community."
-    },
-    "mission": {
-      "label": "[TRANSLATE] Mission",
-      "title": "[TRANSLATE] To champion Abu Dhabi's private sector by providing services, advocacy, markets, and capabilities that enable businesses to grow and thrive.",
-      "body": "[TRANSLATE] Our mission is enacted through every service we deliver, every policy position we advance, and every international connection we forge — always in service of Abu Dhabi's businesses."
-    },
-    "values": {
-      "eyebrow": "[TRANSLATE] Our Values",
-      "title": "[TRANSLATE] What We Stand For",
-      "v0Title": "[TRANSLATE] Integrity",
-      "v0Body": "[TRANSLATE] We act with transparency, accountability, and consistency — building trust with our members, our government partners, and the broader business community.",
-      "v1Title": "[TRANSLATE] Ambition",
-      "v1Body": "[TRANSLATE] We think big for Abu Dhabi's private sector — setting targets that match the emirate's global aspirations and pushing for outcomes that matter.",
-      "v2Title": "[TRANSLATE] Partnership",
-      "v2Body": "[TRANSLATE] We believe that business growth is a collective project — and we build the connections and collaborations that make it happen.",
-      "v3Title": "[TRANSLATE] Excellence",
-      "v3Body": "[TRANSLATE] We hold ourselves and our work to the highest standards — because the businesses we serve deserve nothing less."
-    },
-    "cta": {
-      "title": "[TRANSLATE] A Chamber Built on Purpose",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "histCta": "[TRANSLATE] Our History →"
-    }
-  },
   "leadership": {
     "hero": {
       "eyebrow": "[TRANSLATE] Our Leadership",
@@ -650,28 +616,6 @@
       "contactCta": "[TRANSLATE] Contact Us →",
       "joinLabel": "[TRANSLATE] Become a Member",
       "contactLabel": "[TRANSLATE] Contact Us"
-    }
-  },
-  "chairmansMessage": {
-    "hero": {
-      "eyebrow": "[TRANSLATE] Chairman's Message",
-      "title": "[TRANSLATE] A Message from the Chairman",
-      "body": "[TRANSLATE] Ahmed Jasim Al Zaabi, Chairman of Abu Dhabi Chamber of Commerce and Industry"
-    },
-    "letter": {
-      "eyebrow": "[TRANSLATE] From the Chairman",
-      "greeting": "[TRANSLATE] In the Name of God, the Most Gracious, the Most Merciful",
-      "p1": "[TRANSLATE] Abu Dhabi Chamber of Commerce and Industry has stood alongside the emirate's private sector for more than five decades — and as we look ahead, our resolve to serve, connect, and amplify the voice of business has never been stronger.",
-      "p2": "[TRANSLATE] We are living in a period of significant transformation. Abu Dhabi's economy is diversifying at pace, new sectors are emerging as global leaders, and businesses of all sizes are navigating an increasingly complex and interconnected world. The Chamber's role in this context is not merely to provide services — but to be the institutional backbone that enables our business community to grow, adapt, and compete.",
-      "p3": "[TRANSLATE] Our agenda for the coming years is ambitious. We will deepen our engagement with policymakers to ensure that the private sector's voice is heard at every table where Abu Dhabi's economic future is being shaped. We will expand our network of affiliate institutions to cover every dimension of business life — from dispute resolution to youth entrepreneurship to family business continuity. And we will continue to invest in the international connectivity that links Abu Dhabi's companies to the world's most dynamic markets.",
-      "p4": "[TRANSLATE] To our members — thank you for your trust, your engagement, and your ambition. It is your growth that drives ours.",
-      "signature": "[TRANSLATE] Ahmed Jasim Al Zaabi",
-      "signatureTitle": "[TRANSLATE] Chairman, Abu Dhabi Chamber of Commerce and Industry"
-    },
-    "cta": {
-      "title": "[TRANSLATE] Join the Chamber",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "aboutCta": "[TRANSLATE] About ADCCI →"
     }
   },
   "workingGroups": {
@@ -1493,37 +1437,6 @@
       "reportsCta": "[TRANSLATE] Browse Reports →"
     }
   },
-  "tradeMissions": {
-    "hero": {
-      "eyebrow": "[TRANSLATE] Trade Missions",
-      "title": "[TRANSLATE] Open Markets. Build Relationships.",
-      "body": "[TRANSLATE] ADCCI-led trade missions connect Abu Dhabi businesses with international opportunities — with senior government introductions, qualified business meetings, and full logistical support."
-    },
-    "about": {
-      "eyebrow": "[TRANSLATE] How It Works",
-      "title": "[TRANSLATE] More Than Just a Trip",
-      "body": "[TRANSLATE] ADCCI's trade missions are structured market entry programmes — with government briefings, B2B meetings, and on-the-ground support designed to deliver real commercial outcomes.",
-      "cta": "[TRANSLATE] Apply for a Mission →"
-    },
-    "upcoming": {
-      "eyebrow": "[TRANSLATE] Upcoming Missions",
-      "title": "[TRANSLATE] Where We're Going",
-      "m0Destination": "[TRANSLATE] India — Mumbai & Delhi",
-      "m0Date": "[TRANSLATE] June 2025",
-      "m0Sector": "[TRANSLATE] Manufacturing · Technology · Trade",
-      "m1Destination": "[TRANSLATE] Germany — Berlin & Frankfurt",
-      "m1Date": "[TRANSLATE] September 2025",
-      "m1Sector": "[TRANSLATE] Industrial · Engineering · Finance",
-      "m2Destination": "[TRANSLATE] Singapore",
-      "m2Date": "[TRANSLATE] November 2025",
-      "m2Sector": "[TRANSLATE] Financial Services · Technology · Trade"
-    },
-    "cta": {
-      "title": "[TRANSLATE] Apply for the Next Mission",
-      "applyCta": "[TRANSLATE] Apply Now →",
-      "calendarCta": "[TRANSLATE] View All Events →"
-    }
-  },
   "globalTendersHub": {
     "hero": {
       "eyebrow": "[TRANSLATE] Global Tenders Hub",
@@ -1663,36 +1576,20 @@
       "title": "[TRANSLATE] Enter a New Market",
       "applyCta": "[TRANSLATE] Apply Now →",
       "contactCta": "[TRANSLATE] Contact Us →"
-    }
-  },
-  "upskilling": {
-    "hero": {
-      "eyebrow": "[TRANSLATE] Upskilling Programme",
-      "title": "[TRANSLATE] Building Capability for Tomorrow's Economy",
-      "body": "[TRANSLATE] ADCCI's Upskilling Programme delivers structured capability development for Abu Dhabi businesses navigating digital transformation, sustainability, and growth."
     },
-    "about": {
-      "eyebrow": "[TRANSLATE] The Programme",
-      "title": "[TRANSLATE] Skills That Drive Business Growth",
-      "body": "[TRANSLATE] Delivered in partnership with ADSM & UAE Academy, the Upskilling Programme offers structured training, certification, and capability development aligned to Abu Dhabi's economic priorities.",
-      "cta": "[TRANSLATE] Browse Programmes →"
-    },
-    "tracks": {
-      "eyebrow": "[TRANSLATE] Learning Tracks",
-      "title": "[TRANSLATE] What We Offer",
-      "t0Title": "[TRANSLATE] Digital Transformation",
-      "t0Body": "[TRANSLATE] From AI adoption to cloud migration — equipping businesses for the digital economy.",
-      "t1Title": "[TRANSLATE] Sustainability & ESG",
-      "t1Body": "[TRANSLATE] Practical training on environmental, social, and governance frameworks.",
-      "t2Title": "[TRANSLATE] Leadership & Management",
-      "t2Body": "[TRANSLATE] Executive development programmes for business leaders.",
-      "t3Title": "[TRANSLATE] Trade & Compliance",
-      "t3Body": "[TRANSLATE] Certification and training on trade documentation, compliance, and market entry."
-    },
-    "cta": {
-      "title": "[TRANSLATE] Build Your Business Capability",
-      "applyCta": "[TRANSLATE] Apply Now →",
-      "browseCta": "[TRANSLATE] Browse All Tracks →"
+    "upcoming": {
+      "eyebrow": "[TRANSLATE] 2026 Missions Calendar",
+      "title": "[TRANSLATE] Upcoming Trade Missions",
+      "m0Destination": "[TRANSLATE] Germany — Hannover Messe",
+      "m0Date": "[TRANSLATE] April 22–26, 2026",
+      "m0Sector": "[TRANSLATE] Manufacturing · Energy · Technology",
+      "m1Destination": "[TRANSLATE] Singapore — FinTech Festival",
+      "m1Date": "[TRANSLATE] November 5–9, 2026",
+      "m1Sector": "[TRANSLATE] Financial Services · Technology",
+      "m2Destination": "[TRANSLATE] India — CII Partnership Summit",
+      "m2Date": "[TRANSLATE] October 14–17, 2026",
+      "m2Sector": "[TRANSLATE] Trade · Agriculture · Infrastructure",
+      "applyCta": "[TRANSLATE] Apply"
     }
   },
   "policyAgenda": {
@@ -1759,36 +1656,6 @@
       "title": "[TRANSLATE] Get Certified",
       "applyCta": "[TRANSLATE] Apply Now →",
       "learnCta": "[TRANSLATE] Download Guide →"
-    }
-  },
-  "sponsorshipOpportunities": {
-    "hero": {
-      "eyebrow": "[TRANSLATE] Sponsorship",
-      "title": "[TRANSLATE] Partner with Abu Dhabi Chamber",
-      "body": "[TRANSLATE] Align your brand with Abu Dhabi's most prestigious business institution — through event sponsorship, programme partnerships, and institutional collaboration."
-    },
-    "about": {
-      "eyebrow": "[TRANSLATE] Why Partner with ADCCI",
-      "title": "[TRANSLATE] Reach Abu Dhabi's Business Decision-Makers",
-      "body": "[TRANSLATE] ADCCI's events, publications, and programmes reach 30,000+ member businesses and Abu Dhabi's senior business leadership. Sponsorship is a structured way to align with that audience.",
-      "cta": "[TRANSLATE] Download Sponsorship Guide →"
-    },
-    "packages": {
-      "eyebrow": "[TRANSLATE] Opportunities",
-      "title": "[TRANSLATE] Sponsorship Packages",
-      "p0Title": "[TRANSLATE] Event Sponsor",
-      "p0Body": "[TRANSLATE] Headline or supporting sponsorship for ADCCI's annual events, conferences, and awards.",
-      "p1Title": "[TRANSLATE] Programme Partner",
-      "p1Body": "[TRANSLATE] Long-term programme partnership in specific ADCCI initiatives aligned to your business priorities.",
-      "p2Title": "[TRANSLATE] Media Partner",
-      "p2Body": "[TRANSLATE] Brand presence across ADCCI's publications, digital channels, and member communications.",
-      "p3Title": "[TRANSLATE] Institutional Collaboration",
-      "p3Body": "[TRANSLATE] Strategic MoU-level collaboration for organisations seeking formal institutional alignment with ADCCI."
-    },
-    "cta": {
-      "title": "[TRANSLATE] Let's Talk",
-      "contactCta": "[TRANSLATE] Contact Us →",
-      "downloadCta": "[TRANSLATE] Download Brochure →"
     }
   },
   "skea": {
@@ -2837,6 +2704,92 @@
       "item5Desc": "[TRANSLATE] Family Business Council",
       "adsmName": "[TRANSLATE] Abu Dhabi School of Management",
       "uaeAcademyName": "[TRANSLATE] UAE Academy"
+    }
+  },
+  "shapePolicy": {
+    "hero": {
+      "eyebrow": "[TRANSLATE] Shape Policy",
+      "title": "[TRANSLATE] Giving Abu Dhabi Business a Voice",
+      "body": "[TRANSLATE] ADCCI's policy engagement programmes connect the private sector to the decisions that shape Abu Dhabi's economic future."
+    },
+    "about": {
+      "eyebrow": "[TRANSLATE] Our Role",
+      "title": "[TRANSLATE] From Consultation to Legislation",
+      "body": "[TRANSLATE] We sit at the intersection of business and government, channelling member insights into working groups, policy agendas, and ministerial consultations.",
+      "cta": "[TRANSLATE] Get Involved"
+    },
+    "offerings": {
+      "o0Title": "[TRANSLATE] Policy Agenda",
+      "o0Body": "[TRANSLATE] ADCCI's annual policy priorities, key initiatives, and the legislative milestones we are driving on behalf of members.",
+      "o0Cta": "[TRANSLATE] View Agenda",
+      "o1Title": "[TRANSLATE] Working Groups",
+      "o1Body": "[TRANSLATE] Sector-specific groups where member companies shape the Chamber's policy submissions and stakeholder engagements.",
+      "o1Cta": "[TRANSLATE] Join a Group",
+      "o2Title": "[TRANSLATE] Business Councils",
+      "o2Body": "[TRANSLATE] Twenty-three councils representing the full breadth of Abu Dhabi's commercial ecosystem, from energy to retail.",
+      "o2Cta": "[TRANSLATE] Find a Council"
+    },
+    "cta": {
+      "title": "[TRANSLATE] Shape the Future of Business in Abu Dhabi",
+      "applyCta": "[TRANSLATE] Join the Chamber",
+      "contactCta": "[TRANSLATE] Contact the Policy Team"
+    }
+  },
+  "businessCouncils": {
+    "hero": {
+      "eyebrow": "[TRANSLATE] Business Councils",
+      "title": "[TRANSLATE] Abu Dhabi's 23 Sector Councils",
+      "body": "[TRANSLATE] ADCCI operates 23 business councils spanning every major sector of Abu Dhabi's economy. Each council is a structured forum for policy input, networking, and market access."
+    },
+    "intro": {
+      "eyebrow": "[TRANSLATE] What We Do",
+      "title": "[TRANSLATE] Sector Voice, Chamber Scale",
+      "body": "[TRANSLATE] Each council meets quarterly, produces policy recommendations, and has direct access to government stakeholders through the Chamber's advocacy network.",
+      "cta": "[TRANSLATE] Find Your Council"
+    },
+    "councils": {
+      "eyebrow": "[TRANSLATE] All Councils",
+      "title": "[TRANSLATE] Explore the 23 Sector Councils",
+      "c0": "[TRANSLATE] Energy & Utilities",
+      "c1": "[TRANSLATE] Construction & Real Estate",
+      "c2": "[TRANSLATE] Financial Services & Insurance",
+      "c3": "[TRANSLATE] Tourism & Hospitality",
+      "c4": "[TRANSLATE] Healthcare & Life Sciences",
+      "c5": "[TRANSLATE] Logistics & Transport",
+      "c6": "[TRANSLATE] Technology & Innovation",
+      "c7": "[TRANSLATE] Retail & Consumer Goods",
+      "c8": "[TRANSLATE] Manufacturing & Industry",
+      "c9": "[TRANSLATE] Education & Training",
+      "c10": "[TRANSLATE] Agriculture & Food Security",
+      "c11": "[TRANSLATE] Professional Services",
+      "c12": "[TRANSLATE] Media & Communications",
+      "c13": "[TRANSLATE] Maritime & Ports",
+      "c14": "[TRANSLATE] Aerospace & Defence",
+      "c15": "[TRANSLATE] Franchise & Retail",
+      "c16": "[TRANSLATE] Women in Business",
+      "c17": "[TRANSLATE] Youth Entrepreneurship",
+      "c18": "[TRANSLATE] Family Business",
+      "c19": "[TRANSLATE] SME Development",
+      "c20": "[TRANSLATE] Sustainability & ESG",
+      "c21": "[TRANSLATE] Digital Economy",
+      "c22": "[TRANSLATE] Halal Industry"
+    },
+    "stats": {
+      "sectionLabel": "[TRANSLATE] Impact at a glance",
+      "s0Label": "[TRANSLATE] Councils",
+      "s0Value": "23",
+      "s0Desc": "[TRANSLATE] Sector-specific forums",
+      "s1Label": "[TRANSLATE] Members",
+      "s1Value": "12,000+",
+      "s1Desc": "[TRANSLATE] Active business members",
+      "s2Label": "[TRANSLATE] Sessions per year",
+      "s2Value": "90+",
+      "s2Desc": "[TRANSLATE] Quarterly council meetings"
+    },
+    "cta": {
+      "title": "[TRANSLATE] Join a Council and Shape Policy",
+      "applyCta": "[TRANSLATE] Become a Member",
+      "contactCta": "[TRANSLATE] Contact Us"
     }
   }
 }

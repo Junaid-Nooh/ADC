@@ -102,7 +102,7 @@ export default async function ContactPage() {
 
       <CTABanner
         title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinCta'), href: '/join' }}
+        primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.servicesCta'), href: '/services' }}
       />
 

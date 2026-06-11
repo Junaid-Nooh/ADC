@@ -34,7 +34,7 @@ export default async function GlobalLatestNewsEvents({
         title: t(`latestEvents.item${i}Title`),
         date: t(`latestEvents.item${i}Date`),
         location: t(`latestEvents.item${i}Location`),
-        href: `/${locale}/events`,
+        href: `/${locale}/whats-on/events`,
         imageSrc: img,
       }))}
     />

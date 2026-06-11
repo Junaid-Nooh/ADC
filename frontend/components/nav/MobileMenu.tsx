@@ -171,7 +171,7 @@ export default function MobileMenu({ isTransparent, locale, altHref, onOpenChang
 
               {/* CTA */}
               <div className="px-6 pt-6 pb-4">
-                <Button variant="brand" size="sm" href={`/${locale}/join`} onClick={handleClose} className="w-full">
+                <Button variant="brand" size="sm" href={`/${locale}/membership`} onClick={handleClose} className="w-full">
                   {t("becomeMember")}
                 </Button>
               </div>
@@ -287,7 +287,7 @@ export default function MobileMenu({ isTransparent, locale, altHref, onOpenChang
                   {t("mobile.getInTouch")}
                 </Link>
                 <Link
-                  href={`/${locale}/faqs`}
+                  href={`/${locale}/faq`}
                   onClick={handleClose}
                   className="text-body-sm text-foreground-subtle hover:text-foreground-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
                 >

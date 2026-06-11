@@ -33,7 +33,7 @@ export default async function DirectoryPage() {
         title={t('cta.title')}
         body={t('cta.body')}
         variant="light"
-        primaryCta={{ label: t('cta.joinCta'), href: '/join' }}
+        primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
       />
 
       <Footer />
