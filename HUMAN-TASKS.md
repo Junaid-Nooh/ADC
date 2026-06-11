@@ -160,3 +160,47 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 ### [NAV] Create `/grow/business-councils` page route
 - **What:** The "Business Councils" heading in the Grow mega panel links to `/${locale}/grow/business-councils`. This route does not exist yet. The v2 wireframe is `business-councils.html`. Scaffold the page.
 - **Owner:** Frontend dev.
+
+---
+
+## Explore pages — placeholder images & pending data (added 2026-06-11)
+
+### [OUR HISTORY] Hero background image
+- **What:** `/images/about/our-history-bg.png` does not exist. Currently using `/images/about/about-page-bg.png` as placeholder.
+- **Affects:** `frontend/app/[locale]/about/our-history/page.tsx` — PageHero `imageSrc`.
+- **Owner:** ADCCI design / brand.
+
+### [OUR HISTORY] Timeline milestone images
+- **What:** Each of the 7 timeline milestone entries uses `/images/about/about-page-02.png` as a placeholder. Needs 7 distinct historical images: 1969 foundation, 1999 SKEA, 2001 ADBWC, 2014 EFA, 2019 50th anniversary, 2024 arbitrateAD, 2024 ADFBC.
+- **Affects:** `frontend/app/[locale]/about/our-history/page.tsx` — timeline Image `src` props.
+- **Owner:** ADCCI archive / communications.
+
+### [LEADERSHIP] Hero background image
+- **What:** `/images/about/leadership-bg.png` does not exist. Currently using `/images/about/about-page-bg.png` as placeholder.
+- **Affects:** `frontend/app/[locale]/about/leadership/page.tsx` — PageHero `imageSrc`.
+- **Owner:** ADCCI design / brand.
+
+### [LEADERSHIP] Board of Directors — names, titles, photos
+- **What:** 8 board member cards show "Board Member" as both name and role. Real names, official titles, and portrait photos needed.
+- **Affects:** `frontend/messages/en.json` keys `leadership.board.m1Name` – `m8Name` and corresponding `m1Role` – `m8Role`; also `ar.json` with official Arabic names.
+- **Owner:** Abdullah Babakir / Corporate Affairs (per wireframe data note).
+
+### [LEADERSHIP] Executive Team — Director General and department director names, titles, photos
+- **What:** DG and 6 department director cards use placeholder names/roles. Confirmed names, approved titles, and photos needed.
+- **Affects:** `frontend/messages/en.json` keys `leadership.executive.dgName`, `executive.m0Name`–`m5Name`; `executive.m0Role`–`m5Role`. Also `ar.json`.
+- **Owner:** HR / Corporate Communications (per wireframe data note).
+
+### [PARTNERS] Hero background image
+- **What:** `/images/about/partners-bg.png` does not exist. Currently using `/images/about/about-page-bg.png` as placeholder.
+- **Affects:** `frontend/app/[locale]/about/partners/page.tsx` — PageHero `imageSrc`.
+- **Owner:** ADCCI design / brand.
+
+### [PARTNERS] Partner logo images for marquee
+- **What:** `LogoMarquee` on the Partners page shows placeholder tiles for 14 partner organisations (ADDED, ADIO, Khalifa Fund, Hub71, ADGM, FCSC, plus 8 international chamber logos). Once real SVG/PNG logos are provided, add them as `imageLabel` (or swap `LogoTile` to use `<Image>` by updating the marquee items with actual `imageSrc` paths).
+- **Affects:** `frontend/app/[locale]/about/partners/page.tsx` — `marqueeItems` array; also update `frontend/components/blocks/LogoMarquee.tsx` if direct image rendering is needed.
+- **Owner:** Muna Al Ghafri (per wireframe data note).
+
+### [PARTNERS] Business Councils — full verified list by region
+- **What:** The 5 regional lists in the Global Chamber Network section are sourced from the wireframe and may be incomplete. Full verified lists per region needed.
+- **Affects:** `frontend/messages/en.json` and `ar.json` keys `partners.network.r0Body` – `r4Body`.
+- **Owner:** International Relations team / ADCCI.

@@ -29,7 +29,12 @@
         "railKicker": "New here",
         "railTitle": "Start with ADCCI",
         "railBody": "A two-minute overview of how the chamber supports Abu Dhabi business.",
-        "railLink": "About ADCCI"
+        "railLink": "About ADCCI",
+        "chairmansMessage": "Chairman's Message",
+        "visionMission": "Vision & Mission",
+        "workingGroups": "Working Groups",
+        "gallery": "Gallery",
+        "subNavAriaLabel": "Explore ADCCI"
       },
       "grow": {
         "shapePolicyHeading": "Shape Policy",
@@ -500,12 +505,38 @@
       "m4Body": "Abu Dhabi International Arbitration Centre established as an independent dispute resolution institution.",
       "m5Year": "2024",
       "m5Title": "ADFBC Launched",
-      "m5Body": "Abu Dhabi Family Business Council established to support family enterprise governance and succession."
+      "m5Body": "Abu Dhabi Family Business Council established to support family enterprise governance and succession.",
+      "m6Year": "2019",
+      "m6Title": "50th Anniversary & Digital Transformation",
+      "m6Body": "Abu Dhabi Chamber marked its 50th year with a major digital transformation programme — modernising member services and accelerating the journey toward a fully digital chamber experience."
+    },
+    "stats": {
+      "sectionLabel": "Chamber Impact Statistics",
+      "s0Label": "Member Businesses",
+      "s0Value": "173K+",
+      "s0Desc": "Across all sectors of Abu Dhabi's economy",
+      "s1Label": "Years of Service",
+      "s1Value": "56",
+      "s1Desc": "Established by Federal Law No. 1 of 1969",
+      "s2Label": "Affiliated Institutions",
+      "s2Value": "8",
+      "s2Desc": "Spanning arbitration, excellence, youth & franchise",
+      "s3Label": "Business Councils",
+      "s3Value": "23",
+      "s3Desc": "Active bilateral councils across 5 continents"
+    },
+    "legacy": {
+      "eyebrow": "Looking Forward",
+      "title": "Built Over Decades. Built for the Future.",
+      "body": "Our legacy of more than five decades is not a resting place — it is the foundation from which we accelerate. From policy advocacy to global connectivity, ADCCI continues to evolve as Abu Dhabi's private sector grows more ambitious.",
+      "cta": "Explore Our Strategy"
     },
     "cta": {
       "title": "Part of Abu Dhabi's Story",
       "joinCta": "Join the Chamber →",
-      "aboutCta": "About ADCCI →"
+      "aboutCta": "About ADCCI →",
+      "joinLabel": "Join the Chamber",
+      "aboutLabel": "About ADCCI"
     }
   },
   "visionMission": {
@@ -554,16 +585,42 @@
       "body": "The Chamber's Board of Directors sets strategic direction, ensures governance, and oversees programmes and services that serve Abu Dhabi's business community.",
       "chairmanRole": "Chairman",
       "chairmanName": "Ahmed Jasim Al Zaabi",
-      "boardMemberRole": "Board Member",
-      "pending": "Board member names, photos, and official titles pending delivery."
+      "viewProfile": "View profile",
+      "m1Name": "Board Member",
+      "m1Role": "Board Member",
+      "m2Name": "Board Member",
+      "m2Role": "Board Member",
+      "m3Name": "Board Member",
+      "m3Role": "Board Member",
+      "m4Name": "Board Member",
+      "m4Role": "Board Member",
+      "m5Name": "Board Member",
+      "m5Role": "Board Member",
+      "m6Name": "Board Member",
+      "m6Role": "Board Member",
+      "m7Name": "Board Member",
+      "m7Role": "Board Member",
+      "m8Name": "Board Member",
+      "m8Role": "Board Member"
     },
     "executive": {
       "eyebrow": "Executive Team",
       "title": "The Team Leading the Chamber",
       "body": "Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
-      "pending": "Director General and department director names, titles, and photos pending from HR / Corporate Communications.",
-      "dgRole": "Director General",
-      "directorRole": "Department Director"
+      "dgName": "[Pending]",
+      "viewProfile": "View Profile",
+      "m0Name": "Department Director",
+      "m0Role": "Finance & Administration",
+      "m1Name": "Department Director",
+      "m1Role": "Member Services",
+      "m2Name": "Department Director",
+      "m2Role": "Strategy & Planning",
+      "m3Name": "Department Director",
+      "m3Role": "International Relations",
+      "m4Name": "Department Director",
+      "m4Role": "Communications & Marketing",
+      "m5Name": "Department Director",
+      "m5Role": "Human Resources"
     },
     "governance": {
       "eyebrow": "Governance",
@@ -581,10 +638,18 @@
       "c4Title": "Risk Committee",
       "c4Body": "Identifies, monitors and manages strategic and operational risk."
     },
+    "legacy": {
+      "eyebrow": "Join the Chamber",
+      "title": "Connect with Abu Dhabi's Business Leadership",
+      "body": "ADCCI brings together the emirate's most influential business voices, policymakers, and entrepreneurs. Become a member to access the networks, programmes, and opportunities that matter.",
+      "cta": "Become a Member"
+    },
     "cta": {
       "title": "Connect with the Chamber",
       "joinCta": "Become a Member →",
-      "contactCta": "Contact Us →"
+      "contactCta": "Contact Us →",
+      "joinLabel": "Become a Member",
+      "contactLabel": "Contact Us"
     }
   },
   "chairmansMessage": {
@@ -668,6 +733,79 @@
       "title": "Built on Strategic Partnerships",
       "body": "ADCCI's global reach is built on formal partnerships with chambers, trade bodies, and government institutions across the world."
     },
+    "intro": {
+      "body1": "ADCCI's global network is built on formal partnerships with government entities, international chambers, financial institutions, and trade organisations across the world.",
+      "body2": "When you join the Chamber, you plug into everything we are connected to. And that network is called The World."
+    },
+    "govPartners": {
+      "eyebrow": "Government & Institutional Network",
+      "title": "Abu Dhabi's Strategic Ecosystem",
+      "p0Name": "Abu Dhabi Department of Economic Development",
+      "p0Type": "Government",
+      "p0Desc": "The emirate's primary authority for economic planning, licensing, and business registration.",
+      "p1Name": "Abu Dhabi Investment Office",
+      "p1Type": "Government",
+      "p1Desc": "Attracting and enabling foreign direct investment into Abu Dhabi's priority sectors.",
+      "p2Name": "Khalifa Fund for Enterprise Development",
+      "p2Type": "Financial",
+      "p2Desc": "Supporting SME growth through financing, training, and advisory programmes.",
+      "p3Name": "Hub71",
+      "p3Type": "Innovation",
+      "p3Desc": "Abu Dhabi's global technology ecosystem connecting startups to capital and markets.",
+      "p4Name": "Abu Dhabi Global Market",
+      "p4Type": "Financial",
+      "p4Desc": "An international financial centre providing a world-class regulatory environment.",
+      "p5Name": "Federal Competitiveness & Statistics Centre",
+      "p5Type": "Government",
+      "p5Desc": "Driving UAE competitiveness through data, benchmarking, and policy coordination."
+    },
+    "stats": {
+      "sectionLabel": "Partner Network Statistics",
+      "s0Label": "Business Councils",
+      "s0Value": "23",
+      "s0Desc": "Active bilateral councils across key trade markets",
+      "s1Label": "Continents",
+      "s1Value": "5",
+      "s1Desc": "Spanning Asia, Europe, Americas, Africa & MENA",
+      "s2Label": "Overseas Office",
+      "s2Value": "1",
+      "s2Desc": "Abu Dhabi Chamber representation in Warsaw, Poland",
+      "s3Label": "Member Businesses",
+      "s3Value": "173K+",
+      "s3Desc": "Connected to ADCCI's global partner network"
+    },
+    "network": {
+      "eyebrow": "Global Chamber Network",
+      "title": "23 Active Business Councils and Counting",
+      "body": "ADCCI maintains bilateral Business Councils with chambers and trade bodies across five continents — giving Abu Dhabi's businesses preferential access to relationships, market intelligence, and business introductions globally.",
+      "r0Title": "Asia Pacific",
+      "r0Body": "China, India, Japan, South Korea, Malaysia, Singapore",
+      "r1Title": "Europe",
+      "r1Body": "France, Germany, United Kingdom, Italy, Turkey, Poland",
+      "r2Title": "Americas",
+      "r2Body": "United States of America",
+      "r3Title": "Africa & MENA",
+      "r3Body": "Egypt — and further councils across the African and Arab region",
+      "r4Title": "GCC",
+      "r4Body": "Bilateral councils across Gulf Cooperation Council member states"
+    },
+    "marquee": {
+      "ariaLabel": "ADCCI partner organisations",
+      "item0Label": "Abu Dhabi Department of Economic Development",
+      "item1Label": "Abu Dhabi Investment Office",
+      "item2Label": "Khalifa Fund",
+      "item3Label": "Hub71",
+      "item4Label": "Abu Dhabi Global Market",
+      "item5Label": "Federal Competitiveness & Statistics Centre",
+      "item6Label": "China Chamber of Commerce",
+      "item7Label": "India Chamber of Commerce",
+      "item8Label": "France Chamber of Commerce",
+      "item9Label": "Germany Chamber of Commerce",
+      "item10Label": "UK Chamber of Commerce",
+      "item11Label": "US Chamber of Commerce",
+      "item12Label": "Poland Chamber of Commerce",
+      "item13Label": "Egypt Chamber of Commerce"
+    },
     "local": {
       "eyebrow": "Local Partners",
       "title": "Abu Dhabi's Institutional Network",
@@ -678,10 +816,18 @@
       "title": "Connected to the World",
       "body": "Bilateral agreements and MoUs with chambers and trade bodies across 170+ countries — opening doors for Abu Dhabi's businesses globally."
     },
+    "legacy": {
+      "eyebrow": "Grow Together",
+      "title": "Expand Through ADCCI's Global Network",
+      "body": "Whether you are seeking market access, institutional partnerships, or bilateral business introductions — ADCCI's network opens doors across five continents. Get in touch to explore how your organisation can engage.",
+      "cta": "Contact Us"
+    },
     "cta": {
       "title": "Partner with ADCCI",
       "partnerCta": "Explore Partnerships →",
-      "memberCta": "Become a Member →"
+      "memberCta": "Become a Member →",
+      "partnerLabel": "Explore Partnerships",
+      "memberLabel": "Become a Member"
     }
   },
   "services": {

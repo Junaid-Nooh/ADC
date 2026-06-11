@@ -3,103 +3,147 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
-import PersonCard from '@/components/PersonCard';
-import ImagePlaceholder from '@/components/ImagePlaceholder';
+import LeadershipGrid from '@/components/blocks/LeadershipGrid';
+import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
+import Grid from '@/components/primitives/Grid';
+import GlobalLineTrack from '@/components/GlobalLineTrack';
+import GlobalLineBeam from '@/components/GlobalLineBeam';
+import ExploreSubNav from '@/components/ExploreSubNav';
 
-export default async function LeadershipPage() {
-  const t = await getTranslations('leadership');
+interface Props {
+  params: Promise<{ locale: string }>;
+}
+
+const COMMITTEES = [0, 1, 2, 3, 4] as const;
+const BOARD_MEMBERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+const EXEC_MEMBERS = [0, 1, 2, 3, 4, 5] as const;
+
+export default async function LeadershipPage({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'leadership' });
+
+  const boardGroup = {
+    id: 'board',
+    label: t('board.eyebrow'),
+    people: [
+      {
+        id: 'chairman',
+        name: t('board.chairmanName'),
+        role: t('board.chairmanRole'),
+        imageSrc: '/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png',
+      },
+      ...BOARD_MEMBERS.map((n) => ({
+        id: `board-m${n}`,
+        name: t(`board.m${n}Name`),
+        role: t(`board.m${n}Role`),
+      })),
+    ],
+  };
+
+  const executiveGroup = {
+    id: 'executive',
+    label: t('executive.eyebrow'),
+    people: [
+      {
+        id: 'dg',
+        name: t('executive.dgName'),
+        role: t('executive.dgRole'),
+      },
+      ...EXEC_MEMBERS.map((n) => ({
+        id: `exec-m${n}`,
+        name: t(`executive.m${n}Name`),
+        role: t(`executive.m${n}Role`),
+      })),
+    ],
+  };
 
   return (
-    <>
+    <div className="relative overflow-x-clip">
+      <GlobalLineTrack />
+      <GlobalLineBeam />
       <Navbar />
 
       <PageHero
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         body={t('hero.body')}
-        size="md"
-        imageLabel="Leadership"
+        size="full"
+        imageLabel="Abu Dhabi Chamber — Leadership"
+        imageSrc="/images/about/about-page-bg.png"
+        showCrosshair
+        locale={locale}
       />
 
-      {/* Board of Directors */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader
-          eyebrow={t('board.eyebrow')}
-          title={t('board.title')}
-          body={t('board.body')}
-          className="mb-12"
-        />
-        {/* Chairman */}
-        <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-10 items-start mb-12">
-          <div className="border border-black/8 rounded-lg overflow-hidden">
-            <ImagePlaceholder className="h-[320px]" label={t('board.chairmanName')} />
-            <div className="p-5">
-              <p className="text-[12px] uppercase tracking-widest text-black/40 mb-1">{t('board.chairmanRole')}</p>
-              <h3 className="text-[20px] font-medium">{t('board.chairmanName')}</h3>
-            </div>
-          </div>
-          <p className="text-[14px] text-black/45 italic mt-4">{t('board.pending')}</p>
-        </div>
-        {/* Board grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <div key={i} className="border border-black/8 rounded-lg overflow-hidden">
-              <ImagePlaceholder className="h-[180px]" label={`Board Member ${i + 1}`} />
-              <div className="p-3">
-                <p className="text-[11px] uppercase tracking-widest text-black/25">{t('board.boardMemberRole')}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ExploreSubNav locale={locale} />
 
-      {/* Executive Team */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader
-          eyebrow={t('executive.eyebrow')}
-          title={t('executive.title')}
-          body={t('executive.body')}
-          className="mb-4"
+      {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
+      <div className="relative z-[20] bg-surface">
+
+      {/* Board of Directors */}
+      <LeadershipGrid
+        header={{
+          eyebrow: t('board.eyebrow'),
+          title: t('board.title'),
+          body: t('board.body'),
+        }}
+        groups={[boardGroup]}
+        ctaLabel={t('board.viewProfile')}
+      />
+
+      {/* Executive Leadership */}
+      <div className="bg-scrim-5">
+        <LeadershipGrid
+          header={{
+            eyebrow: t('executive.eyebrow'),
+            title: t('executive.title'),
+            body: t('executive.body'),
+          }}
+          groups={[executiveGroup]}
+          ctaLabel={t('executive.viewProfile')}
         />
-        <p className="text-[14px] text-black/45 italic mb-12">{t('executive.pending')}</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <PersonCard
-              key={i}
-              name={i === 0 ? t('executive.dgRole') : `Director ${i}`}
-              role={i === 0 ? t('executive.dgRole') : t('executive.directorRole')}
-            />
-          ))}
-        </div>
-      </section>
+      </div>
 
       {/* Governance */}
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
+      <section className="page-x section-y-md" aria-label={t('governance.eyebrow')}>
         <SectionHeader
           eyebrow={t('governance.eyebrow')}
           title={t('governance.title')}
           body={t('governance.body')}
-          className="mb-10"
+          className="mb-12"
         />
-        <p className="text-[15px] text-black/50 mb-6">{t('governance.committeesTitle')}</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {([0, 1, 2, 3, 4] as const).map((i) => (
-            <div key={i} className="border border-black/8 rounded-lg p-6 bg-white">
-              <h3 className="text-[16px] font-semibold mb-2">{t(`governance.c${i}Title`)}</h3>
-              <p className="text-[14px] text-black/55 leading-relaxed">{t(`governance.c${i}Body`)}</p>
+
+        <h3 className="text-heading-1 text-foreground mb-8">
+          {t('governance.committeesTitle')}
+        </h3>
+
+        <Grid cols={1} mdCols={2} lgCols={3} gap={6}>
+          {COMMITTEES.map((i) => (
+            <div
+              key={i}
+              className="bg-surface border border-divider rounded-card p-8 flex flex-col gap-3"
+            >
+              <h4 className="text-heading-1 text-foreground">
+                {t(`governance.c${i}Title`)}
+              </h4>
+              <p className="text-body-md font-light text-foreground-muted">
+                {t(`governance.c${i}Body`)}
+              </p>
             </div>
           ))}
-        </div>
+        </Grid>
       </section>
 
-      <CTABanner
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinCta'), href: '/join' }}
-        secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}
+      <FullBleedGlassSection
+        bgImage="/images/about/about-vision.png"
+        eyebrow={t('legacy.eyebrow')}
+        title={t('legacy.title')}
+        paragraphs={[t('legacy.body')]}
+        ctaLabel={t('legacy.cta')}
+        ctaHref={`/${locale}/join`}
       />
 
       <Footer />
-    </>
+      </div>
+    </div>
   );
 }

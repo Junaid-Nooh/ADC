@@ -26,6 +26,7 @@ Project memory. Loaded every session. Keep under 40 lines; details live in impor
 @.claude/rules/design-system.md
 @.claude/rules/animation.md
 @.claude/rules/page-building-process.md
+@.claude/rules/global-line-depth.md
 
 ## Quick reference
 
