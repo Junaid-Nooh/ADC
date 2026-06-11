@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
@@ -52,7 +52,9 @@ export default function OurJourneySection({
   return (
     <section
       className="relative overflow-hidden"
+      aria-label={eyebrow}
       style={{
+        /* background-image via inline style — Next.js <Image> does not support CSS bg images */
         backgroundImage: "url('/images/about/chairman-bg.png')",
         backgroundSize: 'cover',
         backgroundPosition: 'center center',
@@ -70,7 +72,7 @@ export default function OurJourneySection({
 
           {/* Right: horizontal image carousel with peek */}
           <div className="flex flex-col gap-6">
-            <div ref={containerRef} className="overflow-hidden">
+            <div ref={containerRef} className="overflow-hidden" aria-live="polite" aria-atomic="true">
               <motion.div
                 className="flex gap-4"
                 animate={{ x: -offset }}
@@ -79,11 +81,8 @@ export default function OurJourneySection({
                 {slides.map((src, i) => (
                   <div
                     key={i}
-                    className="flex-none relative rounded-card overflow-hidden"
-                    style={{
-                      width: `${SLIDE_RATIO * 100}%`,
-                      aspectRatio: '16 / 10',
-                    }}
+                    className="flex-none relative rounded-card overflow-hidden aspect-[16/10]"
+                    style={{ width: `${SLIDE_RATIO * 100}%` }}
                   >
                     <Image
                       src={src}
@@ -108,10 +107,15 @@ export default function OurJourneySection({
                   aria-selected={i === active}
                   aria-label={`Slide ${i + 1}`}
                   onClick={() => setActive(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
-                    i === active ? 'w-6 bg-surface' : 'w-1.5 bg-surface/30'
-                  }`}
-                />
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-full"
+                >
+                  <motion.span
+                    aria-hidden="true"
+                    className={`block h-1.5 rounded-full ${i === active ? 'bg-surface' : 'bg-surface/30'}`}
+                    animate={{ width: i === active ? 24 : 6 }}
+                    transition={reduced ? { duration: 0 } : transitions.base}
+                  />
+                </button>
               ))}
             </div>
           </div>

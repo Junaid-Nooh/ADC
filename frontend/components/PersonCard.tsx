@@ -21,7 +21,7 @@ export default function PersonCard({ name, role, ctaLabel, href, imageSrc }: Per
         )}
       </div>
       <h3 className="text-display-3 text-foreground mb-1">{name}</h3>
-      <p className="text-display-3 font-light text-foreground-muted mb-3">{role}</p>
+      <p className="text-body-lg font-light text-foreground-muted mb-3">{role}</p>
       {href && ctaLabel && (
         <TextLink href={href} direction="end" size="sm">{ctaLabel}</TextLink>
       )}

@@ -9,8 +9,8 @@ import EconomicOutlookSection from "@/components/blocks/EconomicOutlookSection";
 import HomeImpactStoriesSection from "@/components/blocks/HomeImpactStoriesSection";
 import GlobalLatestNewsEvents from "@/components/blocks/GlobalLatestNewsEvents";
 import NetworkAffiliatesStrip from "@/components/blocks/NetworkAffiliatesStrip";
-import GlobalLineBeam from "./GlobalLineBeam";
-import GlobalLineTrack from "./GlobalLineTrack";
+import GlobalLineBeam from "@/components/GlobalLineBeam";
+import GlobalLineTrack from "@/components/GlobalLineTrack";
 
 export default async function HomePage({
   params,

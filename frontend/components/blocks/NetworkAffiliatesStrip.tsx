@@ -58,7 +58,7 @@ export default function NetworkAffiliatesStrip({
   items,
 }: NetworkAffiliatesStripProps) {
   return (
-    <section className="relative z-[20] bg-white page-x section-y-md" aria-labelledby="affiliates-strip-heading">
+    <section className="relative z-[20] bg-surface page-x section-y-md" aria-labelledby="affiliates-strip-heading">
       <div className="mb-12">
         {eyebrow && (
           <p className="text-body-md font-light text-foreground-muted mb-3">{eyebrow}</p>

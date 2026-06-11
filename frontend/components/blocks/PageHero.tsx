@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import ImagePlaceholder from "../ImagePlaceholder";
@@ -179,13 +180,15 @@ export default function PageHero({
             className="text-display-1 text-surface mb-6"
           >
             {title.split(' ').map((word, i) => (
-              <motion.span
-                key={i}
-                variants={reduced ? noMotion : wordV}
-                className="inline-block me-[0.28em]"
-              >
-                {word}
-              </motion.span>
+              <Fragment key={i}>
+                <motion.span
+                  variants={reduced ? noMotion : wordV}
+                  className="inline-block"
+                >
+                  {word}
+                </motion.span>
+                {' '}
+              </Fragment>
             ))}
           </motion.h1>
 

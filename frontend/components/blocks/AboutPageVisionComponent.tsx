@@ -17,38 +17,42 @@ export default function AboutPageVisionComponent({
 }: AboutPageVisionComponentProps) {
   return (
     <section
-      className="flex overflow-hidden pl-0 sm:pl-20"
+      className="flex overflow-hidden ps-0 sm:ps-20 min-h-[75vh]"
+      aria-label={eyebrow}
       style={{
-        height: "100vh",
+        /* background-image via inline style — Next.js <Image> does not support CSS bg images */
         backgroundImage: `url('${bgImage}')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
     >
-      {/* ── Left: content panel ──────────────────────────── */}
+      {/* ── Inline-start: content panel ──────────────────────────── */}
       <div
-        className="relative flex flex-col justify-center  shrink-0 w-full sm:w-125 px-5 sm:px-10"
+        className="relative flex flex-col justify-center shrink-0 w-full sm:w-125 px-5 sm:px-10"
         style={{
+          /* background-image via inline style — Next.js <Image> does not support CSS bg images */
           backgroundImage: `url('${contentBgImage}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <p className="text-body-sm text-foreground-muted mb-4 uppercase tracking-wider">
+        <p className="text-body-sm text-foreground-muted mb-4">
           {eyebrow}
         </p>
 
+        {/* Divider — currentColor picks up text-foreground-subtle (token) at 35% opacity */}
         <svg
-          className="w-full my-5"
+          className="w-full my-5 text-foreground-subtle"
           xmlns="http://www.w3.org/2000/svg"
           width="603"
           height="2"
           viewBox="0 0 603 2"
           fill="none"
+          aria-hidden="true"
         >
           <path
             d="M0 1L603 1"
-            stroke="#A8A8A8"
+            stroke="currentColor"
             strokeOpacity="0.35"
             strokeWidth="2"
           />

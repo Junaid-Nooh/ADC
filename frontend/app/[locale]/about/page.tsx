@@ -6,10 +6,10 @@ import ChairmanMessageSection from "@/components/blocks/ChairmanMessageSection";
 import AboutPageVisionComponent from "@/components/blocks/AboutPageVisionComponent";
 import OurJourneySection from "@/components/blocks/OurJourneySection";
 import LeadershipGrid from "@/components/blocks/LeadershipGrid";
-import GlobalLineTrack from "../home/GlobalLineTrack";
-import GlobalLineBeam from "../home/GlobalLineBeam";
+import GlobalLineTrack from "@/components/GlobalLineTrack";
+import GlobalLineBeam from "@/components/GlobalLineBeam";
 import { NetworkAffiliatesStrip } from "@/components/blocks";
-import AboutIntroSection from "./AboutIntroSection";
+import TwoColumnBodySection from "@/components/blocks/TwoColumnBodySection";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -110,11 +110,12 @@ export default async function AboutPage({ params }: Props) {
       />
 
       {/* Intro — animated two-column body text */}
-      <AboutIntroSection body1={t("intro.body1")} body2={t("intro.body2")} />
+      <TwoColumnBodySection body1={t("intro.body1")} body2={t("intro.body2")} />
 
       {/* From Our Chairman */}
       <ChairmanMessageSection
         eyebrow={t("chairman.eyebrow")}
+        title={t("chairman.title")}
         greeting={t("chairman.greeting")}
         body={t("chairman.body")}
         highlight={t("chairman.highlight")}

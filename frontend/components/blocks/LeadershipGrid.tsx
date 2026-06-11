@@ -47,11 +47,16 @@ export default function LeadershipGrid({
   };
 
   return (
-    <section className="page-x section-y-md">
+    <section className="page-x section-y-md" aria-label={header?.eyebrow ?? undefined}>
       {/* ── Header: title left + body right ─────────────────── */}
       {header && (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 mb-16">
-          <h2 className="text-display-1 text-foreground">{header.title}</h2>
+          <div className="flex flex-col gap-3">
+            {header.eyebrow && (
+              <p className="text-body-md font-light text-foreground-muted">{header.eyebrow}</p>
+            )}
+            <h2 className="text-display-1 text-foreground">{header.title}</h2>
+          </div>
           <div>
             {header.body && (
               <p className="text-body-lg font-light text-foreground-muted lg:self-end">
@@ -71,7 +76,7 @@ export default function LeadershipGrid({
                       onClick={() => toggle(group.id)}
                       aria-expanded={isOpen}
                       aria-controls={`group-panel-${group.id}`}
-                      className="w-full flex items-center gap-5 py-6 border-b border-divider group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset justify-between "
+                      className="w-full flex items-center gap-4 py-6 border-b border-divider group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset justify-between"
                     >
                       <span className="text-heading-1 font-medium text-foreground whitespace-nowrap">
                         {group.label}

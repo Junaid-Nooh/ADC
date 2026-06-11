@@ -435,6 +435,7 @@ body {
 @utility h-editorial-landscape { height: 336px; }
 @utility h-editorial-portrait  { height: 560px; }
 
+
 /* Accordion image heights */
 @utility h-image-accordion { height: 580px; }
 @utility h-panel-image     { height: 208px; }

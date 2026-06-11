@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Button from "@/components/Button";
@@ -54,25 +54,27 @@ export default function HomeAboutSection({ tabs }: HomeAboutSectionProps) {
               {/* Title — word-by-word stagger for typing feel */}
               <h2 className="text-display-2 text-foreground mb-6">
                 {active.title.split(" ").map((word, i) => (
-                  <motion.span
-                    key={`${activeIndex}-${i}`}
-                    initial={{ opacity: 0, y: reduced ? 0 : 10 }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      transition: reduced
-                        ? { duration: 0 }
-                        : {
-                            type: "tween",
-                            ease: EASING.out,
-                            duration: 0.18,
-                            delay: i * 0.04,
-                          },
-                    }}
-                    className="inline-block me-[0.28em]"
-                  >
-                    {word}
-                  </motion.span>
+                  <Fragment key={`${activeIndex}-${i}`}>
+                    <motion.span
+                      initial={{ opacity: 0, y: reduced ? 0 : 10 }}
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        transition: reduced
+                          ? { duration: 0 }
+                          : {
+                              type: "tween",
+                              ease: EASING.out,
+                              duration: 0.18,
+                              delay: i * 0.04,
+                            },
+                      }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                    {' '}
+                  </Fragment>
                 ))}
               </h2>
 
