@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
-import CTABanner from '@/components/blocks/CTABanner';
+import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
 import Grid from '@/components/primitives/Grid';
 import GlobalLineTrack from '@/components/GlobalLineTrack';
 import GlobalLineBeam from '@/components/GlobalLineBeam';
@@ -15,12 +15,13 @@ interface Props {
 }
 
 const COMMITTEES = [0, 1, 2, 3, 4] as const;
+const BOARD_MEMBERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+const EXEC_MEMBERS = [0, 1, 2, 3, 4, 5] as const;
 
 export default async function LeadershipPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'leadership' });
 
-  // Board: only confirmed data — chairman. Full board list in HUMAN-TASKS.md (pending from Abdullah Babakir).
   const boardGroup = {
     id: 'board',
     label: t('board.eyebrow'),
@@ -31,10 +32,14 @@ export default async function LeadershipPage({ params }: Props) {
         role: t('board.chairmanRole'),
         imageSrc: '/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png',
       },
+      ...BOARD_MEMBERS.map((n) => ({
+        id: `board-m${n}`,
+        name: t(`board.m${n}Name`),
+        role: t(`board.m${n}Role`),
+      })),
     ],
   };
 
-  // Executive: only confirmed data — DG placeholder. Full team in HUMAN-TASKS.md (pending from HR).
   const executiveGroup = {
     id: 'executive',
     label: t('executive.eyebrow'),
@@ -44,6 +49,11 @@ export default async function LeadershipPage({ params }: Props) {
         name: t('executive.dgName'),
         role: t('executive.dgRole'),
       },
+      ...EXEC_MEMBERS.map((n) => ({
+        id: `exec-m${n}`,
+        name: t(`executive.m${n}Name`),
+        role: t(`executive.m${n}Role`),
+      })),
     ],
   };
 
@@ -86,7 +96,7 @@ export default async function LeadershipPage({ params }: Props) {
             body: t('executive.body'),
           }}
           groups={[executiveGroup]}
-          ctaLabel={t('board.viewProfile')}
+          ctaLabel={t('executive.viewProfile')}
         />
       </div>
 
@@ -99,9 +109,9 @@ export default async function LeadershipPage({ params }: Props) {
           className="mb-12"
         />
 
-        <p className="text-body-md text-foreground-muted mb-8">
+        <h3 className="text-heading-1 text-foreground mb-8">
           {t('governance.committeesTitle')}
-        </p>
+        </h3>
 
         <Grid cols={1} mdCols={2} lgCols={3} gap={6}>
           {COMMITTEES.map((i) => (
@@ -109,9 +119,9 @@ export default async function LeadershipPage({ params }: Props) {
               key={i}
               className="bg-surface border border-divider rounded-card p-8 flex flex-col gap-3"
             >
-              <h3 className="text-heading-1 text-foreground">
+              <h4 className="text-heading-1 text-foreground">
                 {t(`governance.c${i}Title`)}
-              </h3>
+              </h4>
               <p className="text-body-md font-light text-foreground-muted">
                 {t(`governance.c${i}Body`)}
               </p>
@@ -120,11 +130,13 @@ export default async function LeadershipPage({ params }: Props) {
         </Grid>
       </section>
 
-      <CTABanner
-        variant="dark"
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinLabel'), href: `/${locale}/join` }}
-        secondaryCta={{ label: t('cta.contactLabel'), href: `/${locale}/contact` }}
+      <FullBleedGlassSection
+        bgImage="/images/about/about-vision.png"
+        eyebrow={t('legacy.eyebrow')}
+        title={t('legacy.title')}
+        paragraphs={[t('legacy.body')]}
+        ctaLabel={t('legacy.cta')}
+        ctaHref={`/${locale}/join`}
       />
 
       <Footer />

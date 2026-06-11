@@ -6,7 +6,7 @@ import SectionHeader from '@/components/SectionHeader';
 import TwoColumnBodySection from '@/components/blocks/TwoColumnBodySection';
 import LogoMarquee from '@/components/blocks/LogoMarquee';
 import StatsBar from '@/components/blocks/StatsBar';
-import CTABanner from '@/components/blocks/CTABanner';
+import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
 import Badge from '@/components/Badge';
 import Grid from '@/components/primitives/Grid';
 import GlobalLineTrack from '@/components/GlobalLineTrack';
@@ -17,14 +17,17 @@ interface Props {
   params: Promise<{ locale: string }>;
 }
 
-const GOV_PARTNERS = [0, 1, 2, 3, 4, 5] as const;
 const REGIONS = [0, 1, 2, 3, 4] as const;
 
-const PARTNER_BADGE_VARIANT = {
-  Government: 'default',
-  Financial: 'brand',
-  Innovation: 'brand',
-} as const;
+// Variant keyed by partner index — locale-agnostic, independent of translated type labels.
+const GOV_PARTNER_DATA = [
+  { index: 0, variant: 'default' as const },  // Government
+  { index: 1, variant: 'default' as const },  // Government
+  { index: 2, variant: 'brand' as const },    // Financial
+  { index: 3, variant: 'brand' as const },    // Innovation
+  { index: 4, variant: 'brand' as const },    // Financial
+  { index: 5, variant: 'default' as const },  // Government
+] as const;
 
 export default async function PartnersPage({ params }: Props) {
   const { locale } = await params;
@@ -77,26 +80,22 @@ export default async function PartnersPage({ params }: Props) {
           className="mb-12"
         />
         <Grid cols={1} mdCols={2} lgCols={3} gap={6}>
-          {GOV_PARTNERS.map((i) => {
-            const type = t(`govPartners.p${i}Type`) as keyof typeof PARTNER_BADGE_VARIANT;
-            const badgeVariant = PARTNER_BADGE_VARIANT[type] ?? 'default';
-            return (
-              <div
-                key={i}
-                className="bg-scrim-5 border border-divider rounded-card p-8 flex flex-col gap-4"
-              >
-                <Badge variant={badgeVariant}>{type}</Badge>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-heading-1 text-foreground">
-                    {t(`govPartners.p${i}Name`)}
-                  </h3>
-                  <p className="text-body-md font-light text-foreground-muted">
-                    {t(`govPartners.p${i}Desc`)}
-                  </p>
-                </div>
+          {GOV_PARTNER_DATA.map(({ index: i, variant }) => (
+            <div
+              key={i}
+              className="bg-scrim-5 border border-divider rounded-card p-8 flex flex-col gap-4"
+            >
+              <Badge variant={variant}>{t(`govPartners.p${i}Type`)}</Badge>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-heading-1 text-foreground">
+                  {t(`govPartners.p${i}Name`)}
+                </h3>
+                <p className="text-body-md font-light text-foreground-muted">
+                  {t(`govPartners.p${i}Desc`)}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </Grid>
       </section>
 
@@ -141,11 +140,13 @@ export default async function PartnersPage({ params }: Props) {
         </div>
       </section>
 
-      <CTABanner
-        variant="dark"
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.partnerLabel'), href: `/${locale}/contact` }}
-        secondaryCta={{ label: t('cta.memberLabel'), href: `/${locale}/join` }}
+      <FullBleedGlassSection
+        bgImage="/images/about/about-vision-content-bg.png"
+        eyebrow={t('legacy.eyebrow')}
+        title={t('legacy.title')}
+        paragraphs={[t('legacy.body')]}
+        ctaLabel={t('legacy.cta')}
+        ctaHref={`/${locale}/contact`}
       />
 
       <Footer />

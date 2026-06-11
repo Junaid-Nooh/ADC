@@ -33,7 +33,8 @@
         "chairmansMessage": "Chairman's Message",
         "visionMission": "Vision & Mission",
         "workingGroups": "Working Groups",
-        "gallery": "Gallery"
+        "gallery": "Gallery",
+        "subNavAriaLabel": "Explore ADCCI"
       },
       "grow": {
         "shapePolicyHeading": "Shape Policy",
@@ -610,7 +611,8 @@
       "body": "Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
       "pending": "Director General and department director names, titles, and photos pending from HR / Corporate Communications.",
       "dgRole": "Director General",
-      "dgName": "Director General",
+      "dgName": "[Pending]",
+      "viewProfile": "View Profile",
       "directorRole": "Department Director",
       "m0Name": "Department Director",
       "m0Role": "Finance & Administration",
@@ -640,6 +642,12 @@
       "c3Body": "Oversees talent strategy, performance management, and organisational culture.",
       "c4Title": "Risk Committee",
       "c4Body": "Identifies, monitors and manages strategic and operational risk."
+    },
+    "legacy": {
+      "eyebrow": "Join the Chamber",
+      "title": "Connect with Abu Dhabi's Business Leadership",
+      "body": "ADCCI brings together the emirate's most influential business voices, policymakers, and entrepreneurs. Become a member to access the networks, programmes, and opportunities that matter.",
+      "cta": "Become a Member"
     },
     "cta": {
       "title": "Connect with the Chamber",
@@ -812,6 +820,12 @@
       "eyebrow": "International Partners",
       "title": "Connected to the World",
       "body": "Bilateral agreements and MoUs with chambers and trade bodies across 170+ countries — opening doors for Abu Dhabi's businesses globally."
+    },
+    "legacy": {
+      "eyebrow": "Grow Together",
+      "title": "Expand Through ADCCI's Global Network",
+      "body": "Whether you are seeking market access, institutional partnerships, or bilateral business introductions — ADCCI's network opens doors across five continents. Get in touch to explore how your organisation can engage.",
+      "cta": "Contact Us"
     },
     "cta": {
       "title": "Partner with ADCCI",

@@ -22,32 +22,39 @@ export default function ExploreSubNav({ locale }: Props) {
   ];
 
   return (
-    <nav
-      aria-label="Explore sub-navigation"
-      className="bg-surface border-b border-divider overflow-x-auto scrollbar-none"
-    >
-      <div className="page-x flex items-stretch gap-0 min-w-max">
-        {items.map((item) => {
-          const isActive = pathname === item.href || pathname === `${item.href}/`;
-          return (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={`
-                flex items-center h-12 px-4 text-body-sm whitespace-nowrap border-b-2 transition-colors
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset
-                ${isActive
-                  ? 'border-brand text-foreground font-medium'
-                  : 'border-transparent text-foreground-muted hover:text-foreground hover:border-divider'
-                }
-              `}
-              aria-current={isActive ? 'page' : undefined}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+    <div className="relative bg-surface border-b border-divider">
+      <nav
+        aria-label={t('subNavAriaLabel')}
+        className="overflow-x-auto scrollbar-none"
+      >
+        <div className="page-x flex items-stretch gap-0 min-w-max">
+          {items.map((item) => {
+            const isActive = pathname === item.href || pathname === `${item.href}/`;
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={`
+                  flex items-center h-12 px-4 text-body-sm whitespace-nowrap border-b-2 transition-colors
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset
+                  ${isActive
+                    ? 'border-brand text-foreground font-medium'
+                    : 'border-transparent text-foreground-muted hover:text-foreground hover:border-divider'
+                  }
+                `}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+      {/* Fade signals horizontal overflow on narrow viewports — direction flips in RTL */}
+      <div
+        className="absolute inset-y-0 end-0 w-8 ltr:bg-gradient-to-l rtl:bg-gradient-to-r from-surface to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
+    </div>
   );
 }
