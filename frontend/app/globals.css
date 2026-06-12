@@ -262,6 +262,10 @@
 @utility section-y-sm { padding-block: clamp(48px, 6vw, 64px); }
 @utility section-y-md { padding-block: clamp(64px, 8vw, 96px); }
 @utility section-y-lg { padding-block: clamp(96px, 12vw, 160px); }
+/* Top-only variants for sections that bleed directly into the next block (no bottom gap needed). */
+@utility section-top-sm { padding-block-start: clamp(48px, 6vw, 64px); }
+@utility section-top-md { padding-block-start: clamp(64px, 8vw, 96px); }
+@utility section-top-lg { padding-block-start: clamp(96px, 12vw, 160px); }
 
 /* Asymmetric radius pair, RTL-aware. radius-flare-{start|end} = "interesting"
    corner sits on the trailing inline edge, mirrors automatically in RTL.

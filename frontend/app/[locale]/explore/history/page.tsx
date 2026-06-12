@@ -52,7 +52,8 @@ export default async function OurHistoryPage({ params }: Props) {
       />
 
       {/* Timeline — text-only until milestone images are available (see HUMAN-TASKS.md) */}
-      <section className="page-x pt-[clamp(64px,8vw,96px)] pb-0" aria-label={t('timeline.eyebrow')}>
+      {/* section-top-md only — no bottom gap; FullBleedGlassSection follows directly */}
+      <section className="page-x section-top-md" aria-label={t('timeline.eyebrow')}>
         <SectionHeader
           eyebrow={t('timeline.eyebrow')}
           title={t('timeline.title')}

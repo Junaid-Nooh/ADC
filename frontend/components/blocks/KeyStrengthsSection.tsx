@@ -72,7 +72,7 @@ export default function KeyStrengthsSection({
                       {item.title}
                     </span>
                     {isOpen && (item.tag ? (
-                      <span className="text-badge font-medium text-surface/80 bg-surface/10 border border-surface/20 rounded-sm px-2 py-1 shrink-0" aria-hidden="true">
+                      <span className="text-badge font-medium text-surface/80 bg-surface/10 border border-surface/20 rounded-sm px-2 py-1 shrink-0">
                         {item.tag}
                       </span>
                     ) : (
@@ -89,11 +89,11 @@ export default function KeyStrengthsSection({
                         initial={{ height: 0 }}
                         animate={{
                           height: 'auto',
-                          transition: reduced ? { duration: 0 } : transitions.accordionSwap,
+                          transition: reduced ? { duration: 0 } : transitions.reveal,
                         }}
                         exit={{
                           height: 0,
-                          transition: reduced ? { duration: 0 } : transitions.accordionSwap,
+                          transition: reduced ? { duration: 0 } : transitions.exit,
                         }}
                         className="overflow-hidden"
                       >
