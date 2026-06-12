@@ -117,24 +117,62 @@
     }
   },
   "footer": {
-    "headline": "Your Growth Starts Here",
-    "emailPlaceholder": "Your email address",
-    "networkTitle": "Our Network",
-    "exploreTitle": "Explore",
-    "links": {
+    "tagline": "Your Growth Starts Here",
+    "emailPlaceholder": "Subscribe for updates...",
+    "subscribeAriaLabel": "Subscribe",
+    "logoAlt": "ADCCI",
+    "copyright": "© 2026 Abu Dhabi Chamber of Commerce & Industry",
+    "sections": {
+      "explore": "Explore",
+      "grow": "Grow Your Business",
+      "services": "What We Offer",
+      "whatsOn": "What's On",
+      "join": "Join the Chamber",
+      "network": "Our Network"
+    },
+    "explore": {
+      "about": "About ADCCI",
+      "history": "Our History",
+      "leadership": "Leadership",
+      "partners": "Partners"
+    },
+    "grow": {
+      "ecosystem": "Ecosystem Building",
+      "shapePolicy": "Shape Policy",
+      "innovate": "Innovate & Accelerate",
+      "connect": "Connect & Grow",
+      "insights": "Market Insights"
+    },
+    "services": {
+      "overview": "Services",
+      "contact": "Contact Us"
+    },
+    "whatsOn": {
+      "events": "Events Calendar",
+      "news": "News & Insights",
+      "publications": "Publications",
+      "gallery": "Gallery"
+    },
+    "join": {
+      "overview": "Membership Overview",
+      "apply": "Join or Apply"
+    },
+    "network": {
+      "hub": "Affiliates Hub",
       "arbitratead": "arbitrateAD",
       "skea": "SKEA",
       "adybc": "ADYBC",
       "adbwc": "ADBWC",
       "efa": "EFA",
       "adsm": "ADSM & UAE Academy",
-      "adfbc": "ADFBC",
-      "contact": "Get In Touch",
-      "grow": "Grow Your Business",
-      "whatsOn": "What's On",
-      "news": "News & Media",
-      "joinChamber": "Join the Chamber"
+      "adfbc": "ADFBC"
     },
+    "social": {
+      "linkedin": "LinkedIn",
+      "x": "X",
+      "instagram": "Instagram"
+    },
+    "faqs": "FAQs",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions"
   },

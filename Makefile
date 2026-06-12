@@ -1,4 +1,4 @@
-.PHONY: dev stop restart build lint typecheck check clean fresh help
+.PHONY: dev stop restart build lint typecheck check clean fresh killall help
 
 PORT ?= 3000
 
@@ -42,6 +42,10 @@ clean:
 	rm -rf frontend/$(DIST_DIR)
 	@echo "Cleared frontend/$(DIST_DIR). Run 'make dev' to rebuild."
 
+# Kill every next dev process on the machine (cleans up orphaned worktree servers)
+killall:
+	@pkill -f "next dev" 2>/dev/null && echo "Killed all next dev processes." || echo "No next dev processes running."
+
 # Kill server, wipe cache, restart fresh (use after major route changes)
 fresh: stop clean
 	@sleep 0.5
@@ -60,5 +64,6 @@ help:
 	@echo "  make lint             ESLint"
 	@echo "  make typecheck        TypeScript check"
 	@echo "  make check            lint + typecheck"
+	@echo "  make killall          Kill ALL next dev processes (any port, any worktree)"
 	@echo "  DIST_DIR=$(DIST_DIR)  (auto-detected from worktree name)"
 	@echo ""

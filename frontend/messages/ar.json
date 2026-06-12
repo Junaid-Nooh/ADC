@@ -117,24 +117,62 @@
     }
   },
   "footer": {
-    "headline": "[TRANSLATE] Your Growth Starts Here",
-    "emailPlaceholder": "[TRANSLATE] Your email address",
-    "networkTitle": "[TRANSLATE] Our Network",
-    "exploreTitle": "[TRANSLATE] Explore",
-    "links": {
-      "arbitratead": "[TRANSLATE] arbitrateAD",
-      "skea": "[TRANSLATE] SKEA",
-      "adybc": "[TRANSLATE] ADYBC",
-      "adbwc": "[TRANSLATE] ADBWC",
-      "efa": "[TRANSLATE] EFA",
-      "adsm": "[TRANSLATE] ADSM & UAE Academy",
-      "adfbc": "[TRANSLATE] ADFBC",
-      "contact": "[TRANSLATE] Get In Touch",
+    "tagline": "[TRANSLATE] Your Growth Starts Here",
+    "emailPlaceholder": "[TRANSLATE] Subscribe for updates...",
+    "subscribeAriaLabel": "[TRANSLATE] Subscribe",
+    "logoAlt": "ADCCI",
+    "copyright": "[TRANSLATE] © 2026 Abu Dhabi Chamber of Commerce & Industry",
+    "sections": {
+      "explore": "[TRANSLATE] Explore",
       "grow": "[TRANSLATE] Grow Your Business",
+      "services": "[TRANSLATE] What We Offer",
       "whatsOn": "[TRANSLATE] What's On",
-      "news": "[TRANSLATE] News & Media",
-      "joinChamber": "[TRANSLATE] Join the Chamber"
+      "join": "[TRANSLATE] Join the Chamber",
+      "network": "[TRANSLATE] Our Network"
     },
+    "explore": {
+      "about": "[TRANSLATE] About ADCCI",
+      "history": "[TRANSLATE] Our History",
+      "leadership": "[TRANSLATE] Leadership",
+      "partners": "[TRANSLATE] Partners"
+    },
+    "grow": {
+      "ecosystem": "[TRANSLATE] Ecosystem Building",
+      "shapePolicy": "[TRANSLATE] Shape Policy",
+      "innovate": "[TRANSLATE] Innovate & Accelerate",
+      "connect": "[TRANSLATE] Connect & Grow",
+      "insights": "[TRANSLATE] Market Insights"
+    },
+    "services": {
+      "overview": "[TRANSLATE] Services",
+      "contact": "[TRANSLATE] Contact Us"
+    },
+    "whatsOn": {
+      "events": "[TRANSLATE] Events Calendar",
+      "news": "[TRANSLATE] News & Insights",
+      "publications": "[TRANSLATE] Publications",
+      "gallery": "[TRANSLATE] Gallery"
+    },
+    "join": {
+      "overview": "[TRANSLATE] Membership Overview",
+      "apply": "[TRANSLATE] Join or Apply"
+    },
+    "network": {
+      "hub": "[TRANSLATE] Affiliates Hub",
+      "arbitratead": "arbitrateAD",
+      "skea": "SKEA",
+      "adybc": "ADYBC",
+      "adbwc": "ADBWC",
+      "efa": "EFA",
+      "adsm": "[TRANSLATE] ADSM & UAE Academy",
+      "adfbc": "ADFBC"
+    },
+    "social": {
+      "linkedin": "[TRANSLATE] LinkedIn",
+      "x": "[TRANSLATE] X",
+      "instagram": "[TRANSLATE] Instagram"
+    },
+    "faqs": "[TRANSLATE] FAQs",
     "privacy": "[TRANSLATE] Privacy Policy",
     "terms": "[TRANSLATE] Terms & Conditions"
   },
