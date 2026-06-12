@@ -140,7 +140,7 @@
   },
   "common": {
     "becomeMember": "Become a Member →",
-    "learnMore": "Learn More →",
+    "learnMore": "Learn More",
     "viewAll": "View All →",
     "knowMore": "Know More →",
     "getStarted": "Get Started →",
@@ -2414,16 +2414,25 @@
     "hero": {
       "eyebrow": "Our Network",
       "title": "ADCCI's Network of Affiliated Institutions",
-      "cta": "Explore the Network →"
+      "cta": "Explore the Network"
     },
+    "intro": "Promoting common goals that will bring progress and solidarity in Abu Dhabi's business sector",
     "anchorNav": {
+      "label": "Network",
       "arbitratead": "arbitrateAD",
       "skea": "SKEA",
       "adybc": "ADYBC",
       "adbwc": "ADBWC",
       "efa": "EFA",
       "adsm": "ADSM & UAE Academy",
-      "adfbc": "ADFBC"
+      "adfbc": "ADFBC",
+      "catArbitratead": "Dispute",
+      "catSkea": "Excellence",
+      "catAdybc": "Youth",
+      "catAdbwc": "Businesswomen",
+      "catEfa": "Franchising",
+      "catAdsm": "Education",
+      "catAdfbc": "Family Biz"
     },
     "arbitratead": {
       "eyebrow": "Dispute Resolution",
@@ -2434,8 +2443,8 @@
       "tag1": "Ad-hoc Arbitration",
       "tag2": "Mediation (Sharaka)",
       "tag3": "Hearing Room Rental",
-      "learnMore": "Learn More →",
-      "website": "arbitratead.ae ↗"
+      "learnMore": "Learn More",
+      "website": "arbitratead.ae"
     },
     "skea": {
       "eyebrow": "Business Excellence",
@@ -2445,8 +2454,8 @@
       "tag0": "Impact-Based Assessment",
       "tag1": "Annual Recognition Ceremony",
       "tag2": "Aftercare Packages",
-      "learnMore": "Learn More →",
-      "website": "skea.ae ↗"
+      "learnMore": "Learn More",
+      "website": "skea.ae"
     },
     "adybc": {
       "eyebrow": "Youth Entrepreneurship",
@@ -2459,8 +2468,8 @@
       "stage2Title": "Growth Builders",
       "stage3Label": "Stage 3",
       "stage3Title": "Global Aspirers",
-      "learnMore": "Learn More →",
-      "website": "adybc.ae ↗"
+      "learnMore": "Learn More",
+      "website": "adybc.ae"
     },
     "adbwc": {
       "eyebrow": "Women in Business",
@@ -2471,7 +2480,7 @@
       "tag1": "Market Access",
       "tag2": "Strategic Partnerships",
       "tag3": "Networking Events",
-      "learnMore": "Learn More →"
+      "learnMore": "Learn More"
     },
     "efa": {
       "eyebrow": "Franchise",
@@ -2481,7 +2490,7 @@
       "forLabel": "For",
       "franchisors": "Franchisors",
       "franchisees": "Franchisees",
-      "learnMore": "Learn More →"
+      "learnMore": "Learn More"
     },
     "adsm": {
       "eyebrow": "Education & Training",
@@ -2492,7 +2501,7 @@
       "tag1": "MBA Programmes",
       "tag2": "Vocational Training",
       "tag3": "Corporate Upskilling",
-      "learnMore": "Learn More →"
+      "learnMore": "Learn More"
     },
     "adfbc": {
       "eyebrow": "Family Enterprise",
@@ -2503,14 +2512,14 @@
       "tag1": "Legal Continuity",
       "tag2": "Succession Planning",
       "tag3": "Strategic Development",
-      "learnMore": "Learn More →"
+      "learnMore": "Learn More"
     },
     "cta": {
       "eyebrow": "Our Network",
       "title": "No Matter Your Business Need — Our Network Has a Solution",
       "description": "From resolving a commercial dispute to winning a business excellence award — ADCCI's network of eight affiliated institutions is built to support every dimension of your business journey.",
-      "joinCta": "Join the Chamber →",
-      "servicesCta": "Explore All Services →"
+      "joinCta": "Join the Chamber",
+      "servicesCta": "Explore All Services"
     }
   },
   "arbitratead": {

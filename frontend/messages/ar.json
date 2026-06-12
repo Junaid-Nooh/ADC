@@ -140,7 +140,7 @@
   },
   "common": {
     "becomeMember": "[TRANSLATE] Become a Member →",
-    "learnMore": "[TRANSLATE] Learn More →",
+    "learnMore": "[TRANSLATE] Learn More",
     "viewAll": "[TRANSLATE] View All →",
     "knowMore": "[TRANSLATE] Know More →",
     "getStarted": "[TRANSLATE] Get Started →",
@@ -2414,16 +2414,25 @@
     "hero": {
       "eyebrow": "[TRANSLATE] Our Network",
       "title": "[TRANSLATE] ADCCI's Network of Affiliated Institutions",
-      "cta": "[TRANSLATE] Explore the Network →"
+      "cta": "[TRANSLATE] Explore the Network"
     },
+    "intro": "[TRANSLATE] Promoting common goals that will bring progress and solidarity in Abu Dhabi's business sector",
     "anchorNav": {
+      "label": "[TRANSLATE] Network",
       "arbitratead": "[TRANSLATE] arbitrateAD",
       "skea": "[TRANSLATE] SKEA",
       "adybc": "[TRANSLATE] ADYBC",
       "adbwc": "[TRANSLATE] ADBWC",
       "efa": "[TRANSLATE] EFA",
       "adsm": "[TRANSLATE] ADSM & UAE Academy",
-      "adfbc": "[TRANSLATE] ADFBC"
+      "adfbc": "[TRANSLATE] ADFBC",
+      "catArbitratead": "[TRANSLATE] Dispute",
+      "catSkea": "[TRANSLATE] Excellence",
+      "catAdybc": "[TRANSLATE] Youth",
+      "catAdbwc": "[TRANSLATE] Businesswomen",
+      "catEfa": "[TRANSLATE] Franchising",
+      "catAdsm": "[TRANSLATE] Education",
+      "catAdfbc": "[TRANSLATE] Family Biz"
     },
     "arbitratead": {
       "eyebrow": "[TRANSLATE] Dispute Resolution",
@@ -2434,8 +2443,8 @@
       "tag1": "[TRANSLATE] Ad-hoc Arbitration",
       "tag2": "[TRANSLATE] Mediation (Sharaka)",
       "tag3": "[TRANSLATE] Hearing Room Rental",
-      "learnMore": "[TRANSLATE] Learn More →",
-      "website": "[TRANSLATE] arbitratead.ae ↗"
+      "learnMore": "[TRANSLATE] Learn More",
+      "website": "[TRANSLATE] arbitratead.ae"
     },
     "skea": {
       "eyebrow": "[TRANSLATE] Business Excellence",
@@ -2445,8 +2454,8 @@
       "tag0": "[TRANSLATE] Impact-Based Assessment",
       "tag1": "[TRANSLATE] Annual Recognition Ceremony",
       "tag2": "[TRANSLATE] Aftercare Packages",
-      "learnMore": "[TRANSLATE] Learn More →",
-      "website": "[TRANSLATE] skea.ae ↗"
+      "learnMore": "[TRANSLATE] Learn More",
+      "website": "[TRANSLATE] skea.ae"
     },
     "adybc": {
       "eyebrow": "[TRANSLATE] Youth Entrepreneurship",
@@ -2459,8 +2468,8 @@
       "stage2Title": "[TRANSLATE] Growth Builders",
       "stage3Label": "[TRANSLATE] Stage 3",
       "stage3Title": "[TRANSLATE] Global Aspirers",
-      "learnMore": "[TRANSLATE] Learn More →",
-      "website": "[TRANSLATE] adybc.ae ↗"
+      "learnMore": "[TRANSLATE] Learn More",
+      "website": "[TRANSLATE] adybc.ae"
     },
     "adbwc": {
       "eyebrow": "[TRANSLATE] Women in Business",
@@ -2471,7 +2480,7 @@
       "tag1": "[TRANSLATE] Market Access",
       "tag2": "[TRANSLATE] Strategic Partnerships",
       "tag3": "[TRANSLATE] Networking Events",
-      "learnMore": "[TRANSLATE] Learn More →"
+      "learnMore": "[TRANSLATE] Learn More"
     },
     "efa": {
       "eyebrow": "[TRANSLATE] Franchise",
@@ -2481,7 +2490,7 @@
       "forLabel": "[TRANSLATE] For",
       "franchisors": "[TRANSLATE] Franchisors",
       "franchisees": "[TRANSLATE] Franchisees",
-      "learnMore": "[TRANSLATE] Learn More →"
+      "learnMore": "[TRANSLATE] Learn More"
     },
     "adsm": {
       "eyebrow": "[TRANSLATE] Education & Training",
@@ -2492,7 +2501,7 @@
       "tag1": "[TRANSLATE] MBA Programmes",
       "tag2": "[TRANSLATE] Vocational Training",
       "tag3": "[TRANSLATE] Corporate Upskilling",
-      "learnMore": "[TRANSLATE] Learn More →"
+      "learnMore": "[TRANSLATE] Learn More"
     },
     "adfbc": {
       "eyebrow": "[TRANSLATE] Family Enterprise",
@@ -2503,14 +2512,14 @@
       "tag1": "[TRANSLATE] Legal Continuity",
       "tag2": "[TRANSLATE] Succession Planning",
       "tag3": "[TRANSLATE] Strategic Development",
-      "learnMore": "[TRANSLATE] Learn More →"
+      "learnMore": "[TRANSLATE] Learn More"
     },
     "cta": {
       "eyebrow": "[TRANSLATE] Our Network",
       "title": "[TRANSLATE] No Matter Your Business Need — Our Network Has a Solution",
       "description": "[TRANSLATE] From resolving a commercial dispute to winning a business excellence award — ADCCI's network of eight affiliated institutions is built to support every dimension of your business journey.",
-      "joinCta": "[TRANSLATE] Join the Chamber →",
-      "servicesCta": "[TRANSLATE] Explore All Services →"
+      "joinCta": "[TRANSLATE] Join the Chamber",
+      "servicesCta": "[TRANSLATE] Explore All Services"
     }
   },
   "arbitratead": {
