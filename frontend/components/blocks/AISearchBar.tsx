@@ -2,8 +2,6 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { transitions } from "@/lib/motion";
-import Button from "@/components/Button";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -124,13 +122,14 @@ export default function AISearchBar({
   };
 
   return (
-    <form
-      role="search"
-      onSubmit={handleSubmit}
-      className="bg-surface rounded-pill shadow-card focus-within:shadow-card-hover transition-shadow duration-300 overflow-hidden"
-    >
-      {/* Input row */}
-      <div className="flex items-center gap-2 px-4 py-3">
+    <div className="flex flex-col gap-4">
+
+      {/* Frosted-glass pill — Option B: dissolved into the hero photo */}
+      <form
+        role="search"
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2.5 ps-6 pe-2.5 py-2.5 bg-glass-22 backdrop-blur-section rounded-pill border border-surface/25 transition-colors duration-200 focus-within:border-surface/50"
+      >
         {/* Search icon */}
         <svg
           width={18}
@@ -141,7 +140,7 @@ export default function AISearchBar({
           strokeWidth="2"
           strokeLinecap="round"
           aria-hidden="true"
-          className="shrink-0 text-foreground-subtle"
+          className="shrink-0 text-surface/60"
         >
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.2-3.2" />
@@ -156,7 +155,7 @@ export default function AISearchBar({
               isLive ? "opacity-0" : "opacity-100"
             }`}
           >
-            <span className="text-body-md text-foreground-subtle whitespace-nowrap overflow-hidden">
+            <span className="text-body-md text-surface/70 whitespace-nowrap overflow-hidden">
               {displayText}
             </span>
             {/* Blinking caret — 2px wide, arbitrary values intentional for sub-grid decorative element;
@@ -188,26 +187,24 @@ export default function AISearchBar({
             placeholder={isLive ? searchPlaceholder : ""}
             aria-label={searchAriaLabel}
             autoComplete="off"
-            className="absolute inset-0 w-full h-full bg-transparent outline-none text-body-md text-foreground caret-brand"
+            className="absolute inset-0 w-full h-full bg-transparent outline-none text-body-md text-surface caret-brand placeholder:text-surface/50"
           />
         </div>
 
-        {/* Send */}
-        <Button
-          variant="brand"
-          size="sm"
+        {/* Circular submit — brand blue fill, white arrow */}
+        <button
           type="submit"
           disabled={pending}
-          className="shrink-0"
+          aria-label={sendAriaLabel}
+          className="shrink-0 w-12 h-12 rounded-full bg-brand text-surface flex items-center justify-center transition-colors hover:bg-brand-accent disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
         >
-          {sendAriaLabel}
           <svg
-            width={16}
-            height={16}
+            width={20}
+            height={20}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.2"
+            strokeWidth="2.3"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
@@ -215,24 +212,25 @@ export default function AISearchBar({
             <path d="M12 19V5" />
             <path d="m5 12 7-7 7 7" />
           </svg>
-        </Button>
-      </div>
+        </button>
+      </form>
 
-      {/* Chip row */}
+      {/* Ghost chips — sit on the hero beneath the pill */}
       {chips.length > 0 && (
-        <div className="flex flex-wrap gap-2 px-4 pb-3 pt-1">
+        <div className="flex flex-wrap gap-2.5">
           {chips.map((chip) => (
             <button
               key={chip.id}
               type="button"
               onClick={() => handleChip(chip)}
-              className="text-body-sm text-foreground py-1.5 px-3 rounded-pill bg-scrim-10 hover:bg-scrim-20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              className="text-body-sm text-surface py-2.5 px-4 rounded-pill bg-surface/10 border border-surface/20 hover:bg-surface/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
               {chip.label}
             </button>
           ))}
         </div>
       )}
-    </form>
+
+    </div>
   );
 }
