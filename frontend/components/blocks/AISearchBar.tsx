@@ -122,10 +122,7 @@ export default function AISearchBar({
   };
 
   return (
-    <div className="flex flex-col gap-4">
-
-      {/* Frosted-glass pill — Option B: dissolved into the hero photo */}
-      <form
+    <form
         role="search"
         onSubmit={handleSubmit}
         className="flex items-center gap-2.5 ps-6 pe-2.5 py-2.5 bg-glass-22 backdrop-blur-section rounded-pill border border-surface/25 transition-colors duration-200 focus-within:border-surface/50"
@@ -214,23 +211,5 @@ export default function AISearchBar({
           </svg>
         </button>
       </form>
-
-      {/* Ghost chips — sit on the hero beneath the pill */}
-      {chips.length > 0 && (
-        <div className="flex flex-wrap gap-2.5">
-          {chips.map((chip) => (
-            <button
-              key={chip.id}
-              type="button"
-              onClick={() => handleChip(chip)}
-              className="text-body-sm text-surface py-2.5 px-4 rounded-pill bg-surface/10 border border-surface/20 hover:bg-surface/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            >
-              {chip.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-    </div>
   );
 }

@@ -160,7 +160,7 @@ export default function PageHero({
 
       {/* ── Content — 3-D perspective entrance ────────────── */}
       {/* Outer div supplies the perspective frustum; child rotates inside it */}
-      <div className="relative z-30 page-x max-w-170" style={{ perspective: '1000px' }}>
+      <div className="relative z-30 page-x max-w-220" style={{ perspective: '1000px' }}>
         <motion.div
           variants={reduced ? noMotion : blockV}
           initial="hidden"
