@@ -158,22 +158,14 @@
   /* --------------------------------------------------------------------------
      Breakpoints — named header layout thresholds
      nav-split: two-row tier floor (utility strip + primary row)
-     nav-full:  single-row tier floor (all controls inline)
      -------------------------------------------------------------------------- */
   --breakpoint-nav-split: 1240px;
-  --breakpoint-nav-full:  1640px;
 }
 
-/* Explicit @variant declarations so Turbopack generates the responsive modifiers.
+/* Explicit @variant declaration so Turbopack generates the responsive modifier.
    --breakpoint-* in @theme is sufficient for PostCSS but Turbopack requires this. */
 @variant nav-split {
   @media (min-width: 1240px) {
-    @slot;
-  }
-}
-
-@variant nav-full {
-  @media (min-width: 1640px) {
     @slot;
   }
 }

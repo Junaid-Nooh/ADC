@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import ImagePlaceholder from "../ImagePlaceholder";
@@ -63,6 +63,12 @@ const ctaV = {
   visible: { opacity: 1, y: 0, transition: { ...transitions.base, delay: 0.72 } },
 };
 
+// Search bar slot (rendered after CTAs)
+const searchBarV = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { ...transitions.base, delay: 0.85 } },
+};
+
 const VIEWPORT = { once: true, amount: 0.01 as const };
 
 // ── Component ──────────────────────────────────────────────────────────────
@@ -82,6 +88,7 @@ interface PageHeroProps {
   imageSrc?: string;
   locale?: string;
   showCrosshair?: boolean;
+  searchBar?: ReactNode;
 }
 
 export default function PageHero({
@@ -99,6 +106,7 @@ export default function PageHero({
   imageSrc,
   locale = "en",
   showCrosshair,
+  searchBar,
 }: PageHeroProps) {
   const reduced = useReducedMotion();
   const hasCrosshair = showCrosshair ?? !!videoSrc;
@@ -216,6 +224,15 @@ export default function PageHero({
                   {secondaryCta.label}
                 </Button>
               )}
+            </motion.div>
+          )}
+
+          {searchBar && (
+            <motion.div
+              variants={reduced ? noMotion : searchBarV}
+              className="mt-8 w-full"
+            >
+              {searchBar}
             </motion.div>
           )}
         </motion.div>

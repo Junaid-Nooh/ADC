@@ -17,21 +17,20 @@ import { buildNavItems, NavItemTranslated, NavRailTranslated } from "./NavConfig
 // ---------------------------------------------------------------------------
 
 const NAV_SPLIT = 1240;
-const NAV_FULL  = 1640;
 
 // ---------------------------------------------------------------------------
-// Tier detection — runs only on the client; SSR defaults to 'full'
+// Tier detection — runs only on the client; SSR defaults to 'split'
 // ---------------------------------------------------------------------------
 
-type NavTier = "mobile" | "split" | "full";
+type NavTier = "mobile" | "split";
 
 function getTier(w: number): NavTier {
-  return w < NAV_SPLIT ? "mobile" : w < NAV_FULL ? "split" : "full";
+  return w < NAV_SPLIT ? "mobile" : "split";
 }
 
 function useNavTier(): NavTier {
   const [tier, setTier] = useState<NavTier>(() =>
-    typeof window === "undefined" ? "full" : getTier(window.innerWidth)
+    typeof window === "undefined" ? "split" : getTier(window.innerWidth)
   );
 
   useEffect(() => {
@@ -160,15 +159,13 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
   const barRef = useRef<HTMLDivElement>(null);
 
   // Two separate states so controls only reappear after the exit animation completes.
-  // controlsVisible drives both the strip controls (split tier) and the primary bar
-  // controls (full tier) — only one zone is active at any given time.
+  // controlsVisible drives the strip controls (split tier).
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const searchToggleRef      = useRef<HTMLButtonElement>(null); // primary bar (full tier)
-  const stripSearchToggleRef = useRef<HTMLButtonElement>(null); // utility strip (split tier)
+  const stripSearchToggleRef = useRef<HTMLButtonElement>(null); // utility strip
   const searchInputRef  = useRef<HTMLInputElement>(null);
-  const searchRegionRef = useRef<HTMLDivElement>(null); // primary bar zone
+  const searchRegionRef = useRef<HTMLDivElement>(null); // primary bar zone (click-outside anchor)
   const stripRegionRef  = useRef<HTMLDivElement>(null); // utility strip zone
 
   const reduced = useReducedMotion();
@@ -282,14 +279,10 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
   const closeSearch = useCallback(() => {
     setIsSearchOpen(false);
     setSearchQuery("");
-    // Return focus to whichever toggle is currently visible
-    const w = typeof window !== "undefined" ? window.innerWidth : Infinity;
-    const activeToggle =
-      w >= NAV_SPLIT && w < NAV_FULL
-        ? stripSearchToggleRef.current
-        : searchToggleRef.current;
-    activeToggle?.focus();
-    // controlsVisible is restored in each AnimatePresence onExitComplete,
+    // Return focus to the strip toggle when on desktop
+    const w = typeof window !== "undefined" ? window.innerWidth : 0;
+    if (w >= NAV_SPLIT) stripSearchToggleRef.current?.focus();
+    // controlsVisible is restored in AnimatePresence onExitComplete,
     // ensuring controls only reappear after the exit animation finishes.
   }, []);
 
@@ -302,7 +295,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
     const onDown = (e: MouseEvent) => {
       const outside = (ref: React.RefObject<HTMLDivElement | null>) =>
         ref.current && !ref.current.contains(e.target as Node);
-      if (outside(searchRegionRef) && outside(stripRegionRef)) closeSearch();
+      if (outside(stripRegionRef)) closeSearch();
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onDown);
@@ -345,10 +338,10 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
     <div ref={navRef} className="flex flex-col w-full relative">
 
       {/* ----------------------------------------------------------------
-          Utility strip — visible only in two-row tier (nav-split to nav-full)
+          Utility strip — visible on all desktop breakpoints (nav-split+)
           Contains: search, language toggle, login
           ---------------------------------------------------------------- */}
-      <div className={`hidden nav-split:flex nav-full:hidden page-x items-center py-1 ${isTransparent ? "" : "border-b border-foreground/8"}`}>
+      <div className={`hidden nav-split:flex page-x items-center py-1 ${isTransparent ? "" : "border-b border-foreground/8"}`}>
         {/* w-full + justify-end so the search overlay can stretch the full content width */}
         <div ref={stripRegionRef} className="relative flex items-center justify-end gap-2 w-full">
 
@@ -429,7 +422,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
       {/* ----------------------------------------------------------------
           Primary nav bar row
           ---------------------------------------------------------------- */}
-      <div ref={barRef} className="page-x h-16 nav-full:h-20 flex items-center justify-between gap-4 nav-split:gap-6 nav-full:gap-8">
+      <div ref={barRef} className="page-x h-16 flex items-center justify-between gap-4 nav-split:gap-6">
         {/* Logo */}
         <Link
           href={`/${locale}`}
@@ -445,8 +438,8 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
           />
         </Link>
 
-        {/* Primary nav items — hidden below nav-split; tighter sizing in split tier */}
-        <nav aria-label={t("primaryNavAriaLabel")} className="hidden nav-split:flex items-center nav-split:gap-0.5 nav-full:gap-1 min-w-0">
+        {/* Primary nav items — hidden below nav-split */}
+        <nav aria-label={t("primaryNavAriaLabel")} className="hidden nav-split:flex items-center nav-split:gap-0.5 min-w-0">
           {navItems.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -458,7 +451,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
                 aria-controls={`nav-panel-${item.id}`}
                 aria-haspopup="true"
                 onClick={() => toggle(item.id)}
-                className={`relative flex items-center gap-1 nav-split:px-1.5 xl:px-1.5 nav-full:px-3 nav-split:py-1.5 xl:py-1.5 nav-full:py-2 nav-split:text-ui-md nav-full:text-body-sm rounded-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+                className={`relative flex items-center gap-1 nav-split:px-1.5 nav-split:py-1.5 nav-split:text-ui-md rounded-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
                   isOpen ? `${activeLabelColor} font-semibold` : `font-medium ${labelColor}`
                 }`}
               >
@@ -478,111 +471,21 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
 
         {/* Utility cluster
             Tiers (viewport width):
-            nav-full+ (≥1640): [search] [lang] [login] | [CTA-full] [—]
-            nav-split (1240–1639): [CTA-full] [hamburger]  (search/lang/login live in the strip above)
+            nav-split+ (≥1240): [CTA] [—]  (search/lang/login live in the strip above)
             <nav-split (<1240):  [CTA-short] [hamburger]
         */}
         <div className="flex items-center gap-2 nav-split:gap-3 shrink-0">
 
-          {/* Expandable zone for the full-tier (≥1640) inline utilities + CTA.
-              At nav-split tier the inner controls are hidden; only CTA stays visible. */}
           <div ref={searchRegionRef} className="relative flex items-center gap-2 nav-split:gap-3">
-
-            {/* Controls + CTA — in split tier only the CTA is visible here (utilities live in the
-                strip above), so we never fade this div in split tier to keep the CTA intact. */}
-            <motion.div
-              animate={{
-                opacity: (tier !== "full" || controlsVisible) ? 1 : 0,
-                transition: reduced
-                  ? { duration: 0 }
-                  : (tier !== "full" || controlsVisible)
-                    ? { type: "tween", ease: EASING.out, duration: DURATION.base }
-                    : { type: "tween", ease: EASING.in,  duration: DURATION.quick },
-              }}
-              className={`flex items-center gap-2 nav-split:gap-3${(tier !== "full" || controlsVisible) ? "" : " pointer-events-none select-none"}`}
-              aria-hidden={(tier === "full" && !controlsVisible) || undefined}
+            {/* CTA — visible at all tiers (responsive label) */}
+            <Button
+              variant={isTransparent ? "solid-light" : "brand"}
+              size="sm"
+              href={`/${locale}/join`}
             >
-              {/* Search toggle — full tier only */}
-              <div className="hidden nav-full:flex">
-                <button
-                  ref={searchToggleRef}
-                  type="button"
-                  aria-label={t("searchAriaLabel")}
-                  aria-expanded={isSearchOpen}
-                  aria-controls="nav-search-input"
-                  onClick={openSearch}
-                  className={`flex items-center justify-center w-9 h-9 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${iconCls}`}
-                >
-                  <SearchIcon />
-                </button>
-              </div>
-
-              {/* Language toggle — full tier only */}
-              <Link
-                href={altHref}
-                hrefLang={locale === "en" ? "ar" : "en"}
-                className={`hidden nav-full:flex items-center h-9 px-2.5 text-body-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
-                  isTransparent
-                    ? "text-surface/80 hover:text-surface hover:bg-surface/10"
-                    : "text-foreground-muted hover:text-foreground hover:bg-scrim-5"
-                }`}
-              >
-                {t("language")}
-              </Link>
-
-              {/* Login — full tier only; always shows text at nav-full+ */}
-              <Link
-                href="/member-portal"
-                aria-label={t("login")}
-                className={`hidden nav-full:flex items-center gap-1.5 h-9 px-2.5 text-body-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
-                  isTransparent
-                    ? "text-surface/80 hover:text-surface hover:bg-surface/10"
-                    : "text-foreground-muted hover:text-foreground hover:bg-scrim-5"
-                }`}
-              >
-                <PersonIcon />
-                <span>{t("login")}</span>
-              </Link>
-
-              {/* CTA — visible at all tiers (responsive label) */}
-              <Button
-                variant={isTransparent ? "solid-light" : "brand"}
-                size="sm"
-                href={`/${locale}/membership`}
-              >
-                <span className="hidden sm:inline">{t("becomeMember")}</span>
-                <span className="sm:hidden">{t("joinShort")}</span>
-              </Button>
-            </motion.div>
-
-            {/* Primary bar search overlay — full tier only.
-                onExitComplete restores controlsVisible after the exit finishes. */}
-            <AnimatePresence onExitComplete={() => setControlsVisible(true)}>
-              {isSearchOpen && tier === "full" && (
-                <motion.div
-                  initial={{ width: 36, opacity: 0 }}
-                  animate={{
-                    width: "100%",
-                    opacity: 1,
-                    transition: reduced ? { duration: 0 } : {
-                      width:   { type: "tween", ease: EASING.smooth, duration: DURATION.medium },
-                      opacity: { type: "tween", ease: EASING.out,    duration: DURATION.medium },
-                    },
-                  }}
-                  exit={{
-                    width: 36,
-                    opacity: 0,
-                    transition: reduced ? { duration: 0 } : {
-                      opacity: { type: "tween", ease: EASING.in, duration: DURATION.base },
-                      width:   transitions.exit,
-                    },
-                  }}
-                  className="absolute inset-y-0 start-0 overflow-hidden flex items-center border-b border-divider"
-                >
-                  <SearchForm {...searchFormProps} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+              <span className="hidden sm:inline">{t("becomeMember")}</span>
+              <span className="sm:hidden">{t("joinShort")}</span>
+            </Button>
           </div>
 
           {/* Hamburger — outside the expandable zone, never covered by the search overlay */}
