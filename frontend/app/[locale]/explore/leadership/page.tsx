@@ -2,21 +2,30 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
-import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
-import Grid from '@/components/primitives/Grid';
+import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
+import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
+import SectionHeader from '@/components/SectionHeader';
+import Button from '@/components/Button';
+import TextLink from '@/components/TextLink';
 import GlobalLineTrack from '@/components/GlobalLineTrack';
 import GlobalLineBeam from '@/components/GlobalLineBeam';
-import ExploreSubNav from '@/components/ExploreSubNav';
 
 interface Props {
   params: Promise<{ locale: string }>;
 }
 
-const COMMITTEES = [0, 1, 2, 3, 4] as const;
 const BOARD_MEMBERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 const EXEC_MEMBERS = [0, 1, 2, 3, 4, 5] as const;
+
+// Placeholder images cycling through available about/ assets until per-committee images arrive (see HUMAN-TASKS.md)
+const COMMITTEE_IMAGES = [
+  '/images/about/about-page-01.png',
+  '/images/about/about-page-02.png',
+  '/images/about/about-page-bg.png',
+  '/images/about/about-page-01.png',
+  '/images/about/about-page-02.png',
+];
 
 export default async function LeadershipPage({ params }: Props) {
   const { locale } = await params;
@@ -57,6 +66,12 @@ export default async function LeadershipPage({ params }: Props) {
     ],
   };
 
+  const committeeItems = [0, 1, 2, 3, 4].map((i) => ({
+    title: t(`governance.c${i}Title`),
+    body: t(`governance.c${i}Body`),
+    image: COMMITTEE_IMAGES[i],
+  }));
+
   return (
     <div className="relative overflow-x-clip">
       <GlobalLineTrack />
@@ -73,8 +88,6 @@ export default async function LeadershipPage({ params }: Props) {
         showCrosshair
         locale={locale}
       />
-
-      <ExploreSubNav locale={locale} />
 
       {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
       <div className="relative z-[20] bg-surface">
@@ -104,43 +117,41 @@ export default async function LeadershipPage({ params }: Props) {
       </div>
 
       {/* Governance */}
-      <section className="page-x section-y-md" aria-label={t('governance.eyebrow')}>
-        <SectionHeader
-          eyebrow={t('governance.eyebrow')}
-          title={t('governance.title')}
-          body={t('governance.body')}
-          className="mb-12"
-        />
-
-        <h3 className="text-heading-1 text-foreground mb-8">
-          {t('governance.committeesTitle')}
-        </h3>
-
-        <Grid cols={1} mdCols={2} lgCols={3} gap={6}>
-          {COMMITTEES.map((i) => (
-            <div
-              key={i}
-              className="bg-surface border border-divider rounded-card p-8 flex flex-col gap-3"
-            >
-              <h4 className="text-heading-1 text-foreground">
-                {t(`governance.c${i}Title`)}
-              </h4>
-              <p className="text-body-md font-light text-foreground-muted">
-                {t(`governance.c${i}Body`)}
-              </p>
-            </div>
-          ))}
-        </Grid>
-      </section>
-
-      <FullBleedGlassSection
-        bgImage="/images/about/about-vision.png"
-        eyebrow={t('legacy.eyebrow')}
-        title={t('legacy.title')}
-        paragraphs={[t('legacy.body')]}
-        ctaLabel={t('legacy.cta')}
-        ctaHref={`/${locale}/join`}
+      <KeyStrengthsSection
+        eyebrow={t('governance.eyebrow')}
+        title={t('governance.title')}
+        items={committeeItems}
+        bgImage="/images/about/about-page-bg.png"
       />
+
+      {/* Legacy / join CTA */}
+      <section className="page-x section-y-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <AsymmetricImageGrid
+            images={[
+              '/images/about/about-page-01.png',
+              '/images/about/about-page-02.png',
+              '/images/about/about-page-bg.png',
+            ]}
+          />
+          <div className="flex flex-col gap-8">
+            <SectionHeader
+              eyebrow={t('legacy.eyebrow')}
+              title={t('legacy.title')}
+              body={t('legacy.body')}
+              size="xl"
+            />
+            <div className="flex items-center gap-4 flex-wrap">
+              <Button variant="outline-dark" size="sm" href={`/${locale}/join`}>
+                {t('legacy.cta')}
+              </Button>
+              <TextLink href={`/${locale}/explore`} size="sm" direction="end">
+                {t('legacy.backCta')}
+              </TextLink>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <Footer />
       </div>

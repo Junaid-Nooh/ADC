@@ -9,6 +9,7 @@ export interface KeyStrengthItem {
   title: string;
   body: string;
   image: string;
+  tag?: string;
 }
 
 export interface KeyStrengthsSectionProps {
@@ -70,11 +71,15 @@ export default function KeyStrengthsSection({
                     >
                       {item.title}
                     </span>
-                    {isOpen && (
+                    {isOpen && (item.tag ? (
+                      <span className="text-badge font-medium text-surface/80 bg-surface/10 border border-surface/20 rounded-sm px-2 py-1 shrink-0" aria-hidden="true">
+                        {item.tag}
+                      </span>
+                    ) : (
                       <span className="text-display-3 text-surface shrink-0" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                    )}
+                    ))}
                   </button>
 
                   <AnimatePresence initial={false}>

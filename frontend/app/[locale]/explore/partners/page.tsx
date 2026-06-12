@@ -7,11 +7,9 @@ import TwoColumnBodySection from '@/components/blocks/TwoColumnBodySection';
 import LogoMarquee from '@/components/blocks/LogoMarquee';
 import StatsBar from '@/components/blocks/StatsBar';
 import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
-import Badge from '@/components/Badge';
-import Grid from '@/components/primitives/Grid';
+import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import GlobalLineTrack from '@/components/GlobalLineTrack';
 import GlobalLineBeam from '@/components/GlobalLineBeam';
-import ExploreSubNav from '@/components/ExploreSubNav';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -19,15 +17,15 @@ interface Props {
 
 const REGIONS = [0, 1, 2, 3, 4] as const;
 
-// Variant keyed by partner index — locale-agnostic, independent of translated type labels.
-const GOV_PARTNER_DATA = [
-  { index: 0, variant: 'default' as const },  // Government
-  { index: 1, variant: 'default' as const },  // Government
-  { index: 2, variant: 'brand' as const },    // Financial
-  { index: 3, variant: 'brand' as const },    // Innovation
-  { index: 4, variant: 'brand' as const },    // Financial
-  { index: 5, variant: 'default' as const },  // Government
-] as const;
+// Placeholder images cycling through available about/ assets until per-partner images arrive (see HUMAN-TASKS.md)
+const PARTNER_IMAGES = [
+  '/images/about/about-page-01.png',
+  '/images/about/about-page-02.png',
+  '/images/about/about-page-bg.png',
+  '/images/about/about-page-01.png',
+  '/images/about/about-page-02.png',
+  '/images/about/about-page-bg.png',
+];
 
 export default async function PartnersPage({ params }: Props) {
   const { locale } = await params;
@@ -36,6 +34,13 @@ export default async function PartnersPage({ params }: Props) {
   const marqueeItems = Array.from({ length: 14 }, (_, i) => ({
     id: `partner-${i}`,
     label: t(`marquee.item${i}Label`),
+  }));
+
+  const govPartnerItems = [0, 1, 2, 3, 4, 5].map((i) => ({
+    title: t(`govPartners.p${i}Name`),
+    body: t(`govPartners.p${i}Desc`),
+    tag: t(`govPartners.p${i}Type`),
+    image: PARTNER_IMAGES[i],
   }));
 
   return (
@@ -55,8 +60,6 @@ export default async function PartnersPage({ params }: Props) {
         locale={locale}
       />
 
-      <ExploreSubNav locale={locale} />
-
       {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
       <div className="relative z-[20] bg-surface">
 
@@ -64,7 +67,6 @@ export default async function PartnersPage({ params }: Props) {
       <TwoColumnBodySection
         body1={t('intro.body1')}
         body2={t('intro.body2')}
-        offsetSecond={false}
       />
 
       {/* Partner logos marquee — logos pending from Muna Al Ghafri (see HUMAN-TASKS.md) */}
@@ -76,37 +78,17 @@ export default async function PartnersPage({ params }: Props) {
       />
 
       {/* Government & Institutional Network */}
-      <section className="page-x section-y-md" aria-label={t('govPartners.eyebrow')}>
-        <SectionHeader
-          eyebrow={t('govPartners.eyebrow')}
-          title={t('govPartners.title')}
-          className="mb-12"
-        />
-        <Grid cols={1} mdCols={2} lgCols={3} gap={6}>
-          {GOV_PARTNER_DATA.map(({ index: i, variant }) => (
-            <div
-              key={i}
-              className="bg-scrim-5 border border-divider rounded-card p-8 flex flex-col gap-4"
-            >
-              <Badge variant={variant}>{t(`govPartners.p${i}Type`)}</Badge>
-              <div className="flex flex-col gap-2">
-                <h3 className="text-heading-1 text-foreground">
-                  {t(`govPartners.p${i}Name`)}
-                </h3>
-                <p className="text-body-md font-light text-foreground-muted">
-                  {t(`govPartners.p${i}Desc`)}
-                </p>
-              </div>
-            </div>
-          ))}
-        </Grid>
-      </section>
+      <KeyStrengthsSection
+        eyebrow={t('govPartners.eyebrow')}
+        title={t('govPartners.title')}
+        items={govPartnerItems}
+        bgImage="/images/about/about-vision-content-bg.png"
+      />
 
-      {/* Impact stats */}
+      {/* Impact stats — editorial rows matching affiliate page pattern */}
       <StatsBar
         ariaLabel={t('stats.sectionLabel')}
-        layout="grid"
-        variant="dark"
+        layout="editorial"
         stats={[
           { label: t('stats.s0Label'), value: t('stats.s0Value'), desc: t('stats.s0Desc') },
           { label: t('stats.s1Label'), value: t('stats.s1Value'), desc: t('stats.s1Desc') },

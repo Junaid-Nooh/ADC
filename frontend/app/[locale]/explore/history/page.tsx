@@ -1,15 +1,13 @@
 import { getTranslations } from 'next-intl/server';
-import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
 import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
+import EditorialAboutSection from '@/components/blocks/EditorialAboutSection';
 import GlobalLineTrack from '@/components/GlobalLineTrack';
 import GlobalLineBeam from '@/components/GlobalLineBeam';
-import Button from '@/components/Button';
-import ExploreSubNav from '@/components/ExploreSubNav';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -39,45 +37,22 @@ export default async function OurHistoryPage({ params }: Props) {
         locale={locale}
       />
 
-      <ExploreSubNav locale={locale} />
-
       {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
       <div className="relative z-[20] bg-surface">
 
-      {/* Intro two-column */}
-      <section className="page-x section-y-md">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <SectionHeader
-              eyebrow={t('intro.eyebrow')}
-              title={t('intro.title')}
-              body={t('intro.body')}
-              className="mb-12"
-            />
-            <Button
-              variant="outline-dark"
-              size="sm"
-              href={`/${locale}/explore/about-us`}
-            >
-              {t('cta.aboutLabel')}
-            </Button>
-          </div>
-          {/* mb-12 on SectionHeader; intro image is a content-level visual, not a section divider */}
-          <div className="relative aspect-[4/3] rounded-card overflow-hidden">
-            <Image
-              src="/images/about/about-page-02.png"
-              alt=""
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-      </section>
+      <EditorialAboutSection
+        eyebrow={t('intro.eyebrow')}
+        title={t('intro.title')}
+        leftImage="/images/about/about-page-02.png"
+        leftBody={t('intro.body')}
+        leftTags={[t('intro.tag0'), t('intro.tag1')]}
+        rightImage="/images/about/about-page-01.png"
+        rightBody={t('intro.body2')}
+        primaryCta={{ label: t('cta.aboutLabel'), href: `/${locale}/explore/about-us` }}
+      />
 
       {/* Timeline — text-only until milestone images are available (see HUMAN-TASKS.md) */}
-      <section className="page-x section-y-md" aria-label={t('timeline.eyebrow')}>
+      <section className="page-x pt-[clamp(64px,8vw,96px)] pb-0" aria-label={t('timeline.eyebrow')}>
         <SectionHeader
           eyebrow={t('timeline.eyebrow')}
           title={t('timeline.title')}
@@ -90,11 +65,11 @@ export default async function OurHistoryPage({ params }: Props) {
               key={idx}
               className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 py-16 border-t border-divider items-start"
             >
-              <p className="text-display-jumbo font-light text-brand leading-none">
+              <p className="text-display-2 font-light text-foreground-muted tabular-nums leading-none">
                 {t(`timeline.m${idx}Year`)}
               </p>
               <div>
-                <h3 className="text-display-3 text-foreground mb-4">
+                <h3 className="text-heading-1 font-medium text-foreground mb-4">
                   {t(`timeline.m${idx}Title`)}
                 </h3>
                 <p className="text-body-lg font-light text-foreground-muted">
@@ -107,19 +82,6 @@ export default async function OurHistoryPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Impact stats */}
-      <StatsBar
-        ariaLabel={t('stats.sectionLabel')}
-        layout="grid"
-        variant="dark"
-        stats={[
-          { label: t('stats.s0Label'), value: t('stats.s0Value'), desc: t('stats.s0Desc') },
-          { label: t('stats.s1Label'), value: t('stats.s1Value'), desc: t('stats.s1Desc') },
-          { label: t('stats.s2Label'), value: t('stats.s2Value'), desc: t('stats.s2Desc') },
-          { label: t('stats.s3Label'), value: t('stats.s3Value'), desc: t('stats.s3Desc') },
-        ]}
-      />
-
       {/* Legacy CTA */}
       <FullBleedGlassSection
         bgImage="/images/about/about-vision.png"
@@ -128,6 +90,18 @@ export default async function OurHistoryPage({ params }: Props) {
         paragraphs={[t('legacy.body')]}
         ctaLabel={t('legacy.cta')}
         ctaHref={`/${locale}/about`}
+      />
+
+      {/* Impact stats */}
+      <StatsBar
+        ariaLabel={t('stats.sectionLabel')}
+        layout="editorial"
+        stats={[
+          { label: t('stats.s0Label'), value: t('stats.s0Value'), desc: t('stats.s0Desc') },
+          { label: t('stats.s1Label'), value: t('stats.s1Value'), desc: t('stats.s1Desc') },
+          { label: t('stats.s2Label'), value: t('stats.s2Value'), desc: t('stats.s2Desc') },
+          { label: t('stats.s3Label'), value: t('stats.s3Value'), desc: t('stats.s3Desc') },
+        ]}
       />
 
       <Footer />

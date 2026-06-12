@@ -2,9 +2,15 @@
 
 PORT ?= 3000
 
+# Each git worktree gets its own .next-<name> dir so parallel dev servers don't conflict.
+# Main repo (basename == ADC) keeps the default ".next" so existing caches aren't broken.
+_WT_NAME     := $(shell basename $$(git rev-parse --show-toplevel 2>/dev/null))
+DIST_DIR     := $(if $(filter ADC,$(_WT_NAME)),.next,.next-$(_WT_NAME))
+NEXT_ENV     := NEXT_DIST_DIR=$(DIST_DIR)
+
 # Start the dev server
 dev:
-	cd frontend && npm run dev -- -p $(PORT)
+	cd frontend && $(NEXT_ENV) npm run dev -- -p $(PORT)
 
 # Kill anything on PORT
 stop:
@@ -13,11 +19,11 @@ stop:
 # Kill then restart
 restart: stop
 	@sleep 0.5
-	cd frontend && npm run dev -- -p $(PORT)
+	cd frontend && $(NEXT_ENV) npm run dev -- -p $(PORT)
 
 # Production build
 build:
-	cd frontend && npm run build
+	cd frontend && $(NEXT_ENV) npm run build
 
 # Lint
 lint:
@@ -31,15 +37,15 @@ typecheck:
 check: lint typecheck
 	@echo "All checks passed."
 
-# Delete the Next.js build cache (fixes stale route/type errors after large restructures)
+# Delete the Next.js build cache for this worktree
 clean:
-	rm -rf frontend/.next
-	@echo "Build cache cleared. Run 'make dev' to rebuild."
+	rm -rf frontend/$(DIST_DIR)
+	@echo "Cleared frontend/$(DIST_DIR). Run 'make dev' to rebuild."
 
 # Kill server, wipe cache, restart fresh (use after major route changes)
 fresh: stop clean
 	@sleep 0.5
-	cd frontend && npm run dev -- -p $(PORT)
+	cd frontend && $(NEXT_ENV) npm run dev -- -p $(PORT)
 
 help:
 	@echo ""
@@ -54,4 +60,5 @@ help:
 	@echo "  make lint             ESLint"
 	@echo "  make typecheck        TypeScript check"
 	@echo "  make check            lint + typecheck"
+	@echo "  DIST_DIR=$(DIST_DIR)  (auto-detected from worktree name)"
 	@echo ""

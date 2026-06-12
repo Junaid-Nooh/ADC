@@ -484,6 +484,9 @@
       "eyebrow": "[TRANSLATE] How It Began",
       "title": "[TRANSLATE] Established to Serve. Built to Grow.",
       "body": "[TRANSLATE] Abu Dhabi Chamber of Commerce and Industry was established under Federal Law No. 1 of 1969 — with a formal mandate to represent and advance the interests of the private sector in Abu Dhabi.",
+      "body2": "[TRANSLATE] Over five decades, the Chamber has grown from a founding institution into Abu Dhabi's central business ecosystem — connecting thousands of enterprises with the services, networks, and voice they need to thrive.",
+      "tag0": "[TRANSLATE] Est. 1969",
+      "tag1": "[TRANSLATE] Federal Law No. 1",
       "cta": "[TRANSLATE] Read Our Vision →"
     },
     "timeline": {
@@ -609,7 +612,8 @@
       "eyebrow": "[TRANSLATE] Join the Chamber",
       "title": "[TRANSLATE] Connect with Abu Dhabi's Business Leadership",
       "body": "[TRANSLATE] ADCCI brings together the emirate's most influential business voices, policymakers, and entrepreneurs. Become a member to access the networks, programmes, and opportunities that matter.",
-      "cta": "[TRANSLATE] Become a Member"
+      "cta": "[TRANSLATE] Become a Member",
+      "backCta": "[TRANSLATE] Explore ADCCI"
     },
     "cta": {
       "title": "[TRANSLATE] Connect with the Chamber",
