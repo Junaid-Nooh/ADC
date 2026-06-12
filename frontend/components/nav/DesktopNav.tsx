@@ -321,7 +321,6 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
     ? "text-surface/80 hover:text-surface"
     : "text-foreground-muted hover:text-foreground";
   const activeLabelColor = isTransparent ? "text-surface" : "text-foreground";
-  const logoFilter = isTransparent ? "brightness-0 invert" : "brightness-0";
   const iconCls = isTransparent
     ? "text-surface/80 hover:text-surface hover:bg-surface/10"
     : "text-foreground-subtle hover:text-foreground hover:bg-scrim-5";
@@ -425,11 +424,11 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
           className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
         >
           <Image
-            src="/svg/logo.svg"
+            src={isTransparent ? "/svg/logo.svg" : "/svg/logo-color.svg"}
             alt="ADCCI"
             width={160}
             height={40}
-            className={`h-10 nav-split:h-11 w-auto transition-[filter] duration-200 ${logoFilter}`}
+            className={`h-10 nav-split:h-11 w-auto transition-opacity duration-200${isTransparent ? " brightness-0 invert" : ""}`}
             priority
           />
         </Link>

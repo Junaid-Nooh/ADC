@@ -162,7 +162,7 @@ export default function MobileMenu({ isTransparent, locale, altHref, onOpenChang
               {/* Top bar */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-divider">
                 <Link href={`/${locale}`} onClick={handleClose}>
-                  <Image src="/svg/logo.svg" alt="ADCCI" width={120} height={30} className="h-8 w-auto brightness-0" />
+                  <Image src="/svg/logo-color.svg" alt="ADCCI" width={120} height={30} className="h-8 w-auto" />
                 </Link>
                 <NavIconButton onClick={handleClose} ariaLabel={t("closeMenu")} variant="bordered">
                   <CloseIcon />
