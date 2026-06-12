@@ -103,7 +103,7 @@ export default function HomeServicesSection({
           {eyebrow && (
             <p className="text-body-md font-light text-surface/60 mb-3">{eyebrow}</p>
           )}
-          <h2 className="text-display-2 text-surface w-50">{sectionTitle}</h2>
+          <h2 className="text-display-2 text-surface max-w-sm text-balance">{sectionTitle}</h2>
         </div>
 
         <div className="relative rounded-media h-107.5 me-12">
@@ -207,24 +207,27 @@ export default function HomeServicesSection({
         </div>
       </div>
 
-      {/* ── Service info ─────────────────────────────────────────────────── */}
-      <div className="relative z-20 mt-10 page-x flex items-start gap-12">
-        {/* Title — start column */}
+      {/* ── Service info — title | description | arrows ──────────────────────── */}
+      <div
+        className="relative z-20 mt-10 page-x-start flex items-center gap-12 min-h-20"
+        style={{ paddingInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${CROSSHAIR_STAR_HALF}px)` }}
+      >
+        {/* Title */}
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <motion.h3
             key={`title-${activeIndex}`}
             initial={{ opacity: 0, y: reduced ? 0 : 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={reduced ? { duration: 0 } : transitions.modal}
-            className="shrink-0 w-[38%]"
+            className="text-display-2 text-surface shrink-0 max-w-1/3"
           >
-            <h3 className="text-display-2 text-surface">{active.title}</h3>
-          </motion.div>
+            {active.title}
+          </motion.h3>
         </AnimatePresence>
 
-        {/* Body + nav — end column */}
-        <div className="flex flex-col gap-6">
+        {/* Description — flex-1 fills the middle; wrapper holds height during animation */}
+        <div className="flex-1 min-w-0">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={`body-${activeIndex}`}
@@ -236,12 +239,15 @@ export default function HomeServicesSection({
                   ? { duration: 0 }
                   : { ...transitions.modal, delay: 0.08 }
               }
-              className="text-body-md text-surface/60 max-w-sm"
+              className="text-body-md text-surface/60"
             >
               {active.body}
             </motion.p>
           </AnimatePresence>
+        </div>
 
+        {/* Arrows */}
+        <div className="shrink-0">
           <CarouselNav
             onPrev={prev}
             onNext={next}
