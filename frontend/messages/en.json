@@ -2418,13 +2418,21 @@
     },
     "intro": "Promoting common goals that will bring progress and solidarity in Abu Dhabi's business sector",
     "anchorNav": {
+      "label": "Network",
       "arbitratead": "arbitrateAD",
       "skea": "SKEA",
       "adybc": "ADYBC",
       "adbwc": "ADBWC",
       "efa": "EFA",
       "adsm": "ADSM & UAE Academy",
-      "adfbc": "ADFBC"
+      "adfbc": "ADFBC",
+      "catArbitratead": "Dispute",
+      "catSkea": "Excellence",
+      "catAdybc": "Youth",
+      "catAdbwc": "Businesswomen",
+      "catEfa": "Franchising",
+      "catAdsm": "Education",
+      "catAdfbc": "Family Biz"
     },
     "arbitratead": {
       "eyebrow": "Dispute Resolution",
@@ -2436,7 +2444,7 @@
       "tag2": "Mediation (Sharaka)",
       "tag3": "Hearing Room Rental",
       "learnMore": "Learn More",
-      "website": "arbitratead.ae ↗"
+      "website": "arbitratead.ae"
     },
     "skea": {
       "eyebrow": "Business Excellence",
@@ -2447,7 +2455,7 @@
       "tag1": "Annual Recognition Ceremony",
       "tag2": "Aftercare Packages",
       "learnMore": "Learn More",
-      "website": "skea.ae ↗"
+      "website": "skea.ae"
     },
     "adybc": {
       "eyebrow": "Youth Entrepreneurship",
@@ -2461,7 +2469,7 @@
       "stage3Label": "Stage 3",
       "stage3Title": "Global Aspirers",
       "learnMore": "Learn More",
-      "website": "adybc.ae ↗"
+      "website": "adybc.ae"
     },
     "adbwc": {
       "eyebrow": "Women in Business",

@@ -2418,13 +2418,21 @@
     },
     "intro": "[TRANSLATE] Promoting common goals that will bring progress and solidarity in Abu Dhabi's business sector",
     "anchorNav": {
+      "label": "[TRANSLATE] Network",
       "arbitratead": "[TRANSLATE] arbitrateAD",
       "skea": "[TRANSLATE] SKEA",
       "adybc": "[TRANSLATE] ADYBC",
       "adbwc": "[TRANSLATE] ADBWC",
       "efa": "[TRANSLATE] EFA",
       "adsm": "[TRANSLATE] ADSM & UAE Academy",
-      "adfbc": "[TRANSLATE] ADFBC"
+      "adfbc": "[TRANSLATE] ADFBC",
+      "catArbitratead": "[TRANSLATE] Dispute",
+      "catSkea": "[TRANSLATE] Excellence",
+      "catAdybc": "[TRANSLATE] Youth",
+      "catAdbwc": "[TRANSLATE] Businesswomen",
+      "catEfa": "[TRANSLATE] Franchising",
+      "catAdsm": "[TRANSLATE] Education",
+      "catAdfbc": "[TRANSLATE] Family Biz"
     },
     "arbitratead": {
       "eyebrow": "[TRANSLATE] Dispute Resolution",
@@ -2436,7 +2444,7 @@
       "tag2": "[TRANSLATE] Mediation (Sharaka)",
       "tag3": "[TRANSLATE] Hearing Room Rental",
       "learnMore": "[TRANSLATE] Learn More",
-      "website": "[TRANSLATE] arbitratead.ae ↗"
+      "website": "[TRANSLATE] arbitratead.ae"
     },
     "skea": {
       "eyebrow": "[TRANSLATE] Business Excellence",
@@ -2447,7 +2455,7 @@
       "tag1": "[TRANSLATE] Annual Recognition Ceremony",
       "tag2": "[TRANSLATE] Aftercare Packages",
       "learnMore": "[TRANSLATE] Learn More",
-      "website": "[TRANSLATE] skea.ae ↗"
+      "website": "[TRANSLATE] skea.ae"
     },
     "adybc": {
       "eyebrow": "[TRANSLATE] Youth Entrepreneurship",
@@ -2461,7 +2469,7 @@
       "stage3Label": "[TRANSLATE] Stage 3",
       "stage3Title": "[TRANSLATE] Global Aspirers",
       "learnMore": "[TRANSLATE] Learn More",
-      "website": "[TRANSLATE] adybc.ae ↗"
+      "website": "[TRANSLATE] adybc.ae"
     },
     "adbwc": {
       "eyebrow": "[TRANSLATE] Women in Business",
