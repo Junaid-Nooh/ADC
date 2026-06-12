@@ -418,19 +418,27 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
           Primary nav bar row
           ---------------------------------------------------------------- */}
       <div ref={barRef} className="page-x h-16 flex items-center justify-between gap-4 nav-split:gap-6">
-        {/* Logo */}
+        {/* Logo — crossfade between white (hero) and colour (light bg) variants */}
         <Link
           href={`/${locale}`}
           className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
         >
-          <Image
-            src={isTransparent ? "/svg/logo.svg" : "/svg/logo-color.svg"}
-            alt="ADCCI"
-            width={160}
-            height={40}
-            className={`h-10 nav-split:h-11 w-auto transition-opacity duration-200${isTransparent ? " brightness-0 invert" : ""}`}
-            priority
-          />
+          <div className="relative">
+            <motion.div
+              animate={{ opacity: isTransparent ? 1 : 0 }}
+              transition={reduced ? { duration: 0 } : transitions.base}
+            >
+              <Image src="/svg/logo.svg" alt="ADCCI" width={160} height={40} className="h-10 nav-split:h-11 w-auto brightness-0 invert" priority />
+            </motion.div>
+            <motion.div
+              className="absolute inset-0"
+              aria-hidden="true"
+              animate={{ opacity: isTransparent ? 0 : 1 }}
+              transition={reduced ? { duration: 0 } : transitions.base}
+            >
+              <Image src="/svg/logo-color.svg" alt="" width={160} height={40} className="h-10 nav-split:h-11 w-auto" priority />
+            </motion.div>
+          </div>
         </Link>
 
         {/* Primary nav items — hidden below nav-split */}
