@@ -37,25 +37,26 @@
         "subNavAriaLabel": "Explore ADCCI"
       },
       "grow": {
+        "ecosystemHeading": "Ecosystem Building",
         "shapePolicyHeading": "Shape Policy",
+        "innovateHeading": "Innovate and Accelerate",
+        "connectHeading": "Connect and Grow",
+        "insightsHeading": "Access Market Insights",
+        "policyOverview": "Policy Overview",
         "policyAgenda": "Policy Agenda",
         "workingGroups": "Working Groups",
-        "innovateHeading": "Innovate",
+        "innovateOverview": "Innovate Overview",
         "sustainabilityLabel": "Sustainability Label",
-        "chamberBoost": "Chamber Boost",
-        "connectHeading": "Connect and Grow",
+        "memberPrivileges": "Member Privileges",
         "marketExpansion": "Market Expansion",
         "businessMatchmaking": "Business Matchmaking",
         "internationalOpportunities": "International Opportunities",
-        "chamberCorridors": "Chamber Corridors",
+        "tradeMissions": "Trade Missions",
         "globalTendersHub": "Global Tenders Hub",
-        "policyOverview": "Policy Overview",
         "marketIntelligence": "Market Intelligence",
-        "innovateOverview": "Innovate Overview",
-        "committeesHeading": "Committees",
         "businessCouncils": "Business Councils",
         "railKicker": "Featured",
-        "railTitle": "Chamber Boost",
+        "railTitle": "Member Privileges",
         "railBody": "An accelerator for high-growth Abu Dhabi SMEs. Applications open now.",
         "railLink": "Apply now"
       },
@@ -1506,9 +1507,9 @@
       "cta": "Apply to Innovate →"
     },
     "offerings": {
-      "o0Title": "Chamber Boost",
+      "o0Title": "Member Privileges",
       "o0Body": "ADCCI's accelerator programme for high-growth startups and SMEs — mentorship, investor access, and market connections.",
-      "o0Cta": "Chamber Boost →",
+      "o0Cta": "Member Privileges →",
       "o1Title": "Sustainability Label",
       "o1Body": "Certify your business's ESG credentials and unlock government procurement access.",
       "o1Cta": "Sustainability Label →",
@@ -1522,17 +1523,17 @@
       "contactCta": "Contact the Team →"
     }
   },
-  "chamberBoost": {
+  "memberPrivileges": {
     "hero": {
-      "eyebrow": "Chamber Boost",
+      "eyebrow": "Member Privileges",
       "title": "Abu Dhabi's Accelerator for High-Growth Businesses",
-      "body": "ADCCI's Chamber Boost accelerator programme provides mentorship, investor access, and market connections for ambitious Abu Dhabi businesses."
+      "body": "ADCCI's Member Privileges programme provides mentorship, investor access, and market connections for ambitious Abu Dhabi businesses."
     },
     "about": {
       "eyebrow": "The Programme",
       "title": "Structured for Growth",
-      "body": "Chamber Boost is a structured 12-week programme that pairs selected businesses with experienced mentors, investors, and ADCCI's network — designed to accelerate growth and open new market opportunities.",
-      "cta": "Apply for Chamber Boost →"
+      "body": "Member Privileges is a structured 12-week programme that pairs selected businesses with experienced mentors, investors, and ADCCI's network — designed to accelerate growth and open new market opportunities.",
+      "cta": "Apply for Member Privileges →"
     },
     "offering": {
       "o0Title": "Expert Mentorship",
@@ -1545,22 +1546,22 @@
       "o3Body": "Access to ADCCI's relationships with government entities and Abu Dhabi's economic authorities."
     },
     "cta": {
-      "title": "Apply for Chamber Boost",
+      "title": "Apply for Member Privileges",
       "applyCta": "Apply Now →",
       "learnCta": "Learn More →"
     }
   },
-  "chamberCorridors": {
+  "tradeMissions": {
     "hero": {
-      "eyebrow": "Chamber Corridors",
+      "eyebrow": "Trade Missions",
       "title": "Trade Corridors Built for Business",
-      "body": "ADCCI's Chamber Corridors programme creates structured bilateral trade pathways between Abu Dhabi and priority international markets."
+      "body": "ADCCI's Trade Missions programme creates structured bilateral trade pathways between Abu Dhabi and priority international markets."
     },
     "about": {
       "eyebrow": "The Programme",
       "title": "Connecting Markets. Creating Opportunity.",
-      "body": "Chamber Corridors leverages ADCCI's bilateral MoU network to create structured, supported trade pathways for Abu Dhabi businesses — with local partners, government introductions, and ADCCI support at every stage.",
-      "cta": "Explore Corridors →"
+      "body": "Trade Missions leverages ADCCI's bilateral MoU network to create structured, supported trade pathways for Abu Dhabi businesses — with local partners, government introductions, and ADCCI support at every stage.",
+      "cta": "Explore Missions →"
     },
     "corridors": {
       "eyebrow": "Active Corridors",

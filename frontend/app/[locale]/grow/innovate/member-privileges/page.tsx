@@ -6,12 +6,12 @@ import SectionHeader from '@/components/SectionHeader';
 import CTABanner from '@/components/blocks/CTABanner';
 import Button from '@/components/Button';
 
-export default async function ChamberBoostPage() {
-  const t = await getTranslations('chamberBoost');
+export default async function MemberPrivilegesPage() {
+  const t = await getTranslations('memberPrivileges');
   return (
     <>
       <Navbar />
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Chamber Boost" />
+      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Member Privileges" />
       <section className="relative page-x py-24 border-b border-black/8">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-16 items-center">
           <div>

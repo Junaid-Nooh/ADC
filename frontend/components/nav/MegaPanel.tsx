@@ -10,10 +10,11 @@ interface MegaPanelProps {
   label: string;
   groups: NavGroupTranslated[];
   rail?: NavRailTranslated;
+  wide?: boolean;
   onLinkClick: () => void;
 }
 
-export default function MegaPanel({ id, label, groups, rail, onLinkClick }: MegaPanelProps) {
+export default function MegaPanel({ id, label, groups, rail, wide, onLinkClick }: MegaPanelProps) {
   const reduced = useReducedMotion();
   const visibleGroups = groups.filter((g) => g.links.length > 0);
 
@@ -31,12 +32,12 @@ export default function MegaPanel({ id, label, groups, rail, onLinkClick }: Mega
         opacity: 0, y: -4,
         transition: reduced ? { duration: 0 } : transitions.exit,
       }}
-      className="pointer-events-auto flex flex-wrap xl:flex-nowrap xl:w-max bg-surface rounded-media shadow-card-hover ring-1 ring-foreground/5 overflow-hidden max-w-[min(95vw,1100px)]"
+      className={`pointer-events-auto flex flex-wrap xl:flex-nowrap xl:w-max bg-surface rounded-media shadow-card-hover ring-1 ring-foreground/5 overflow-hidden ${wide ? "max-w-[min(95vw,1280px)]" : "max-w-[min(95vw,1100px)]"}`}
     >
       {/* Link columns */}
-      <div className="flex flex-wrap xl:flex-nowrap gap-10 p-8">
+      <div className="flex flex-wrap xl:flex-nowrap gap-8 p-8">
         {visibleGroups.map((group, gi) => (
-          <div key={gi} className="flex flex-col gap-3 min-w-36">
+          <div key={gi} className="flex flex-col gap-3 min-w-[120px]">
             {group.heading && (
               group.headingHref ? (
                 <Link

@@ -29,7 +29,7 @@ export default async function InternationalOpportunitiesPage() {
           ))}
         </div>
       </section>
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/membership' }} secondaryCta={{ label: t('cta.missionsCta'), href: '/grow/connect/chamber-corridors' }} />
+      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/membership' }} secondaryCta={{ label: t('cta.missionsCta'), href: '/grow/connect/trade-missions' }} />
       <Footer />
     </>
   );

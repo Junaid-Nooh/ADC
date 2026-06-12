@@ -26,6 +26,7 @@ export interface NavItemConfig {
   panelType: PanelType;
   groups: NavGroup[];
   rail?: NavRail;
+  wide?: boolean;
 }
 
 export interface NavLinkTranslated {
@@ -54,6 +55,7 @@ export interface NavItemTranslated {
   panelType: PanelType;
   groups: NavGroupTranslated[];
   rail?: NavRailTranslated;
+  wide?: boolean;
 }
 
 export function buildNavItems(locale: string): NavItemConfig[] {
@@ -85,14 +87,22 @@ export function buildNavItems(locale: string): NavItemConfig[] {
       id: "grow",
       labelKey: "grow",
       panelType: "mega",
+      wide: true,
       groups: [
+        {
+          headingKey: "panels.grow.ecosystemHeading",
+          headingHref: p("/grow/ecosystem/business-councils"),
+          links: [
+            { labelKey: "panels.grow.businessCouncils", href: p("/grow/ecosystem/business-councils") },
+          ],
+        },
         {
           headingKey: "panels.grow.shapePolicyHeading",
           headingHref: p("/grow/shape-policy"),
           links: [
-            { labelKey: "panels.grow.policyOverview",     href: p("/grow/shape-policy") },
-            { labelKey: "panels.grow.policyAgenda",       href: p("/grow/shape-policy/agenda") },
-            { labelKey: "panels.grow.marketIntelligence", href: p("/grow/insights") },
+            { labelKey: "panels.grow.policyOverview",  href: p("/grow/shape-policy") },
+            { labelKey: "panels.grow.workingGroups",   href: p("/grow/shape-policy/working-groups") },
+            { labelKey: "panels.grow.policyAgenda",    href: p("/grow/shape-policy/agenda") },
           ],
         },
         {
@@ -101,7 +111,7 @@ export function buildNavItems(locale: string): NavItemConfig[] {
           links: [
             { labelKey: "panels.grow.innovateOverview",    href: p("/grow/innovate") },
             { labelKey: "panels.grow.sustainabilityLabel", href: p("/grow/innovate/sustainability-label") },
-            { labelKey: "panels.grow.chamberBoost",        href: p("/grow/innovate/chamber-boost") },
+            { labelKey: "panels.grow.memberPrivileges",    href: p("/grow/innovate/member-privileges") },
           ],
         },
         {
@@ -111,15 +121,15 @@ export function buildNavItems(locale: string): NavItemConfig[] {
             { labelKey: "panels.grow.marketExpansion",            href: p("/grow/connect") },
             { labelKey: "panels.grow.businessMatchmaking",        href: p("/grow/connect/matchmaking") },
             { labelKey: "panels.grow.internationalOpportunities", href: p("/grow/connect/international-opportunities") },
-            { labelKey: "panels.grow.chamberCorridors",           href: p("/grow/connect/chamber-corridors") },
+            { labelKey: "panels.grow.tradeMissions",               href: p("/grow/connect/trade-missions") },
             { labelKey: "panels.grow.globalTendersHub",           href: p("/grow/connect/global-tenders") },
           ],
         },
         {
-          headingKey: "panels.grow.committeesHeading",
+          headingKey: "panels.grow.insightsHeading",
+          headingHref: p("/grow/insights"),
           links: [
-            { labelKey: "panels.grow.workingGroups",    href: p("/grow/shape-policy/working-groups") },
-            { labelKey: "panels.grow.businessCouncils", href: p("/grow/ecosystem/business-councils") },
+            { labelKey: "panels.grow.marketIntelligence", href: p("/grow/insights") },
           ],
         },
       ],
@@ -128,7 +138,7 @@ export function buildNavItems(locale: string): NavItemConfig[] {
         titleKey:     "panels.grow.railTitle",
         bodyKey:      "panels.grow.railBody",
         linkLabelKey: "panels.grow.railLink",
-        href:         p("/grow/innovate/chamber-boost"),
+        href:         p("/grow/innovate/member-privileges"),
       },
     },
     {

@@ -18,7 +18,7 @@ export default async function MarketExpansionPage() {
         <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-16 items-center">
           <div>
             <SectionHeader eyebrow={t('about.eyebrow')} title={t('about.title')} body={t('about.body')} />
-            <Button variant="outline-dark" size="md" href="/grow/connect/chamber-corridors" className="mt-8">{t('about.cta')}</Button>
+            <Button variant="outline-dark" size="md" href="/grow/connect/trade-missions" className="mt-8">{t('about.cta')}</Button>
           </div>
           <div className="h-[360px] img-ph rounded-lg" />
         </div>
@@ -35,7 +35,7 @@ export default async function MarketExpansionPage() {
         </div>
       </section>
 
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }} secondaryCta={{ label: t('cta.missionsCta'), href: '/grow/connect/chamber-corridors' }} />
+      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }} secondaryCta={{ label: t('cta.missionsCta'), href: '/grow/connect/trade-missions' }} />
       <Footer />
     </>
   );

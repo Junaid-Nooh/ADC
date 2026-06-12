@@ -177,6 +177,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
     id: item.id,
     label: t(item.labelKey as Parameters<typeof t>[0]),
     panelType: item.panelType,
+    wide: item.wide,
     groups: item.groups.map((group) => ({
       heading: group.headingKey ? t(group.headingKey as Parameters<typeof t>[0]) : undefined,
       headingHref: group.headingHref,
@@ -611,6 +612,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
                   label={openItem.label}
                   groups={openItem.groups}
                   rail={openItem.rail}
+                  wide={openItem.wide}
                   onLinkClick={close}
                 />
               )}

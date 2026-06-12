@@ -7,12 +7,12 @@ import CTABanner from '@/components/blocks/CTABanner';
 import TagPill from '@/components/TagPill';
 import Button from '@/components/Button';
 
-export default async function ChamberCorridorsPage() {
-  const t = await getTranslations('chamberCorridors');
+export default async function TradeMissionsPage() {
+  const t = await getTranslations('tradeMissions');
   return (
     <>
       <Navbar />
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Chamber Corridors" />
+      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Trade Missions" />
 
       {/* About */}
       <section className="relative page-x py-24 border-b border-black/8">
@@ -37,7 +37,7 @@ export default async function ChamberCorridorsPage() {
         </div>
       </section>
 
-      {/* Upcoming trade missions calendar (merged from trade-missions) */}
+      {/* Upcoming trade missions calendar */}
       <section className="relative page-x py-24 border-b border-black/8">
         <SectionHeader eyebrow={t('upcoming.eyebrow')} title={t('upcoming.title')} className="mb-12" />
         <div className="space-y-0">
