@@ -209,3 +209,23 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** LinkedIn, X, and Instagram links in the footer use `href="#"` placeholders. Replace with real ADCCI social profile URLs.
 - **Affects:** `frontend/components/Footer.tsx` — `SocialLink` for LinkedIn, X (Twitter), and Instagram.
 - **Owner:** Communications / Social media team.
+
+### [MEMBER PRIVILEGES] Partner catalogue table
+- **What:** The partner offers catalogue section is a placeholder. A full interactive table/grid of partner benefits (similar in structure to Emirates Skywards partners) needs to be designed and populated with real partner data.
+- **Affects:** `/en/grow/innovate/member-privileges` — catalogue section.
+- **Owner:** Marketing / Partnerships team — needs partner list, offers, logos, and activation URLs.
+
+### [MEMBER PRIVILEGES] Hero background image
+- **What:** The page hero uses a generic image label only. A real hero background image for the Member Privileges page is needed.
+- **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — `<PageHero imageLabel="Member Privileges" />`.
+- **Owner:** Design / Brand team.
+
+### [MEMBER PRIVILEGES] Intro section right-column image
+- **What:** The intro section has a placeholder `img-ph` div (h-440). A real image representing the Member Privileges programme is needed.
+- **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — intro section.
+- **Owner:** Design / Brand team.
+
+### [MEMBER PRIVILEGES] Member Portal link
+- **What:** The "Browse Partner Offers" and "Confirm Your Membership" step refer to a Member Portal. The actual Member Portal URL needs to be wired into the browse CTAs.
+- **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — intro and catalogue Browse buttons (`href="/membership"` is a placeholder).
+- **Owner:** IT / Membership team.

@@ -1576,30 +1576,55 @@
   },
   "memberPrivileges": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Member Privileges",
-      "title": "[TRANSLATE] Abu Dhabi's Accelerator for High-Growth Businesses",
-      "body": "[TRANSLATE] ADCCI's Member Privileges programme provides mentorship, investor access, and market connections for ambitious Abu Dhabi businesses."
+      "eyebrow": "الأعضاء أولاً",
+      "title": "نحن نتفاوض. وأنتم تكسبون القيمة",
+      "body": "برنامج «امتيازات الأعضاء» هو منظومة متكاملة من الشراكات الحصرية التي اختارتها وطورتها غرفة أبوظبي خصيصاً لأعضائها — مستندةً إلى القوة الشرائية الجماعية لأكثر من 168,000 شركة لتُتيح أسعاراً وحلولاً وفرصاً لا يمكن لأي شركة الحصول عليها بشكل منفرد."
     },
-    "about": {
-      "eyebrow": "[TRANSLATE] The Programme",
-      "title": "[TRANSLATE] Structured for Growth",
-      "body": "[TRANSLATE] Member Privileges is a structured 12-week programme that pairs selected businesses with experienced mentors, investors, and ADCCI's network — designed to accelerate growth and open new market opportunities.",
-      "cta": "[TRANSLATE] Apply for Member Privileges →"
+    "intro": {
+      "eyebrow": "البرنامج",
+      "title": "مبني على قوة 168,000 شركة",
+      "body": "تشمل الشراكات مجموعة واسعة من القطاعات منها؛ التكنولوجيا، والخدمات اللوجستية، والتطوير المهني، والترابط الاقتصادي، وحماية الأعمال. وقد تم اختيار كل شريك وفق معيار واحد واضح: تقديم قيمة حقيقية مباشرة وملموسة تسهم في دعم الشركات الأعضاء وتعزيز تنافسيتها ونموها. هذا هو الأثر العملي لعضوية غرفة أبوظبي.",
+      "browseCta": "اطلع على عروض الشركاء"
     },
-    "offering": {
-      "o0Title": "[TRANSLATE] Expert Mentorship",
-      "o0Body": "[TRANSLATE] Paired with experienced entrepreneurs and corporate leaders from ADCCI's mentor network.",
-      "o1Title": "[TRANSLATE] Investor Access",
-      "o1Body": "[TRANSLATE] Direct introductions to Abu Dhabi's active investor community and VC funds.",
-      "o2Title": "[TRANSLATE] Market Connections",
-      "o2Body": "[TRANSLATE] Structured introductions to potential buyers, suppliers, and partners.",
-      "o3Title": "[TRANSLATE] Government Engagement",
-      "o3Body": "[TRANSLATE] Access to ADCCI's relationships with government entities and Abu Dhabi's economic authorities."
+    "catalogue": {
+      "eyebrow": "عروض الشركاء",
+      "title": "استكشف القائمة الكاملة",
+      "placeholder": "جميع الفئات الخمس قيد الإطلاق. تابعنا للاطلاع على العروض الحية.",
+      "badge": "[TRANSLATE] Coming Soon",
+      "cta": "[TRANSLATE] Explore Membership Benefits",
+      "cat0Label": "[TRANSLATE] Technology",
+      "cat0Desc": "[TRANSLATE] Software licences, cloud platforms, and digital infrastructure.",
+      "cat1Label": "[TRANSLATE] Logistics",
+      "cat1Desc": "[TRANSLATE] Freight, warehousing, and last-mile delivery solutions.",
+      "cat2Label": "[TRANSLATE] Professional Development",
+      "cat2Desc": "[TRANSLATE] Training programmes, certifications, and executive education.",
+      "cat3Label": "[TRANSLATE] Connectivity",
+      "cat3Desc": "[TRANSLATE] Telecommunications, internet, and business mobility.",
+      "cat4Label": "[TRANSLATE] Business Protection",
+      "cat4Desc": "[TRANSLATE] Insurance, legal services, and risk management."
     },
-    "cta": {
-      "title": "[TRANSLATE] Apply for Member Privileges",
-      "applyCta": "[TRANSLATE] Apply Now →",
-      "learnCta": "[TRANSLATE] Learn More →"
+    "steps": {
+      "eyebrow": "كيفية الاستفادة من الامتيازات",
+      "title": "ثلاث خطوات. سهلة ودون تعقيد.",
+      "s0Title": "تأكيد العضوية",
+      "s0Body": "قم بتسجيل الدخول إلى منصة الأعضاء للتحقق من أن تكون عضويتك فعّالة. جميع الامتيازات حصرية للأعضاء الحاليين في غرفة أبوظبي.",
+      "s1Title": "الاطلاع على العروض",
+      "s1Body": "اكتشف قائمة العروض والمزايا المتاحة من الشركاء، والمصنفة بحسب الفئات المختلفة.",
+      "s2Title": "تفعيل الامتياز",
+      "s2Body": "اختر الامتياز الذي يناسب احتياجات أعمالك واتبع خطوات التفعيل الخاصة بالشريك. وصول مباشر، دون وسطاء أو تأخير."
+    },
+    "partner": {
+      "eyebrow": "[TRANSLATE] For Organisations",
+      "title": "شركتكم. وأكثر من 168,000 شركة عضو.",
+      "body": "صُمم برنامج «امتيازات الأعضاء» لدعم النمو والتوسع، وتعمل غرفة أبوظبي بشكل مستمر على توسيع قاعدة الشركاء من خلال التعاون مع المؤسسات التي تشاركنا التزامنا بتقديم قيمة حقيقية وقابلة للقياس لمجتمع الأعمال في أبوظبي.",
+      "body2": "من خلال الانضمام إلى البرنامج كشريك، ستحصل على فرصة الوصول المباشر والموثوق إلى واحدة من أنشط وأكبر مجتمعات الأعمال في المنطقة — شبكة واسعة من الشركات التي تستثمر بنشاط وتبحث عن شركاء موثوقين لدعم نموها.",
+      "deliversTitle": "ما تُقدمه الشراكة",
+      "d0": "الوصول المباشر إلى أكثر من 168,000 شركة ومؤسسة معتمدة ضمن مختلف القطاعات الاقتصادية في أبوظبي",
+      "d1": "حضور مشترك للعلامة التجارية عبر القنوات الرقمية لغرفة أبوظبي، وفعالياتها، ومنصاتها لإدارة علاقات الأعضاء",
+      "d2": "تعزيز الموثوقية الاقتصادية عبر الارتباط الرسمي بغرفة أبوظبي",
+      "d3": "الوصول إلى شرائح محددة من الأعضاء، بما في ذلك الشركات الصغيرة والمتوسطة، والشركات الكبرى، ومجتمعات القطاعات المتخصصة",
+      "d4": "فرص تنفيذ البرامج المشتركة: ورش العمل، الفعاليات المشتركة، الجلسات الموجهة للأعضاء",
+      "cta": "تواصل معنا"
     }
   },
   "tradeMissions": {

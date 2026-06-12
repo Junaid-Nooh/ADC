@@ -1576,30 +1576,55 @@
   },
   "memberPrivileges": {
     "hero": {
-      "eyebrow": "Member Privileges",
-      "title": "Abu Dhabi's Accelerator for High-Growth Businesses",
-      "body": "ADCCI's Member Privileges programme provides mentorship, investor access, and market connections for ambitious Abu Dhabi businesses."
+      "eyebrow": "Members First",
+      "title": "We negotiate. You benefit.",
+      "body": "Member Privileges is the Chamber’s curated ecosystem of exclusive partnerships — built on the collective purchasing power of 168,000+ businesses to unlock rates, access, and solutions no single company could secure alone."
     },
-    "about": {
+    "intro": {
       "eyebrow": "The Programme",
-      "title": "Structured for Growth",
-      "body": "Member Privileges is a structured 12-week programme that pairs selected businesses with experienced mentors, investors, and ADCCI's network — designed to accelerate growth and open new market opportunities.",
-      "cta": "Apply for Member Privileges →"
+      "title": "Built on 168,000 Businesses",
+      "body": "Partnerships span technology, logistics, professional development, connectivity, and business protection. Every partnership has been selected for one reason: to deliver direct, tangible value to the businesses that make up the Chamber. This is what membership looks like in practice.",
+      "browseCta": "Browse Partner Offers"
     },
-    "offering": {
-      "o0Title": "Expert Mentorship",
-      "o0Body": "Paired with experienced entrepreneurs and corporate leaders from ADCCI's mentor network.",
-      "o1Title": "Investor Access",
-      "o1Body": "Direct introductions to Abu Dhabi's active investor community and VC funds.",
-      "o2Title": "Market Connections",
-      "o2Body": "Structured introductions to potential buyers, suppliers, and partners.",
-      "o3Title": "Government Engagement",
-      "o3Body": "Access to ADCCI's relationships with government entities and Abu Dhabi's economic authorities."
+    "catalogue": {
+      "eyebrow": "Partner Offers",
+      "title": "Explore the Full Catalogue",
+      "placeholder": "All five categories are launching. Check back for live offers.",
+      "badge": "Coming Soon",
+      "cta": "Explore Membership Benefits",
+      "cat0Label": "Technology",
+      "cat0Desc": "Software licences, cloud platforms, and digital infrastructure.",
+      "cat1Label": "Logistics",
+      "cat1Desc": "Freight, warehousing, and last-mile delivery solutions.",
+      "cat2Label": "Professional Development",
+      "cat2Desc": "Training programmes, certifications, and executive education.",
+      "cat3Label": "Connectivity",
+      "cat3Desc": "Telecommunications, internet, and business mobility.",
+      "cat4Label": "Business Protection",
+      "cat4Desc": "Insurance, legal services, and risk management."
     },
-    "cta": {
-      "title": "Apply for Member Privileges",
-      "applyCta": "Apply Now →",
-      "learnCta": "Learn More →"
+    "steps": {
+      "eyebrow": "Accessing Your Benefits",
+      "title": "Three Steps. No Complexity.",
+      "s0Title": "Confirm Your Membership",
+      "s0Body": "Log in to the Member Portal to verify your active membership status. All Member Privileges are exclusive to current Abu Dhabi Chamber members.",
+      "s1Title": "Browse the Catalogue",
+      "s1Body": "Explore the full portfolio of partner offers, organised by category.",
+      "s2Title": "Activate Your Benefit",
+      "s2Body": "Select your chosen privilege and follow the partner activation steps. Direct access. No intermediaries. No delays."
+    },
+    "partner": {
+      "eyebrow": "For Organisations",
+      "title": "Your Organisation. Our 168,000 Members.",
+      "body": "Member Privileges is built to grow. We are actively expanding the partner portfolio, always looking for organisations that share our commitment to delivering genuine, measurable value to Abu Dhabi’s private sector.",
+      "body2": "As a Member Privileges partner, you gain direct, credible access to one of the region’s largest and most commercially active business communities — not a mailing list, but a network of businesses that are actively investing, scaling, and looking for the right partners to work with.",
+      "deliversTitle": "What partnership delivers",
+      "d0": "Direct reach to 168,000+ verified businesses across Abu Dhabi’s economy",
+      "d1": "Co-branded presence across Abu Dhabi Chamber’s digital channels, events, and CRM communications",
+      "d2": "Institutional credibility through formal association with Abu Dhabi Chamber",
+      "d3": "Access to precisely targeted member segments: SMEs, corporates, sector communities",
+      "d4": "Joint programming opportunities: workshops, activations, events, and member sessions",
+      "cta": "Get in Touch"
     }
   },
   "tradeMissions": {
