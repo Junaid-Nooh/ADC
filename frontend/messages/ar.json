@@ -366,12 +366,20 @@
       "servicesCta": "[TRANSLATE] Explore Services"
     },
     "bei": {
-      "slide0Title": "[TRANSLATE] Construction Sector",
+      "slide0Title": "[TRANSLATE] Abu Dhabi's Construction Sector 2026",
       "slide0Body": "[TRANSLATE] Abu Dhabi's construction pipeline is accelerating. Project completions, new tenders, and the investment activity shaping the sector — tracked and analysed so you can move ahead of the market.",
-      "slide1Title": "[TRANSLATE] Energy & Utilities",
+      "slide0Meta": "[TRANSLATE] Apr 2026 · 70 pages",
+      "slide1Title": "[TRANSLATE] Abu Dhabi Hydrogen Report",
       "slide1Body": "[TRANSLATE] The energy transition is opening new corridors. Regulatory shifts, sustainability mandates, and infrastructure investment are redefining the landscape — and creating real opportunities.",
-      "slide2Title": "[TRANSLATE] Retail & F&B",
+      "slide1Meta": "[TRANSLATE] Mar 2026 · 26 pages",
+      "slide2Title": "[TRANSLATE] Abu Dhabi's Food & Beverage Sector 2026",
       "slide2Body": "[TRANSLATE] Consumer spending patterns are shifting. Footfall data, expansion signals, and category performance give you the intelligence to position your business before the trend becomes consensus.",
+      "slide2Meta": "[TRANSLATE] May 2026 · 36 pages",
+      "eyebrow": "[TRANSLATE] Market Intelligence",
+      "sectionTitle": "[TRANSLATE] Sector Reports",
+      "sectionBody": "[TRANSLATE] The Chamber's Business Economic Intelligence reports track the sectors shaping Abu Dhabi's economy.",
+      "reportTag": "[TRANSLATE] Sectorial",
+      "readCta": "[TRANSLATE] View Report",
       "prevAriaLabel": "الشريحة السابقة",
       "nextAriaLabel": "الشريحة التالية"
     },

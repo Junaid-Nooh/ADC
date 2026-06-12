@@ -163,12 +163,17 @@ export default async function HomePage({
 
       <EconomicOutlookSection
         locale={locale}
+        eyebrow={t("bei.eyebrow")}
+        sectionTitle={t("bei.sectionTitle")}
+        sectionBody={t("bei.sectionBody")}
+        reportTag={t("bei.reportTag")}
+        readCtaLabel={t("bei.readCta")}
         prevAriaLabel={t("bei.prevAriaLabel")}
         nextAriaLabel={t("bei.nextAriaLabel")}
         slides={[
-          { id: "s0", title: t("bei.slide0Title"), body: t("bei.slide0Body") },
-          { id: "s1", title: t("bei.slide1Title"), body: t("bei.slide1Body") },
-          { id: "s2", title: t("bei.slide2Title"), body: t("bei.slide2Body") },
+          { id: "s0", title: t("bei.slide0Title"), body: t("bei.slide0Body"), meta: t("bei.slide0Meta") },
+          { id: "s1", title: t("bei.slide1Title"), body: t("bei.slide1Body"), meta: t("bei.slide1Meta") },
+          { id: "s2", title: t("bei.slide2Title"), body: t("bei.slide2Body"), meta: t("bei.slide2Meta") },
         ]}
       />
 

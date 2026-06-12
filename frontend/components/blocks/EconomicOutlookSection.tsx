@@ -2,22 +2,24 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { transitions, spring, EASING } from "@/lib/motion";
 import CarouselNav from "@/components/primitives/CarouselNav";
+import SectionHeader from "@/components/SectionHeader";
 
-// ── Card dimensions — kept in sync with Tailwind classes below ─────────────
-const CARD_W = 440; // w-110
-const CARD_GAP = 24; // gap-6
-const CARD_STEP = CARD_W + CARD_GAP; // 464px per advance
-const PEEK = 250; // px offset — positions active card 250px from container start
+// ── Card dimensions — CARD_W must stay in sync with w-110 (440px); CARD_GAP with gap-6 (24px)
+const CARD_W = 440;
+const CARD_GAP = 24;
+const CARD_STEP = CARD_W + CARD_GAP;
+const PEEK = 250; // px — positions active card 250px from the carousel container start
 
-const ICON_SRCS = [
-  "/images/home/icon-02.png",
-  "/images/home/icon-03.svg",
-  "/images/home/icon-02.png",
-  "/images/home/icon-03.svg",
-];
+// 3D glass report icons — 4 unique shapes; cycling for >4 slides
+const GLASS_ICONS = [
+  "/images/home/glass-sphere.png",
+  "/images/home/glass-atom.png",
+  "/images/home/glass-grid.png",
+  "/images/home/glass-ring.png",
+] as const;
 
 function SectionLine({ reduced }: { reduced: boolean | null }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -38,13 +40,9 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
   }, []);
 
   const r = 22;
-  const turnY = 200; // px from section top where the line turns left
-
-  const cX = sectionW * 0.85; // global line position (15% from right)
-  const lX = sectionW * 0.62; // left arm position
-
-  // Close the loop ~60px from the section bottom so the reconnect is visible
-  // within the dark section before GlobalLineTrack takes over below.
+  const turnY = 200;
+  const cX = sectionW * 0.85;
+  const lX = sectionW * 0.62;
   const closingY = sectionH > 0 ? sectionH - 60 : turnY + 700;
 
   const d =
@@ -81,12 +79,12 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={
               reduced
                 ? { duration: 0 }
                 : {
-                    pathLength: { type: 'tween', ease: EASING.smooth, duration: 1.6, delay: 0.35 },
+                    pathLength: { type: "tween", ease: EASING.smooth, duration: 1.6, delay: 0.35 },
                     opacity: { duration: 0.3, delay: 0.2 },
                   }
             }
@@ -103,6 +101,8 @@ export interface EconomicSlide {
   id: string;
   title: string;
   body: string;
+  meta?: string;    // "Mar 2026 · 26 pages" — shown at card bottom
+  iconSrc?: string; // per-slide override; falls back to GLASS_ICONS cycling
 }
 
 interface EconomicOutlookSectionProps {
@@ -110,6 +110,21 @@ interface EconomicOutlookSectionProps {
   locale?: string;
   prevAriaLabel?: string;
   nextAriaLabel?: string;
+  eyebrow?: string;
+  sectionTitle?: string;
+  sectionBody?: string;
+  reportTag?: string;   // category badge rendered on every card ("Sectorial")
+  readCtaLabel?: string;
+}
+
+// ── View Report icon — circle with inner dot (matches AD Chamber One portal) ──
+function ViewReportIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="8" cy="8" r="2.5" fill="currentColor" />
+    </svg>
+  );
 }
 
 // ── Component ──────────────────────────────────────────────────────────────
@@ -119,99 +134,177 @@ export default function EconomicOutlookSection({
   locale = "en",
   prevAriaLabel = "Previous slide",
   nextAriaLabel = "Next slide",
+  eyebrow = "",
+  sectionTitle = "",
+  sectionBody = "",
+  reportTag = "",
+  readCtaLabel = "View Report",
 }: EconomicOutlookSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
+  // Framer's animate.x operates in physical space — RTL requires inverting the offset.
   const isRTL = locale === "ar";
-  const active = slides[activeIndex];
   const total = slides.length;
 
   const goTo = useCallback(
-    (i: number) => {
-      setActiveIndex(((i % total) + total) % total);
-    },
+    (i: number) => setActiveIndex(((i % total) + total) % total),
     [total],
   );
-
   const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
-  const pad = (n: number) => String(n).padStart(2, "0");
-
-  // Always offset by PEEK so the active card sits 250px from the container start.
-  // This positions cards in the right portion of the section at every index,
-  // and shows 250px of the previous card on the left for index > 0.
   const rawOffset = activeIndex * CARD_STEP;
   const cardsX = isRTL ? rawOffset - PEEK : -rawOffset + PEEK;
 
+  const regionLabel = eyebrow || sectionTitle || "Sector reports";
+
   return (
-    <section
-      className="relative z-[20] overflow-hidden section-y-md min-h-screen flex items-center bg-cover bg-center"
-      style={{ backgroundImage: "url('/images/home/economic-outlook-bg.png')" }}
-    >
-      {/* Top-entry fade — smooth transition from the white section above */}
-      <div aria-hidden="true" className="section-fade-top z-[3]" />
+    <section className="relative z-[20] overflow-hidden section-y-md lg:min-h-screen flex flex-col justify-center bg-bei-gradient">
+      {/* Blur panel — desktop only; text column isolation */}
+      <div aria-hidden="true" className="hidden lg:block blur-panel-start z-[15]" />
 
-      {/* Left-side blur panel — blurs carousel cards as they slide under the text column */}
-      <div aria-hidden="true" className="blur-panel-start z-[15]" />
+      {/* Screen reader live region — announces active slide on nav */}
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {slides[activeIndex].title}
+      </div>
 
-      <div className="page-x-start flex items-start h-full pt-24">
-        {/* ── Left: counter + animated text + arrows ─────────── */}
+      {/* ── MOBILE layout (< lg): full-width header → pager row → snap-scroll strip ── */}
+      <div className="lg:hidden flex flex-col gap-8">
+        {/* Static section header */}
         <motion.div
-          className="w-90 shrink-0 flex gap-6 items-start z-20"
-          initial={{ opacity: 0, x: reduced ? 0 : -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={reduced ? { duration: 0 } : { type: 'tween', ease: EASING.smooth, duration: 0.9 }}
+          className="page-x z-20"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={reduced ? { duration: 0 } : transitions.modal}
         >
-          <p className="text-heading-1 text-surface/40 tabular-nums leading-none pt-1">
-            {pad(activeIndex + 1)}/{pad(total)}
-          </p>
-          <div className="flex flex-col gap-4">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.h2
-                key={`title-${activeIndex}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={reduced ? { duration: 0 } : transitions.modal}
-                className="text-display-1 text-surface"
-              >
-                {active.title}
-              </motion.h2>
-            </AnimatePresence>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={`body-${activeIndex}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={reduced ? { duration: 0 } : transitions.modal}
-                className="flex flex-col gap-8"
-              >
-                <p className="text-body-md text-surface/70">{active.body}</p>
-                <CarouselNav
-                  onPrev={prev}
-                  onNext={next}
-                  prevAriaLabel={prevAriaLabel}
-                  nextAriaLabel={nextAriaLabel}
-                  variant="ghost-dark"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          <SectionHeader
+            light
+            eyebrow={eyebrow}
+            title={sectionTitle}
+            body={sectionBody}
+            size="md"
+            className="mb-6"
+          />
+          <CarouselNav
+            onPrev={prev}
+            onNext={next}
+            prevAriaLabel={prevAriaLabel}
+            nextAriaLabel={nextAriaLabel}
+            variant="ghost-dark"
+          />
         </motion.div>
 
-        {/* ── Curved-top vertical beam separator ─────────────── */}
+        {/* Native snap-scroll card strip */}
+        <div
+          className="overflow-x-auto snap-x snap-mandatory ps-4 sm:ps-6 pb-2"
+          role="region"
+          aria-label={regionLabel}
+        >
+          <div className="flex gap-4 pe-4">
+            {slides.map((slide, i) => {
+              const isActive = i === activeIndex;
+              const iconSrc = slide.iconSrc ?? GLASS_ICONS[i % GLASS_ICONS.length];
+              return (
+                <motion.button
+                  key={slide.id}
+                  onClick={() => goTo(i)}
+                  animate={{ opacity: isActive ? 1 : 0.4 }}
+                  transition={reduced ? { duration: 0 } : transitions.modal}
+                  aria-current={isActive ? "true" : undefined}
+                  aria-label={slide.title}
+                  className="snap-center shrink-0 relative overflow-hidden rounded-feature w-64 h-80 flex flex-col p-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                >
+                  <Image
+                    src="/images/home/icon-bg.png"
+                    alt=""
+                    fill
+                    className="object-cover"
+                    aria-hidden="true"
+                  />
+                  <div aria-hidden="true" className="card-fade-inset" />
+                  {/* Category badge */}
+                  {reportTag && (
+                    <span className="relative z-10 text-badge text-surface/60 uppercase tracking-widest mb-2">
+                      {reportTag}
+                    </span>
+                  )}
+                  {/* Title */}
+                  <p className="relative z-10 text-ui-md font-bold text-surface leading-snug">
+                    {slide.title}
+                  </p>
+                  {/* Icon */}
+                  <div className="relative z-10 flex-1 flex items-center justify-center">
+                    <Image
+                      src={iconSrc}
+                      alt=""
+                      width={110}
+                      height={110}
+                      className="object-contain"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  {/* Meta + CTA */}
+                  <div className="relative z-10 flex flex-col gap-3">
+                    {slide.meta && (
+                      <p className="text-badge text-surface/50">{slide.meta}</p>
+                    )}
+                    <span className="inline-flex items-center gap-2 self-start bg-foreground text-surface rounded-pill px-4 py-2.5 text-badge font-semibold">
+                      <ViewReportIcon />
+                      {readCtaLabel}
+                    </span>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* ── DESKTOP layout (≥ lg): left column + SectionLine + spring carousel ── */}
+      <div className="hidden lg:flex page-x-start items-start">
+        {/* Left column: static section header + nav arrows. No slide content or counter here. */}
+        <motion.div
+          className="w-90 shrink-0 flex flex-col gap-10 z-20"
+          initial={{ opacity: 0, x: reduced ? 0 : -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={
+            reduced ? { duration: 0 } : { type: "tween", ease: EASING.smooth, duration: 0.9 }
+          }
+        >
+          <SectionHeader
+            light
+            eyebrow={eyebrow}
+            title={sectionTitle}
+            body={sectionBody}
+            size="md"
+          />
+          <CarouselNav
+            onPrev={prev}
+            onNext={next}
+            prevAriaLabel={prevAriaLabel}
+            nextAriaLabel={nextAriaLabel}
+            variant="ghost-dark"
+          />
+        </motion.div>
+
+        {/* Curved-top vertical beam separator */}
         <SectionLine reduced={reduced} />
 
-        {/* ── Card carousel — cards slide under the text column ── */}
+        {/* Card carousel */}
         <motion.div
-          className="flex-1 min-w-0 z-10 self-start pt-8"
+          className="flex-1 min-w-0 z-10 self-start"
           initial={{ opacity: 0, x: reduced ? 0 : 80 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={reduced ? { duration: 0 } : { type: 'tween', ease: EASING.smooth, duration: 0.9, delay: 0.2 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={
+            reduced
+              ? { duration: 0 }
+              : { type: "tween", ease: EASING.smooth, duration: 0.9, delay: 0.2 }
+          }
+          role="region"
+          aria-label={regionLabel}
         >
           <motion.div
             className="flex gap-6 z-20"
@@ -221,11 +314,14 @@ export default function EconomicOutlookSection({
             {slides.map((slide, i) => {
               const offset = i - activeIndex;
               const isActive = offset === 0;
-              const isPrev = offset === -1;
-              const isNext = offset === 1;
-
-              // opacity: active=full, previous=faded, next=partially visible, beyond±1=hidden
-              const opacity = isActive ? 1 : isPrev ? 0.25 : isNext ? 0.55 : 0;
+              const opacity =
+                isActive ? 1
+                : offset === 1 ? 0.55
+                : offset === 2 ? 0.35
+                : offset === -1 ? 0.12
+                : offset > 2 ? 0.2
+                : 0;
+              const iconSrc = slide.iconSrc ?? GLASS_ICONS[i % GLASS_ICONS.length];
 
               return (
                 <motion.button
@@ -234,10 +330,10 @@ export default function EconomicOutlookSection({
                   animate={{ opacity }}
                   transition={reduced ? { duration: 0 } : transitions.modal}
                   aria-current={isActive ? "true" : undefined}
+                  aria-hidden={opacity === 0 ? "true" : undefined}
                   aria-label={slide.title}
-                  className="relative overflow-hidden rounded-feature w-110 h-110 shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20"
+                  className="relative overflow-hidden rounded-feature w-110 h-110 shrink-0 flex flex-col p-6 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20"
                 >
-                  {/* Card background glow texture */}
                   <Image
                     src="/images/home/icon-bg.png"
                     alt=""
@@ -245,20 +341,42 @@ export default function EconomicOutlookSection({
                     className="object-cover"
                     aria-hidden="true"
                   />
-
-                  {/* Left-edge depth fade — blends card start into section background */}
                   <div aria-hidden="true" className="card-fade-inset" />
 
-                  {/* Icon */}
-                  <div className="relative z-10 flex items-center justify-center p-10">
+                  {/* Category badge — "Sectorial" */}
+                  {reportTag && (
+                    <span className="relative z-10 text-badge text-surface/60 uppercase tracking-widest mb-2">
+                      {reportTag}
+                    </span>
+                  )}
+
+                  {/* Report title — bold, sentence case */}
+                  <p className="relative z-10 text-heading-1 font-bold text-surface leading-snug">
+                    {slide.title}
+                  </p>
+
+                  {/* 3D glass icon — large, centered in available space */}
+                  <div className="relative z-10 flex-1 flex items-center justify-center">
                     <Image
-                      src={ICON_SRCS[i % ICON_SRCS.length]}
+                      src={iconSrc}
                       alt=""
-                      width={120}
-                      height={120}
+                      width={200}
+                      height={200}
                       className="object-contain"
                       aria-hidden="true"
                     />
+                  </div>
+
+                  {/* Bottom: metadata + View Report button */}
+                  <div className="relative z-10 flex flex-col gap-3">
+                    {slide.meta && (
+                      <p className="text-badge text-surface/50">{slide.meta}</p>
+                    )}
+                    {/* TODO: wire href to real sector-report PDF/page URL when published */}
+                    <span className="inline-flex items-center gap-2 self-start bg-foreground text-surface rounded-pill px-5 py-3 text-body-sm font-semibold">
+                      <ViewReportIcon />
+                      {readCtaLabel}
+                    </span>
                   </div>
                 </motion.button>
               );

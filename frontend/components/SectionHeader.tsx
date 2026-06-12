@@ -54,8 +54,8 @@ export default function SectionHeader({
   const reduced = useReducedMotion();
   const alignClass   = align === 'center' ? 'text-center' : 'text-start';
   const textColor    = light ? 'text-surface'      : 'text-foreground';
-  const eyebrowColor = light ? 'text-surface/60'   : 'text-foreground-muted';
-  const bodyColor    = light ? 'text-surface/60'   : 'text-foreground-muted';
+  const eyebrowColor = light ? 'text-surface/80'   : 'text-foreground-muted';
+  const bodyColor    = light ? 'text-surface/80'   : 'text-foreground-muted';
 
   return (
     <motion.div

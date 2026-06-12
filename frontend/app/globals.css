@@ -133,6 +133,7 @@
   --blur-section: 22px;
   --blur-overlay: 28px;
   --blur-heavy: 51px;
+  --blur-panel: 140px;  /* BEI section blur panel — intentionally heavy to fully obscure card text */
 
   /* --------------------------------------------------------------------------
      Shadows
@@ -325,6 +326,41 @@
   );
 }
 
+/* BEI sector-reports section background — five-radial mesh. Dark text-column side (start),
+   lighter card-carousel side (end). The right-side blue halo + white highlight create the
+   brightness gradient the user expects behind the card strip.
+   [dir="rtl"] mirrors every anchor so the dark zone follows the text column in Arabic. */
+@utility bg-bei-gradient {
+  background:
+    /* Large white bloom — top-right corner, very opaque to match reference */
+    radial-gradient(ellipse 72% 65% at 105% -5%,  rgba(255, 255, 255, 0.95),  transparent),
+    /* Light periwinkle wash — upper-right quadrant */
+    radial-gradient(ellipse 65% 60% at 96%  22%,  rgba(210, 228, 255, 0.88),  transparent),
+    /* Medium bright blue — right-center */
+    radial-gradient(ellipse 50% 62% at 100% 58%,  rgba(60,  128, 255, 0.78),  transparent),
+    /* Vivid blue anchor — bottom-right */
+    radial-gradient(ellipse 60% 52% at 100% 96%,  #2979ff,                    transparent),
+    /* Dark teal — left column */
+    radial-gradient(ellipse 45% 78% at 2%   52%,  #0a1628,                    transparent),
+    /* Dark anchor — bottom-left */
+    radial-gradient(ellipse 65% 52% at 0%  100%,  #050c1a,                    transparent),
+    /* Blue-teal — top-left accent */
+    radial-gradient(ellipse 48% 52% at 5%   6%,   rgba(15, 80, 200, 0.60),    transparent),
+    /* Base — drives the dark-left → light-right split */
+    linear-gradient(108deg, #050c1a 0%, #0c1a32 22%, #173050 42%, #4a78c0 64%, #bed6f5 82%, #eef5ff 100%);
+}
+[dir="rtl"] .bg-bei-gradient {
+  background:
+    radial-gradient(ellipse 72% 65% at -5%  -5%,  rgba(255, 255, 255, 0.95),  transparent),
+    radial-gradient(ellipse 65% 60% at 4%   22%,  rgba(210, 228, 255, 0.88),  transparent),
+    radial-gradient(ellipse 50% 62% at 0%   58%,  rgba(60,  128, 255, 0.78),  transparent),
+    radial-gradient(ellipse 60% 52% at 0%   96%,  #2979ff,                    transparent),
+    radial-gradient(ellipse 45% 78% at 98%  52%,  #0a1628,                    transparent),
+    radial-gradient(ellipse 65% 52% at 100% 100%, #050c1a,                    transparent),
+    radial-gradient(ellipse 48% 52% at 95%  6%,   rgba(15, 80, 200, 0.60),    transparent),
+    linear-gradient(252deg, #050c1a 0%, #0c1a32 22%, #173050 42%, #4a78c0 64%, #bed6f5 82%, #eef5ff 100%);
+}
+
 /* Top-entry section fade — smooth bleed from a white section above into a dark full-bleed section.
    Apply to the first child of the dark section. RTL-neutral (vertical gradient). */
 @utility section-fade-top {
@@ -350,26 +386,28 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  backdrop-filter: blur(var(--blur-overlay));
-  -webkit-backdrop-filter: blur(var(--blur-overlay));
+  backdrop-filter: blur(var(--blur-panel));
+  -webkit-backdrop-filter: blur(var(--blur-panel));
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--color-section-dark) 55%, transparent) 0%,
-    color-mix(in srgb, var(--color-section-dark) 30%, transparent) 26%,
-    transparent 48%
+    color-mix(in srgb, var(--color-section-dark) 96%, transparent) 0%,
+    color-mix(in srgb, var(--color-section-dark) 90%, transparent) 24%,
+    color-mix(in srgb, var(--color-section-dark) 60%, transparent) 38%,
+    transparent 55%
   );
-  mask-image: linear-gradient(to right, black 0%, black 26%, transparent 48%);
-  -webkit-mask-image: linear-gradient(to right, black 0%, black 26%, transparent 48%);
+  mask-image: linear-gradient(to right, black 0%, black 32%, transparent 55%);
+  -webkit-mask-image: linear-gradient(to right, black 0%, black 32%, transparent 55%);
 }
 [dir="rtl"] .blur-panel-start {
   background: linear-gradient(
     to left,
-    color-mix(in srgb, var(--color-section-dark) 55%, transparent) 0%,
-    color-mix(in srgb, var(--color-section-dark) 30%, transparent) 26%,
-    transparent 48%
+    color-mix(in srgb, var(--color-section-dark) 96%, transparent) 0%,
+    color-mix(in srgb, var(--color-section-dark) 90%, transparent) 24%,
+    color-mix(in srgb, var(--color-section-dark) 60%, transparent) 38%,
+    transparent 55%
   );
-  mask-image: linear-gradient(to left, black 0%, black 26%, transparent 48%);
-  -webkit-mask-image: linear-gradient(to left, black 0%, black 26%, transparent 48%);
+  mask-image: linear-gradient(to left, black 0%, black 32%, transparent 55%);
+  -webkit-mask-image: linear-gradient(to left, black 0%, black 32%, transparent 55%);
 }
 
 /* =============================================================================
