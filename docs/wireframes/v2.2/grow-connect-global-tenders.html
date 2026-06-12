@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Global Tenders Hub (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white text-[12px] no-underline transition-colors font-semibold">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="pt-28 pb-0 px-[120px] bg-white">
+  <div class="flex items-center gap-2 text-black/30 text-[12px]">
+    <a href="grow-connect.html" class="text-black/30 no-underline hover:text-black/50 transition-colors">Connect and Grow</a>
+    <span>/</span>
+    <a href="grow-connect.html" class="text-black/30 no-underline hover:text-black/50 transition-colors">Market Expansion</a>
+    <span>/</span>
+    <span class="text-black/60">Global Tenders Hub</span>
+  </div>
+</div>
+
+<!-- ─── 01 · FULL-BLEED HERO ─────────────────────────────────────────────── -->
+<section class="relative min-h-[70vh] flex items-end pb-16 overflow-hidden mt-6">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10"></div>
+  <div class="relative z-10 px-[120px] w-full">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60 mb-4">Global Tenders Hub</p>
+    <h1 class="text-[68px] font-medium leading-[1.0] text-white mb-5 max-w-[820px]">Access Global Tender Opportunities.</h1>
+    <p class="text-[18px] text-white/70 leading-relaxed max-w-2xl mb-8">Unlock new markets and accelerate your business growth by bidding for high-value government and institutional tenders worldwide — aggregated and accessible through a single trusted gateway.</p>
+    <a href="#open-tenders" class="inline-flex items-center gap-2 bg-white text-black text-[14px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-white/90 transition-colors">Browse Open Tenders →</a>
+  </div>
+</section>
+
+<!-- ─── 02 · OPEN TENDERS ─────────────────────────────────────────────────── -->
+<section id="open-tenders" class="relative px-[120px] py-24">
+  <span class="badge">02 · Open Tenders</span>
+  <div class="flex items-end justify-between mb-12">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Live Listings</p>
+      <h2 class="text-[48px] font-medium leading-[1.1]">Open Tenders.</h2>
+      <p class="text-[16px] text-black/50 mt-3">Populated dynamically from ADCCI's international partner network. Refreshed regularly.</p>
+    </div>
+    <!-- Filter row -->
+    <div class="flex items-center gap-3">
+      <div class="relative">
+        <select class="appearance-none border border-black/15 text-black/60 text-[13px] px-4 py-2 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+          <option>All Sectors</option>
+          <option>Infrastructure</option>
+          <option>Technology</option>
+          <option>Healthcare</option>
+          <option>Energy</option>
+          <option>Education</option>
+        </select>
+        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+      </div>
+      <div class="relative">
+        <select class="appearance-none border border-black/15 text-black/60 text-[13px] px-4 py-2 rounded-full pr-8 bg-white cursor-pointer hover:border-black/30 transition-colors focus:outline-none">
+          <option>All Regions</option>
+          <option>GCC</option>
+          <option>Europe</option>
+          <option>Asia</option>
+          <option>Africa</option>
+          <option>Americas</option>
+        </select>
+        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-black/30 text-[10px] pointer-events-none">▾</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-col tender card grid (4 placeholder categories per v2.1 spec) -->
+  <div class="grid grid-cols-4 gap-6">
+
+    <!-- Tender Card 1 — Infrastructure -->
+    <div class="relative border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <div class="relative h-40 img-ph">
+        <span class="badge">Tender Image</span>
+        <div class="absolute top-3 left-3">
+          <span class="bg-[#0082F0] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Infrastructure</span>
+        </div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[11px] font-medium text-black/40 uppercase tracking-wider">Deadline: [Date TBC]</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">Infrastructure Development — Ports Expansion</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Major infrastructure project seeking qualified contractors for port expansion and logistics hub development.</p>
+        <a href="#" class="text-[13px] font-semibold text-[#0082F0] no-underline inline-flex items-center gap-1 hover:gap-2 transition-all">View Details →</a>
+      </div>
+    </div>
+
+    <!-- Tender Card 2 — Digital Transformation -->
+    <div class="relative border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <div class="relative h-40 img-ph">
+        <span class="badge">Tender Image</span>
+        <div class="absolute top-3 left-3">
+          <span class="bg-purple-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Technology</span>
+        </div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[11px] font-medium text-black/40 uppercase tracking-wider">Deadline: [Date TBC]</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">Digital Transformation — Smart City Systems</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Government initiative seeking technology providers for integrated smart city data management and IoT platform.</p>
+        <a href="#" class="text-[13px] font-semibold text-[#0082F0] no-underline inline-flex items-center gap-1 hover:gap-2 transition-all">View Details →</a>
+      </div>
+    </div>
+
+    <!-- Tender Card 3 — Energy -->
+    <div class="relative border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <div class="relative h-40 img-ph">
+        <span class="badge">Tender Image</span>
+        <div class="absolute top-3 left-3">
+          <span class="bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Energy</span>
+        </div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[11px] font-medium text-black/40 uppercase tracking-wider">Deadline: [Date TBC]</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">Renewable Energy Supply — Solar Grid Installation</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Large-scale solar grid installation project open to qualified renewable energy suppliers and EPC contractors.</p>
+        <a href="#" class="text-[13px] font-semibold text-[#0082F0] no-underline inline-flex items-center gap-1 hover:gap-2 transition-all">View Details →</a>
+      </div>
+    </div>
+
+    <!-- Tender Card 4 — Healthcare -->
+    <div class="relative border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:border-black/20 transition-colors cursor-pointer">
+      <div class="relative h-40 img-ph">
+        <span class="badge">Tender Image</span>
+        <div class="absolute top-3 left-3">
+          <span class="bg-amber-500 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">Healthcare</span>
+        </div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[11px] font-medium text-black/40 uppercase tracking-wider">Deadline: [Date TBC]</span>
+        </div>
+        <h3 class="text-[16px] font-semibold leading-snug mb-2">Healthcare Facility Construction &amp; Management</h3>
+        <p class="text-[13px] text-black/50 leading-relaxed flex-1 mb-4">Multi-year contract for design, construction, and facility management of a regional healthcare campus.</p>
+        <a href="#" class="text-[13px] font-semibold text-[#0082F0] no-underline inline-flex items-center gap-1 hover:gap-2 transition-all">View Details →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load More -->
+  <div class="flex items-center justify-center mt-12">
+    <button class="border border-black/15 text-black/60 text-[14px] font-semibold px-8 py-3 rounded-xl hover:bg-black/5 hover:border-black/25 transition-colors">Load More Tenders</button>
+  </div>
+</section>
+
+<!-- ─── 03 · HOW TO BID ───────────────────────────────────────────────────── -->
+<section class="relative px-[120px] py-24 bg-[#F7F7F5]">
+  <span class="badge">03 · How to Bid</span>
+  <div class="mb-14">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-3">Participation Guide</p>
+    <h2 class="text-[48px] font-medium leading-[1.1] max-w-xl">Participating in Global Tenders.</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-8">
+    <!-- Step 1 -->
+    <div class="bg-white border border-black/10 rounded-2xl p-10 flex flex-col">
+      <div class="w-14 h-14 bg-[#0082F0] rounded-2xl flex items-center justify-center text-white text-[22px] font-bold mb-8">1</div>
+      <h3 class="text-[22px] font-semibold mb-4">Review Requirements</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">Understand the tender scope, eligibility criteria, required documentation, and submission deadlines before committing resources to the application.</p>
+    </div>
+    <!-- Step 2 -->
+    <div class="bg-white border border-black/10 rounded-2xl p-10 flex flex-col">
+      <div class="w-14 h-14 bg-[#0082F0] rounded-2xl flex items-center justify-center text-white text-[22px] font-bold mb-8">2</div>
+      <h3 class="text-[22px] font-semibold mb-4">Prepare Your Submission</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">Compile all required business documents, certifications, and technical proposals. ADCCI's Business Connect &amp; Services team can advise on document preparation.</p>
+    </div>
+    <!-- Step 3 -->
+    <div class="bg-white border border-black/10 rounded-2xl p-10 flex flex-col">
+      <div class="w-14 h-14 bg-[#0082F0] rounded-2xl flex items-center justify-center text-white text-[22px] font-bold mb-8">3</div>
+      <h3 class="text-[22px] font-semibold mb-4">Submit Directly</h3>
+      <p class="text-[15px] text-black/55 leading-relaxed flex-1">Bid submission and contractual engagement are conducted directly between your company and the issuing authority. ADCCI facilitates access and guidance — not submission on your behalf.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 04 · TENDER ALERTS CTA ───────────────────────────────────────────── -->
+<section class="relative px-[120px] py-24 bg-[#f7f7f5] text-black">
+  <span class="badge">04 · Tender Alerts CTA</span>
+  <div class="flex items-center justify-between">
+    <div class="max-w-xl">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-black/40 mb-4">Stay Ahead</p>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-5">Stay Ahead of the Competition.</h2>
+      <p class="text-[17px] text-black/60 leading-relaxed mb-8">Get notified about the latest tenders in your sector — delivered directly to your inbox when new opportunities are added to the Hub.</p>
+      <div class="flex items-center gap-4 flex-wrap">
+        <div class="flex items-center gap-3 border border-black/20 rounded-xl px-5 py-3.5 bg-black/5 flex-1 max-w-xs">
+          <span class="text-black/40 text-[14px] flex-1">Your email address</span>
+          <div class="w-8 h-8 bg-[#0082F0] rounded-lg flex items-center justify-center text-white text-[13px] shrink-0">→</div>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-7 py-3.5 rounded-xl no-underline hover:bg-[#006fd4] transition-colors">Subscribe to Alerts</a>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div class="flex items-center gap-12 shrink-0">
+      <div class="text-center">
+        <p class="text-[48px] font-medium leading-none text-[#0082F0] mb-2">[TBC]</p>
+        <p class="text-[12px] text-black/40 uppercase tracking-widest font-semibold">Active Tenders</p>
+      </div>
+      <div class="text-center">
+        <p class="text-[48px] font-medium leading-none mb-2">[TBC]</p>
+        <p class="text-[12px] text-black/40 uppercase tracking-widest font-semibold">Markets Covered</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 · FAQ ──────────────────────────────────────────────────────────── -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">05 · FAQ — Tender FAQs</span>
+  <div class="grid grid-cols-[1fr_1.6fr] gap-20 items-start">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-4">Common Questions</p>
+      <h2 class="text-[44px] font-medium leading-[1.1] mb-6">Tender FAQs.</h2>
+      <p class="text-[16px] text-black/50 leading-relaxed">Answers to common questions about eligibility, submission guidelines, and available support.</p>
+    </div>
+    <div class="space-y-0 divide-y divide-black/8">
+      <!-- FAQ 1 -->
+      <div class="py-6">
+        <div class="flex items-start justify-between gap-6 cursor-pointer group">
+          <p class="text-[17px] font-semibold leading-snug group-hover:text-[#0082F0] transition-colors">Who can access tenders on the Global Tenders Hub?</p>
+          <span class="text-[18px] text-black/30 font-light shrink-0 mt-0.5">+</span>
+        </div>
+        <p class="text-[15px] text-black/55 leading-relaxed mt-4">The Global Tenders Hub is available to all ADCCI members. Members can browse open tenders, view full tender details, and access submission guidance. Non-members can see a preview of available tenders and are invited to join the Chamber for full access.</p>
+      </div>
+      <!-- FAQ 2 -->
+      <div class="py-6">
+        <div class="flex items-start justify-between gap-6 cursor-pointer group">
+          <p class="text-[17px] font-semibold leading-snug group-hover:text-[#0082F0] transition-colors">Does ADCCI submit bids on behalf of member companies?</p>
+          <span class="text-[18px] text-black/30 font-light shrink-0 mt-0.5">+</span>
+        </div>
+        <p class="text-[15px] text-black/55 leading-relaxed mt-4">No. ADCCI facilitates access to tender opportunities and provides guidance on preparation, but bid submission and contractual engagement are handled directly between your company and the issuing authority.</p>
+      </div>
+      <!-- FAQ 3 -->
+      <div class="py-6">
+        <div class="flex items-start justify-between gap-6 cursor-pointer group">
+          <p class="text-[17px] font-semibold leading-snug group-hover:text-[#0082F0] transition-colors">How are tenders sourced and verified?</p>
+          <span class="text-[18px] text-black/30 font-light shrink-0 mt-0.5">+</span>
+        </div>
+        <p class="text-[15px] text-black/55 leading-relaxed mt-4">Tenders are aggregated from ADCCI's international partner network — including bilateral chamber partnerships, government trade bodies, and institutional networks across priority markets. Listings are reviewed before publication.</p>
+      </div>
+      <!-- FAQ 4 -->
+      <div class="py-6">
+        <div class="flex items-start justify-between gap-6 cursor-pointer group">
+          <p class="text-[17px] font-semibold leading-snug group-hover:text-[#0082F0] transition-colors">Can I get help preparing a tender submission?</p>
+          <span class="text-[18px] text-black/30 font-light shrink-0 mt-0.5">+</span>
+        </div>
+        <p class="text-[15px] text-black/55 leading-relaxed mt-4">ADCCI's Business Connect &amp; Services team can provide guidance on document requirements, connect you with relevant market intelligence, and introduce you to qualified partners in the target market. Contact aa.alkhoori@adcci.gov.ae to request support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Go Global</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Market Expansion</a></div>
+        <div><a href="grow-connect-matchmaking.html" class="text-white/80 no-underline hover:text-white transition-colors">Business Matchmaking</a></div>
+        <div><a href="grow-connect-chamber-corridors.html" class="text-white/80 no-underline hover:text-white transition-colors">Chamber Corridors</a></div>
+        <div><a href="grow-connect-international-opportunities.html" class="text-white/80 no-underline hover:text-white transition-colors">International Opportunities</a></div>
+        <div><a href="grow-connect-global-tenders.html" class="text-white no-underline font-semibold">Global Tenders Hub</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Quick Links</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+        <div><a href="contact.html" class="text-white/80 no-underline hover:text-white transition-colors">Contact Us</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

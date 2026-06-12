@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — FAQs (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+
+    /* Accordion details/summary styling */
+    details { border-bottom: 1px solid rgba(0,0,0,0.08); }
+    details:first-of-type { border-top: 1px solid rgba(0,0,0,0.08); }
+    summary { list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    .chevron { transition: transform 0.2s ease; display: inline-block; }
+
+    /* Search input */
+    input[type="search"]:focus { outline: none; border-color: #0082F0; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ─── 01 · FULL-BLEED HERO ─────────────────────────────────────────────── -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10"></div>
+
+  <div class="relative z-10 px-[120px] w-full">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60 mb-4">Frequently Asked Questions</p>
+    <h1 class="text-[68px] font-medium leading-[1.0] text-white mb-6 max-w-[820px]">Frequently Asked Questions.</h1>
+    <p class="text-[18px] text-white/70 mb-10 max-w-[600px] leading-relaxed">Find answers to common questions about ADCCI membership, services, affiliates, and programmes.</p>
+
+    <!-- Search bar -->
+    <div class="flex items-center gap-0 max-w-[560px]">
+      <input
+        type="search"
+        placeholder="Search FAQs..."
+        class="flex-1 bg-white text-black text-[15px] px-6 py-4 rounded-l-xl border border-white/0 focus:outline-none"
+      />
+      <button class="bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-4 rounded-r-xl whitespace-nowrap hover:bg-[#006fd4] transition-colors">Search FAQs</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 02 · BROWSE BY TOPIC ──────────────────────────────────────────────── -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">02 · Browse by Topic</span>
+
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-4">Browse by Topic</p>
+    <h2 class="text-[52px] font-medium leading-[1.1]">Browse by Topic.</h2>
+  </div>
+
+  <div class="grid grid-cols-4 gap-5">
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">🏅</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">Membership</div>
+      <div class="text-[13px] text-black/45">Joining, renewing, benefits</div>
+    </button>
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">🖥️</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">Services &amp; TAMM</div>
+      <div class="text-[13px] text-black/45">Portal, certificates, requests</div>
+    </button>
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">🗓️</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">Events &amp; Programmes</div>
+      <div class="text-[13px] text-black/45">Registration, schedules</div>
+    </button>
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">🤝</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">Affiliates</div>
+      <div class="text-[13px] text-black/45">Network, institutions</div>
+    </button>
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">📋</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">Business Directory</div>
+      <div class="text-[13px] text-black/45">Listings, search, updates</div>
+    </button>
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">💳</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">Billing &amp; Payments</div>
+      <div class="text-[13px] text-black/45">Fees, invoices, receipts</div>
+    </button>
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">🔧</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">Technical / Portal Access</div>
+      <div class="text-[13px] text-black/45">Login, UAE Pass, issues</div>
+    </button>
+
+    <button class="border border-black/10 rounded-2xl p-7 text-start hover:border-[#0082F0] hover:bg-[#0082F0]/5 transition-colors group">
+      <div class="text-[28px] mb-4">💬</div>
+      <div class="text-[16px] font-semibold mb-1.5 group-hover:text-[#0082F0] transition-colors">General</div>
+      <div class="text-[13px] text-black/45">About ADCCI, contact, offices</div>
+    </button>
+
+  </div>
+</section>
+
+<!-- ─── 03 · TOP QUESTIONS ACCORDION ─────────────────────────────────────── -->
+<section class="relative bg-[#F5F5F5] px-[120px] py-24">
+  <span class="badge">03 · Top Questions</span>
+
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40 mb-4">Top Questions</p>
+    <h2 class="text-[52px] font-medium leading-[1.1]">Top Questions.</h2>
+  </div>
+
+  <div class="max-w-[860px] flex flex-col gap-0">
+
+    <!-- Q1 — open by default -->
+    <details open class="py-0">
+      <summary class="flex items-center justify-between py-6 select-none">
+        <span class="text-[17px] font-medium pr-8">How do I become a member of Abu Dhabi Chamber?</span>
+        <span class="chevron text-[20px] text-black/30 shrink-0">↓</span>
+      </summary>
+      <div class="pb-6 text-[15px] text-black/60 leading-relaxed max-w-[740px]">
+        Membership is open to businesses registered in Abu Dhabi. You can apply online through the TAMM portal using your UAE Pass. Once submitted, applications are reviewed within 3–5 working days<span class="tbc-flag">⚑ TBC</span>. Annual membership fees vary by business category and size. Upon approval, you gain immediate access to all member services and benefits.
+      </div>
+    </details>
+
+    <!-- Q2 — open by default -->
+    <details open>
+      <summary class="flex items-center justify-between py-6 select-none">
+        <span class="text-[17px] font-medium pr-8">What services are available through TAMM?</span>
+        <span class="chevron text-[20px] text-black/30 shrink-0">↓</span>
+      </summary>
+      <div class="pb-6 text-[15px] text-black/60 leading-relaxed max-w-[740px]">
+        All ADCCI services are delivered via TAMM, the Abu Dhabi government's unified services platform. These include Certificates of Origin, Document Attestation, Legal Consultancy, Contract Review, Conciliation &amp; Mediation, Free Zone Registration, Businessman Certificates, and membership management. Log in with UAE Pass to access any service.
+      </div>
+    </details>
+
+    <!-- Q3 -->
+    <details>
+      <summary class="flex items-center justify-between py-6 select-none">
+        <span class="text-[17px] font-medium pr-8">How can I register for events?</span>
+        <span class="chevron text-[20px] text-black/30 shrink-0">↓</span>
+      </summary>
+      <div class="pb-6 text-[15px] text-black/60 leading-relaxed max-w-[740px]">
+        Browse upcoming events on our Events Calendar page. Each event listing includes registration details. Members receive priority registration and may benefit from discounted or complimentary access to select programmes. For large conferences, early registration is recommended as capacity is limited.
+      </div>
+    </details>
+
+    <!-- Q4 -->
+    <details>
+      <summary class="flex items-center justify-between py-6 select-none">
+        <span class="text-[17px] font-medium pr-8">What are the benefits of ADCCI membership?</span>
+        <span class="chevron text-[20px] text-black/30 shrink-0">↓</span>
+      </summary>
+      <div class="pb-6 text-[15px] text-black/60 leading-relaxed max-w-[740px]">
+        ADCCI membership provides access to: all Chamber services via TAMM, business networking events, market intelligence reports, international trade missions, government advocacy support, affiliate programmes (arbitrateAD, SKEA, ADYBC, ADBWC, EFA), and listing in the Abu Dhabi Business Directory.
+      </div>
+    </details>
+
+    <!-- Q5 -->
+    <details>
+      <summary class="flex items-center justify-between py-6 select-none">
+        <span class="text-[17px] font-medium pr-8">How do I contact my nearest ADCCI branch?</span>
+        <span class="chevron text-[20px] text-black/30 shrink-0">↓</span>
+      </summary>
+      <div class="pb-6 text-[15px] text-black/60 leading-relaxed max-w-[740px]">
+        ADCCI's headquarters is located on the Corniche in Abu Dhabi. You can reach the Chamber on +971 800 555. The HQ is open [Office hours — verify with ADCCI]. You can also reach us via the contact form on this site.
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ─── 04 · ALL QUESTIONS — CATEGORISED ACCORDIONS ─────────────────────── -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">04 · All Questions</span>
+
+  <div class="mb-12">
+    <h2 class="text-[52px] font-medium leading-[1.1]">All Questions.</h2>
+  </div>
+
+  <div class="grid grid-cols-2 gap-20">
+
+    <!-- Membership category -->
+    <div>
+      <h3 class="text-[22px] font-semibold mb-6 flex items-center gap-3">
+        <span class="text-[20px]">🏅</span> Membership
+      </h3>
+      <div class="flex flex-col">
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">Can I apply for membership online?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Yes. Visit TAMM, log in with UAE Pass, and search for "ADCCI Membership Application". The process is fully digital and typically takes 3–5 working days<span class="tbc-flag">⚑ TBC</span>.</div>
+        </details>
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">How much does membership cost?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Annual fees vary by business category (individual, SME, corporate). Current fee schedules are available on TAMM and on the Membership page of this website.</div>
+        </details>
+
+        <details class="border-t border-black/8">
+          <summary class="flex items-center justify-between py-5 select-none cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">Can I upgrade or downgrade my membership?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Yes. Membership category changes can be requested via TAMM at any point. Changes typically take effect from the next renewal cycle.</div>
+        </details>
+
+      </div>
+    </div>
+
+    <!-- Services category -->
+    <div>
+      <h3 class="text-[22px] font-semibold mb-6 flex items-center gap-3">
+        <span class="text-[20px]">🖥️</span> Services
+      </h3>
+      <div class="flex flex-col">
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">How long does a Certificate of Origin take?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Standard processing is 1–2 working days<span class="tbc-flag">⚑ TBC</span> after submission and payment. An express option (same-day)<span class="tbc-flag">⚑ TBC</span> is available for urgent requests and carries an additional fee.</div>
+        </details>
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">Do I need to be a member to use TAMM services?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Some services are available to all registered businesses. Members receive preferential processing times and reduced fees on most services.</div>
+        </details>
+
+        <details class="border-t border-black/8">
+          <summary class="flex items-center justify-between py-5 select-none cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">Can I track my service request online?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Yes. All service requests submitted via TAMM include real-time status tracking from your TAMM dashboard. Email notifications are sent at each status change.</div>
+        </details>
+
+      </div>
+    </div>
+
+    <!-- Events category -->
+    <div>
+      <h3 class="text-[22px] font-semibold mb-6 flex items-center gap-3">
+        <span class="text-[20px]">🗓️</span> Events
+      </h3>
+      <div class="flex flex-col">
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">Are events open to non-members?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Selected events and open forums are accessible to all businesses. Flagship conferences and private networking events are member-only. Check each event listing for access details.</div>
+        </details>
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">How do I cancel an event registration?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Cancellations must be submitted at least 48 hours before the event. Contact the Events Team at contact.us@adcci.gov.ae or via the TAMM portal to request a cancellation or transfer.</div>
+        </details>
+
+        <details class="border-t border-black/8">
+          <summary class="flex items-center justify-between py-5 select-none cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">Can I host an event at ADCCI facilities?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Yes. Members can request venue facilities including conference rooms and hearing rooms. Contact the Events Team for availability, pricing, and capacity details.</div>
+        </details>
+
+      </div>
+    </div>
+
+    <!-- Technical category -->
+    <div>
+      <h3 class="text-[22px] font-semibold mb-6 flex items-center gap-3">
+        <span class="text-[20px]">🔧</span> Technical
+      </h3>
+      <div class="flex flex-col">
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">I forgot my UAE Pass credentials — what do I do?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">UAE Pass account recovery is handled directly by UAE Pass support. Visit the UAE Pass website or contact their helpline. ADCCI cannot reset or modify UAE Pass credentials on your behalf.</div>
+        </details>
+
+        <details>
+          <summary class="flex items-center justify-between py-5 select-none border-t border-black/8 cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">The TAMM portal is showing an error — who do I contact?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Contact ADCCI's technical support via the Contact page or call +971 800 555. Have your request reference number ready if you received one before the error occurred.</div>
+        </details>
+
+        <details class="border-t border-black/8">
+          <summary class="flex items-center justify-between py-5 select-none cursor-pointer">
+            <span class="text-[15px] font-medium pr-6">Is the TAMM portal available 24/7?</span>
+            <span class="chevron text-[16px] text-black/30 shrink-0">↓</span>
+          </summary>
+          <div class="pb-5 text-[14px] text-black/55 leading-relaxed">Yes. TAMM is available around the clock for service submission. Processing and human review steps occur during working hours ([Office hours — verify with ADCCI]). Planned maintenance windows are announced in advance.</div>
+        </details>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── 05 · DIDN'T FIND YOUR ANSWER ─────────────────────────────────────── -->
+<section class="relative bg-[#F5F5F5] px-[120px] py-24">
+  <span class="badge">05 · Didn't Find Your Answer</span>
+
+  <div class="mb-4">
+    <h2 class="text-[52px] font-medium leading-[1.1] mb-3">Didn't Find Your Answer?</h2>
+    <p class="text-[17px] text-black/50">Our team is ready to help.</p>
+  </div>
+
+  <div class="grid grid-cols-3 gap-8 mt-12">
+
+    <!-- Contact Form -->
+    <div class="bg-white rounded-2xl p-8 flex flex-col gap-5">
+      <div class="w-14 h-14 bg-[#0082F0]/10 rounded-2xl flex items-center justify-center text-[26px]">✉️</div>
+      <div>
+        <h3 class="text-[20px] font-semibold mb-2">Contact Form</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed">Fill out our contact form and we'll get back to you within one working day.</p>
+      </div>
+      <a href="contact.html" class="mt-auto text-[14px] font-semibold text-[#0082F0] no-underline flex items-center gap-1.5">Go to Contact Form →</a>
+    </div>
+
+    <!-- Call Us -->
+    <div class="bg-white rounded-2xl p-8 flex flex-col gap-5">
+      <div class="w-14 h-14 bg-[#0082F0]/10 rounded-2xl flex items-center justify-center text-[26px]">📞</div>
+      <div>
+        <h3 class="text-[20px] font-semibold mb-2">Call Us</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed">Speak directly with our team during working hours, Sunday through Thursday.</p>
+      </div>
+      <a href="#" class="mt-auto text-[14px] font-semibold text-[#0082F0] no-underline flex items-center gap-1.5">+971 800 555</a>
+    </div>
+
+    <!-- Live Chat -->
+    <div class="bg-white rounded-2xl p-8 flex flex-col gap-5 relative overflow-hidden">
+      <div class="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest bg-black/5 text-black/30 px-2.5 py-1 rounded-full">Coming Soon</div>
+      <div class="w-14 h-14 bg-black/5 rounded-2xl flex items-center justify-center text-[26px]">💬</div>
+      <div>
+        <h3 class="text-[20px] font-semibold mb-2 text-black/40">Live Chat</h3>
+        <p class="text-[14px] text-black/40 leading-relaxed">Get instant answers from our support team via live chat. Launching soon.</p>
+      </div>
+      <span class="mt-auto text-[14px] font-medium text-black/30 flex items-center gap-1.5 cursor-not-allowed">Chat with Us — Soon</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="explore-about-us.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="whats-on-news.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="whats-on-publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

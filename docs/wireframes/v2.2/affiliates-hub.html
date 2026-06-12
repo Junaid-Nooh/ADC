@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Affiliates Hub (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white text-[12px] no-underline transition-colors font-semibold">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ─── 01 · FULL-BLEED HERO ─────────────────────────────────────────────── -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10"></div>
+
+  <div class="relative z-10 px-[120px] w-full">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60 mb-4">ADCCI Network</p>
+    <h1 class="text-[68px] font-medium leading-[1.0] text-white mb-6 max-w-[860px]">ADCCI's Network of Affiliated Institutions.</h1>
+    <p class="text-[18px] text-white/70 mb-12 max-w-[600px] leading-relaxed">All affiliates are one family, one ADCCI identity, strengthening Abu Dhabi's private sector.</p>
+
+    <!-- 7 Anchor tiles -->
+    <div class="grid grid-cols-7 gap-3">
+      <a href="#arbitratead" class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-xl px-4 py-4 no-underline text-center group hover:bg-white/20 transition-colors">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1.5 group-hover:text-white/80 transition-colors">Dispute</div>
+        <div class="text-[13px] font-semibold text-white">arbitrateAD</div>
+      </a>
+      <a href="#skea" class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-xl px-4 py-4 no-underline text-center group hover:bg-white/20 transition-colors">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1.5 group-hover:text-white/80 transition-colors">Excellence</div>
+        <div class="text-[13px] font-semibold text-white">SKEA</div>
+      </a>
+      <a href="#adybc" class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-xl px-4 py-4 no-underline text-center group hover:bg-white/20 transition-colors">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1.5 group-hover:text-white/80 transition-colors">Youth</div>
+        <div class="text-[13px] font-semibold text-white">ADYBC</div>
+      </a>
+      <a href="#adbwc" class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-xl px-4 py-4 no-underline text-center group hover:bg-white/20 transition-colors">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1.5 group-hover:text-white/80 transition-colors">Businesswomen</div>
+        <div class="text-[13px] font-semibold text-white">ADBWC</div>
+      </a>
+      <a href="#efa" class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-xl px-4 py-4 no-underline text-center group hover:bg-white/20 transition-colors">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1.5 group-hover:text-white/80 transition-colors">Franchising</div>
+        <div class="text-[13px] font-semibold text-white">EFA</div>
+      </a>
+      <a href="#adsm" class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-xl px-4 py-4 no-underline text-center group hover:bg-white/20 transition-colors">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1.5 group-hover:text-white/80 transition-colors">Education</div>
+        <div class="text-[13px] font-semibold text-white">ADSM</div>
+      </a>
+      <a href="#adfbc" class="bg-white/10 border border-white/20 backdrop-blur-sm rounded-xl px-4 py-4 no-underline text-center group hover:bg-white/20 transition-colors">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1.5 group-hover:text-white/80 transition-colors">Family Biz</div>
+        <div class="text-[13px] font-semibold text-white">ADFBC</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STICKY ANCHOR NAV ─────────────────────────────────────────────────── -->
+<div class="sticky top-0 z-40 bg-white px-[120px] py-3 flex gap-6 overflow-x-auto">
+  <span class="text-[11px] font-bold uppercase tracking-widest text-black/30 self-center shrink-0 mr-4">Network</span>
+  <a href="#arbitratead" class="text-[13px] font-medium text-black/60 hover:text-black no-underline transition-colors whitespace-nowrap shrink-0">arbitrateAD</a>
+  <a href="#skea" class="text-[13px] font-medium text-black/60 hover:text-black no-underline transition-colors whitespace-nowrap shrink-0">SKEA</a>
+  <a href="#adybc" class="text-[13px] font-medium text-black/60 hover:text-black no-underline transition-colors whitespace-nowrap shrink-0">ADYBC</a>
+  <a href="#adbwc" class="text-[13px] font-medium text-black/60 hover:text-black no-underline transition-colors whitespace-nowrap shrink-0">ADBWC</a>
+  <a href="#efa" class="text-[13px] font-medium text-black/60 hover:text-black no-underline transition-colors whitespace-nowrap shrink-0">EFA</a>
+  <a href="#adsm" class="text-[13px] font-medium text-black/60 hover:text-black no-underline transition-colors whitespace-nowrap shrink-0">ADSM</a>
+  <a href="#adfbc" class="text-[13px] font-medium text-black/60 hover:text-black no-underline transition-colors whitespace-nowrap shrink-0">ADFBC</a>
+</div>
+
+<!-- ─── 02 · arbitrateAD ──────────────────────────────────────────────────── -->
+<section id="arbitratead" class="relative px-[120px] py-24">
+  <span class="badge">02 · arbitrateAD</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Image LEFT -->
+    <div class="relative rounded-2xl overflow-hidden">
+      <div class="img-ph w-full h-[480px]"></div>
+      <div class="absolute inset-0 flex items-end p-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-black/40">Est. 2024</div>
+          <div class="text-[15px] font-semibold">International Arbitration</div>
+        </div>
+      </div>
+    </div>
+    <!-- Text RIGHT -->
+    <div class="flex flex-col gap-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Dispute Resolution</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">arbitrateAD — Abu Dhabi's International Arbitration Centre</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed">Established as an independent organisation in February 2024, arbitrateAD is a neutral dispute resolution forum for national and international businesses.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Institutional Arbitration</span>
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Ad-hoc Arbitration</span>
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Mediation (Sharaka)</span>
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Hearing Room Rental</span>
+      </div>
+      <a href="arbitratead.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline mt-2">Visit arbitratead.ae →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 03 · SKEA ─────────────────────────────────────────────────────────── -->
+<section id="skea" class="relative bg-[#F7F7F7] px-[120px] py-24">
+  <span class="badge">03 · SKEA</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Text LEFT -->
+    <div class="flex flex-col gap-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Business Excellence</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">SKEA — Recognising Business Excellence Since 1999</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed">Abu Dhabi's premier business recognition programme, established 1999. <em>Celebrating Business Impact.</em></p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Impact-Based Assessment</span>
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Annual Recognition Ceremony</span>
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Aftercare Packages</span>
+      </div>
+      <a href="skea.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline mt-2">Visit skea.ae →</a>
+    </div>
+    <!-- Image RIGHT -->
+    <div class="relative rounded-2xl overflow-hidden">
+      <div class="img-ph w-full h-[480px]"></div>
+      <div class="absolute inset-0 flex items-end p-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-black/40">Est. 1999</div>
+          <div class="text-[15px] font-semibold">Business Excellence Awards</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 04 · ADYBC ────────────────────────────────────────────────────────── -->
+<section id="adybc" class="relative px-[120px] py-24">
+  <span class="badge">04 · ADYBC</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Image LEFT -->
+    <div class="relative rounded-2xl overflow-hidden">
+      <div class="img-ph w-full h-[480px]"></div>
+      <div class="absolute inset-0 flex items-end p-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-black/40">Youth Council</div>
+          <div class="text-[15px] font-semibold">Empowering Young Entrepreneurs</div>
+        </div>
+      </div>
+    </div>
+    <!-- Text RIGHT -->
+    <div class="flex flex-col gap-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Youth &amp; Entrepreneurship</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">ADYBC — Empowering Abu Dhabi's Next Generation</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed">The Abu Dhabi Youth Business Council empowers entrepreneurs and SMEs.</p>
+      <div class="flex flex-col gap-2">
+        <div class="text-[14px] text-black/60">Serves:</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Starters</span>
+          <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Growth Builders</span>
+          <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Global Aspirers</span>
+        </div>
+      </div>
+      <a href="adybc.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline mt-2">Visit adybc.ae →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 · ADBWC ────────────────────────────────────────────────────────── -->
+<section id="adbwc" class="relative bg-[#F7F7F7] px-[120px] py-24">
+  <span class="badge">05 · ADBWC</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Text LEFT -->
+    <div class="flex flex-col gap-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Businesswomen</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">ADBWC — Supporting Businesswomen in Abu Dhabi</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed">Established 2001. Empowers women entrepreneurs and business leaders across Abu Dhabi and the wider region.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Capability Development</span>
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Market Access</span>
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Strategic Partnerships</span>
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Networking Platforms</span>
+      </div>
+      <a href="#" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline mt-2">Visit Website → <span class="text-[12px] font-normal text-black/40">[ADBWC website — URL to be confirmed]</span></a>
+    </div>
+    <!-- Image RIGHT -->
+    <div class="relative rounded-2xl overflow-hidden">
+      <div class="img-ph w-full h-[480px]"></div>
+      <div class="absolute inset-0 flex items-end p-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-black/40">Est. 2001</div>
+          <div class="text-[15px] font-semibold">Businesswomen Leadership</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 06 · EFA ──────────────────────────────────────────────────────────── -->
+<section id="efa" class="relative px-[120px] py-24">
+  <span class="badge">06 · EFA</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Image LEFT -->
+    <div class="relative rounded-2xl overflow-hidden">
+      <div class="img-ph w-full h-[480px]"></div>
+      <div class="absolute inset-0 flex items-end p-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-black/40">Est. 2014</div>
+          <div class="text-[15px] font-semibold">Gulf-Region Franchise Leader</div>
+        </div>
+      </div>
+    </div>
+    <!-- Text RIGHT -->
+    <div class="flex flex-col gap-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Franchising</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">Emirates Franchise Association — UAE's National Franchise Platform</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed">Launched in 2014, the Emirates Franchise Association was the first franchise association in the Gulf region to obtain World Franchise Council (WFC) membership, which it achieved in 2017.<span class="tbc-flag">⚑ TBC</span></p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">For Franchisors</span>
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">For Franchisees</span>
+      </div>
+      <a href="#" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline mt-2">Visit Website → <span class="text-[12px] font-normal text-black/40">[EFA website — URL to be confirmed]</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 07 · ADSM ─────────────────────────────────────────────────────────── -->
+<section id="adsm" class="relative bg-[#F7F7F7] px-[120px] py-24">
+  <span class="badge">07 · ADSM</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Text LEFT -->
+    <div class="flex flex-col gap-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Education &amp; Training</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">ADSM &amp; UAE Academy<span class="tbc-flag">⚑ TBC</span></h2>
+      <p class="text-[16px] text-black/60 leading-relaxed">Abu Dhabi School of Management is a higher education institution offering business-focused programmes. UAE Academy delivers vocational training aligned with national priorities.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Higher Education</span>
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">Vocational Training</span>
+        <span class="text-[12px] font-medium bg-black/8 px-3 py-1.5 rounded-full">National Priorities</span>
+      </div>
+      <div class="text-[12px] text-black/30 italic">Institutional status under review.</div>
+      <a href="adsm-uae-academy.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline mt-2">Visit adsm.ac.ae →</a>
+    </div>
+    <!-- Image RIGHT -->
+    <div class="relative rounded-2xl overflow-hidden">
+      <div class="img-ph w-full h-[480px]"></div>
+      <div class="absolute inset-0 flex items-end p-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-black/40">Higher Education</div>
+          <div class="text-[15px] font-semibold">ADSM &amp; UAE Academy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 08 · ADFBC ────────────────────────────────────────────────────────── -->
+<section id="adfbc" class="relative px-[120px] py-24">
+  <span class="badge">08 · ADFBC</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <!-- Image LEFT -->
+    <div class="relative rounded-2xl overflow-hidden">
+      <div class="img-ph w-full h-[480px]"></div>
+      <div class="absolute inset-0 flex items-end p-8">
+        <div class="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-black/40">Est. Dec 2024</div>
+          <div class="text-[15px] font-semibold">Family Business Council</div>
+        </div>
+      </div>
+    </div>
+    <!-- Text RIGHT -->
+    <div class="flex flex-col gap-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/40">Family Business</p>
+      <h2 class="text-[42px] font-medium leading-[1.1]">Abu Dhabi Family Business Council</h2>
+      <p class="text-[16px] text-black/60 leading-relaxed">Launched December 2024. Empowers family-owned businesses across Abu Dhabi and beyond. Supports governance, legal continuity, and strategic development.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Governance</span>
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Legal Continuity</span>
+        <span class="text-[12px] font-medium bg-black/5 px-3 py-1.5 rounded-full">Strategic Development</span>
+      </div>
+      <a href="adfbc.html" class="inline-flex items-center gap-2 text-[14px] font-semibold text-[#0082F0] no-underline mt-2">Visit adfbc.ae →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 09 · CTA ──────────────────────────────────────────────────────────── -->
+<section class="relative bg-white px-[120px] py-32 overflow-hidden">
+  <span class="badge">09 · CTA</span>
+  <div class="relative z-10 text-center">
+    <h2 class="text-[56px] font-medium leading-[1.1] text-black mb-10 max-w-[780px] mx-auto">No Matter Your Business Need — Our Network Has a Solution.</h2>
+    <div class="flex items-center justify-center gap-4">
+      <a href="membership.html" class="bg-[#0082F0] text-white text-[15px] font-semibold px-8 py-4 rounded-xl no-underline hover:bg-[#0070d0] transition-colors">Join the Chamber →</a>
+      <a href="services.html" class="border border-black/20 text-black/60 text-[15px] font-medium px-8 py-4 rounded-xl no-underline hover:bg-black/5 transition-colors">Explore All Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="explore-about-us.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="whats-on-news.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="whats-on-publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
