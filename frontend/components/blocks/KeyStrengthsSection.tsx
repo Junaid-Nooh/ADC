@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
 
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
 export interface KeyStrengthItem {
   title: string;
   body: string;
@@ -38,7 +40,13 @@ export default function KeyStrengthsSection({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex items-stretch section-h-ks">
+      <motion.div
+        className="relative z-10 flex items-stretch section-h-ks"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={reduced ? { duration: 0 } : transitions.modal}
+        viewport={VIEWPORT}
+      >
         {/* Left column: eyebrow + title on dark background */}
         <div className="flex flex-col justify-center shrink-0 w-full lg:w-2/5 py-16 page-x pe-12">
           <p className="text-body-md font-light text-surface/40 mb-5">{eyebrow}</p>
@@ -116,7 +124,7 @@ export default function KeyStrengthsSection({
             })}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

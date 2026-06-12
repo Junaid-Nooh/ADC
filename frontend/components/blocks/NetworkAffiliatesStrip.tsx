@@ -1,7 +1,13 @@
+'use client';
+
+import { motion, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import MotionBeam from '@/components/primitives/MotionBeam';
 import CrosshairDot from '@/components/primitives/CrosshairDot';
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 
 export interface NetworkAffiliateItem {
   /** Unique key — used as React key and for stable identity */
@@ -57,16 +63,23 @@ export default function NetworkAffiliatesStrip({
   title,
   items,
 }: NetworkAffiliatesStripProps) {
+  const reduced = useReducedMotion();
   return (
     <section className="relative z-[20] bg-surface page-x section-y-md" aria-labelledby="affiliates-strip-heading">
-      <div className="mb-12">
+      <motion.div
+        className="mb-12"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={reduced ? { duration: 0 } : transitions.modal}
+        viewport={VIEWPORT}
+      >
         {eyebrow && (
           <p className="text-body-md font-light text-foreground-muted mb-3">{eyebrow}</p>
         )}
         <h2 id="affiliates-strip-heading" className="text-display-0 text-foreground">
           {title}
         </h2>
-      </div>
+      </motion.div>
 
       {/*
         Desktop grid: 6 cols × 3 rows
@@ -75,7 +88,13 @@ export default function NetworkAffiliatesStrip({
         sm (≥640px): 4 cols — all 4 items in one row, no spacers
         mobile:      2 cols — items in two rows
       */}
-      <div className="relative overflow-hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 lg:grid-rows-[96px_160px_96px] h-100">
+      <motion.div
+        className="relative overflow-hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 lg:grid-rows-[96px_160px_96px] h-100"
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={reduced ? { duration: 0 } : { ...transitions.modal, delay: 0.1 }}
+        viewport={VIEWPORT}
+      >
 
         {/* Gradient masks — grid lines dissolve into background at top/bottom (lg only) */}
         <div className="absolute inset-x-0 top-0 h-24 pointer-events-none z-30 hidden lg:block bg-gradient-to-b from-surface to-transparent" />
@@ -160,7 +179,7 @@ export default function NetworkAffiliatesStrip({
             <Corners />
           </div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

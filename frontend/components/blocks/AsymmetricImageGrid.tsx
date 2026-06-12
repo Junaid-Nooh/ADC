@@ -1,3 +1,6 @@
+'use client';
+import { motion, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 import Image from 'next/image';
 
 interface AsymmetricImageGridProps {
@@ -5,6 +8,17 @@ interface AsymmetricImageGridProps {
   alts?: [string, string, string];
   className?: string;
 }
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
+const gridV = {
+  hidden:  {},
+  visible: { transition: { staggerChildren: 0.06 } },
+};
+const imgV = {
+  hidden:  { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: transitions.modal },
+};
 
 /**
  * Three-image asymmetric collage.
@@ -20,22 +34,36 @@ export default function AsymmetricImageGrid({
   alts = ['', '', ''],
   className = '',
 }: AsymmetricImageGridProps) {
+  const reduced = useReducedMotion();
+
   return (
-    <div className={`flex items-start gap-6 ${className}`}>
-      <div className="w-2/5 pt-16 shrink-0">
+    <motion.div
+      className={`flex items-start gap-6 ${className}`}
+      variants={gridV}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
+    >
+      <motion.div className="w-2/5 pt-16 shrink-0" variants={reduced ? {} : imgV}>
         <div className="relative aspect-[3/4] rounded-card overflow-hidden">
           <Image src={images[0]} alt={alts[0]} fill className="object-cover" />
         </div>
-      </div>
+      </motion.div>
 
       <div className="flex flex-col gap-4 flex-1">
-        <div className="relative aspect-video w-3/4 rounded-card overflow-hidden">
+        <motion.div
+          className="relative aspect-video w-3/4 rounded-card overflow-hidden"
+          variants={reduced ? {} : imgV}
+        >
           <Image src={images[1]} alt={alts[1]} fill className="object-cover" />
-        </div>
-        <div className="relative aspect-[4/3] rounded-card overflow-hidden">
+        </motion.div>
+        <motion.div
+          className="relative aspect-[4/3] rounded-card overflow-hidden"
+          variants={reduced ? {} : imgV}
+        >
           <Image src={images[2]} alt={alts[2]} fill className="object-cover" />
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }

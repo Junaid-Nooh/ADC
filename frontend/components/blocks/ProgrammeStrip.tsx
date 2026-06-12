@@ -1,7 +1,13 @@
+'use client';
+
+import { motion, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 import ImagePlaceholder from '../ImagePlaceholder';
 import Button from '../Button';
 import IconArrow from '../IconArrow';
 import Link from 'next/link';
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 
 interface Programme {
   id: string;
@@ -19,6 +25,7 @@ interface ProgrammeStripProps {
 }
 
 export default function ProgrammeStrip({ items, alternate = true }: ProgrammeStripProps) {
+  const reduced = useReducedMotion();
   return (
     <div>
       {items.map((item, i) => {
@@ -65,16 +72,20 @@ export default function ProgrammeStrip({ items, alternate = true }: ProgrammeStr
           </div>
         );
         return (
-          <section
+          <motion.section
             key={item.id}
             id={item.id}
             className={`page-x section-y-md ${i % 2 === 1 && alternate ? 'bg-scrim-5' : ''}`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : transitions.modal}
+            viewport={VIEWPORT}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               {imageFirst ? imageBlock : textBlock}
               {imageFirst ? textBlock : imageBlock}
             </div>
-          </section>
+          </motion.section>
         );
       })}
     </div>

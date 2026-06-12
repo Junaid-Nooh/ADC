@@ -1,6 +1,14 @@
+'use client';
+
+import { motion, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 import Card from '../Card';
 import SectionHeader from '../SectionHeader';
-import Grid from '../primitives/Grid';
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
+const itemV = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
+const LG_COLS = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' } as const;
 
 type CardVariant = 'service' | 'event' | 'news' | 'person' | 'affiliate' | 'business';
 
@@ -32,16 +40,25 @@ export default function CardGrid({
   variant = 'service',
   columns = 3,
 }: CardGridProps) {
+  const reduced = useReducedMotion();
   return (
     <section className="page-x section-y-md">
       {header && (
         <SectionHeader {...header} className="mb-12" />
       )}
-      <Grid cols={1} mdCols={2} lgCols={columns} gap={8}>
+      <motion.div
+        className={`grid grid-cols-1 md:grid-cols-2 ${LG_COLS[columns]} gap-8`}
+        variants={listV}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+      >
         {items.map((item) => (
-          <Card key={item.id} variant={variant} {...item} />
+          <motion.div key={item.id} variants={reduced ? {} : itemV}>
+            <Card variant={variant} {...item} />
+          </motion.div>
         ))}
-      </Grid>
+      </motion.div>
     </section>
   );
 }

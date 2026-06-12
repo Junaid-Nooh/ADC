@@ -116,6 +116,68 @@ const item = {
 };
 ```
 
+## Scroll-reveal pattern
+
+Every section-level block must have an entrance animation. Default to the `FadeUp` primitive for single elements; use the stagger container pattern for lists.
+
+### FadeUp primitive (single elements)
+```tsx
+import FadeUp from '@/components/primitives/FadeUp';
+
+<FadeUp delay={0.1} className="...">
+  <p>Content</p>
+</FadeUp>
+// Pass as="section" to avoid a semantically wrong extra div wrapper
+```
+
+`FadeUp` internally calls `useReducedMotion()` and uses `transitions.modal`.
+
+### Viewport standard
+
+All scroll-triggered `viewport` configs must use:
+```ts
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+```
+- `once: true` — never re-plays on scroll-up
+- `margin: '-80px 0px'` — fires 80px before the element top enters the screen; no horizontal inset
+- Do NOT use `amount` instead of `margin` (`PageHero` is a legacy exception — it fires on load)
+
+### Stagger container pattern (lists)
+```tsx
+// module-level
+const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
+const itemV = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
+// in component
+const reduced = useReducedMotion();
+<motion.div variants={listV} initial="hidden" whileInView="visible" viewport={VIEWPORT}>
+  {items.map((item, i) => (
+    <motion.div key={i} variants={reduced ? {} : itemV}>{item}</motion.div>
+  ))}
+</motion.div>
+```
+
+Recommended stagger intervals:
+- `0.05s` — dense lists (StatsBar rows, card grids)
+- `0.06–0.07s` — image grids (AsymmetricImageGrid, NetworkAffiliates)
+- `0.08–0.09s` — large typographic elements (CTABanner, SectionHeader children)
+
+### y-offset guide
+
+| Context | y offset |
+|---|---|
+| Hero / page-level entrance | 40–60 |
+| Section block entrance | 20–28 |
+| Child item in stagger list | 12–18 |
+| Inline caption / label | 8–12 |
+
+Scale up the y-offset only for visually large elements (full-bleed panels, hero headings). Small elements look floaty with large y values.
+
+### Server component rule
+
+Framer Motion requires a client context. Any block that adds animations must include `'use client'` at line 1. Server-component pages that render an animated block remain valid — Next.js handles the boundary automatically.
+
 ## Where to browse
 
 Live demos: `/design-system/motion` in dev. Token source: `frontend/lib/motion.ts`.

@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 import Button from '@/components/Button';
 import TextLink from '@/components/TextLink';
 
@@ -33,7 +35,13 @@ export default function ImageAccordion({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className={`grid grid-cols-1 md:grid-cols-2 gap-16 items-start${className ? ` ${className}` : ''}`}>
+    <motion.div
+      className={`grid grid-cols-1 md:grid-cols-2 gap-16 items-start${className ? ` ${className}` : ''}`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={shouldReduceMotion ? { duration: 0 } : transitions.modal}
+      viewport={VIEWPORT}
+    >
       {/* Image panel — simultaneous crossfade; both divs are absolute so they overlap cleanly */}
       <div className={`relative overflow-hidden rounded-card ${imageHeight}`}>
         <AnimatePresence>
@@ -152,6 +160,6 @@ export default function ImageAccordion({
           );
         })}
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -1,4 +1,5 @@
 export { default as Container } from './Container';
+export { default as FadeUp } from './FadeUp';
 export { default as CrosshairDot } from './CrosshairDot';
 export { default as Grid } from './Grid';
 export { default as MotionBeam } from './MotionBeam';

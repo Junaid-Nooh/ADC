@@ -204,3 +204,8 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** The 5 regional lists in the Global Chamber Network section are sourced from the wireframe and may be incomplete. Full verified lists per region needed.
 - **Affects:** `frontend/messages/en.json` and `ar.json` keys `partners.network.r0Body` – `r4Body`.
 - **Owner:** International Relations team / ADCCI.
+
+### [FOOTER] Social media URLs
+- **What:** LinkedIn, X, and Instagram links in the footer use `href="#"` placeholders. Replace with real ADCCI social profile URLs.
+- **Affects:** `frontend/components/Footer.tsx` — `SocialLink` for LinkedIn, X (Twitter), and Instagram.
+- **Owner:** Communications / Social media team.

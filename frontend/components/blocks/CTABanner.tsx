@@ -1,3 +1,6 @@
+'use client';
+import { motion, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 import Button from '../Button';
 
 interface CTABannerProps {
@@ -15,6 +18,21 @@ const BG = {
   light: 'bg-scrim-5 text-foreground',
 } as const;
 
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
+const containerV = {
+  hidden:  {},
+  visible: { transition: { staggerChildren: 0.09 } },
+};
+const itemV = {
+  hidden:  { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: transitions.modal },
+};
+const ctaColV = {
+  hidden:  { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { ...transitions.modal, delay: 0.28 } },
+};
+
 export default function CTABanner({
   eyebrow,
   title,
@@ -23,6 +41,7 @@ export default function CTABanner({
   secondaryCta,
   variant = 'dark',
 }: CTABannerProps) {
+  const reduced = useReducedMotion();
   const isLight = variant === 'light';
   const eyebrowColor = isLight ? 'text-foreground-subtle' : 'text-surface/50';
   const titleColor = isLight ? 'text-foreground' : 'text-surface';
@@ -30,18 +49,42 @@ export default function CTABanner({
 
   return (
     <section className={`relative z-[20] page-x py-24 ${BG[variant]}`}>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+        variants={containerV}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+      >
         <div>
           {eyebrow && (
-            <p className={`text-body-md font-light ${eyebrowColor} mb-4`}>{eyebrow}</p>
+            <motion.p
+              className={`text-body-md font-light ${eyebrowColor} mb-4`}
+              variants={reduced ? {} : itemV}
+            >
+              {eyebrow}
+            </motion.p>
           )}
-          <h2 className={`text-display-1 ${titleColor}`}>{title}</h2>
+          <motion.h2
+            className={`text-display-1 ${titleColor}`}
+            variants={reduced ? {} : itemV}
+          >
+            {title}
+          </motion.h2>
           {body && (
-            <p className={`text-body-lg font-light ${bodyColor} mt-4 max-w-[520px]`}>{body}</p>
+            <motion.p
+              className={`text-body-lg font-light ${bodyColor} mt-4 max-w-[520px]`}
+              variants={reduced ? {} : itemV}
+            >
+              {body}
+            </motion.p>
           )}
         </div>
         {(primaryCta || secondaryCta) && (
-          <div className="flex flex-wrap gap-4 md:justify-end">
+          <motion.div
+            className="flex flex-wrap gap-4 md:justify-end"
+            variants={reduced ? {} : ctaColV}
+          >
             {primaryCta && (
               <Button
                 variant={isLight ? 'solid-dark' : 'solid-light'}
@@ -60,9 +103,9 @@ export default function CTABanner({
                 {secondaryCta.label}
               </Button>
             )}
-          </div>
+          </motion.div>
         )}
-      </div>
+      </motion.div>
     </section>
   );
 }

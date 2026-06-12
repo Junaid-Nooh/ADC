@@ -1,6 +1,10 @@
 'use client';
 
+import { motion, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 import IconArrow from '../IconArrow';
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 
 type Variant = 'dark' | 'brand' | 'light';
 
@@ -41,11 +45,18 @@ export default function NewsletterBlock({
   submitAriaLabel,
   variant = 'brand',
 }: NewsletterBlockProps) {
+  const reduced = useReducedMotion();
   const eyebrowColor = variant === 'light' ? 'text-foreground-subtle' : 'text-surface/50';
   const bodyColor = variant === 'light' ? 'text-foreground-muted' : 'text-surface/70';
 
   return (
-    <section className={`page-x section-y-md ${BG[variant]}`}>
+    <motion.section
+      className={`page-x section-y-md ${BG[variant]}`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={reduced ? { duration: 0 } : transitions.modal}
+      viewport={VIEWPORT}
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div>
           {eyebrow && (
@@ -75,6 +86,6 @@ export default function NewsletterBlock({
           </button>
         </form>
       </div>
-    </section>
+    </motion.section>
   );
 }

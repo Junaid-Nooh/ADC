@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { transitions, spring } from '@/lib/motion';
 
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
 interface Statement {
   title: string;
   body: string;
@@ -63,7 +65,13 @@ export default function VisionMissionPanel({
       />
 
       {/* Content — full height flex column, tabs top, title+body bottom */}
-      <div className="relative z-10 page-x h-full flex flex-col justify-between py-20 section-h-vm">
+      <motion.div
+        className="relative z-10 page-x h-full flex flex-col justify-between py-20 section-h-vm"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={reduced ? { duration: 0 } : transitions.modal}
+        viewport={VIEWPORT}
+      >
 
         {/* TOP: eyebrow + animated tab switcher */}
         <div>
@@ -140,7 +148,7 @@ export default function VisionMissionPanel({
             </AnimatePresence>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

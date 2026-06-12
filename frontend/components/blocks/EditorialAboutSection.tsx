@@ -1,3 +1,6 @@
+'use client';
+import { motion, useReducedMotion } from 'framer-motion';
+import { transitions } from '@/lib/motion';
 import Image from 'next/image';
 import Button from '@/components/Button';
 import InfoPill from '@/components/InfoPill';
@@ -24,6 +27,17 @@ export interface EditorialAboutSectionProps {
   secondaryCta?: EditorialCta;
 }
 
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
+const colLeftV = {
+  hidden:  { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: transitions.modal },
+};
+const colRightV = {
+  hidden:  { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { ...transitions.modal, delay: 0.1 } },
+};
+
 /**
  * 2-column editorial about section used on every affiliate page.
  * Left column: image (landscape) + body + optional tag pills.
@@ -41,6 +55,8 @@ export default function EditorialAboutSection({
   primaryCta,
   secondaryCta,
 }: EditorialAboutSectionProps) {
+  const reduced = useReducedMotion();
+
   return (
     <section className="relative page-x section-y-lg">
       {/* Decorative L-border with scanning lines (top-right corner) */}
@@ -58,7 +74,13 @@ export default function EditorialAboutSection({
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
-        <div className="flex flex-col gap-6">
+        <motion.div
+          className="flex flex-col gap-6"
+          variants={reduced ? {} : colLeftV}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+        >
           <Image
             src={leftImage}
             alt=""
@@ -74,9 +96,15 @@ export default function EditorialAboutSection({
               ))}
             </div>
           )}
-        </div>
+        </motion.div>
 
-        <div className="flex flex-col gap-6">
+        <motion.div
+          className="flex flex-col gap-6"
+          variants={reduced ? {} : colRightV}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+        >
           <Image
             src={rightImage}
             alt=""
@@ -110,7 +138,7 @@ export default function EditorialAboutSection({
               )}
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
