@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Market Intelligence (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- 01 · HERO -->
+<section class="relative min-h-screen flex items-end pb-16 px-[120px]">
+  <span class="badge badge-dark">01 · Hero</span>
+  <div class="img-ph absolute inset-0 z-0"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10 z-10"></div>
+  <div class="relative z-20 max-w-3xl">
+    <p class="text-white/60 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">Market Intelligence</p>
+    <h1 class="text-white text-[52px] font-medium leading-[1.1] mb-6">Data-Driven Intelligence for Abu Dhabi Businesses.</h1>
+    <p class="text-white/75 text-[18px] leading-relaxed max-w-2xl">Access sector briefings, economic outlooks, and exclusive member reports to understand market conditions and identify opportunities.</p>
+  </div>
+</section>
+
+<!-- 02 · KEY BENEFITS -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">02 · Key Benefits</span>
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0082F0] mb-3">What You Get</p>
+    <h2 class="text-[40px] font-medium leading-[1.15]">Three Reasons Market Intelligence Matters.</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-8">
+    <!-- Card 1 -->
+    <div class="bg-[#F7F8FA] rounded-2xl p-8 border border-black/5">
+      <div class="w-12 h-12 bg-[#0082F0]/10 rounded-xl flex items-center justify-center mb-6">
+        <div class="w-6 h-6 bg-[#0082F0]/40 rounded-lg"></div>
+      </div>
+      <h3 class="text-[20px] font-semibold mb-3">Data-Driven Insights</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Access quantitative and qualitative data on market trends, competitive dynamics, and sector performance to inform strategic decisions.</p>
+    </div>
+    <!-- Card 2 -->
+    <div class="bg-[#F7F8FA] rounded-2xl p-8 border border-black/5">
+      <div class="w-12 h-12 bg-[#0082F0]/10 rounded-xl flex items-center justify-center mb-6">
+        <div class="w-6 h-6 bg-[#0082F0]/40 rounded-lg"></div>
+      </div>
+      <h3 class="text-[20px] font-semibold mb-3">Industry Reports</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Receive in-depth reports covering Abu Dhabi's priority sectors — from technology and finance to logistics, manufacturing, and hospitality.</p>
+    </div>
+    <!-- Card 3 -->
+    <div class="bg-[#F7F8FA] rounded-2xl p-8 border border-black/5">
+      <div class="w-12 h-12 bg-[#0082F0]/10 rounded-xl flex items-center justify-center mb-6">
+        <div class="w-6 h-6 bg-[#0082F0]/40 rounded-lg"></div>
+      </div>
+      <h3 class="text-[20px] font-semibold mb-3">Trend Analysis</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Stay ahead of emerging business trends, economic shifts, and geopolitical developments that affect your sector and target markets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · HOW INTELLIGENCE SUPPORTS YOUR BUSINESS -->
+<section class="relative bg-[#F7F8FA] px-[120px] py-24">
+  <span class="badge">03 · How Intelligence Supports Your Business</span>
+  <h2 class="text-black text-[40px] font-medium leading-[1.15] mb-16 max-w-2xl">How Market Intelligence Supports Business Growth.</h2>
+  <div class="grid grid-cols-3 gap-12">
+    <!-- Pillar 1 -->
+    <div>
+      <div class="w-12 h-px bg-[#0082F0] mb-8"></div>
+      <h3 class="text-black text-[22px] font-semibold mb-4">Growth Identification</h3>
+      <p class="text-black/60 text-[15px] leading-relaxed">Spot high-potential sectors and geographies before your competitors by leveraging intelligence gathered from across Abu Dhabi's business ecosystem.</p>
+    </div>
+    <!-- Pillar 2 -->
+    <div>
+      <div class="w-12 h-px bg-[#0082F0] mb-8"></div>
+      <h3 class="text-black text-[22px] font-semibold mb-4">Risk Mitigation</h3>
+      <p class="text-black/60 text-[15px] leading-relaxed">Understand the regulatory, operational, and market risks of entering new sectors or territories, backed by verified data and expert analysis.</p>
+    </div>
+    <!-- Pillar 3 -->
+    <div>
+      <div class="w-12 h-px bg-[#0082F0] mb-8"></div>
+      <h3 class="text-black text-[22px] font-semibold mb-4">Informed Decision-Making</h3>
+      <p class="text-black/60 text-[15px] leading-relaxed">Replace assumptions with evidence. Equip your leadership team with the factual foundation needed to commit resources to the right opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · HOW IT WORKS -->
+<section class="relative px-[120px] py-24 bg-[#F7F8FA]">
+  <span class="badge">04 · How It Works</span>
+  <div class="mb-12">
+    <h2 class="text-[40px] font-medium leading-[1.15]">How Members Access Intelligence.</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-8">
+    <!-- Step 1 -->
+    <div class="bg-white rounded-2xl p-8 border border-black/8">
+      <div class="text-[48px] font-light text-[#0082F0]/25 mb-4 leading-none">01</div>
+      <h3 class="text-[20px] font-semibold mb-3">Access the Member Portal</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Log in to your ADCCI member portal using your registered credentials to unlock the full intelligence library.</p>
+    </div>
+    <!-- Step 2 -->
+    <div class="bg-white rounded-2xl p-8 border border-black/8">
+      <div class="text-[48px] font-light text-[#0082F0]/25 mb-4 leading-none">02</div>
+      <h3 class="text-[20px] font-semibold mb-3">Browse by Sector or Topic</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Filter reports by industry, geography, or report type to find intelligence relevant to your business priorities.</p>
+    </div>
+    <!-- Step 3 -->
+    <div class="bg-white rounded-2xl p-8 border border-black/8">
+      <div class="text-[48px] font-light text-[#0082F0]/25 mb-4 leading-none">03</div>
+      <h3 class="text-[20px] font-semibold mb-3">Download Reports</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Download reports as PDF or export key data in structured formats for use in presentations, proposals, and strategic planning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · INTELLIGENCE SERVICES -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">05 · Intelligence Services</span>
+  <div class="mb-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0082F0] mb-3">Our Services</p>
+    <h2 class="text-[40px] font-medium leading-[1.15]">Intelligence Services Available to Members.</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-8">
+    <!-- Card 1 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden">
+      <div class="img-ph" style="height:200px;"></div>
+      <div class="p-7">
+        <h3 class="text-[20px] font-semibold mb-3">Sector Briefings</h3>
+        <p class="text-black/55 text-[14px] leading-relaxed mb-5">Concise, regularly updated briefings across Abu Dhabi's key sectors including construction, energy, healthcare, fintech, and more.</p>
+        <a href="#" class="text-[#0082F0] text-[13px] font-semibold no-underline">Browse Briefings →</a>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden">
+      <div class="img-ph" style="height:200px;"></div>
+      <div class="p-7">
+        <h3 class="text-[20px] font-semibold mb-3">Economic Outlooks</h3>
+        <p class="text-black/55 text-[14px] leading-relaxed mb-5">Quarterly and annual macroeconomic outlook reports for the UAE and key international markets, authored by ADCCI economists and research partners.<span class="tbc-flag">⚑ TBC</span></p>
+        <a href="#" class="text-[#0082F0] text-[13px] font-semibold no-underline">View Outlooks →</a>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden">
+      <div class="img-ph" style="height:200px;"></div>
+      <div class="p-7">
+        <h3 class="text-[20px] font-semibold mb-3">Exclusive Member Reports</h3>
+        <p class="text-black/55 text-[14px] leading-relaxed mb-5">In-depth proprietary research available exclusively to ADCCI members, covering emerging opportunities and competitive landscape analysis.</p>
+        <a href="membership.html" class="text-[#0082F0] text-[13px] font-semibold no-underline">Access Reports →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · TESTIMONIAL -->
+<section class="relative bg-[#F7F8FA] px-[120px] py-24">
+  <span class="badge">06 · Testimonial</span>
+  <div class="max-w-3xl mx-auto text-center">
+    <div class="text-[64px] text-[#0082F0]/20 font-serif leading-none mb-6">"</div>
+    <blockquote class="text-[28px] font-medium leading-[1.4] text-black mb-8">[PLACEHOLDER — verified member testimonial required. Coordinate with BC&S team before launch.]"</blockquote>
+    <div class="flex items-center justify-center gap-4">
+      <div class="w-12 h-12 img-ph rounded-full"></div>
+      <div class="text-left">
+        <p class="font-semibold text-[15px]">[Member Name]</p>
+        <p class="text-black/50 text-[13px]">[Company] — [Sector]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · CTA -->
+<section class="relative bg-[#f7f7f5] px-[120px] py-24">
+  <span class="badge">07 · CTA</span>
+  <div class="max-w-2xl">
+    <h2 class="text-black text-[44px] font-medium leading-[1.15] mb-8">Access the Intelligence You Need.</h2>
+    <div class="flex items-center gap-4 flex-wrap">
+      <a href="whats-on-publications.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-[#0082F0]/90 transition-colors">Explore Reports →</a>
+      <a href="membership.html" class="inline-flex items-center gap-2 border border-black/20 text-black text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-black/5 transition-colors">Become a Member →</a>
+      <a href="contact.html" class="inline-flex items-center gap-2 border border-black/20 text-black text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-black/5 transition-colors">Contact the Team →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="explore-about-us.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="whats-on-news.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="whats-on-publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

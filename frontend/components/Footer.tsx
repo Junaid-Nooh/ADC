@@ -32,13 +32,13 @@ export default async function Footer() {
           <div className="space-y-4 text-[16px] text-white/80">
             {(
               [
-                ["arbitratead", "/network/arbitratead"],
-                ["skea", "/network/skea"],
-                ["adybc", "/network/adybc"],
-                ["adbwc", "/network/adbwc"],
-                ["efa", "/network/efa"],
-                ["adsm", "/network/adsm"],
-                ["adfbc", "/network/adfbc"],
+                ["arbitratead", "/affiliates/arbitratead"],
+                ["skea", "/affiliates/skea"],
+                ["adybc", "/affiliates/adybc"],
+                ["adbwc", "/affiliates/adbwc"],
+                ["efa", "/affiliates/efa"],
+                ["adsm", "/affiliates/adsm"],
+                ["adfbc", "/affiliates/adfbc"],
               ] as const
             ).map(([key, href]) => (
               <div key={key}>
@@ -63,9 +63,9 @@ export default async function Footer() {
               [
                 ["contact", "/contact"],
                 ["grow", "/connect-and-grow"],
-                ["whatsOn", "/events-calendar"],
-                ["news", "/news-and-insights"],
-                ["joinChamber", "/join"],
+                ["whatsOn", "/whats-on/events"],
+                ["news", "/whats-on/news"],
+                ["joinChamber", "/membership"],
               ] as const
             ).map(([key, href]) => (
               <div key={key}>

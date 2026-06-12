@@ -24,12 +24,12 @@ export default async function InnovatePage() {
             <div key={i} className="border border-black/8 rounded-lg p-6 bg-white">
               <h3 className="text-[18px] font-medium mb-2">{t(`offerings.o${i}Title`)}</h3>
               <p className="text-[14px] font-light text-black/55 leading-relaxed mb-4">{t(`offerings.o${i}Body`)}</p>
-              <Button variant="outline-dark" size="sm" href={['/grow/chamber-boost', '/grow/sustainability-label', '/grow/upskilling'][i]}>{t(`offerings.o${i}Cta`)}</Button>
+              <Button variant="outline-dark" size="sm" href={['/grow/innovate/member-privileges', '/grow/innovate/sustainability-label', '/affiliates/adsm'][i]}>{t(`offerings.o${i}Cta`)}</Button>
             </div>
           ))}
         </div>
       </section>
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/join/apply' }} secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }} />
+      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }} secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }} />
       <Footer />
     </>
   );

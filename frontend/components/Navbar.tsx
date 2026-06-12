@@ -21,7 +21,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  const isHomepage = pathname === `/${locale}/home` || pathname === `/${locale}`;
+  const isHomepage = pathname === `/${locale}`;
   const isTransparent = isHomepage && !scrolled && !panelOpen && !searchOpen;
 
   const altLocale = locale === "en" ? "ar" : "en";

@@ -194,7 +194,7 @@ export default function BlocksPage() {
             {
               id: 'boost',
               eyebrow: 'Programme',
-              title: 'Chamber Boost',
+              title: 'Member Privileges',
               body: 'A growth accelerator for high-potential SMEs.',
               features: ['Mentorship', 'Capital access', 'Trade matchmaking'],
               cta: { label: 'Learn more', href: '#' },
@@ -202,7 +202,7 @@ export default function BlocksPage() {
             {
               id: 'corridors',
               eyebrow: 'Programme',
-              title: 'Chamber Corridors',
+              title: 'Trade Missions',
               body: 'Bilateral trade corridors with select international partners.',
               features: ['Market entry support', 'Logistics partners'],
               cta: { label: 'Learn more', href: '#' },

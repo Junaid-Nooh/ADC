@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — International Opportunities (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- 01 · HERO -->
+<section class="relative min-h-screen flex items-end pb-16 px-[120px]">
+  <span class="badge badge-dark">01 · Hero</span>
+  <div class="img-ph absolute inset-0 z-0"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10 z-10"></div>
+  <div class="relative z-20 max-w-3xl">
+    <p class="text-white/60 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">International Opportunities</p>
+    <h1 class="text-white text-[52px] font-medium leading-[1.1] mb-6">International Opportunities for Abu Dhabi Businesses.</h1>
+    <p class="text-white/75 text-[18px] leading-relaxed max-w-2xl">ADCCI's support for members seeking global business opportunities, strategic markets, and international growth.</p>
+  </div>
+</section>
+
+<!-- 02 · TRADE MISSIONS SPOTLIGHT -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">02 · Trade Missions Spotlight</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <div class="relative">
+      <div class="img-ph rounded-2xl" style="height:460px;"></div>
+      <span class="badge">Mission Image</span>
+    </div>
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0082F0] mb-4">Trade Missions</p>
+      <h2 class="text-[40px] font-medium leading-[1.15] mb-6">Access Curated International Trade Missions.</h2>
+      <p class="text-black/60 text-[17px] leading-relaxed mb-4">ADCCI organises structured outbound and inbound business delegations to priority international markets. Each mission is purpose-built around sector-specific objectives, with pre-qualified meeting schedules and full logistical coordination.</p>
+      <p class="text-black/60 text-[17px] leading-relaxed mb-8">2026 missions are currently being planned to China, Korea, the United States, and the United Kingdom. Register your interest early to secure your place.</p>
+      <a href="grow-connect-chamber-corridors.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-[#006fd4] transition-colors">View Upcoming Trade Missions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · GLOBAL TENDERS HUB -->
+<section class="relative bg-[#F7F8FA] px-[120px] py-24">
+  <span class="badge">03 · Global Tenders Hub</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0082F0] mb-4">Global Tenders Hub</p>
+      <h2 class="text-[40px] font-medium leading-[1.15] mb-6">Access International Procurement Opportunities.</h2>
+      <p class="text-black/60 text-[17px] leading-relaxed mb-4">The ADCCI Global Tenders Hub aggregates international procurement listings across high-value sectors, enabling Abu Dhabi companies to compete for cross-border contracts.</p>
+      <p class="text-black/60 text-[17px] leading-relaxed mb-8">Listings are curated from international trade partners, government procurement portals, and multilateral development banks, then filtered for relevance to Abu Dhabi-based businesses.</p>
+      <a href="grow-connect-global-tenders.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-[#006fd4] transition-colors">Browse Global Tenders →</a>
+    </div>
+    <div class="relative">
+      <div class="img-ph rounded-2xl" style="height:460px;"></div>
+      <span class="badge">Tenders Hub Image</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · PRIORITY MARKETS LIST -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">04 · Priority Markets List</span>
+  <div class="mb-12">
+    <h2 class="text-[40px] font-medium leading-[1.15]">Priority International Markets.</h2>
+  </div>
+  <div class="grid grid-cols-4 gap-5">
+    <!-- GCC -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">GCC</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">Saudi Arabia, Qatar, Kuwait</p>
+    </div>
+    <!-- Middle East -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">Middle East</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">Region</p>
+    </div>
+    <!-- India -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">India</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">South Asia</p>
+    </div>
+    <!-- China -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">China</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">East Asia</p>
+    </div>
+    <!-- Korea -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">Korea</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">East Asia</p>
+    </div>
+    <!-- United Kingdom -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">United Kingdom</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">Europe</p>
+    </div>
+    <!-- United States -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">United States</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">North America</p>
+    </div>
+    <!-- Africa -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">Africa</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">Sub-Saharan &amp; East Africa</p>
+    </div>
+    <!-- Europe -->
+    <div class="border border-black/10 rounded-2xl p-6 hover:border-[#0082F0]/30 hover:shadow-md transition-all">
+      <div class="w-10 h-10 img-ph rounded-lg mb-4"></div>
+      <h3 class="text-[17px] font-semibold mb-1">Europe</h3>
+      <p class="text-[#0082F0] text-[12px] font-semibold uppercase tracking-wide mb-2">Germany, France &amp; beyond</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · HOW IT WORKS -->
+<section class="relative bg-[#F7F8FA] px-[120px] py-24">
+  <span class="badge">05 · How It Works</span>
+  <div class="mb-12">
+    <h2 class="text-[40px] font-medium leading-[1.15]">How to Access International Opportunities.</h2>
+  </div>
+  <div class="grid grid-cols-3 gap-8">
+    <!-- Step 1 -->
+    <div class="bg-white rounded-2xl p-8 border border-black/8">
+      <div class="text-[48px] font-light text-[#0082F0]/25 mb-4 leading-none">01</div>
+      <h3 class="text-[20px] font-semibold mb-3">Register as a Member</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Join ADCCI as a member to unlock access to the full suite of international support services, including trade missions, the tenders hub, and business matchmaking.</p>
+    </div>
+    <!-- Step 2 -->
+    <div class="bg-white rounded-2xl p-8 border border-black/8">
+      <div class="text-[48px] font-light text-[#0082F0]/25 mb-4 leading-none">02</div>
+      <h3 class="text-[20px] font-semibold mb-3">Complete Your Business Profile</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Provide detailed information about your company, sector, capabilities, and target markets. A complete profile increases the quality of opportunities you receive.</p>
+    </div>
+    <!-- Step 3 -->
+    <div class="bg-white rounded-2xl p-8 border border-black/8">
+      <div class="text-[48px] font-light text-[#0082F0]/25 mb-4 leading-none">03</div>
+      <h3 class="text-[20px] font-semibold mb-3">Get Matched to Opportunities</h3>
+      <p class="text-black/55 text-[15px] leading-relaxed">Receive curated international leads, tender alerts, and mission invitations aligned to your sector and expansion goals — delivered directly by the ADCCI team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · MEMBER SUCCESS STORY -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">06 · Member Success Story</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <div>
+      <div class="text-[64px] text-[#0082F0]/20 font-serif leading-none mb-4">"</div>
+      <blockquote class="text-[28px] font-medium leading-[1.4] text-black mb-8">ADCCI opened a door to the Korean market that would have taken us years to navigate alone. The trade mission was structured, professional, and delivered real meetings with real buyers."</blockquote>
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 img-ph rounded-full shrink-0"></div>
+        <div>
+          <p class="font-semibold text-[16px]">Name Placeholder</p>
+          <p class="text-black/50 text-[14px]">Managing Director, Abu Dhabi Member Company</p>
+        </div>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="img-ph rounded-2xl" style="height:400px;"></div>
+      <span class="badge">Success Story Image</span>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · CTA -->
+<section class="relative bg-white px-[120px] py-24">
+  <span class="badge">07 · CTA</span>
+  <div class="max-w-2xl">
+    <h2 class="text-black text-[44px] font-medium leading-[1.15] mb-8">Ready to Expand Internationally?</h2>
+    <p class="text-black/60 text-[18px] leading-relaxed mb-10">Our International Opportunities team will help you identify the right markets and access the services that match your growth objectives.</p>
+    <a href="mailto:aa.alkhoori@adcci.gov.ae" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-lg no-underline hover:bg-[#006fd4] transition-colors">Contact the International Opportunities Team →</a>
+    <p class="text-black/40 text-[13px] mt-4">aa.alkhoori@adcci.gov.ae</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="explore-about-us.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="whats-on-news.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="whats-on-publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

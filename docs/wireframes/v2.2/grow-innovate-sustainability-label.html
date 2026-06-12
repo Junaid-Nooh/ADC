@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Sustainability Label (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB + SUB-NAV -->
+<div class="pt-24 px-[120px] pb-0 flex items-center justify-between">
+  <div class="flex items-center gap-2 text-[12px] text-black/40">
+    <a href="home.html" class="no-underline text-black/40 hover:text-black/70">Home</a>
+    <span>/</span>
+    <a href="grow-innovate.html" class="no-underline text-black/40 hover:text-black/70">Innovate</a>
+    <span>/</span>
+    <span class="text-black/70 font-medium">Sustainability Label</span>
+  </div>
+  <div class="flex items-center gap-1">
+    <span class="text-[11px] text-black/30 mr-2 uppercase tracking-widest font-semibold">Programme</span>
+    <a href="grow-innovate-sustainability-label.html" class="px-4 py-3 text-[13px] font-semibold text-black border-b-2 border-black no-underline">Sustainability Label</a>
+    <a href="grow-innovate-chamber-boost.html" class="px-4 py-3 text-[13px] font-medium text-black/50 hover:text-black border-b-2 border-transparent hover:border-black/20 no-underline transition-all">Chamber Boost</a>
+    <a href="#" class="px-4 py-3 text-[13px] font-medium text-black/50 hover:text-black border-b-2 border-transparent hover:border-black/20 no-underline transition-all">Upskilling</a>
+    <a href="#" class="px-4 py-3 text-[13px] font-medium text-black/50 hover:text-black border-b-2 border-transparent hover:border-black/20 no-underline transition-all">Advisory</a>
+  </div>
+</div>
+
+<!-- 01 · HERO -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="img-ph absolute inset-0 z-0"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent z-10"></div>
+  <!-- Certification badge overlay -->
+  <div class="absolute top-1/2 right-[120px] -translate-y-1/2 z-20 w-48 h-48 rounded-full border-4 border-white/30 flex flex-col items-center justify-center text-center bg-white/10 backdrop-blur-sm">
+    <div class="w-12 h-12 rounded-full bg-[#0082F0]/80 flex items-center justify-center mb-2">
+      <span class="text-white text-[20px]">✦</span>
+    </div>
+    <p class="text-white text-[11px] font-bold uppercase tracking-wider leading-tight px-4">ADCCI Sustainability Label</p>
+    <p class="text-white/60 text-[10px] mt-1">Certified Business</p>
+  </div>
+  <div class="relative z-20 px-[120px] w-full">
+    <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-white/60 mb-4">Innovate — Sustainability Label</p>
+    <h1 class="text-[76px] font-medium leading-[1.05] text-white mb-6 max-w-4xl">The Abu Dhabi Chamber Sustainability Label.</h1>
+    <p class="text-[18px] text-white/70 leading-relaxed max-w-2xl mb-10">The Abu Dhabi Chamber's Sustainability Label is a business-driven programme designed to strengthen competitiveness, resilience, and long-term growth. It enables companies to adopt practical sustainability and ESG practices that enhance operational performance, strengthen their position within supply chains, and unlock access to new commercial and financing opportunities across local and global markets. This is not a compliance exercise. It is a competitive advantage.</p>
+    <a href="#certification-process" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[15px] font-semibold px-7 py-4 rounded-xl no-underline hover:bg-[#006fd4] transition-colors">Apply for the Label →</a>
+  </div>
+</section>
+
+<!-- 02 · BENEFITS -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">02 · Benefits</span>
+  <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-black/40 mb-4">What It Does for Your Business</p>
+  <h2 class="text-[48px] font-medium leading-[1.1] mb-16 max-w-2xl">What Certification Does for Your Business.</h2>
+  <div class="grid grid-cols-5 gap-4">
+    <div class="border border-black/10 rounded-2xl p-6 text-center flex flex-col items-center gap-4 hover:border-[#0082F0]/30 transition-colors">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/10 flex items-center justify-center">
+        <span class="text-[#0082F0] text-[22px]">⬡</span>
+      </div>
+      <p class="text-[15px] font-semibold leading-snug">Meet buyer requirements</p>
+      <p class="text-[13px] text-black/50 leading-relaxed">Qualify for government and large enterprise supply chains that mandate ESG compliance.</p>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 text-center flex flex-col items-center gap-4 hover:border-[#0082F0]/30 transition-colors">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/10 flex items-center justify-center">
+        <span class="text-[#0082F0] text-[22px]">◈</span>
+      </div>
+      <p class="text-[15px] font-semibold leading-snug">Unlock commercial opportunities</p>
+      <p class="text-[13px] text-black/50 leading-relaxed">Open doors to tenders, partnerships, and market segments that prefer certified businesses.</p>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 text-center flex flex-col items-center gap-4 hover:border-[#0082F0]/30 transition-colors">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/10 flex items-center justify-center">
+        <span class="text-[#0082F0] text-[22px]">◉</span>
+      </div>
+      <p class="text-[15px] font-semibold leading-snug">Enhance access to finance</p>
+      <p class="text-[13px] text-black/50 leading-relaxed">ESG-rated businesses receive preferential lending terms from participating financial institutions.</p>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 text-center flex flex-col items-center gap-4 hover:border-[#0082F0]/30 transition-colors">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/10 flex items-center justify-center">
+        <span class="text-[#0082F0] text-[22px]">◐</span>
+      </div>
+      <p class="text-[15px] font-semibold leading-snug">Improve business performance</p>
+      <p class="text-[13px] text-black/50 leading-relaxed">The assessment process identifies operational inefficiencies and drives measurable improvements.</p>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-6 text-center flex flex-col items-center gap-4 hover:border-[#0082F0]/30 transition-colors">
+      <div class="w-12 h-12 rounded-xl bg-[#0082F0]/10 flex items-center justify-center">
+        <span class="text-[#0082F0] text-[22px]">◇</span>
+      </div>
+      <p class="text-[15px] font-semibold leading-snug">Strengthen market credibility</p>
+      <p class="text-[13px] text-black/50 leading-relaxed">Carry the ADCCI Sustainability Label as a recognised signal of responsible business practice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · ELIGIBILITY -->
+<section class="relative px-[120px] py-24 bg-black/[.02]">
+  <span class="badge">03 · Eligibility</span>
+  <div class="grid grid-cols-2 gap-20 items-center">
+    <div>
+      <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-black/40 mb-4">Who Can Apply</p>
+      <h2 class="text-[48px] font-medium leading-[1.1] mb-10">Who Can Apply.</h2>
+      <div class="space-y-5">
+        <div class="flex gap-4 items-start">
+          <span class="w-6 h-6 rounded-full bg-[#0082F0] text-white text-[12px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
+          <p class="text-[16px] leading-relaxed">Abu Dhabi-based or UAE-registered business</p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <span class="w-6 h-6 rounded-full bg-[#0082F0] text-white text-[12px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
+          <p class="text-[16px] leading-relaxed">All sectors and sizes eligible</p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <span class="w-6 h-6 rounded-full bg-[#0082F0] text-white text-[12px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
+          <p class="text-[16px] leading-relaxed">No prior ESG certification required</p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <span class="w-6 h-6 rounded-full bg-[#0082F0] text-white text-[12px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
+          <p class="text-[16px] leading-relaxed">Commitment to completing the structured assessment process</p>
+        </div>
+      </div>
+      <div class="mt-10">
+        <a href="#certification-process" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[15px] font-semibold px-7 py-4 rounded-xl no-underline hover:bg-[#006fd4] transition-colors">Apply for the Label →</a>
+      </div>
+    </div>
+    <div>
+      <div class="img-ph rounded-2xl h-[440px] relative">
+        <span class="absolute inset-0 flex items-center justify-center text-black/20 text-[13px] uppercase tracking-widest font-medium">Eligibility Image</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · HOW IT WORKS — 6-STEP PROCESS -->
+<section id="certification-process" class="relative px-[120px] py-24">
+  <span class="badge">04 · Certification Process</span>
+  <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-black/40 mb-4">Certification Process</p>
+  <h2 class="text-[48px] font-medium leading-[1.1] mb-16 max-w-xl">Six Steps to Certification.</h2>
+  <div class="grid grid-cols-3 gap-6 mb-16">
+    <!-- Row 1 -->
+    <div class="border border-black/10 rounded-2xl p-8 relative">
+      <span class="absolute top-6 right-6 text-[60px] font-bold leading-none text-[#0082F0] opacity-10">01</span>
+      <div class="w-10 h-10 rounded-xl bg-[#0082F0] flex items-center justify-center text-white font-bold text-[14px] mb-5">01</div>
+      <h3 class="text-[20px] font-semibold mb-2">Submit your application and company profile</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Complete the online application form. Provide basic details about your business, sector, and current ESG activities.</p>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-8 relative">
+      <span class="absolute top-6 right-6 text-[60px] font-bold leading-none text-[#0082F0] opacity-10">02</span>
+      <div class="w-10 h-10 rounded-xl bg-[#0082F0] flex items-center justify-center text-white font-bold text-[14px] mb-5">02</div>
+      <h3 class="text-[20px] font-semibold mb-2">Conduct a structured sustainability assessment</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Work through ADCCI's structured diagnostic covering environmental, social, and governance dimensions relevant to your sector.</p>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-8 relative">
+      <span class="absolute top-6 right-6 text-[60px] font-bold leading-none text-[#0082F0] opacity-10">03</span>
+      <div class="w-10 h-10 rounded-xl bg-[#0082F0] flex items-center justify-center text-white font-bold text-[14px] mb-5">03</div>
+      <h3 class="text-[20px] font-semibold mb-2">Receive an action plan</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Receive a tailored improvement report — a prioritised roadmap identifying quick wins and longer-term sustainability goals.</p>
+    </div>
+    <!-- Row 2 -->
+    <div class="border border-black/10 rounded-2xl p-8 relative">
+      <span class="absolute top-6 right-6 text-[60px] font-bold leading-none text-[#4A7AED] opacity-10">04</span>
+      <div class="w-10 h-10 rounded-xl bg-[#4A7AED] flex items-center justify-center text-white font-bold text-[14px] mb-5">04</div>
+      <h3 class="text-[20px] font-semibold mb-2">Implement improvements</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Execute the action plan. ADCCI advisory support is available throughout to help you navigate challenges and track progress.</p>
+    </div>
+    <div class="border border-black/10 rounded-2xl p-8 relative">
+      <span class="absolute top-6 right-6 text-[60px] font-bold leading-none text-[#4A7AED] opacity-10">05</span>
+      <div class="w-10 h-10 rounded-xl bg-[#4A7AED] flex items-center justify-center text-white font-bold text-[14px] mb-5">05</div>
+      <h3 class="text-[20px] font-semibold mb-2">Achieve recognition</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Pass the validation review and receive the ADCCI Sustainability Label — a recognised mark of your commitment to ESG.</p>
+    </div>
+    <div class="border border-[#0082F0]/30 rounded-2xl p-8 relative bg-[#0082F0]/[.03]">
+      <span class="absolute top-6 right-6 text-[60px] font-bold leading-none text-[#0082F0] opacity-10">06</span>
+      <div class="w-10 h-10 rounded-xl bg-[#0082F0] flex items-center justify-center text-white font-bold text-[14px] mb-5">06</div>
+      <h3 class="text-[20px] font-semibold mb-2">Continue improving</h3>
+      <p class="text-[14px] text-black/55 leading-relaxed">Certification is renewed annually. Continue improving your score, access deeper advisory, and join the growing certified network.</p>
+    </div>
+  </div>
+  <div class="flex justify-start">
+    <a href="contact.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[15px] font-semibold px-10 py-4 rounded-xl no-underline hover:bg-[#006fd4] transition-colors">Apply for the Sustainability Label →</a>
+  </div>
+</section>
+
+<!-- 05 · GROWING NETWORK (MARQUEE) -->
+<section class="relative py-24 bg-black/[.02]">
+  <span class="badge">05 · Growing Network</span>
+  <div class="px-[120px] mb-12">
+    <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-black/40 mb-4">Certified Network</p>
+    <div class="grid grid-cols-2 gap-20 items-end">
+      <h2 class="text-[48px] font-medium leading-[1.1]">Part of a Growing Network.</h2>
+      <p class="text-[17px] text-black/60 leading-relaxed pb-2">Certified businesses join a growing community of Abu Dhabi companies actively improving their sustainability performance — gaining visibility, credibility, and commercial advantage.</p>
+    </div>
+  </div>
+  <!-- Marquee strip -->
+  <div class="relative overflow-hidden mb-12" style="mask-image: linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%);">
+    <div class="marquee-track flex gap-6 w-max py-2">
+      <!-- 14 logo placeholders repeated for seamless loop -->
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company A</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company B</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company C</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company D</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company E</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company F</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company G</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company A</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company B</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company C</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company D</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company E</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company F</div>
+      <div class="w-40 h-16 border border-black/10 rounded-xl bg-white flex items-center justify-center text-[11px] text-black/30 font-medium uppercase tracking-wider flex-shrink-0">Company G</div>
+    </div>
+  </div>
+  <div class="px-[120px] flex items-center gap-6">
+    <a href="grow-innovate.html" class="inline-flex items-center gap-2 border border-black/15 text-black text-[14px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-black/5 transition-colors">Explore Other Innovation Programmes →</a>
+    <a href="grow-innovate-chamber-boost.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-[#006fd4] transition-colors">Explore Chamber Boost →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="explore-about-us.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="whats-on-news.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="whats-on-publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

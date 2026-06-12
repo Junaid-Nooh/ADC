@@ -109,7 +109,7 @@ export default async function ServicesPage() {
         title={t('cta.title')}
         body={t('cta.body')}
         variant="light"
-        primaryCta={{ label: t('cta.joinCta'), href: '/join' }}
+        primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.catalogueCta'), href: '#services' }}
       />
 

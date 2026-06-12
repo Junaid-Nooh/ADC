@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Publications (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- 01 · FULL-BLEED HERO -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="absolute inset-0 img-ph"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+  <div class="relative z-10 px-[120px] w-full">
+    <div class="max-w-3xl">
+      <h1 class="text-[72px] font-medium leading-[1.05] tracking-[-0.02em] text-white mb-6">ADCCI Publications.</h1>
+      <p class="text-[18px] text-white/75 leading-relaxed mb-10 max-w-xl">Official documents, annual reports, programme guides, and publications from Abu Dhabi Chamber of Commerce and Industry.</p>
+      <!-- Search bar -->
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 max-w-2xl">
+        <div class="flex gap-3 mb-4">
+          <input type="text" placeholder="Search publications by title, topic, or keyword…" class="flex-1 bg-white/15 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 text-[14px] focus:outline-none focus:border-white/50" />
+          <button class="bg-[#0082F0] text-white px-6 py-3 rounded-xl text-[14px] font-semibold whitespace-nowrap">Search</button>
+        </div>
+        <!-- Filter row -->
+        <div class="flex gap-3 flex-wrap">
+          <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white/70 text-[12px] focus:outline-none appearance-none cursor-pointer">
+            <option>Publication Type</option>
+            <option>Annual Report</option>
+            <option>Policy Brief</option>
+            <option>Research Study</option>
+            <option>Programme Guide</option>
+          </select>
+          <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white/70 text-[12px] focus:outline-none appearance-none cursor-pointer">
+            <option>Year</option>
+            <option>2025</option>
+            <option>2024</option>
+            <option>2023</option>
+            <option>2022</option>
+          </select>
+          <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white/70 text-[12px] focus:outline-none appearance-none cursor-pointer">
+            <option>Language</option>
+            <option>English</option>
+            <option>Arabic</option>
+            <option>Bilingual</option>
+          </select>
+          <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white/70 text-[12px] focus:outline-none appearance-none cursor-pointer">
+            <option>Topic / Sector</option>
+            <option>Economy</option>
+            <option>Trade</option>
+            <option>SMEs</option>
+            <option>Innovation</option>
+          </select>
+          <button class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white/60 text-[12px] hover:bg-white/20 transition-colors">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · LATEST RELEASES -->
+<section class="relative px-[120px] py-20">
+  <span class="badge">02 · Latest Releases</span>
+  <p class="text-[12px] font-semibold uppercase tracking-widest text-black/40 mb-3">LATEST RELEASES</p>
+  <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em] mb-12">Latest Releases.</h2>
+  <div class="grid grid-cols-3 gap-8">
+
+    <!-- Card 1 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-[200px] w-full"></div>
+        <span class="badge">Cover Image</span>
+        <span class="absolute bottom-3 left-3 bg-[#0082F0]/10 text-[#0082F0] text-[11px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Annual Report</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-black/5 text-black/50 text-[11px] font-medium px-2.5 py-1 rounded-full">2025</span>
+        </div>
+        <h3 class="text-[18px] font-semibold leading-snug mb-3">ADCCI Annual Report 2025: Economic Resilience and Strategic Growth</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed mb-4">A comprehensive overview of ADCCI's strategic achievements, membership milestones, and Abu Dhabi's evolving business landscape throughout 2025.</p>
+        <div class="flex items-center justify-between pt-4 border-t border-black/8">
+          <span class="text-[12px] font-medium text-black/40 uppercase tracking-wide">EN / AR</span>
+          <a href="#" class="text-[#0082F0] text-[14px] font-semibold no-underline hover:underline">Download PDF →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-[200px] w-full"></div>
+        <span class="badge">Cover Image</span>
+        <span class="absolute bottom-3 left-3 bg-amber-50 text-amber-700 text-[11px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Policy Brief</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-black/5 text-black/50 text-[11px] font-medium px-2.5 py-1 rounded-full">2025</span>
+        </div>
+        <h3 class="text-[18px] font-semibold leading-snug mb-3">Abu Dhabi SME Competitiveness Index — Q4 2025</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed mb-4">Quarterly assessment of SME performance, regulatory environment, and market access conditions across key Abu Dhabi sectors.</p>
+        <div class="flex items-center justify-between pt-4 border-t border-black/8">
+          <span class="text-[12px] font-medium text-black/40 uppercase tracking-wide">EN</span>
+          <a href="#" class="text-[#0082F0] text-[14px] font-semibold no-underline hover:underline">Download PDF →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-[200px] w-full"></div>
+        <span class="badge">Cover Image</span>
+        <span class="absolute bottom-3 left-3 bg-green-50 text-green-700 text-[11px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full">Research Study</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-black/5 text-black/50 text-[11px] font-medium px-2.5 py-1 rounded-full">2025</span>
+        </div>
+        <h3 class="text-[18px] font-semibold leading-snug mb-3">Abu Dhabi Trade Ecosystem Report: Sectors, Flows and Opportunities</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed mb-4">In-depth analysis of Abu Dhabi's trade flows, key export sectors, and strategic international market opportunities for chamber members.</p>
+        <div class="flex items-center justify-between pt-4 border-t border-black/8">
+          <span class="text-[12px] font-medium text-black/40 uppercase tracking-wide">EN / AR</span>
+          <a href="#" class="text-[#0082F0] text-[14px] font-semibold no-underline hover:underline">Download PDF →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 03 · ALL PUBLICATIONS -->
+<section class="relative px-[120px] py-20 bg-[#F7F8FA]">
+  <span class="badge">03 · All Publications</span>
+  <div class="flex items-end justify-between mb-12">
+    <div>
+      <p class="text-[12px] font-semibold uppercase tracking-widest text-black/40 mb-3">ALL PUBLICATIONS</p>
+      <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em]">All Publications.</h2>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-[13px] text-black/40">Showing 1–8 of 34<span class="tbc-flag">⚑ TBC</span> publications</span>
+      <select class="border border-black/15 rounded-lg px-3 py-2 text-[12px] text-black/60 bg-white focus:outline-none">
+        <option>Newest First</option>
+        <option>Oldest First</option>
+        <option>A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-4 gap-6 mb-12">
+    <!-- 8 publication cards -->
+    <!-- Card A -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-[#0082F0]/10 text-[#0082F0] text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Annual Report</span>
+          <span class="text-black/35 text-[10px]">2024</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">ADCCI Annual Report 2024</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN / AR</span>
+            <span class="text-[10px] text-black/30">4.2 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Card B -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-amber-50 text-amber-700 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Policy Brief</span>
+          <span class="text-black/35 text-[10px]">2024</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">Regulatory Environment Report — Q3 2024</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN</span>
+            <span class="text-[10px] text-black/30">1.8 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Card C -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-green-50 text-green-700 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Research Study</span>
+          <span class="text-black/35 text-[10px]">2024</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">Innovation Economy Outlook 2024</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN / AR</span>
+            <span class="text-[10px] text-black/30">3.1 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Card D -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-purple-50 text-purple-700 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Programme Guide</span>
+          <span class="text-black/35 text-[10px]">2024</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">ADCCI Member Services Programme Guide 2024</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN / AR</span>
+            <span class="text-[10px] text-black/30">2.6 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Card E -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-[#0082F0]/10 text-[#0082F0] text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Annual Report</span>
+          <span class="text-black/35 text-[10px]">2023</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">ADCCI Annual Report 2023</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN / AR</span>
+            <span class="text-[10px] text-black/30">5.0 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Card F -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-amber-50 text-amber-700 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Policy Brief</span>
+          <span class="text-black/35 text-[10px]">2023</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">Abu Dhabi Investment Climate Assessment 2023</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN</span>
+            <span class="text-[10px] text-black/30">2.2 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Card G -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-green-50 text-green-700 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Research Study</span>
+          <span class="text-black/35 text-[10px]">2023</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">Digital Transformation of Abu Dhabi Businesses 2023</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN / AR</span>
+            <span class="text-[10px] text-black/30">3.7 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Card H -->
+    <div class="bg-white border border-black/8 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+      <div class="relative">
+        <div class="img-ph h-36 w-full"></div>
+        <span class="badge" style="font-size:8px;">Cover</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+          <span class="bg-purple-50 text-purple-700 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">Programme Guide</span>
+          <span class="text-black/35 text-[10px]">2023</span>
+        </div>
+        <h4 class="text-[13px] font-semibold leading-snug mb-2">Business Connect Programme Handbook 2023</h4>
+        <div class="flex items-center justify-between mt-3 pt-3 border-t border-black/6">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-black/35 font-medium">EN</span>
+            <span class="text-[10px] text-black/30">1.4 MB</span>
+          </div>
+          <a href="#" class="text-[#0082F0] text-[12px] font-semibold no-underline">Download →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex items-center justify-center gap-2">
+    <button class="w-9 h-9 border border-black/15 rounded-lg text-[13px] text-black/40 hover:border-black/30 transition-colors">←</button>
+    <button class="w-9 h-9 bg-[#0082F0] text-white rounded-lg text-[13px] font-semibold">1</button>
+    <button class="w-9 h-9 border border-black/15 rounded-lg text-[13px] text-black/60 hover:border-black/30 transition-colors">2</button>
+    <button class="w-9 h-9 border border-black/15 rounded-lg text-[13px] text-black/60 hover:border-black/30 transition-colors">3</button>
+    <span class="text-black/30 text-[13px] px-1">…</span>
+    <button class="w-9 h-9 border border-black/15 rounded-lg text-[13px] text-black/60 hover:border-black/30 transition-colors">5</button>
+    <button class="w-9 h-9 border border-black/15 rounded-lg text-[13px] text-black/40 hover:border-black/30 transition-colors">→</button>
+  </div>
+</section>
+
+<!-- 04 · NEWSLETTER -->
+<section class="relative px-[120px] py-20">
+  <span class="badge">04 · Newsletter</span>
+  <div class="grid grid-cols-2 gap-16 items-center">
+    <div>
+      <h2 class="text-[44px] font-medium leading-[1.1] tracking-[-0.02em] mb-6">Receive New Publications Automatically.</h2>
+      <p class="text-[16px] text-black/55 leading-relaxed mb-8">Stay up to date with ADCCI's latest research, policy briefs, and annual publications delivered directly to your inbox.</p>
+      <!-- Email form -->
+      <div class="flex gap-3 mb-4">
+        <div class="flex-1">
+          <label class="block text-[12px] font-semibold uppercase tracking-widest text-black/40 mb-2">Email Address</label>
+          <input type="email" placeholder="your@company.com" class="w-full border border-black/15 rounded-xl px-5 py-4 text-[14px] focus:outline-none focus:border-[#0082F0] transition-colors" />
+        </div>
+        <div class="flex items-end">
+          <button class="bg-[#0082F0] text-white px-6 py-4 rounded-xl text-[14px] font-semibold whitespace-nowrap hover:bg-[#0070d0] transition-colors">Subscribe</button>
+        </div>
+      </div>
+      <p class="text-[12px] text-black/35">By subscribing you agree to receive email communications from ADCCI. Unsubscribe at any time.</p>
+    </div>
+    <div class="flex flex-col gap-6">
+      <div class="bg-[#F7F8FA] rounded-2xl p-8">
+        <p class="text-[13px] font-semibold uppercase tracking-widest text-black/35 mb-3">EXPLORE MORE</p>
+        <h3 class="text-[22px] font-semibold mb-3">Interested in our research and reports?</h3>
+        <p class="text-[14px] text-black/55 mb-5">Dive deeper into ADCCI's market intelligence, sector analysis, and economic research publications.</p>
+        <a href="whats-on-reports.html" class="inline-flex items-center gap-2 text-[#0082F0] text-[14px] font-semibold no-underline hover:underline">Explore Reports →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="explore-about-us.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="whats-on-news.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="whats-on-publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -110,7 +110,7 @@ function StoryRow({
 export default function HomeImpactStoriesSection({
   title,
   cta,
-  ctaHref = "/news",
+  ctaHref = "/whats-on/news",
   items,
 }: HomeImpactStoriesSectionProps) {
   const reduced = useReducedMotion();

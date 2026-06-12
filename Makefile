@@ -1,4 +1,4 @@
-.PHONY: dev stop restart build lint typecheck check help
+.PHONY: dev stop restart build lint typecheck check clean fresh help
 
 PORT ?= 3000
 
@@ -31,6 +31,16 @@ typecheck:
 check: lint typecheck
 	@echo "All checks passed."
 
+# Delete the Next.js build cache (fixes stale route/type errors after large restructures)
+clean:
+	rm -rf frontend/.next
+	@echo "Build cache cleared. Run 'make dev' to rebuild."
+
+# Kill server, wipe cache, restart fresh (use after major route changes)
+fresh: stop clean
+	@sleep 0.5
+	cd frontend && npm run dev -- -p $(PORT)
+
 help:
 	@echo ""
 	@echo "  make dev              Start dev server (default :3000)"
@@ -38,6 +48,8 @@ help:
 	@echo "  make stop             Kill dev server on PORT"
 	@echo "  make stop PORT=3001   Kill dev server on :3001"
 	@echo "  make restart          Kill and restart (respects PORT)"
+	@echo "  make fresh            Kill + wipe .next cache + restart (use after route changes)"
+	@echo "  make clean            Wipe .next cache only"
 	@echo "  make build            Production build"
 	@echo "  make lint             ESLint"
 	@echo "  make typecheck        TypeScript check"

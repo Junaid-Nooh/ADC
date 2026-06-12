@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADCCI — Chamber Boost (Wireframe v2.2)</title>
+  <script>
+    var _twConfig = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: { brand: { blue: '#0082F0', accent: '#4A7AED' } }
+      }}
+    };
+  </script>
+  <script src="./tailwind.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';s.onload=function(){tailwind.config=_twConfig};document.head.appendChild(s)"></script>
+  <script>if(window.tailwind)tailwind.config=_twConfig;</script>
+  <style>body { font-family: Inter, system-ui, -apple-system, sans-serif; }</style>
+  <style>
+    .img-ph { background: repeating-linear-gradient(135deg,#e8e8e8,#e8e8e8 1px,#f0f0f0 1px,#f0f0f0 14px); }
+    .badge { position:absolute;top:10px;right:12px;background:rgba(255,255,255,.9);border:1px solid #ccc;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;padding:2px 8px;z-index:20; }
+    .badge-dark { background:rgba(0,0,0,.5);border-color:#555;color:#aaa; }
+    .tbc-flag { display:inline-flex; align-items:center; gap:3px; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:1px 5px; vertical-align:middle; margin-inline-start:6px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation: marquee 22s linear infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-10 pt-6 pointer-events-none">
+  <div class="pointer-events-auto">
+    <a href="home.html" class="w-28 h-9 bg-white/80 border border-black/10 rounded flex items-center justify-center text-[10px] text-black/40 uppercase tracking-widest backdrop-blur-sm no-underline">Logo</a>
+  </div>
+  <div class="pointer-events-auto flex items-center gap-3 bg-black/40 backdrop-blur-md rounded-xl px-4 py-2.5">
+    <a href="explore-about-us.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Explore</a>
+    <a href="grow-connect.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Grow</a>
+    <a href="services.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Services</a>
+    <a href="whats-on-events.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">What's On</a>
+    <a href="membership.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Join</a>
+    <a href="affiliates-hub.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Network</a>
+    <a href="contact.html" class="text-white/75 hover:text-white text-[12px] no-underline transition-colors">Contact</a>
+    <div class="w-px h-4 bg-white/20 mx-1"></div>
+    <a href="membership.html" class="bg-white text-black text-[12px] font-semibold px-4 py-1.5 rounded-lg no-underline">Become a Member</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB + SUB-NAV -->
+<div class="pt-24 px-[120px] pb-0 border-b border-black/10 flex items-center justify-between">
+  <div class="flex items-center gap-2 text-[12px] text-black/40">
+    <a href="home.html" class="no-underline text-black/40 hover:text-black/70">Home</a>
+    <span>/</span>
+    <a href="grow-innovate.html" class="no-underline text-black/40 hover:text-black/70">Innovate</a>
+    <span>/</span>
+    <span class="text-black/70 font-medium">Chamber Boost</span>
+  </div>
+  <div class="flex items-center gap-1">
+    <span class="text-[11px] text-black/30 mr-2 uppercase tracking-widest font-semibold">Programme</span>
+    <a href="grow-innovate-sustainability-label.html" class="px-4 py-3 text-[13px] font-medium text-black/50 hover:text-black border-b-2 border-transparent hover:border-black/20 no-underline transition-all">Sustainability Label</a>
+    <a href="grow-innovate-chamber-boost.html" class="px-4 py-3 text-[13px] font-semibold text-black border-b-2 border-black no-underline">Chamber Boost</a>
+    <a href="#" class="px-4 py-3 text-[13px] font-medium text-black/50 hover:text-black border-b-2 border-transparent hover:border-black/20 no-underline transition-all">Upskilling</a>
+    <a href="#" class="px-4 py-3 text-[13px] font-medium text-black/50 hover:text-black border-b-2 border-transparent hover:border-black/20 no-underline transition-all">Advisory</a>
+  </div>
+</div>
+
+<!-- 01 · HERO -->
+<section class="relative min-h-screen flex items-end pb-16 overflow-hidden">
+  <span class="badge badge-dark">01 · Full-Bleed Hero</span>
+  <div class="img-ph absolute inset-0 z-0"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent z-10"></div>
+  <!-- Member badge overlay -->
+  <div class="absolute top-1/2 right-[120px] -translate-y-1/2 z-20 border border-white/25 rounded-2xl px-8 py-6 bg-white/10 backdrop-blur-sm max-w-xs">
+    <p class="text-white/60 text-[11px] uppercase tracking-wider font-semibold mb-3">Member Exclusive</p>
+    <p class="text-white text-[28px] font-semibold leading-tight mb-2">5 Active Partners<span class="tbc-flag">⚑ TBC</span></p>
+    <p class="text-white/60 text-[14px] leading-relaxed">15 more joining in 2026.<span class="tbc-flag">⚑ TBC</span> Log in to browse all available offers.</p>
+    <div class="mt-4 pt-4 border-t border-white/15">
+      <a href="membership.html" class="text-[#0082F0] text-[13px] font-semibold no-underline hover:underline">Members log in →</a>
+    </div>
+  </div>
+  <div class="relative z-20 px-[120px] w-full">
+    <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-white/60 mb-4">Innovate — Chamber Boost</p>
+    <h1 class="text-[76px] font-medium leading-[1.05] text-white mb-6 max-w-3xl">Chamber Boost.</h1>
+    <p class="text-[18px] text-white/70 leading-relaxed max-w-2xl mb-10">Exclusive offers, services, and solutions from strategic partner organisations — available to ADCCI members to help them grow, innovate, and operate more efficiently.</p>
+    <a href="membership.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[15px] font-semibold px-7 py-4 rounded-xl no-underline hover:bg-[#006fd4] transition-colors">Access Member Benefits →</a>
+  </div>
+</section>
+
+<!-- 02 · WHAT'S AVAILABLE -->
+<section class="relative px-[120px] py-24">
+  <span class="badge">02 · What's Available</span>
+  <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-black/40 mb-4">Member Benefits</p>
+  <h2 class="text-[48px] font-medium leading-[1.1] mb-16 max-w-2xl">What's Available to Members.</h2>
+  <div class="grid grid-cols-3 gap-6">
+    <!-- Category 1 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:border-[#0082F0]/30 hover:shadow-sm transition-all">
+      <div class="h-[140px] bg-gradient-to-br from-[#0082F0]/10 to-[#4A7AED]/20 flex items-center justify-center relative">
+        <div class="w-16 h-16 rounded-2xl bg-[#0082F0] flex items-center justify-center">
+          <span class="text-white text-[28px]">⬡</span>
+        </div>
+        <span class="absolute bottom-3 left-3 bg-[#0082F0] text-white text-[10px] font-semibold px-2 py-0.5 rounded uppercase tracking-wider">Technology</span>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <h3 class="text-[18px] font-semibold mb-2">AI Tools &amp; Digital Platforms</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed mb-6 flex-1">Discounted access to AI productivity tools, CRM platforms, cloud services, and digital transformation software from leading providers.</p>
+        <a href="membership.html" class="text-[13px] font-semibold text-[#0082F0] no-underline hover:underline">Browse Offers →</a>
+      </div>
+    </div>
+    <!-- Category 2 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:border-[#0082F0]/30 hover:shadow-sm transition-all">
+      <div class="h-[140px] bg-gradient-to-br from-[#4A7AED]/10 to-[#0082F0]/20 flex items-center justify-center relative">
+        <div class="w-16 h-16 rounded-2xl bg-[#4A7AED] flex items-center justify-center">
+          <span class="text-white text-[28px]">◈</span>
+        </div>
+        <span class="absolute bottom-3 left-3 bg-[#4A7AED] text-white text-[10px] font-semibold px-2 py-0.5 rounded uppercase tracking-wider">Logistics</span>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <h3 class="text-[18px] font-semibold mb-2">Logistics Solutions</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed mb-6 flex-1">Preferential rates on freight, warehousing, last-mile delivery, and supply chain management services across the UAE and GCC.</p>
+        <a href="membership.html" class="text-[13px] font-semibold text-[#0082F0] no-underline hover:underline">Browse Offers →</a>
+      </div>
+    </div>
+    <!-- Category 3 -->
+    <div class="border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:border-[#0082F0]/30 hover:shadow-sm transition-all">
+      <div class="h-[140px] bg-gradient-to-br from-black/5 to-black/10 flex items-center justify-center relative">
+        <div class="w-16 h-16 rounded-2xl bg-black flex items-center justify-center">
+          <span class="text-white text-[28px]">◉</span>
+        </div>
+        <span class="absolute bottom-3 left-3 bg-black text-white text-[10px] font-semibold px-2 py-0.5 rounded uppercase tracking-wider">Finance</span>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <h3 class="text-[18px] font-semibold mb-2">Financial Services</h3>
+        <p class="text-[14px] text-black/55 leading-relaxed mb-6 flex-1">Member-exclusive rates on business banking, trade finance, insurance products, and payment processing solutions.</p>
+        <a href="membership.html" class="text-[13px] font-semibold text-[#0082F0] no-underline hover:underline">Browse Offers →</a>
+      </div>
+    </div>
+  </div>
+  <!-- Member CTA note -->
+  <div class="mt-10 flex items-center gap-4 p-6 bg-[#0082F0]/[.05] border border-[#0082F0]/15 rounded-2xl">
+    <div class="w-10 h-10 rounded-xl bg-[#0082F0] flex items-center justify-center flex-shrink-0">
+      <span class="text-white text-[16px]">ℹ</span>
+    </div>
+    <p class="text-[15px] text-black/70">Chamber Boost benefits are available exclusively to ADCCI members. <a href="membership.html" class="text-[#0082F0] font-semibold no-underline hover:underline">Join the Chamber</a> to access all partner offers.</p>
+  </div>
+</section>
+
+<!-- 03 · HOW IT WORKS -->
+<section class="relative px-[120px] py-24 bg-black/[.02]">
+  <span class="badge">03 · How to Access</span>
+  <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-black/40 mb-4">How to Access</p>
+  <h2 class="text-[48px] font-medium leading-[1.1] mb-16 max-w-xl">Three Steps to Access Your Benefits.</h2>
+  <div class="grid grid-cols-3 gap-8">
+    <!-- Step 01 -->
+    <div class="bg-white border border-black/10 rounded-2xl p-10 flex flex-col items-start gap-6">
+      <div class="flex items-center gap-4 w-full">
+        <span class="text-[72px] font-bold leading-none text-[#0082F0]" style="opacity:.15;">01</span>
+        <div class="w-12 h-12 rounded-full bg-[#0082F0] flex items-center justify-center text-white font-bold text-[16px] flex-shrink-0">01</div>
+      </div>
+      <div>
+        <h3 class="text-[24px] font-semibold mb-3">Log in to member portal</h3>
+        <p class="text-[15px] text-black/55 leading-relaxed">Access your ADCCI member account at adcci.gov.ae. If you are not yet a member, you will need to join to access Chamber Boost benefits.</p>
+      </div>
+      <a href="membership.html" class="text-[13px] font-semibold text-[#0082F0] no-underline hover:underline mt-auto">Join or Log In →</a>
+    </div>
+    <!-- Step 02 -->
+    <div class="bg-white border border-black/10 rounded-2xl p-10 flex flex-col items-start gap-6">
+      <div class="flex items-center gap-4 w-full">
+        <span class="text-[72px] font-bold leading-none text-[#0082F0]" style="opacity:.15;">02</span>
+        <div class="w-12 h-12 rounded-full bg-[#0082F0] flex items-center justify-center text-white font-bold text-[16px] flex-shrink-0">02</div>
+      </div>
+      <div>
+        <h3 class="text-[24px] font-semibold mb-3">Browse partner offers</h3>
+        <p class="text-[15px] text-black/55 leading-relaxed">Explore the full catalogue of offers across all categories — AI tools, logistics, financial services, and professional services — filtered by relevance to your business.</p>
+      </div>
+      <a href="membership.html" class="text-[13px] font-semibold text-[#0082F0] no-underline hover:underline mt-auto">Browse the Catalogue →</a>
+    </div>
+    <!-- Step 03 -->
+    <div class="bg-white border border-[#0082F0]/25 rounded-2xl p-10 flex flex-col items-start gap-6 bg-[#0082F0]/[.02]">
+      <div class="flex items-center gap-4 w-full">
+        <span class="text-[72px] font-bold leading-none text-[#0082F0]" style="opacity:.15;">03</span>
+        <div class="w-12 h-12 rounded-full bg-[#0082F0] flex items-center justify-center text-white font-bold text-[16px] flex-shrink-0">03</div>
+      </div>
+      <div>
+        <h3 class="text-[24px] font-semibold mb-3">Claim your benefit</h3>
+        <p class="text-[15px] text-black/55 leading-relaxed">Follow the redemption instructions for each offer — typically a promo code, referral link, or direct introduction from the ADCCI team to the partner.</p>
+      </div>
+      <a href="contact.html" class="text-[13px] font-semibold text-[#0082F0] no-underline hover:underline mt-auto">Contact for Help →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · PARTNER NETWORK (MARQUEE) -->
+<section class="relative py-24">
+  <span class="badge">04 · Partner Network</span>
+  <div class="px-[120px] mb-12">
+    <p class="text-[11px] font-semibold tracking-[.2em] uppercase text-black/40 mb-4">Our Partners</p>
+    <div class="grid grid-cols-2 gap-20 items-end">
+      <h2 class="text-[48px] font-medium leading-[1.1]">5 Active Partners — 15 More Coming in 2026.<span class="tbc-flag">⚑ TBC</span></h2>
+      <div class="pb-2">
+        <p class="text-[17px] text-black/60 leading-relaxed mb-6">A growing network of vetted strategic partners offering exclusive services to ADCCI members. New partners join the programme quarterly.</p>
+        <a href="contact.html" class="inline-flex items-center gap-2 bg-[#0082F0] text-white text-[14px] font-semibold px-6 py-3 rounded-xl no-underline hover:bg-[#006fd4] transition-colors">Become a Partner →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active partners row -->
+  <div class="px-[120px] mb-6">
+    <p class="text-[12px] font-semibold uppercase tracking-widest text-black/30 mb-4">Active Partners</p>
+  </div>
+  <div class="relative overflow-hidden mb-8" style="mask-image: linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%);">
+    <div class="marquee-track flex gap-6 w-max py-2">
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner One<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Two<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Three<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Four<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Five<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <!-- Coming soon tiles -->
+      <div class="w-48 h-20 border border-dashed border-black/15 rounded-xl flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-black/8 flex items-center justify-center text-black/20 text-[18px]">+</div>
+        <p class="text-[11px] font-medium text-black/30">Coming 2026</p>
+      </div>
+      <div class="w-48 h-20 border border-dashed border-black/15 rounded-xl flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-black/8 flex items-center justify-center text-black/20 text-[18px]">+</div>
+        <p class="text-[11px] font-medium text-black/30">Coming 2026</p>
+      </div>
+      <div class="w-48 h-20 border border-dashed border-black/15 rounded-xl flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-black/8 flex items-center justify-center text-black/20 text-[18px]">+</div>
+        <p class="text-[11px] font-medium text-black/30">Coming 2026</p>
+      </div>
+      <!-- Repeat for loop -->
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner One<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Two<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Three<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Four<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border-2 border-[#0082F0]/20 rounded-xl bg-[#0082F0]/5 flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-[#0082F0]/30"></div>
+        <p class="text-[11px] font-semibold text-black/50">Partner Five<span class="tbc-flag">⚑ TBC</span></p>
+      </div>
+      <div class="w-48 h-20 border border-dashed border-black/15 rounded-xl flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-black/8 flex items-center justify-center text-black/20 text-[18px]">+</div>
+        <p class="text-[11px] font-medium text-black/30">Coming 2026</p>
+      </div>
+      <div class="w-48 h-20 border border-dashed border-black/15 rounded-xl flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-black/8 flex items-center justify-center text-black/20 text-[18px]">+</div>
+        <p class="text-[11px] font-medium text-black/30">Coming 2026</p>
+      </div>
+      <div class="w-48 h-20 border border-dashed border-black/15 rounded-xl flex flex-col items-center justify-center gap-1 flex-shrink-0 px-4">
+        <div class="w-8 h-8 rounded-lg bg-black/8 flex items-center justify-center text-black/20 text-[18px]">+</div>
+        <p class="text-[11px] font-medium text-black/30">Coming 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-[#0082F0] text-white px-[120px] pt-20 pb-12">
+  <span class="badge badge-dark" style="background:rgba(0,0,0,.3);border-color:#1a6bbf;color:#9dd0ff;">Footer — Brand Blue</span>
+  <div class="grid grid-cols-[1fr_1fr_1fr] gap-12 mb-16">
+    <div>
+      <h2 class="text-[52px] font-medium leading-[1.1] mb-8">Your Growth Starts Here</h2>
+      <div class="border border-white/25 rounded-xl px-5 py-4 flex items-center justify-between backdrop-blur-sm bg-black/15">
+        <span class="text-white/50 text-[15px]">Your email address</span>
+        <div class="w-8 h-8 border border-white/30 rounded-lg flex items-center justify-center text-white">→</div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Explore</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="explore-about-us.html" class="text-white/80 no-underline hover:text-white transition-colors">About ADCCI</a></div>
+        <div><a href="grow-connect.html" class="text-white/80 no-underline hover:text-white transition-colors">Grow Your Business</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">What's On</a></div>
+        <div><a href="whats-on-news.html" class="text-white/80 no-underline hover:text-white transition-colors">News &amp; Insights</a></div>
+        <div><a href="membership.html" class="text-white/80 no-underline hover:text-white transition-colors">Join the Chamber</a></div>
+      </div>
+    </div>
+    <div>
+      <h5 class="text-[13px] font-semibold uppercase tracking-widest text-white/50 mb-6">Services</h5>
+      <div class="space-y-4 text-[16px] text-white/80">
+        <div><a href="services.html" class="text-white/80 no-underline hover:text-white transition-colors">All Services</a></div>
+        <div><a href="whats-on-publications.html" class="text-white/80 no-underline hover:text-white transition-colors">Publications</a></div>
+        <div><a href="whats-on-events.html" class="text-white/80 no-underline hover:text-white transition-colors">Events Calendar</a></div>
+        <div><a href="affiliates-hub.html" class="text-white/80 no-underline hover:text-white transition-colors">Our Network</a></div>
+        <div><a href="faq.html" class="text-white/80 no-underline hover:text-white transition-colors">FAQs</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/15 pt-6 flex justify-between items-center">
+    <div class="w-24 h-8 bg-white/20 rounded flex items-center justify-center text-[10px] text-white/50 uppercase tracking-widest">Logo</div>
+    <div class="flex gap-8 text-[13px] font-medium text-white/60">
+      <span>PRIVACY POLICY</span>
+      <span>TERMS &amp; CONDITIONS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

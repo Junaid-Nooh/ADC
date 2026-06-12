@@ -37,25 +37,26 @@
         "subNavAriaLabel": "Explore ADCCI"
       },
       "grow": {
+        "ecosystemHeading": "Ecosystem Building",
         "shapePolicyHeading": "Shape Policy",
+        "innovateHeading": "Innovate and Accelerate",
+        "connectHeading": "Connect and Grow",
+        "insightsHeading": "Access Market Insights",
+        "policyOverview": "Policy Overview",
         "policyAgenda": "Policy Agenda",
         "workingGroups": "Working Groups",
-        "innovateHeading": "Innovate",
+        "innovateOverview": "Innovate Overview",
         "sustainabilityLabel": "Sustainability Label",
-        "chamberBoost": "Chamber Boost",
-        "connectHeading": "Connect and Grow",
+        "memberPrivileges": "Member Privileges",
         "marketExpansion": "Market Expansion",
         "businessMatchmaking": "Business Matchmaking",
         "internationalOpportunities": "International Opportunities",
-        "chamberCorridors": "Chamber Corridors",
+        "tradeMissions": "Trade Missions",
         "globalTendersHub": "Global Tenders Hub",
-        "policyOverview": "Policy Overview",
         "marketIntelligence": "Market Intelligence",
-        "innovateOverview": "Innovate Overview",
-        "committeesHeading": "Committees",
         "businessCouncils": "Business Councils",
         "railKicker": "Featured",
-        "railTitle": "Chamber Boost",
+        "railTitle": "Member Privileges",
         "railBody": "An accelerator for high-growth Abu Dhabi SMEs. Applications open now.",
         "railLink": "Apply now"
       },
@@ -539,40 +540,6 @@
       "aboutLabel": "About ADCCI"
     }
   },
-  "visionMission": {
-    "hero": {
-      "eyebrow": "Our Direction",
-      "title": "Vision and Mission",
-      "body": "A clear direction, grounded in purpose."
-    },
-    "vision": {
-      "label": "Vision",
-      "title": "To be the leading business chamber in the world, driving the growth and prosperity of Abu Dhabi's economy.",
-      "body": "We set our sights on global leadership — not as an ambition, but as the standard by which we measure every programme, partnership, and outcome we deliver for Abu Dhabi's business community."
-    },
-    "mission": {
-      "label": "Mission",
-      "title": "To champion Abu Dhabi's private sector by providing services, advocacy, markets, and capabilities that enable businesses to grow and thrive.",
-      "body": "Our mission is enacted through every service we deliver, every policy position we advance, and every international connection we forge — always in service of Abu Dhabi's businesses."
-    },
-    "values": {
-      "eyebrow": "Our Values",
-      "title": "What We Stand For",
-      "v0Title": "Integrity",
-      "v0Body": "We act with transparency, accountability, and consistency — building trust with our members, our government partners, and the broader business community.",
-      "v1Title": "Ambition",
-      "v1Body": "We think big for Abu Dhabi's private sector — setting targets that match the emirate's global aspirations and pushing for outcomes that matter.",
-      "v2Title": "Partnership",
-      "v2Body": "We believe that business growth is a collective project — and we build the connections and collaborations that make it happen.",
-      "v3Title": "Excellence",
-      "v3Body": "We hold ourselves and our work to the highest standards — because the businesses we serve deserve nothing less."
-    },
-    "cta": {
-      "title": "A Chamber Built on Purpose",
-      "joinCta": "Become a Member →",
-      "histCta": "Our History →"
-    }
-  },
   "leadership": {
     "hero": {
       "eyebrow": "Our Leadership",
@@ -650,28 +617,6 @@
       "contactCta": "Contact Us →",
       "joinLabel": "Become a Member",
       "contactLabel": "Contact Us"
-    }
-  },
-  "chairmansMessage": {
-    "hero": {
-      "eyebrow": "Chairman's Message",
-      "title": "A Message from the Chairman",
-      "body": "Ahmed Jasim Al Zaabi, Chairman of Abu Dhabi Chamber of Commerce and Industry"
-    },
-    "letter": {
-      "eyebrow": "From the Chairman",
-      "greeting": "In the Name of God, the Most Gracious, the Most Merciful",
-      "p1": "Abu Dhabi Chamber of Commerce and Industry has stood alongside the emirate's private sector for more than five decades — and as we look ahead, our resolve to serve, connect, and amplify the voice of business has never been stronger.",
-      "p2": "We are living in a period of significant transformation. Abu Dhabi's economy is diversifying at pace, new sectors are emerging as global leaders, and businesses of all sizes are navigating an increasingly complex and interconnected world. The Chamber's role in this context is not merely to provide services — but to be the institutional backbone that enables our business community to grow, adapt, and compete.",
-      "p3": "Our agenda for the coming years is ambitious. We will deepen our engagement with policymakers to ensure that the private sector's voice is heard at every table where Abu Dhabi's economic future is being shaped. We will expand our network of affiliate institutions to cover every dimension of business life — from dispute resolution to youth entrepreneurship to family business continuity. And we will continue to invest in the international connectivity that links Abu Dhabi's companies to the world's most dynamic markets.",
-      "p4": "To our members — thank you for your trust, your engagement, and your ambition. It is your growth that drives ours.",
-      "signature": "Ahmed Jasim Al Zaabi",
-      "signatureTitle": "Chairman, Abu Dhabi Chamber of Commerce and Industry"
-    },
-    "cta": {
-      "title": "Join the Chamber",
-      "joinCta": "Become a Member →",
-      "aboutCta": "About ADCCI →"
     }
   },
   "workingGroups": {
@@ -1493,37 +1438,6 @@
       "reportsCta": "Browse Reports →"
     }
   },
-  "tradeMissions": {
-    "hero": {
-      "eyebrow": "Trade Missions",
-      "title": "Open Markets. Build Relationships.",
-      "body": "ADCCI-led trade missions connect Abu Dhabi businesses with international opportunities — with senior government introductions, qualified business meetings, and full logistical support."
-    },
-    "about": {
-      "eyebrow": "How It Works",
-      "title": "More Than Just a Trip",
-      "body": "ADCCI's trade missions are structured market entry programmes — with government briefings, B2B meetings, and on-the-ground support designed to deliver real commercial outcomes.",
-      "cta": "Apply for a Mission →"
-    },
-    "upcoming": {
-      "eyebrow": "Upcoming Missions",
-      "title": "Where We're Going",
-      "m0Destination": "India — Mumbai & Delhi",
-      "m0Date": "June 2025",
-      "m0Sector": "Manufacturing · Technology · Trade",
-      "m1Destination": "Germany — Berlin & Frankfurt",
-      "m1Date": "September 2025",
-      "m1Sector": "Industrial · Engineering · Finance",
-      "m2Destination": "Singapore",
-      "m2Date": "November 2025",
-      "m2Sector": "Financial Services · Technology · Trade"
-    },
-    "cta": {
-      "title": "Apply for the Next Mission",
-      "applyCta": "Apply Now →",
-      "calendarCta": "View All Events →"
-    }
-  },
   "globalTendersHub": {
     "hero": {
       "eyebrow": "Global Tenders Hub",
@@ -1593,9 +1507,9 @@
       "cta": "Apply to Innovate →"
     },
     "offerings": {
-      "o0Title": "Chamber Boost",
+      "o0Title": "Member Privileges",
       "o0Body": "ADCCI's accelerator programme for high-growth startups and SMEs — mentorship, investor access, and market connections.",
-      "o0Cta": "Chamber Boost →",
+      "o0Cta": "Member Privileges →",
       "o1Title": "Sustainability Label",
       "o1Body": "Certify your business's ESG credentials and unlock government procurement access.",
       "o1Cta": "Sustainability Label →",
@@ -1609,17 +1523,17 @@
       "contactCta": "Contact the Team →"
     }
   },
-  "chamberBoost": {
+  "memberPrivileges": {
     "hero": {
-      "eyebrow": "Chamber Boost",
+      "eyebrow": "Member Privileges",
       "title": "Abu Dhabi's Accelerator for High-Growth Businesses",
-      "body": "ADCCI's Chamber Boost accelerator programme provides mentorship, investor access, and market connections for ambitious Abu Dhabi businesses."
+      "body": "ADCCI's Member Privileges programme provides mentorship, investor access, and market connections for ambitious Abu Dhabi businesses."
     },
     "about": {
       "eyebrow": "The Programme",
       "title": "Structured for Growth",
-      "body": "Chamber Boost is a structured 12-week programme that pairs selected businesses with experienced mentors, investors, and ADCCI's network — designed to accelerate growth and open new market opportunities.",
-      "cta": "Apply for Chamber Boost →"
+      "body": "Member Privileges is a structured 12-week programme that pairs selected businesses with experienced mentors, investors, and ADCCI's network — designed to accelerate growth and open new market opportunities.",
+      "cta": "Apply for Member Privileges →"
     },
     "offering": {
       "o0Title": "Expert Mentorship",
@@ -1632,22 +1546,22 @@
       "o3Body": "Access to ADCCI's relationships with government entities and Abu Dhabi's economic authorities."
     },
     "cta": {
-      "title": "Apply for Chamber Boost",
+      "title": "Apply for Member Privileges",
       "applyCta": "Apply Now →",
       "learnCta": "Learn More →"
     }
   },
-  "chamberCorridors": {
+  "tradeMissions": {
     "hero": {
-      "eyebrow": "Chamber Corridors",
+      "eyebrow": "Trade Missions",
       "title": "Trade Corridors Built for Business",
-      "body": "ADCCI's Chamber Corridors programme creates structured bilateral trade pathways between Abu Dhabi and priority international markets."
+      "body": "ADCCI's Trade Missions programme creates structured bilateral trade pathways between Abu Dhabi and priority international markets."
     },
     "about": {
       "eyebrow": "The Programme",
       "title": "Connecting Markets. Creating Opportunity.",
-      "body": "Chamber Corridors leverages ADCCI's bilateral MoU network to create structured, supported trade pathways for Abu Dhabi businesses — with local partners, government introductions, and ADCCI support at every stage.",
-      "cta": "Explore Corridors →"
+      "body": "Trade Missions leverages ADCCI's bilateral MoU network to create structured, supported trade pathways for Abu Dhabi businesses — with local partners, government introductions, and ADCCI support at every stage.",
+      "cta": "Explore Missions →"
     },
     "corridors": {
       "eyebrow": "Active Corridors",
@@ -1663,36 +1577,20 @@
       "title": "Enter a New Market",
       "applyCta": "Apply Now →",
       "contactCta": "Contact Us →"
-    }
-  },
-  "upskilling": {
-    "hero": {
-      "eyebrow": "Upskilling Programme",
-      "title": "Building Capability for Tomorrow's Economy",
-      "body": "ADCCI's Upskilling Programme delivers structured capability development for Abu Dhabi businesses navigating digital transformation, sustainability, and growth."
     },
-    "about": {
-      "eyebrow": "The Programme",
-      "title": "Skills That Drive Business Growth",
-      "body": "Delivered in partnership with ADSM & UAE Academy, the Upskilling Programme offers structured training, certification, and capability development aligned to Abu Dhabi's economic priorities.",
-      "cta": "Browse Programmes →"
-    },
-    "tracks": {
-      "eyebrow": "Learning Tracks",
-      "title": "What We Offer",
-      "t0Title": "Digital Transformation",
-      "t0Body": "From AI adoption to cloud migration — equipping businesses for the digital economy.",
-      "t1Title": "Sustainability & ESG",
-      "t1Body": "Practical training on environmental, social, and governance frameworks.",
-      "t2Title": "Leadership & Management",
-      "t2Body": "Executive development programmes for business leaders.",
-      "t3Title": "Trade & Compliance",
-      "t3Body": "Certification and training on trade documentation, compliance, and market entry."
-    },
-    "cta": {
-      "title": "Build Your Business Capability",
-      "applyCta": "Apply Now →",
-      "browseCta": "Browse All Tracks →"
+    "upcoming": {
+      "eyebrow": "2026 Missions Calendar",
+      "title": "Upcoming Trade Missions",
+      "m0Destination": "Germany — Hannover Messe",
+      "m0Date": "April 22–26, 2026",
+      "m0Sector": "Manufacturing · Energy · Technology",
+      "m1Destination": "Singapore — FinTech Festival",
+      "m1Date": "November 5–9, 2026",
+      "m1Sector": "Financial Services · Technology",
+      "m2Destination": "India — CII Partnership Summit",
+      "m2Date": "October 14–17, 2026",
+      "m2Sector": "Trade · Agriculture · Infrastructure",
+      "applyCta": "Apply"
     }
   },
   "policyAgenda": {
@@ -1759,36 +1657,6 @@
       "title": "Get Certified",
       "applyCta": "Apply Now →",
       "learnCta": "Download Guide →"
-    }
-  },
-  "sponsorshipOpportunities": {
-    "hero": {
-      "eyebrow": "Sponsorship",
-      "title": "Partner with Abu Dhabi Chamber",
-      "body": "Align your brand with Abu Dhabi's most prestigious business institution — through event sponsorship, programme partnerships, and institutional collaboration."
-    },
-    "about": {
-      "eyebrow": "Why Partner with ADCCI",
-      "title": "Reach Abu Dhabi's Business Decision-Makers",
-      "body": "ADCCI's events, publications, and programmes reach 30,000+ member businesses and Abu Dhabi's senior business leadership. Sponsorship is a structured way to align with that audience.",
-      "cta": "Download Sponsorship Guide →"
-    },
-    "packages": {
-      "eyebrow": "Opportunities",
-      "title": "Sponsorship Packages",
-      "p0Title": "Event Sponsor",
-      "p0Body": "Headline or supporting sponsorship for ADCCI's annual events, conferences, and awards.",
-      "p1Title": "Programme Partner",
-      "p1Body": "Long-term programme partnership in specific ADCCI initiatives aligned to your business priorities.",
-      "p2Title": "Media Partner",
-      "p2Body": "Brand presence across ADCCI's publications, digital channels, and member communications.",
-      "p3Title": "Institutional Collaboration",
-      "p3Body": "Strategic MoU-level collaboration for organisations seeking formal institutional alignment with ADCCI."
-    },
-    "cta": {
-      "title": "Let's Talk",
-      "contactCta": "Contact Us →",
-      "downloadCta": "Download Brochure →"
     }
   },
   "skea": {
@@ -2837,6 +2705,92 @@
       "item5Desc": "Family Business Council",
       "adsmName": "Abu Dhabi School of Management",
       "uaeAcademyName": "UAE Academy"
+    }
+  },
+  "shapePolicy": {
+    "hero": {
+      "eyebrow": "Shape Policy",
+      "title": "Giving Abu Dhabi Business a Voice",
+      "body": "ADCCI's policy engagement programmes connect the private sector to the decisions that shape Abu Dhabi's economic future."
+    },
+    "about": {
+      "eyebrow": "Our Role",
+      "title": "From Consultation to Legislation",
+      "body": "We sit at the intersection of business and government, channelling member insights into working groups, policy agendas, and ministerial consultations.",
+      "cta": "Get Involved"
+    },
+    "offerings": {
+      "o0Title": "Policy Agenda",
+      "o0Body": "ADCCI's annual policy priorities, key initiatives, and the legislative milestones we are driving on behalf of members.",
+      "o0Cta": "View Agenda",
+      "o1Title": "Working Groups",
+      "o1Body": "Sector-specific groups where member companies shape the Chamber's policy submissions and stakeholder engagements.",
+      "o1Cta": "Join a Group",
+      "o2Title": "Business Councils",
+      "o2Body": "Twenty-three councils representing the full breadth of Abu Dhabi's commercial ecosystem, from energy to retail.",
+      "o2Cta": "Find a Council"
+    },
+    "cta": {
+      "title": "Shape the Future of Business in Abu Dhabi",
+      "applyCta": "Join the Chamber",
+      "contactCta": "Contact the Policy Team"
+    }
+  },
+  "businessCouncils": {
+    "hero": {
+      "eyebrow": "Business Councils",
+      "title": "Abu Dhabi's 23 Sector Councils",
+      "body": "ADCCI operates 23 business councils spanning every major sector of Abu Dhabi's economy. Each council is a structured forum for policy input, networking, and market access."
+    },
+    "intro": {
+      "eyebrow": "What We Do",
+      "title": "Sector Voice, Chamber Scale",
+      "body": "Each council meets quarterly, produces policy recommendations, and has direct access to government stakeholders through the Chamber's advocacy network.",
+      "cta": "Find Your Council"
+    },
+    "councils": {
+      "eyebrow": "All Councils",
+      "title": "Explore the 23 Sector Councils",
+      "c0": "Energy & Utilities",
+      "c1": "Construction & Real Estate",
+      "c2": "Financial Services & Insurance",
+      "c3": "Tourism & Hospitality",
+      "c4": "Healthcare & Life Sciences",
+      "c5": "Logistics & Transport",
+      "c6": "Technology & Innovation",
+      "c7": "Retail & Consumer Goods",
+      "c8": "Manufacturing & Industry",
+      "c9": "Education & Training",
+      "c10": "Agriculture & Food Security",
+      "c11": "Professional Services",
+      "c12": "Media & Communications",
+      "c13": "Maritime & Ports",
+      "c14": "Aerospace & Defence",
+      "c15": "Franchise & Retail",
+      "c16": "Women in Business",
+      "c17": "Youth Entrepreneurship",
+      "c18": "Family Business",
+      "c19": "SME Development",
+      "c20": "Sustainability & ESG",
+      "c21": "Digital Economy",
+      "c22": "Halal Industry"
+    },
+    "stats": {
+      "sectionLabel": "Impact at a glance",
+      "s0Label": "Councils",
+      "s0Value": "23",
+      "s0Desc": "Sector-specific forums",
+      "s1Label": "Members",
+      "s1Value": "12,000+",
+      "s1Desc": "Active business members",
+      "s2Label": "Sessions per year",
+      "s2Value": "90+",
+      "s2Desc": "Quarterly council meetings"
+    },
+    "cta": {
+      "title": "Join a Council and Shape Policy",
+      "applyCta": "Become a Member",
+      "contactCta": "Contact Us"
     }
   }
 }
