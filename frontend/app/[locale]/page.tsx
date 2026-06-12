@@ -8,7 +8,7 @@ import HomeServicesSection from "@/components/blocks/HomeServicesSection";
 import EconomicOutlookSection from "@/components/blocks/EconomicOutlookSection";
 import HomeImpactStoriesSection from "@/components/blocks/HomeImpactStoriesSection";
 import GlobalLatestNewsEvents from "@/components/blocks/GlobalLatestNewsEvents";
-import AISearchSection from "@/components/blocks/AISearchSection";
+import AISearchBar from "@/components/blocks/AISearchBar";
 import NetworkAffiliatesStrip from "@/components/blocks/NetworkAffiliatesStrip";
 import GlobalLineBeam from "@/components/GlobalLineBeam";
 import GlobalLineTrack from "@/components/GlobalLineTrack";
@@ -35,6 +35,26 @@ export default async function HomePage({
         body={t("hero.body")}
         videoSrc="/videos/video_bg.mp4"
         locale={locale}
+        searchBar={
+          <AISearchBar
+            searchPlaceholder={t("aiSearch.searchPlaceholder")}
+            searchAriaLabel={t("aiSearch.searchAriaLabel")}
+            sendAriaLabel={t("aiSearch.sendAriaLabel")}
+            suggestions={[
+              { id: "s0", label: t("aiSearch.suggestion0") },
+              { id: "s1", label: t("aiSearch.suggestion1") },
+              { id: "s2", label: t("aiSearch.suggestion2") },
+              { id: "s3", label: t("aiSearch.suggestion3") },
+              { id: "s4", label: t("aiSearch.suggestion4") },
+            ]}
+            chips={[
+              { id: "c0", label: t("aiSearch.chip0") },
+              { id: "c1", label: t("aiSearch.chip1") },
+              { id: "c2", label: t("aiSearch.chip2") },
+              { id: "c3", label: t("aiSearch.chip3") },
+            ]}
+          />
+        }
       />
 
       <HomeAboutSection
@@ -183,27 +203,6 @@ export default async function HomePage({
         ]}
       />
 
-      <AISearchSection
-        locale={locale}
-        eyebrow={t("aiSearch.eyebrow")}
-        title={t("aiSearch.title")}
-        searchPlaceholder={t("aiSearch.searchPlaceholder")}
-        searchAriaLabel={t("aiSearch.searchAriaLabel")}
-        sendAriaLabel={t("aiSearch.sendAriaLabel")}
-        suggestions={[
-          { id: "s0", label: t("aiSearch.suggestion0") },
-          { id: "s1", label: t("aiSearch.suggestion1") },
-          { id: "s2", label: t("aiSearch.suggestion2") },
-          { id: "s3", label: t("aiSearch.suggestion3") },
-          { id: "s4", label: t("aiSearch.suggestion4") },
-        ]}
-        chips={[
-          { id: "c0", label: t("aiSearch.chip0") },
-          { id: "c1", label: t("aiSearch.chip1") },
-          { id: "c2", label: t("aiSearch.chip2") },
-          { id: "c3", label: t("aiSearch.chip3") },
-        ]}
-      />
 
       <NetworkAffiliatesStrip
         eyebrow={t("network.eyebrow")}

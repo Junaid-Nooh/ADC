@@ -7,8 +7,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import { EASING, DURATION } from "@/lib/motion";
 import DesktopNav from "./nav/DesktopNav";
 
-const HIDE_THRESHOLD = 120; // px — hide/reveal logic only kicks in past this point
-const DELTA = 5;            // directional dead-zone to suppress micro-scroll jitter
+const HIDE_THRESHOLD  = 120; // px — full-nav hide/reveal kicks in past this point
+const STRIP_THRESHOLD = 40;  // px — utility strip collapses past this point
+const DELTA = 5;             // directional dead-zone to suppress micro-scroll jitter
 
 export default function Navbar() {
   const locale = useLocale();
@@ -20,6 +21,7 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [stripHidden, setStripHidden] = useState(false);
 
   const isHomepage = pathname === `/${locale}`;
   const isTransparent = isHomepage && !scrolled && !panelOpen && !searchOpen;
@@ -57,6 +59,9 @@ export default function Navbar() {
       if (!blocked) {
         if (y <= HIDE_THRESHOLD)       setHidden(false);
         else if (Math.abs(dy) > DELTA) setHidden(dy > 0);
+
+        if (y <= STRIP_THRESHOLD)      setStripHidden(false);
+        else if (Math.abs(dy) > DELTA) setStripHidden(dy > 0);
       }
 
       lastScrollYRef.current = y;
@@ -77,7 +82,7 @@ export default function Navbar() {
 
   const handlePanelChange = useCallback((open: boolean) => {
     setPanelOpen(open);
-    if (open) setHidden(false);
+    if (open) { setHidden(false); setStripHidden(false); }
   }, []);
   const handleSearchChange = useCallback((open: boolean) => {
     setSearchOpen(open);
@@ -119,6 +124,7 @@ export default function Navbar() {
         isTransparent={isTransparent}
         locale={locale}
         altHref={altHref}
+        stripHidden={stripHidden}
         onPanelChange={handlePanelChange}
         onSearchChange={handleSearchChange}
         onMobileMenuChange={handleMobileMenuChange}
