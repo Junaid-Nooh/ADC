@@ -99,6 +99,17 @@ function CloseIcon() {
   );
 }
 
+function GridIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <rect x="14" y="14" width="7" height="7" rx="1"/>
+    </svg>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // SearchForm
 // ---------------------------------------------------------------------------
@@ -339,13 +350,12 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
 
       {/* ----------------------------------------------------------------
           Utility strip — visible on all desktop breakpoints (nav-split+)
-          Contains: search, language toggle, login
+          Contains: search, find businesses, login, language — grouped in a pill
           ---------------------------------------------------------------- */}
-      <div className={`hidden nav-split:flex page-x items-center py-1 ${isTransparent ? "" : "border-b border-foreground/8"}`}>
-        {/* w-full + justify-end so the search overlay can stretch the full content width */}
-        <div ref={stripRegionRef} className="relative flex items-center justify-end gap-2 w-full">
+      <div className="hidden nav-split:flex page-x items-center py-1.5 justify-end">
+        <div ref={stripRegionRef} className="relative flex items-center">
 
-          {/* Strip controls — fade out when search opens */}
+          {/* Pill container — controls fade out when search opens */}
           <motion.div
             animate={{
               opacity: controlsVisible ? 1 : 0,
@@ -353,9 +363,11 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
                 ? { duration: 0 }
                 : controlsVisible
                   ? { type: "tween", ease: EASING.out, duration: DURATION.base, delay: 0.08 }
-                  : { type: "tween", ease: EASING.in,  duration: DURATION.quick },
+                  : { type: "tween", ease: EASING.in, duration: DURATION.quick },
             }}
-            className={`flex items-center gap-1${controlsVisible ? "" : " pointer-events-none select-none"}`}
+            className={`flex items-center p-1 rounded-xl${controlsVisible ? "" : " pointer-events-none select-none"} ${
+              isTransparent ? "bg-surface/10" : "bg-foreground/[0.06]"
+            }`}
             aria-hidden={!controlsVisible || undefined}
           >
             {/* Search toggle */}
@@ -366,39 +378,54 @@ export default function DesktopNav({ isTransparent, locale, altHref, onPanelChan
               aria-expanded={isSearchOpen}
               aria-controls="nav-search-input"
               onClick={openSearch}
-              className={`flex items-center justify-center w-8 h-8 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${iconCls}`}
+              className={`flex items-center justify-center w-8 h-8 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${iconCls}`}
             >
               <SearchIcon />
             </button>
 
-            {/* Separator between search and lang/login cluster */}
-            <span aria-hidden="true" className={`w-px h-3.5 mx-1 ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
+            <span aria-hidden="true" className={`w-px h-[18px] ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
+
+            {/* Find Businesses */}
+            <Link
+              href={`/${locale}/network`}
+              className={`flex items-center gap-1.5 h-8 px-3 text-body-sm font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+                isTransparent
+                  ? "text-surface/80 hover:text-surface hover:bg-surface/[0.14]"
+                  : "text-foreground-muted hover:text-foreground hover:bg-scrim-5"
+              }`}
+            >
+              <GridIcon />
+              {t("findBusinesses")}
+            </Link>
+
+            <span aria-hidden="true" className={`w-px h-[18px] ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
+
+            {/* Login */}
+            <Link
+              href="/member-portal"
+              className={`flex items-center gap-1.5 h-8 px-3 text-body-sm font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+                isTransparent
+                  ? "text-surface/80 hover:text-surface hover:bg-surface/[0.14]"
+                  : "text-foreground-muted hover:text-foreground hover:bg-scrim-5"
+              }`}
+            >
+              <PersonIcon />
+              {t("login")}
+            </Link>
+
+            <span aria-hidden="true" className={`w-px h-[18px] ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
 
             {/* Language toggle */}
             <Link
               href={altHref}
               hrefLang={locale === "en" ? "ar" : "en"}
-              className={`flex items-center h-8 px-2.5 text-body-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+              className={`flex items-center h-8 px-3 text-body-sm font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
                 isTransparent
-                  ? "text-surface/80 hover:text-surface hover:bg-surface/10"
+                  ? "text-surface/80 hover:text-surface hover:bg-surface/[0.14]"
                   : "text-foreground-muted hover:text-foreground hover:bg-scrim-5"
               }`}
             >
               {t("language")}
-            </Link>
-
-            {/* Login */}
-            <Link
-              href="/member-portal"
-              aria-label={t("login")}
-              className={`flex items-center gap-1.5 h-8 px-2.5 text-body-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
-                isTransparent
-                  ? "text-surface/80 hover:text-surface hover:bg-surface/10"
-                  : "text-foreground-muted hover:text-foreground hover:bg-scrim-5"
-              }`}
-            >
-              <PersonIcon />
-              <span>{t("login")}</span>
             </Link>
           </motion.div>
 
