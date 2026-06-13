@@ -24,6 +24,11 @@ const TEMPLATES = [
     body: 'Hero + form slot + optional side panel. Used for contact, join/apply.',
   },
   {
+    slug: 'membership-application',
+    title: 'FormPageTemplate — multi-step application',
+    body: 'The flagship multi-step membership form: Stepper + per-step validation + live summary panel + in-page success. Reusable pattern for any multi-step form.',
+  },
+  {
     slug: 'content',
     title: 'ContentPageTemplate',
     body: 'Hero + section children. Used for about, chairmans-message, vision-and-mission, leadership.',

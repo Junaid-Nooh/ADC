@@ -18,11 +18,11 @@ Items that need a person (not Claude) to act on, with enough context that the ri
 - **Owner:** Procurement / brand.
 - **Once obtained:** Replace Inter with self-hosted Graphik Arabic via `next/font/local`; re-verify type ramp.
 
-### Standardise membership tier names
-- **What:** Sitemap (`docs/sitemap/ia-proposed-v1.md`) lists `Essential / Elite / Elite Plus`; `join.html` wireframe shows `Sole Proprietor / SME / Corporate`. They're not synonyms.
-- **Why it's blocking:** `join` and `join/apply` pages can't be built until the canonical tier names exist.
+### Standardise membership tier names — PARTIALLY RESOLVED (2026-06-14)
+- **What:** Sitemap (`docs/sitemap/ia-proposed-v1.md`) lists `Essential / Elite / Elite Plus`; the old `join.html` wireframe showed `Sole Proprietor / SME / Corporate`; the current v2.2 wireframe shows `Standard / Advanced / Corporate`.
+- **Resolution:** The membership-02 build adopted the **v2.2 wireframe set — Standard / Advanced / Corporate** (Advanced = recommended), defined once in `frontend/lib/membership-tiers.ts` and labelled under `messages/{en,ar}.json → membership.tiers.*`. The old `Sole Proprietor/SME/Corporate` names and their invented AED prices were removed.
+- **Still needed:** Membership team to **confirm these are the canonical names** and reconcile the sitemap's `Essential/Elite/Elite Plus` (update or retire `docs/sitemap/ia-proposed-v1.md`). See "Confirm real membership tier pricing" below.
 - **Owner:** Membership team / Ali Ahmad Mohssin.
-- **Once decided:** Add canonical labels to `messages/{en,ar}.json` under `membership.tiers.*`; remove the loser from the docs.
 
 ### Decide coming-soon strategy for Phase 2 pages
 - **What:** `coming-soon.html` template exists. Which of the 44 pages launch with it vs. real content?
@@ -243,3 +243,46 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** The three sector-report cards on the home page Economic Outlook carousel use `href="#"` as a placeholder. Each card should link to the published report PDF or detail page.
 - **Affects:** `frontend/app/[locale]/page.tsx` — `slides` array passed to `<EconomicOutlookSection>` (slide0, slide1, slide2 `href` props).
 - **Owner:** Content / Research team — needs the published PDF URLs or report detail page paths for the three BEI sector reports.
+
+---
+
+## Membership section (feat/membership-02, added 2026-06-14)
+
+### Confirm real membership tier pricing
+- **What:** All three tiers (Standard / Advanced / Corporate) currently render an honest "Pricing — to be confirmed" placeholder. No prices are stored anywhere (`frontend/lib/membership-tiers.ts` deliberately holds no numbers; the old invented AED 800/1,500/5,000 figures were removed).
+- **Why it's blocking:** Tier cards on `/membership` and the Join summary panel show TBC until real annual fees exist. Launch-blocking for the membership pages.
+- **Owner:** Membership team / finance.
+- **Once decided:** Add the fee strings to `messages/{en,ar}.json` and surface them in `TierCard` + `MembershipSummaryPanel` (replace the `membership.tiers.priceTbc` label with a real price field).
+
+### Wire the membership application submit endpoint
+- **What:** `MembershipApplicationForm` validates and shows an **in-page success state only** — it does not POST anywhere, and selected document files are held client-side (never uploaded).
+- **Why it's blocking:** No application is actually received. Launch-blocking.
+- **Owner:** Backend / integrations.
+- **Once available:** Add a server action / API route, wire it into `submit()` in `frontend/components/membership/MembershipApplicationForm.tsx`, and implement real document upload (size/type limits already hinted in the UI).
+
+### Arabic translations for the `membership` namespace
+- **What:** Every `membership.*` key in `messages/ar.json` is a `[TRANSLATE]` placeholder (203 keys).
+- **Why it's blocking:** `/ar/membership` and `/ar/membership/join` render English-with-prefix text.
+- **Owner:** Arabic content / translation.
+- **Once available:** Replace each `[TRANSLATE] …` value with the real Arabic; run `/i18n-check`.
+
+### Supply real membership tier preselect / shared-state backend (if needed)
+- **What:** Selecting a tier on `/membership` preselects it on `/membership/join` via `?tier=` (server-read, no backend needed today). If membership state must persist across sessions or tie to an account, that needs a backend.
+- **Owner:** Product / backend — only if cross-session persistence is required.
+
+### Atmospheric imagery for the membership Overview
+- **What:** The Overview hero and "Tangible Outcomes" cards use the standard labelled `ImagePlaceholder`, not real photography.
+- **Why:** Per the imagery doctrine these are *atmospheric* surfaces that want real, licensed, on-brand Gulf/Abu Dhabi photography (never grey blocks long-term).
+- **Owner:** Brand / content.
+- **Once available:** Provide hero + 3 outcome images; wire `imageSrc` into `PageHero` and the outcome cards.
+
+### Real member testimonials for the Overview
+- **What:** The Overview testimonials block renders **honest monogram placeholders** + bracketed placeholder quotes (names/roles marked "TBC"). See also "Supply real member testimonials" above.
+- **Why:** Identity content must never be stock/AI faces or invented quotes.
+- **Owner:** Membership / marketing.
+- **Once available:** Replace `membership.overview.testimonials.*` quotes/names/roles; supply optional real portraits (else the monogram stays).
+
+### Confirm membership processing-time / SLA figures
+- **What:** Several copy points say "a few business days (timeframe to be confirmed)" and the wireframe flagged ack/activation/renewal windows as TBC (e.g. acknowledgement within 1 hour, activation 24h, renewal reminder 30 days).
+- **Owner:** Membership team.
+- **Once confirmed:** Update `membership.apply.*` / `membership.faqs.*` / `membership.overview.howItWorks.*` with the real SLAs.

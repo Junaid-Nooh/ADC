@@ -8,7 +8,9 @@ import Accordion from '@/components/Accordion';
 import ImageAccordion from '@/components/blocks/ImageAccordion';
 import Tabs from '@/components/Tabs';
 import Carousel from '@/components/Carousel';
-import { Input, Textarea, Select, FieldLabel, FieldError } from '@/components/form';
+import { Input, Textarea, Select, FieldLabel, FieldError, FormField } from '@/components/form';
+import TierCard from '@/components/membership/TierCard';
+import StepperDemo from './StepperDemo';
 
 export default function ComponentsPage() {
   return (
@@ -171,7 +173,8 @@ export default function ComponentsPage() {
             <FieldLabel htmlFor="ds-tier">Membership tier</FieldLabel>
             <Select id="ds-tier">
               <option value="">Choose…</option>
-              <option value="sme">SME</option>
+              <option value="standard">Standard</option>
+              <option value="advanced">Advanced</option>
               <option value="corporate">Corporate</option>
             </Select>
           </div>
@@ -179,6 +182,66 @@ export default function ComponentsPage() {
             <FieldLabel htmlFor="ds-msg">Message</FieldLabel>
             <Textarea id="ds-msg" placeholder="How can we help?" />
           </div>
+        </div>
+      </Section>
+
+      <Section title="FormField" description="Generic label + control + error/hint composite. Render-prop wires id, aria-invalid, and aria-describedby onto any control (Input, Select, Textarea, or a custom upload widget).">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
+          <FormField id="ff-name" label="Name" required hint="As registered on your trade licence.">
+            {(a) => <Input {...a} placeholder="Enter your name" />}
+          </FormField>
+          <FormField id="ff-email" label="Email" required error="Please enter a valid email address.">
+            {(a) => <Input {...a} type="email" placeholder="you@example.com" />}
+          </FormField>
+        </div>
+      </Section>
+
+      <Section title="Stepper" description="Generic multi-step progress indicator. Animated layoutId active fill (spring; instant under reduced-motion). Visited steps are clickable. RTL-safe. Reused by the membership application form.">
+        <StepperDemo />
+      </Section>
+
+      <Section title="TierCard" description="Membership tier card. Consumes the shared tier source. Pricing is an honest 'to be confirmed' placeholder — never a number. The recommended tier carries a brand border + badge; the CTA preselects the tier on the Join page via ?tier=.">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl">
+          <TierCard
+            id="standard"
+            tagline="Standard"
+            name="Standard Membership"
+            description="Ideal for individual businesses, startups, and entrepreneurs."
+            features={['Membership certificate', 'Events and networking', 'Publications library', 'Directory listing']}
+            recommendedLabel="Recommended"
+            annualFeeLabel="Annual Fee"
+            priceTbcLabel="Pricing — to be confirmed"
+            priceTbcNote="Contact the membership team for current rates."
+            ctaLabel="Apply — Standard"
+            ctaHref="#"
+          />
+          <TierCard
+            id="advanced"
+            tagline="Advanced"
+            name="Advanced Membership"
+            description="For growing businesses seeking deeper engagement."
+            features={['All Standard benefits', 'Priority event registration', 'Matchmaking programmes', 'Members-only resources', 'Dedicated account manager']}
+            recommended
+            recommendedLabel="Recommended"
+            annualFeeLabel="Annual Fee"
+            priceTbcLabel="Pricing — to be confirmed"
+            priceTbcNote="Contact the membership team for current rates."
+            ctaLabel="Apply — Advanced"
+            ctaHref="#"
+          />
+          <TierCard
+            id="corporate"
+            tagline="Corporate"
+            name="Corporate Membership"
+            description="For large enterprises seeking maximum engagement and visibility."
+            features={['All Advanced benefits', 'Board-level roundtables', 'Custom research', 'Speaking opportunities', 'Multi-entity options', 'Dedicated advisory team']}
+            recommendedLabel="Recommended"
+            annualFeeLabel="Annual Fee"
+            priceTbcLabel="Pricing — to be confirmed"
+            priceTbcNote="Contact the membership team for current rates."
+            ctaLabel="Apply — Corporate"
+            ctaHref="#"
+          />
         </div>
       </Section>
     </>
