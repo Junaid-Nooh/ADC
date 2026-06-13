@@ -8,6 +8,7 @@ import LogoMarquee from '@/components/blocks/LogoMarquee';
 import StatsBar from '@/components/blocks/StatsBar';
 import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
 import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
+import FadeUp from '@/components/primitives/FadeUp';
 import GlobalLineTrack from '@/components/GlobalLineTrack';
 import GlobalLineBeam from '@/components/GlobalLineBeam';
 
@@ -97,31 +98,39 @@ export default async function PartnersPage({ params }: Props) {
         ]}
       />
 
-      {/* Global Chamber Network */}
+      {/* Global Chamber Network — numbered editorial list (regions are real content) */}
       <section className="page-x section-y-md bg-scrim-5" aria-label={t('network.eyebrow')}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           <SectionHeader
             eyebrow={t('network.eyebrow')}
             title={t('network.title')}
             body={t('network.body')}
-            className="mb-12"
           />
-          <div>
+          <ul className="border-b border-divider">
             {REGIONS.map((i) => (
-              <div
+              <FadeUp
                 key={i}
-                className="py-8 border-t border-divider"
+                as="li"
+                delay={i * 0.06}
+                className="flex items-baseline gap-6 py-8 border-t border-divider"
               >
-                <h3 className="text-heading-1 text-foreground mb-2">
-                  {t(`network.r${i}Title`)}
-                </h3>
-                <p className="text-body-md font-light text-foreground-muted">
-                  {t(`network.r${i}Body`)}
-                </p>
-              </div>
+                <span
+                  aria-hidden="true"
+                  className="text-display-3 font-light text-foreground-subtle tabular-nums leading-none"
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-heading-1 text-foreground mb-2">
+                    {t(`network.r${i}Title`)}
+                  </h3>
+                  <p className="text-body-md font-light text-foreground-muted">
+                    {t(`network.r${i}Body`)}
+                  </p>
+                </div>
+              </FadeUp>
             ))}
-            <div className="border-t border-divider" />
-          </div>
+          </ul>
         </div>
       </section>
 
