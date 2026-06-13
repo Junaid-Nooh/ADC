@@ -1,0 +1,94 @@
+# TRIAGE.md — Page Status Registry
+
+Every public route classified. Updated as sections are polished.
+
+**Status legend:**
+- `polished` — production-quality, reference-grade
+- `half-baked` — wired but content-thin, design not fully elevated, or template-only scaffold
+- `stub` — minimal scaffold (< ~50 lines or hero+about+CTA only), not yet built out
+
+All page files live under `frontend/app/[locale]/`. All wireframes live under `docs/wireframes/v2.2/` (fall back to `v2/` if a v2.2 file is missing).
+
+---
+
+## Polished
+
+| Page file | URL | Template | Notes |
+|---|---|---|---|
+| `page.tsx` | `/` | None (direct composition) | Reference page. 12 sections. Full i18n, animated. |
+| `affiliates/page.tsx` | `/affiliates` | None (direct composition) | Affiliates hub. 7 spotlight sections, sticky anchor nav. |
+| `affiliates/arbitratead/page.tsx` | `/affiliates/arbitratead` | None (direct composition) | Reference page. Canonical affiliate deep-dive pattern. |
+| `affiliates/skea/page.tsx` | `/affiliates/skea` | None (direct composition) | Full affiliate deep-dive. Uses VisionMissionPanel, ImageAccordion. |
+| `affiliates/adybc/page.tsx` | `/affiliates/adybc` | None (direct composition) | Full affiliate deep-dive. |
+| `affiliates/adbwc/page.tsx` | `/affiliates/adbwc` | None (direct composition) | Full affiliate deep-dive. |
+| `affiliates/efa/page.tsx` | `/affiliates/efa` | None (direct composition) | Full affiliate deep-dive. |
+| `explore/about-us/page.tsx` | `/explore/about-us` | None (direct composition) | Reference page. Chairman section, Vision block, Journey, Leadership. |
+
+---
+
+## Half-baked
+
+Pages that are wired and render but need design elevation, content depth, or block-level refinement.
+
+| Page file | URL | Template | Wireframe | Key gaps |
+|---|---|---|---|---|
+| `explore/history/page.tsx` | `/explore/history` | None / direct | `v2.2/explore-history.html` | 112 lines — implemented but not reference-grade; timeline milestone images are placeholder |
+| `explore/leadership/page.tsx` | `/explore/leadership` | None / direct | `v2.2/explore-leadership.html` | 160 lines — board/executive grid exists; leadership photos and names are placeholder per HUMAN-TASKS.md |
+| `explore/partners/page.tsx` | `/explore/partners` | None / direct | `v2.2/explore-partners.html` | 141 lines — partner marquee exists; 14 partner logos are placeholder per HUMAN-TASKS.md |
+| `services/page.tsx` | `/services` | `DetailPageTemplate.tsx` | (check v2.2) | ServicesFilterSection, testimonials, FAQs present — needs design elevation |
+| `membership/join/page.tsx` | `/membership/join` | `DetailPageTemplate.tsx` | (check v2.2) | Benefits, tiers, process, FAQs present — needs design elevation |
+| `whats-on/events/page.tsx` | `/whats-on/events` | `ListingPageTemplate.tsx` | (check v2.2) | Upcoming/past event cards, filters present — needs design elevation |
+| `grow/page.tsx` | `/grow` | None / direct | `v2.2/grow.html` (check) | 116 lines — 3-4 section tiles wired, shallow content |
+| `grow/innovate/member-privileges/page.tsx` | `/grow/innovate/member-privileges` | `DetailPageTemplate.tsx` | `v2.2/grow-innovate-chamber-boost.html` (closest) | 125 lines — intro, catalogue, steps, partner section; needs visual elevation |
+| `grow/connect/trade-missions/page.tsx` | `/grow/connect/trade-missions` | `DetailPageTemplate.tsx` | `v2.2/grow-connect.html` | 65 lines — wired but minimal content |
+| `grow/ecosystem/business-councils/page.tsx` | `/grow/ecosystem/business-councils` | `HubPageTemplate.tsx` | `v2.2/grow-ecosystem-business-councils.html` | 65 lines — wired, minimal |
+| `grow/shape-policy/page.tsx` | `/grow/shape-policy` | `HubPageTemplate.tsx` | `v2.2/grow-shape-policy.html` | 55 lines — hub scaffold with sub-nav links |
+| `grow/shape-policy/working-groups/page.tsx` | `/grow/shape-policy/working-groups` | `DetailPageTemplate.tsx` | `v2.2/grow-shape-policy-working-groups.html` | 67 lines — minimal |
+| `grow/connect/page.tsx` | `/grow/connect` | `HubPageTemplate.tsx` | `v2.2/grow-connect.html` | 42 lines — intro + sub-nav links only |
+| `grow/connect/matchmaking/page.tsx` | `/grow/connect/matchmaking` | `DetailPageTemplate.tsx` | `v2.2/grow-connect-matchmaking.html` | 44 lines — minimal |
+| `grow/connect/global-tenders/page.tsx` | `/grow/connect/global-tenders` | `ListingPageTemplate.tsx` | `v2.2/grow-connect-global-tenders.html` | 38 lines — minimal |
+| `grow/connect/international-opportunities/page.tsx` | `/grow/connect/international-opportunities` | `ListingPageTemplate.tsx` | `v2.2/grow-connect-international-opportunities.html` | 36 lines — minimal |
+| `grow/innovate/sustainability-label/page.tsx` | `/grow/innovate/sustainability-label` | `DetailPageTemplate.tsx` | `v2.2/grow-innovate-sustainability-label.html` | 49 lines — minimal |
+
+---
+
+## Stub / wireframe-state
+
+Pages that exist as route scaffolding only (hero + minimal content, or ~36–42 lines).
+
+| Page file | URL | Target template | Wireframe | Notes |
+|---|---|---|---|---|
+| `affiliates/adsm/page.tsx` | `/affiliates/adsm` | None (direct, full affiliate pattern) | (check v2) | Hero + about + stats + CTABanner only — needs full 13-block affiliate deep-dive |
+| `affiliates/adfbc/page.tsx` | `/affiliates/adfbc` | None (direct, full affiliate pattern) | (check v2) | Same stub pattern as ADSM |
+| `grow/insights/page.tsx` | `/grow/insights` | `HubPageTemplate.tsx` | `v2.2/grow-insights.html` | 42 lines — BEI/reports listing not yet built |
+| `grow/innovate/page.tsx` | `/grow/innovate` | `HubPageTemplate.tsx` | `v2.2/grow-innovate.html` | 36 lines — sub-nav scaffold only |
+| `grow/shape-policy/agenda/page.tsx` | `/grow/shape-policy/agenda` | `DetailPageTemplate.tsx` | `v2.2/grow-shape-policy-agenda.html` | 36 lines — stub |
+| `whats-on/news/page.tsx` | `/whats-on/news` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
+| `whats-on/gallery/page.tsx` | `/whats-on/gallery` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
+| `whats-on/publications/page.tsx` | `/whats-on/publications` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
+| `whats-on/reports/page.tsx` | `/whats-on/reports` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
+| `whats-on/resources/page.tsx` | `/whats-on/resources` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
+| `membership/page.tsx` | `/membership` | `HubPageTemplate.tsx` | (check v2.2) | Hub scaffold — membership join flow exists but hub landing minimal |
+| `contact/page.tsx` | `/contact` | `FormPageTemplate.tsx` | `v2.2/contact.html` | Not yet built |
+| `directory/page.tsx` | `/directory` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
+| `faq/page.tsx` | `/faq` | `ContentPageTemplate.tsx` | `v2.2/faq.html` | Not yet built |
+| `search/page.tsx` | `/search` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
+| `coming-soon/page.tsx` | `/coming-soon` | None | — | Utility holding page |
+
+---
+
+## Section build order
+
+| # | Section label | Pages in scope | Priority rationale |
+|---|---|---|---|
+| 01 | Explore cluster | `explore/history`, `explore/leadership`, `explore/partners` | Share blocks with About Us reference; high-value narrative pages; most gaps are content/asset, not component |
+| 02 | Affiliates stubs | `affiliates/adsm`, `affiliates/adfbc` | Blocks already exist; mechanical lift to full 13-block affiliate pattern |
+| 03 | Services + Events | `services`, `whats-on/events` | Template-based inner pages close to polished; good early template validation |
+| 04 | Grow hub + Connect | `grow`, `grow/connect`, all connect sub-pages | Structural cluster with shared hub+listing pattern |
+| 05 | Grow Innovate | `grow/innovate`, `grow/innovate/member-privileges`, `grow/innovate/sustainability-label` | Benefits from refined patterns from 04 |
+| 06 | Grow Shape Policy | `grow/shape-policy`, `grow/shape-policy/agenda`, `grow/shape-policy/working-groups` | Small cluster, policy content type |
+| 07 | Grow Insights | `grow/insights` | BEI/reports listing; shares EconomicOutlookSection language |
+| 08 | What's On cluster | `whats-on/news`, `whats-on/gallery`, `whats-on/publications`, `whats-on/reports`, `whats-on/resources` | Listing template; content-heavy |
+| 09 | Membership | `membership`, `membership/join` | HubPageTemplate; completes the membership flow |
+| 10 | Utilities | `faq`, `contact`, `directory`, `search` | Simplest pages; form + listing templates |
+| 11 | Grow Ecosystem | `grow/ecosystem/business-councils` | Least wireframe coverage; smallest audience |

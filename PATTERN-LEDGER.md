@@ -1,0 +1,96 @@
+# PATTERN-LEDGER.md — Shared Patterns, Blocks, and Elevations
+
+A living registry of canonical patterns, reusable blocks, and proposed elevations. Every section appends to this file. New patterns are added when a section creates a block or codifies a composition rule. Supersession flags mark when a new entry replaces or improves on an older one.
+
+**Statuses:**
+- `canonical` — production-grade, used in reference pages, do not deviate without a new ledger entry
+- `proposed` — not yet implemented; first section to need it should implement and flip to canonical
+- `superseded` — an older pattern replaced by a better one (kept for history)
+
+---
+
+## Blocks
+
+| Pattern | File | Status | Used in | Notes |
+|---|---|---|---|---|
+| PageHero | `frontend/components/blocks/PageHero.tsx` | canonical | Home, all affiliate pages, all explore pages, all inner pages | Ken Burns media, word-stagger title (55ms/word), perspective-tilt entrance. Sizes: `sm` (listing/form), `md` (hub/detail), `full` (home/campaign). |
+| SectionHeader | `frontend/components/blocks/SectionHeader.tsx` | canonical | Everywhere | Always `mb-12`. Eyebrow: `text-body-md font-light text-brand`. Never uppercase eyebrows. |
+| AffiliateHeroSection | `frontend/components/blocks/AffiliateHeroSection.tsx` | canonical | All affiliate deep-dive pages | Glass panel (`backdrop-blur-heavy bg-glass-35 rounded-card`), logo above panel, CTA with `self-start` (never `w-full`). |
+| EditorialAboutSection | `frontend/components/blocks/EditorialAboutSection.tsx` | canonical | arbitrateAD, all affiliate deep-dives | Two-col image cluster + body + optional tags + dual CTAs. |
+| VisionMissionPanel | `frontend/components/blocks/VisionMissionPanel.tsx` | canonical | SKEA, ADYBC, ADBWC, EFA (all non-arbitrateAD affiliates) | Full-bleed dark, background image + overlay, tab switcher, `text-display-0` title + `text-body-md` body. Never use glass card variant. |
+| VisionMissionTab | `frontend/components/blocks/VisionMissionTab.tsx` | canonical | arbitrateAD only | Hardcoded to arbitrateAD translation keys. Do not reuse on other pages. |
+| ImageAccordion | `frontend/components/blocks/ImageAccordion.tsx` | canonical | SKEA, ADYBC, ADBWC, EFA (offerings) | Two-col: left image crossfade + right accordion. Items require `image` path. |
+| KeyStrengthsSection | `frontend/components/blocks/KeyStrengthsSection.tsx` | canonical | All affiliate deep-dive pages | Dark full-bleed (`bg-section-dark`), glass accordion panel (`bg-glass-30 backdrop-blur-heavy`), per-item background image. Min-height: `section-h-ks` (620px). Never build inline JSX for this section. |
+| StatsBar | `frontend/components/blocks/StatsBar.tsx` | canonical | All affiliate deep-dive pages, Home | `layout="editorial"` for affiliate pages (light bg, vertical label/value/desc rows). `layout="grid"` for campaign/global pages. `variant="brand"` only for closing/campaign contexts. Always pass `ariaLabel`. |
+| LeadershipGrid | `frontend/components/blocks/LeadershipGrid.tsx` | canonical | All affiliate deep-dive pages, About Us | Applies its own `section-y-md` internally — do not wrap in another `section-y-md`. `header.body` is optional — omit when namespace has no description key. |
+| GlobalLatestNewsEvents | `frontend/components/blocks/GlobalLatestNewsEvents.tsx` | canonical | All affiliate deep-dive pages, Home | Pulls 8 canonical ADCCI events from `common.latestEvents`. Never rebuild the items array inline. Never import `LatestNewsEventsSection` directly on a page. Handles its own `getTranslations` call — no `tCommon` needed on the page. |
+| FullBleedGlassSection | `frontend/components/blocks/FullBleedGlassSection.tsx` | canonical | All affiliate deep-dive pages | Ecosystem/network narrative. Full-bleed background, glass content panel. |
+| NetworkAffiliatesStrip | `frontend/components/blocks/NetworkAffiliatesStrip.tsx` | canonical | All affiliate deep-dive pages | Shows the OTHER 4 affiliates — not the current page's affiliate. Items accept `desc` (text) or `logoSrc`/`logoAlt`/`logoWidth`/`logoHeight` (logo). |
+| CTABanner | `frontend/components/blocks/CTABanner.tsx` | canonical | Global and campaign pages only | `variant="dark"` or `variant="brand"`. Never on affiliate deep-dive pages — use the affiliate CTA inline pattern instead. |
+| FAQSection | `frontend/components/blocks/FAQSection.tsx` | canonical | Services, Membership Join, and FAQ page | 2-col layout (5-col header+cta, 7-col accordion). |
+| EconomicOutlookSection | `frontend/components/blocks/EconomicOutlookSection.tsx` | canonical | Home | Glass report icon carousel with SVG connector animation. |
+| ProcessStepsSection | `frontend/components/blocks/ProcessStepsSection.tsx` | canonical | arbitrateAD, any page with step images | Requires `steps[].image` (real path). Skip entirely if step images don't exist. |
+| ProgrammeStrip | `frontend/components/blocks/ProgrammeStrip.tsx` | canonical | Services, Membership | Repeating 2-col sections, alternating image side, features list. |
+| AsymmetricImageGrid | `frontend/components/blocks/AsymmetricImageGrid.tsx` | canonical | Affiliate CTA inline section | 3-image asymmetric grid (left portrait + top-right landscape + bottom-right landscape). |
+| TwoColumnBodySection | `frontend/components/blocks/TwoColumnBodySection.tsx` | canonical | About Us intro | Animated intro paragraph split, two columns. |
+| OurJourneySection | `frontend/components/blocks/OurJourneySection.tsx` | canonical | About Us | Timeline/journey with dual images. |
+| HomeAboutSection | `frontend/components/blocks/HomeAboutSection.tsx` | canonical | Home only | 6-tab feature section with image + text per tab, word-stagger title swap, image crossfade. |
+| CardGrid | `frontend/components/blocks/CardGrid.tsx` | canonical | Services, Events, and any content listing | Variants: `service`, `event`, `news`, `person`, `affiliate`, `business`. Columns: 2, 3, or 4. |
+| NewsletterBlock | `frontend/components/blocks/NewsletterBlock.tsx` | canonical | Any closing or mid-page newsletter capture | Variants: `dark`, `brand`, `light`. |
+| BEIReportsSection | `frontend/components/blocks/BEIReportsSection.tsx` | canonical | Home, Grow Insights | 2-col sticky header + scrolling report cards with badges. |
+
+---
+
+## Templates
+
+| Template | File | Status | Use when |
+|---|---|---|---|
+| DetailPageTemplate | `frontend/components/templates/DetailPageTemplate.tsx` | canonical | Single-focus inner pages with optional closing CTA (Services, Join, event detail) |
+| ListingPageTemplate | `frontend/components/templates/ListingPageTemplate.tsx` | canonical | Filter + cards + pagination pages (Events, News, Directory, Reports) |
+| HubPageTemplate | `frontend/components/templates/HubPageTemplate.tsx` | canonical | Multi-section hub pages with optional sticky anchor nav (Grow, Membership, Affiliates hub) |
+| FormPageTemplate | `frontend/components/templates/FormPageTemplate.tsx` | canonical | Form + optional side panel pages (Contact, Application) |
+| ContentPageTemplate | `frontend/components/templates/ContentPageTemplate.tsx` | canonical + proposed elevation | Minimal Navbar + PageHero + children + Footer. **Proposed:** add optional `closingCta?: CTABannerProps` prop to match `DetailPageTemplate`. |
+
+---
+
+## Primitives
+
+| Primitive | File | Status | Notes |
+|---|---|---|---|
+| FadeUp | `frontend/components/primitives/FadeUp.tsx` | canonical | Default scroll-reveal for single elements. Uses `transitions.modal`. Respects `useReducedMotion()`. Viewport: `{ once: true, margin: '-80px 0px' }`. |
+| CarouselNav | `frontend/components/primitives/CarouselNav.tsx` | canonical | Always bottom-start of carousel section, in its own row after the content. View-all CTA always top-end of the header row. Never in a header row or gutter column. |
+| Container | `frontend/components/primitives/Container.tsx` | canonical | `size="default"` (page-x), `"narrow"` (max-w-3xl), `"wide"` (max-w-1440px), `"full"`. |
+| Section | `frontend/components/primitives/Section.tsx` | canonical | `padding="sm|md|lg|none"`, `background="none|surface|muted|dark|brand"`. |
+| Stack | `frontend/components/primitives/Stack.tsx` | canonical | Flexbox layout primitive. |
+| Grid | `frontend/components/primitives/Grid.tsx` | canonical | CSS Grid layout primitive with responsive cols. |
+
+---
+
+## Composition rules (pattern rules, not components)
+
+| Rule | Defined in | Status | Description |
+|---|---|---|---|
+| Affiliate CTA inline | `.claude/rules/page-building-process.md` | canonical | `AsymmetricImageGrid` + `SectionHeader` + `Button variant="outline-dark"` + `TextLink direction="start"`. Used on all affiliate pages instead of `CTABanner`. |
+| Post-hero z-[20] wrapper | `.claude/rules/global-line-depth.md` | canonical | All post-hero content on non-home pages wraps in `<div className="relative z-[20] bg-surface">`. Footer goes inside. Hero and Navbar stay outside. |
+| SectionHeader mb-12 | `.claude/rules/design-system.md` | canonical | Every `SectionHeader` carries `mb-12` unless it is in a side-by-side grid column (where column gap defines the rhythm). |
+| Button group gap-4 | `.claude/rules/design-system.md` | canonical | Any `flex` row of two or more `Button`/`TextLink` elements uses `gap-4`. No other value. |
+| Carousel section layout | `.claude/rules/design-system.md` | canonical | Three zones: header row (title start, view-all end), content row (full-width carousel), footer row (`CarouselNav` start). Never put nav in header row. |
+| Stagger container viewport | `.claude/rules/animation.md` | canonical | All scroll-triggered `motion.div` use `viewport: { once: true, margin: '-80px 0px' }`. |
+| No section border dividers | `.claude/rules/design-system.md` | canonical | Never `border-b` or `border-t` on `<section>` or wrapper `<div>`. Rhythm via spacing + background contrast only. |
+| Affiliate NetworkAffiliatesStrip exclusion | `.claude/rules/page-building-process.md` | canonical | Strip shows OTHER affiliates, not the current page's. Each affiliate explicitly lists the 4 others. |
+| One getTranslations per page | `.claude/rules/page-building-process.md` | canonical | Affiliate pages make a single `getTranslations({ locale, namespace: '{slug}' })` call. `GlobalLatestNewsEvents` handles its own. No `tCommon` on page unless explicitly needed for non-carousel keys. |
+| No arrows in button label strings | `.claude/rules/page-building-process.md` | canonical | Button label translation keys are plain text. `→`, `←`, `↗` are JSX children, not string content. |
+
+---
+
+## Proposed elevations (not yet implemented)
+
+| Pattern | File to modify | Status | Description |
+|---|---|---|---|
+| ContentPageTemplate closingCta | `frontend/components/templates/ContentPageTemplate.tsx` | proposed | Add optional `closingCta?: CTABannerProps` prop to match `DetailPageTemplate`. Implement in whichever section first needs a closing CTA on a ContentPageTemplate page. |
+
+---
+
+## Superseded patterns
+
+_(None yet. This section grows as better implementations emerge.)_
