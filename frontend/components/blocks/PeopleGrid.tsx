@@ -47,22 +47,20 @@ const itemV = {
   visible: { opacity: 1, y: 0, transition: transitions.modal },
 };
 
-/** Neutral person glyph — used when a real photo and name are not yet available. */
-function Silhouette() {
+/**
+ * Editorial placeholder for a confirmed role whose appointee isn't named yet.
+ * A faint monogram of the role on a tinted panel — reads as "photo to come",
+ * not a wall of identical grey silhouettes. Far better than a person glyph for
+ * a roster that is filling in over time.
+ */
+function PendingPortrait({ role }: { role: string }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      className="h-1/2 w-1/2 text-foreground-subtle"
-      fill="none"
+    <span
       aria-hidden="true"
+      className="text-display-0 font-light text-foreground-subtle/40 select-none"
     >
-      <circle cx="32" cy="24" r="12" fill="currentColor" opacity="0.5" />
-      <path
-        d="M12 56c0-11.046 8.954-20 20-20s20 8.954 20 20"
-        fill="currentColor"
-        opacity="0.5"
-      />
-    </svg>
+      {role.charAt(0)}
+    </span>
   );
 }
 
@@ -97,7 +95,7 @@ function PersonGridCard({
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         ) : pending ? (
-          <Silhouette />
+          <PendingPortrait role={role} />
         ) : (
           <ImagePlaceholder className="h-full w-full" label={name} />
         )}

@@ -605,10 +605,10 @@
       "chairmanName": "Ahmed Jasim Al Zaabi",
       "viewProfile": "View profile",
       "pendingNote": "Further board appointments to be announced.",
-      "m1Name": "Board Member",
-      "m1Role": "Board Member",
-      "m2Name": "Board Member",
-      "m2Role": "Board Member",
+      "m1Name": "Dr. Ali Saeed bin Harmal Al Dhaheri",
+      "m1Role": "First Vice Chairman",
+      "m2Name": "H.E Shamis Ali Khalfan Al Dhaheri",
+      "m2Role": "Second Vice Chairman",
       "m3Name": "Board Member",
       "m3Role": "Board Member",
       "m4Name": "Board Member",
@@ -628,6 +628,7 @@
       "body": "Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
       "dgName": "[Pending]",
       "dgRole": "Director General",
+      "dgUnit": "Office of the Director General",
       "viewProfile": "View Profile",
       "m0Name": "Department Director",
       "m0Role": "Finance & Administration",
@@ -640,7 +641,8 @@
       "m4Name": "Department Director",
       "m4Role": "Communications & Marketing",
       "m5Name": "Department Director",
-      "m5Role": "Human Resources"
+      "m5Role": "Human Resources",
+      "pendingNote": "Director names to be announced."
     },
     "governance": {
       "eyebrow": "Governance",

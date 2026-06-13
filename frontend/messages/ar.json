@@ -605,10 +605,10 @@
       "chairmanName": "[TRANSLATE] Ahmed Jasim Al Zaabi",
       "viewProfile": "[TRANSLATE] View profile",
       "pendingNote": "[TRANSLATE] Further board appointments to be announced.",
-      "m1Name": "[TRANSLATE] Board Member",
-      "m1Role": "[TRANSLATE] Board Member",
-      "m2Name": "[TRANSLATE] Board Member",
-      "m2Role": "[TRANSLATE] Board Member",
+      "m1Name": "[TRANSLATE] Dr. Ali Saeed bin Harmal Al Dhaheri",
+      "m1Role": "[TRANSLATE] First Vice Chairman",
+      "m2Name": "[TRANSLATE] H.E Shamis Ali Khalfan Al Dhaheri",
+      "m2Role": "[TRANSLATE] Second Vice Chairman",
       "m3Name": "[TRANSLATE] Board Member",
       "m3Role": "[TRANSLATE] Board Member",
       "m4Name": "[TRANSLATE] Board Member",
@@ -628,6 +628,7 @@
       "body": "[TRANSLATE] Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
       "dgName": "[Pending]",
       "dgRole": "[TRANSLATE] Director General",
+      "dgUnit": "[TRANSLATE] Office of the Director General",
       "viewProfile": "[TRANSLATE] View Profile",
       "m0Name": "[TRANSLATE] Department Director",
       "m0Role": "[TRANSLATE] Finance & Administration",
@@ -640,7 +641,8 @@
       "m4Name": "[TRANSLATE] Department Director",
       "m4Role": "[TRANSLATE] Communications & Marketing",
       "m5Name": "[TRANSLATE] Department Director",
-      "m5Role": "[TRANSLATE] Human Resources"
+      "m5Role": "[TRANSLATE] Human Resources",
+      "pendingNote": "[TRANSLATE] Director names to be announced."
     },
     "governance": {
       "eyebrow": "[TRANSLATE] Governance",

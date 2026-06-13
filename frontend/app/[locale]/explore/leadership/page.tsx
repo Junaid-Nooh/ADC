@@ -2,7 +2,9 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
+import FeaturedLeaderSection from '@/components/blocks/FeaturedLeaderSection';
 import PeopleGrid from '@/components/blocks/PeopleGrid';
+import LeadershipGrid from '@/components/blocks/LeadershipGrid';
 import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
 import SectionHeader from '@/components/SectionHeader';
@@ -30,37 +32,40 @@ export default async function LeadershipPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'leadership' });
 
-  // Board: only the confirmed Chairman renders. The 8 remaining seats have no
-  // confirmed names/photos yet (see HUMAN-TASKS.md) — rather than fabricate
-  // placeholder cards, the group carries a "to be announced" note.
-  const boardGroup = {
-    id: 'board',
-    label: t('board.eyebrow'),
-    note: t('board.pendingNote'),
-    people: [
-      {
-        id: 'chairman',
-        name: t('board.chairmanName'),
-        role: t('board.chairmanRole'),
-        imageSrc: '/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png',
-      },
-    ],
-  };
+  // Board directors (beyond the Chairman) — peer grid below the Chairman feature.
+  // PREVIEW DATA: m1/m2 are the two confirmed Vice Chairmen (real photos); the trailing
+  // entries have a role but no name, so they render as elegant "appointee pending"
+  // placeholder cards. Confirm the full roster + photos before launch (HUMAN-TASKS.md).
+  const boardDirectors: { id: string; name?: string; role: string; imageSrc?: string }[] = [
+    {
+      id: 'm1',
+      name: t('board.m1Name'),
+      role: t('board.m1Role'),
+      imageSrc: '/images/arbitrateAD/leadership/leadership-ali-saeed-al-dhaheri-35bc12.png',
+    },
+    {
+      id: 'm2',
+      name: t('board.m2Name'),
+      role: t('board.m2Role'),
+      imageSrc: '/images/arbitrateAD/leadership/leadership-shamis-ali-al-dhaheri-35bc12.png',
+    },
+    { id: 'm3', role: t('board.m3Role') },
+    { id: 'm4', role: t('board.m4Role') },
+  ];
 
-  // Executive: the department portfolios are real, but no individual names/photos
-  // are confirmed yet (DG is [Pending]). Each card renders role-only with a neutral
-  // silhouette — no invented names — until HUMAN-TASKS.md assets arrive.
-  const executiveGroup = {
-    id: 'executive',
-    label: t('executive.eyebrow'),
-    people: [
-      { id: 'dg', role: t('executive.dgRole') },
-      ...EXEC_MEMBERS.map((n) => ({
-        id: `exec-m${n}`,
-        role: t(`executive.m${n}Role`),
-      })),
-    ],
-  };
+  // Executive: rendered as portfolio cards via the site-standard LeadershipGrid (same
+  // component as the affiliate pages). Since no appointee is named yet, each card leads
+  // with the function/office (title) over the holder's title (subtitle) and shows the
+  // hatched placeholder swatch — no invented people. Swap to a person name + headshot
+  // (imageSrc) once confirmed (HUMAN-TASKS.md).
+  const executiveTeam = [
+    { id: 'dg', name: t('executive.dgUnit'), role: t('executive.dgRole') },
+    ...EXEC_MEMBERS.map((n) => ({
+      id: `exec-m${n}`,
+      name: t(`executive.m${n}Role`),
+      role: t(`executive.m${n}Name`),
+    })),
+  ];
 
   const committeeItems = [0, 1, 2, 3, 4].map((i) => ({
     title: t(`governance.c${i}Title`),
@@ -88,15 +93,33 @@ export default async function LeadershipPage({ params }: Props) {
       {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
       <div className="relative z-[20] bg-surface">
 
-      {/* Board + Executive — tabbed people grid. Leads with body copy only; the hero
-          already carries the leadership tagline, so we avoid duplicating it here. */}
-      <PeopleGrid
-        variant="tabbed"
-        header={{ body: t('board.body') }}
-        ariaLabel={t('hero.eyebrow')}
-        groups={[boardGroup, executiveGroup]}
-        ctaLabel={t('board.viewProfile')}
-        pendingLabel={t('pendingLabel')}
+      {/* Board — convention: feature the Chairman, then a uniform peer grid of the
+          other directors (MGX / ADGM / Mubadala / ADCCI's own board page). The grid is
+          empty until directors are confirmed; the feature note carries the announcement.
+          Once boardDirectors has entries, this renders as headshot cards below. */}
+      <FeaturedLeaderSection
+        eyebrow={t('board.eyebrow')}
+        name={t('board.chairmanName')}
+        role={t('board.chairmanRole')}
+        body={t('board.body')}
+        imageSrc="/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png"
+        note={boardDirectors.length === 0 ? t('board.pendingNote') : undefined}
+      />
+      {boardDirectors.length > 0 && (
+        <PeopleGrid
+          ariaLabel={t('board.eyebrow')}
+          groups={[{ id: 'board-directors', label: t('board.eyebrow'), people: boardDirectors, note: t('board.pendingNote') }]}
+          ctaLabel={t('board.viewProfile')}
+          pendingLabel={t('pendingLabel')}
+        />
+      )}
+
+      {/* Executive — portfolio cards via the site-standard LeadershipGrid (matches the
+          affiliate pages). Title left + body right, people in an open accordion group. */}
+      <LeadershipGrid
+        header={{ title: t('executive.title'), body: t('executive.body') }}
+        groups={[{ id: 'executive', label: t('executive.eyebrow'), people: executiveTeam }]}
+        ctaLabel={t('executive.viewProfile')}
       />
 
       {/* Governance */}
