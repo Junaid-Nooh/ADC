@@ -599,7 +599,6 @@
     },
     "board": {
       "eyebrow": "Board of Directors",
-      "title": "Guided by Vision. Driven by Purpose.",
       "body": "The Chamber's Board of Directors sets strategic direction, ensures governance, and oversees programmes and services that serve Abu Dhabi's business community.",
       "chairmanRole": "Chairman",
       "chairmanName": "Ahmed Jasim Al Zaabi",
@@ -609,24 +608,13 @@
       "m1Role": "First Vice Chairman",
       "m2Name": "H.E Shamis Ali Khalfan Al Dhaheri",
       "m2Role": "Second Vice Chairman",
-      "m3Name": "Board Member",
       "m3Role": "Board Member",
-      "m4Name": "Board Member",
-      "m4Role": "Board Member",
-      "m5Name": "Board Member",
-      "m5Role": "Board Member",
-      "m6Name": "Board Member",
-      "m6Role": "Board Member",
-      "m7Name": "Board Member",
-      "m7Role": "Board Member",
-      "m8Name": "Board Member",
-      "m8Role": "Board Member"
+      "m4Role": "Board Member"
     },
     "executive": {
       "eyebrow": "Executive Team",
       "title": "The Team Leading the Chamber",
       "body": "Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
-      "dgName": "[Pending]",
       "dgRole": "Director General",
       "dgUnit": "Office of the Director General",
       "viewProfile": "View Profile",

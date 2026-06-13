@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import SectionHeader from '@/components/SectionHeader';
@@ -31,11 +31,12 @@ export interface PeopleGridProps {
   /** Title is optional so a section can lead with body copy alone (no duplicate heading). */
   header?: { eyebrow?: string; title?: string; body?: string };
   groups: PeopleGroup[];
-  ctaLabel?: string;
+  /** Profile-link label. Required so it always arrives translated (no hardcoded fallback). */
+  ctaLabel: string;
   /** 'stacked' (default) renders each group in sequence. 'tabbed' shows one group at a time. */
   variant?: 'stacked' | 'tabbed';
-  /** aria-label used to suffix pending (nameless) cards. Default: "To be announced". */
-  pendingLabel?: string;
+  /** Suffix for pending (nameless) cards. Required so it always arrives translated. */
+  pendingLabel: string;
   /** Accessible name for the section + tablist. Falls back to the header title/eyebrow. */
   ariaLabel?: string;
 }
@@ -162,9 +163,9 @@ function GroupCards({
 export default function PeopleGrid({
   header,
   groups,
-  ctaLabel = 'View profile',
+  ctaLabel,
   variant = 'stacked',
-  pendingLabel = 'To be announced',
+  pendingLabel,
   ariaLabel,
 }: PeopleGridProps) {
   const reduced = useReducedMotion() ?? false;
@@ -173,6 +174,8 @@ export default function PeopleGrid({
   const [activeId, setActiveId] = useState(groups[0]?.id);
   const activeIndex = Math.max(0, groups.findIndex((g) => g.id === activeId));
   const activeGroup = groups[activeIndex] ?? groups[0];
+  // ARIA tabs: focus must follow selection on arrow-key navigation.
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const isTabbed = variant === 'tabbed' && groups.length > 1;
 
@@ -180,8 +183,9 @@ export default function PeopleGrid({
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
     const dir = e.key === 'ArrowRight' ? 1 : -1;
-    const next = (activeIndex + dir + groups.length) % groups.length;
-    setActiveId(groups[next].id);
+    const nextId = groups[(activeIndex + dir + groups.length) % groups.length].id;
+    setActiveId(nextId);
+    tabRefs.current[nextId]?.focus();
   };
 
   return (
@@ -209,6 +213,9 @@ export default function PeopleGrid({
               return (
                 <button
                   key={group.id}
+                  ref={(el) => {
+                    tabRefs.current[group.id] = el;
+                  }}
                   type="button"
                   role="tab"
                   id={`${tablistId}-tab-${group.id}`}
