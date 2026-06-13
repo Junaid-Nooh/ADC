@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import LeadershipGrid from '@/components/blocks/LeadershipGrid';
+import PeopleGrid from '@/components/blocks/PeopleGrid';
 import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
 import SectionHeader from '@/components/SectionHeader';
@@ -15,7 +15,6 @@ interface Props {
   params: Promise<{ locale: string }>;
 }
 
-const BOARD_MEMBERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 const EXEC_MEMBERS = [0, 1, 2, 3, 4, 5] as const;
 
 // Placeholder images cycling through available about/ assets until per-committee images arrive (see HUMAN-TASKS.md)
@@ -31,9 +30,13 @@ export default async function LeadershipPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'leadership' });
 
+  // Board: only the confirmed Chairman renders. The 8 remaining seats have no
+  // confirmed names/photos yet (see HUMAN-TASKS.md) — rather than fabricate
+  // placeholder cards, the group carries a "to be announced" note.
   const boardGroup = {
     id: 'board',
     label: t('board.eyebrow'),
+    note: t('board.pendingNote'),
     people: [
       {
         id: 'chairman',
@@ -41,26 +44,19 @@ export default async function LeadershipPage({ params }: Props) {
         role: t('board.chairmanRole'),
         imageSrc: '/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png',
       },
-      ...BOARD_MEMBERS.map((n) => ({
-        id: `board-m${n}`,
-        name: t(`board.m${n}Name`),
-        role: t(`board.m${n}Role`),
-      })),
     ],
   };
 
+  // Executive: the department portfolios are real, but no individual names/photos
+  // are confirmed yet (DG is [Pending]). Each card renders role-only with a neutral
+  // silhouette — no invented names — until HUMAN-TASKS.md assets arrive.
   const executiveGroup = {
     id: 'executive',
     label: t('executive.eyebrow'),
     people: [
-      {
-        id: 'dg',
-        name: t('executive.dgName'),
-        role: t('executive.dgRole'),
-      },
+      { id: 'dg', role: t('executive.dgRole') },
       ...EXEC_MEMBERS.map((n) => ({
         id: `exec-m${n}`,
-        name: t(`executive.m${n}Name`),
         role: t(`executive.m${n}Role`),
       })),
     ],
@@ -92,29 +88,16 @@ export default async function LeadershipPage({ params }: Props) {
       {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
       <div className="relative z-[20] bg-surface">
 
-      {/* Board of Directors */}
-      <LeadershipGrid
-        header={{
-          eyebrow: t('board.eyebrow'),
-          title: t('board.title'),
-          body: t('board.body'),
-        }}
-        groups={[boardGroup]}
+      {/* Board + Executive — tabbed people grid. Leads with body copy only; the hero
+          already carries the leadership tagline, so we avoid duplicating it here. */}
+      <PeopleGrid
+        variant="tabbed"
+        header={{ body: t('board.body') }}
+        ariaLabel={t('hero.eyebrow')}
+        groups={[boardGroup, executiveGroup]}
         ctaLabel={t('board.viewProfile')}
+        pendingLabel={t('pendingLabel')}
       />
-
-      {/* Executive Leadership */}
-      <div className="bg-scrim-5">
-        <LeadershipGrid
-          header={{
-            eyebrow: t('executive.eyebrow'),
-            title: t('executive.title'),
-            body: t('executive.body'),
-          }}
-          groups={[executiveGroup]}
-          ctaLabel={t('executive.viewProfile')}
-        />
-      </div>
 
       {/* Governance */}
       <KeyStrengthsSection
@@ -142,10 +125,10 @@ export default async function LeadershipPage({ params }: Props) {
               size="xl"
             />
             <div className="flex items-center gap-4 flex-wrap">
-              <Button variant="outline-dark" size="sm" href={`/${locale}/join`}>
+              <Button variant="outline-dark" size="sm" href={`/${locale}/membership/join`}>
                 {t('legacy.cta')}
               </Button>
-              <TextLink href={`/${locale}/explore`} size="sm" direction="end">
+              <TextLink href={`/${locale}/explore/about-us`} size="sm" direction="end">
                 {t('legacy.backCta')}
               </TextLink>
             </div>

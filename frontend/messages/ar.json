@@ -591,6 +591,7 @@
     }
   },
   "leadership": {
+    "pendingLabel": "[TRANSLATE] To be announced",
     "hero": {
       "eyebrow": "[TRANSLATE] Our Leadership",
       "title": "[TRANSLATE] Guided by Vision. Driven by Purpose.",
@@ -603,6 +604,7 @@
       "chairmanRole": "[TRANSLATE] Chairman",
       "chairmanName": "[TRANSLATE] Ahmed Jasim Al Zaabi",
       "viewProfile": "[TRANSLATE] View profile",
+      "pendingNote": "[TRANSLATE] Further board appointments to be announced.",
       "m1Name": "[TRANSLATE] Board Member",
       "m1Role": "[TRANSLATE] Board Member",
       "m2Name": "[TRANSLATE] Board Member",
@@ -625,6 +627,7 @@
       "title": "[TRANSLATE] The Team Leading the Chamber",
       "body": "[TRANSLATE] Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
       "dgName": "[Pending]",
+      "dgRole": "[TRANSLATE] Director General",
       "viewProfile": "[TRANSLATE] View Profile",
       "m0Name": "[TRANSLATE] Department Director",
       "m0Role": "[TRANSLATE] Finance & Administration",

@@ -28,13 +28,16 @@ export interface PeopleGroup {
 }
 
 export interface PeopleGridProps {
-  header?: { eyebrow?: string; title: string; body?: string };
+  /** Title is optional so a section can lead with body copy alone (no duplicate heading). */
+  header?: { eyebrow?: string; title?: string; body?: string };
   groups: PeopleGroup[];
   ctaLabel?: string;
   /** 'stacked' (default) renders each group in sequence. 'tabbed' shows one group at a time. */
   variant?: 'stacked' | 'tabbed';
   /** aria-label used to suffix pending (nameless) cards. Default: "To be announced". */
   pendingLabel?: string;
+  /** Accessible name for the section + tablist. Falls back to the header title/eyebrow. */
+  ariaLabel?: string;
 }
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
@@ -164,9 +167,11 @@ export default function PeopleGrid({
   ctaLabel = 'View profile',
   variant = 'stacked',
   pendingLabel = 'To be announced',
+  ariaLabel,
 }: PeopleGridProps) {
   const reduced = useReducedMotion() ?? false;
   const tablistId = useId();
+  const sectionLabel = ariaLabel ?? header?.title ?? header?.eyebrow;
   const [activeId, setActiveId] = useState(groups[0]?.id);
   const activeIndex = Math.max(0, groups.findIndex((g) => g.id === activeId));
   const activeGroup = groups[activeIndex] ?? groups[0];
@@ -182,7 +187,7 @@ export default function PeopleGrid({
   };
 
   return (
-    <section className="page-x section-y-md" aria-label={header?.eyebrow ?? undefined}>
+    <section className="page-x section-y-md" aria-label={sectionLabel}>
       {header && (
         <SectionHeader
           eyebrow={header.eyebrow}
@@ -197,7 +202,7 @@ export default function PeopleGrid({
           {/* Tab row */}
           <div
             role="tablist"
-            aria-label={header?.title ?? header?.eyebrow}
+            aria-label={sectionLabel}
             onKeyDown={onTabKeyDown}
             className="flex gap-8 border-b border-divider mb-12"
           >
