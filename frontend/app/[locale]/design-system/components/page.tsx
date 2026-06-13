@@ -121,7 +121,7 @@ export default function ComponentsPage() {
         />
       </Section>
 
-      <Section title="Tabs" description="Horizontal and sidebar layouts. Token-aware active states. Replaces VisionMissionTab / OfferingsTab / KeyStrengthsTab.">
+      <Section title="Tabs" description="Horizontal and sidebar layouts. Token-aware active states. Replaces the legacy VisionMissionTab / OfferingsTab pattern.">
         <Label>Horizontal</Label>
         <Tabs
           tabs={[

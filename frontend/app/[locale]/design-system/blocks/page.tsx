@@ -11,6 +11,8 @@ import {
   SearchAndFilters,
   CalendarGrid,
   LeadershipGrid,
+  PeopleGrid,
+  TimelineSection,
   VisionMissionPanel,
   ProgrammeStrip,
 } from '@/components/blocks';
@@ -169,6 +171,47 @@ export default function BlocksPage() {
                 { id: '6', name: 'Saif Al Dhaheri', role: 'CFO' },
               ],
             },
+          ]}
+        />
+      </Section>
+
+      <Section title="PeopleGrid" description="Refined editorial people-grid. Supersedes LeadershipGrid for team/people sections. Tabbed (multi-group) or stacked. Empty-state aware: a person without a name renders a neutral silhouette + role only — never fabricate a name. A group note carries 'to be announced' copy.">
+        <PeopleGrid
+          variant="tabbed"
+          header={{ eyebrow: 'Our people', title: 'Leadership' }}
+          ctaLabel="View profile"
+          pendingLabel="To be announced"
+          groups={[
+            {
+              id: 'board',
+              label: 'Board of Directors',
+              note: 'Further board appointments to be announced.',
+              people: [
+                { id: '1', name: 'Sara Al Hosani', role: 'Chairperson', href: '#' },
+              ],
+            },
+            {
+              id: 'exec',
+              label: 'Executive Team',
+              people: [
+                // pending cards — real role label, no fabricated name
+                { id: '4', role: 'Director General' },
+                { id: '5', role: 'Finance & Administration' },
+                { id: '6', role: 'Member Services' },
+              ],
+            },
+          ]}
+        />
+      </Section>
+
+      <Section title="TimelineSection" description="Chronological milestones. Center track with brand dot markers, alternating sides on desktop, start-edge track on mobile. Optional per-item image; degrades to text-only when no image.">
+        <TimelineSection
+          eyebrow="Our heritage"
+          title="A story of decades"
+          items={[
+            { year: '1969', title: 'Foundation', body: 'The Chamber is established to represent Abu Dhabi’s business community.' },
+            { year: '1999', title: 'Excellence award launched', body: 'A new programme recognises business excellence across the emirate.' },
+            { year: '2024', title: 'Arbitration arm founded', body: 'A dedicated affiliate brings world-class dispute resolution to the region.' },
           ]}
         />
       </Section>

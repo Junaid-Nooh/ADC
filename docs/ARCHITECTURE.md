@@ -16,9 +16,9 @@ frontend/
 │   │
 │   ├── blocks/             Composite page-section components (compose 2+ atoms)
 │   │                       CalendarGrid, CardGrid, CTABanner, EventsCarousel, FAQSection,
-│   │                       ImageAccordion, KeyStrengthsTab, LeadershipGrid, LogoMarquee,
-│   │                       NewsletterBlock, OfferingsTab, PageHero, ProgrammeStrip,
-│   │                       SearchAndFilters, StatsBar, VisionMissionPanel, VisionMissionTab
+│   │                       ImageAccordion, KeyStrengthsSection, LeadershipGrid, LogoMarquee,
+│   │                       NewsletterBlock, OfferingsTab, PageHero, PeopleGrid, ProgrammeStrip,
+│   │                       SearchAndFilters, StatsBar, TimelineSection, VisionMissionPanel, VisionMissionTab
 │   │
 │   ├── primitives/         Layout + motion wrappers — no domain content
 │   │                       Container, Grid, MotionBeam, Section, Spacer, Stack

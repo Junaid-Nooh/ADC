@@ -128,9 +128,20 @@ import FadeUp from '@/components/primitives/FadeUp';
   <p>Content</p>
 </FadeUp>
 // Pass as="section" to avoid a semantically wrong extra div wrapper
+
+// Editorial slow rise (e.g. TimelineSection): bigger travel + transitions.reveal timing
+<FadeUp as="h3" speed="slow" distance={40} delay={0.14} className="...">
+  {heading}
+</FadeUp>
 ```
 
-`FadeUp` internally calls `useReducedMotion()` and uses `transitions.modal`.
+`FadeUp` internally calls `useReducedMotion()`. Props:
+- `as` — `div` (default) | `section` | `article` | `li` | `span` | `p` | `h2` | `h3`. Pick the semantic tag; avoids a wrapper div.
+- `distance` — rise in px (default `24`); `0` = pure fade, no translate.
+- `speed` — `'standard'` (default → `transitions.modal`, 0.28s) | `'slow'` (→ `transitions.reveal`, 0.75s easeOutQuart, for editorial reveals).
+- `delay` — stagger offset in seconds.
+
+Reach for `FadeUp` before hand-rolling `initial`/`whileInView`/`viewport` on a `motion.*` — it bakes in the mandated `{ once: true, margin: '-80px 0px' }` viewport and the reduced-motion guard.
 
 ### Viewport standard
 

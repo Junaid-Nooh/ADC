@@ -163,47 +163,56 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 
 ---
 
-## Explore pages — placeholder images & pending data (added 2026-06-11)
+## Explore pages — placeholder images & pending data (added 2026-06-11; revised 2026-06-13)
+
+> Routes corrected: these pages live under `frontend/app/[locale]/explore/*`, not `about/*`.
+> The Explore section now renders honest **empty states** for missing data (no fabricated
+> names/figures); supplying the real assets below is what flips them to full content.
 
 ### [OUR HISTORY] Hero background image
 - **What:** `/images/about/our-history-bg.png` does not exist. Currently using `/images/about/about-page-bg.png` as placeholder.
-- **Affects:** `frontend/app/[locale]/about/our-history/page.tsx` — PageHero `imageSrc`.
+- **Affects:** `frontend/app/[locale]/explore/history/page.tsx` — PageHero `imageSrc`.
 - **Owner:** ADCCI design / brand.
 
 ### [OUR HISTORY] Timeline milestone images
-- **What:** Each of the 7 timeline milestone entries uses `/images/about/about-page-02.png` as a placeholder. Needs 7 distinct historical images: 1969 foundation, 1999 SKEA, 2001 ADBWC, 2014 EFA, 2019 50th anniversary, 2024 arbitrateAD, 2024 ADFBC.
-- **Affects:** `frontend/app/[locale]/about/our-history/page.tsx` — timeline Image `src` props.
+- **What:** The timeline (now the `TimelineSection` block) renders **text-only** because no milestone images exist. Supplying 7 distinct historical images (1969 foundation, 1999 SKEA, 2001 ADBWC, 2014 EFA, 2019 50th anniversary, 2024 arbitrateAD, 2024 ADFBC) and adding an `image` field to each item in the `items` array will make the block render them automatically (the image slot is already supported).
+- **Affects:** `frontend/app/[locale]/explore/history/page.tsx` — the `items.map(...)` passed to `<TimelineSection>`.
 - **Owner:** ADCCI archive / communications.
 
 ### [LEADERSHIP] Hero background image
 - **What:** `/images/about/leadership-bg.png` does not exist. Currently using `/images/about/about-page-bg.png` as placeholder.
-- **Affects:** `frontend/app/[locale]/about/leadership/page.tsx` — PageHero `imageSrc`.
+- **Affects:** `frontend/app/[locale]/explore/leadership/page.tsx` — PageHero `imageSrc`.
 - **Owner:** ADCCI design / brand.
 
 ### [LEADERSHIP] Board of Directors — names, titles, photos
-- **What:** 8 board member cards show "Board Member" as both name and role. Real names, official titles, and portrait photos needed.
-- **Affects:** `frontend/messages/en.json` keys `leadership.board.m1Name` – `m8Name` and corresponding `m1Role` – `m8Role`; also `ar.json` with official Arabic names.
+- **What:** Only the confirmed Chairman renders. The 8 remaining board seats currently show as a "Further board appointments to be announced." note (no fabricated cards). When real names/titles/photos arrive, re-add the members to `boardGroup.people` and populate `leadership.board.m1Name`–`m8Name` / `m1Role`–`m8Role` (en + ar) plus portrait images.
+- **Affects:** `frontend/app/[locale]/explore/leadership/page.tsx` (`boardGroup`); `frontend/messages/en.json` + `ar.json`.
 - **Owner:** Abdullah Babakir / Corporate Affairs (per wireframe data note).
 
 ### [LEADERSHIP] Executive Team — Director General and department director names, titles, photos
-- **What:** DG and 6 department director cards use placeholder names/roles. Confirmed names, approved titles, and photos needed.
-- **Affects:** `frontend/messages/en.json` keys `leadership.executive.dgName`, `executive.m0Name`–`m5Name`; `executive.m0Role`–`m5Role`. Also `ar.json`.
+- **What:** Each executive card renders **role-only** with a neutral silhouette — the department portfolios are real, but no names/photos are confirmed (DG is `[Pending]`). When confirmed, add `name`/`imageSrc` to each person in `executiveGroup.people` and set `leadership.executive.dgName` + `m0Name`–`m5Name` (en + ar). _Note: the previously leaked `leadership.executive.dgRole` key has been added and now resolves to "Director General"._
+- **Affects:** `frontend/app/[locale]/explore/leadership/page.tsx` (`executiveGroup`); `frontend/messages/en.json` + `ar.json`.
 - **Owner:** HR / Corporate Communications (per wireframe data note).
 
 ### [PARTNERS] Hero background image
 - **What:** `/images/about/partners-bg.png` does not exist. Currently using `/images/about/about-page-bg.png` as placeholder.
-- **Affects:** `frontend/app/[locale]/about/partners/page.tsx` — PageHero `imageSrc`.
+- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx` — PageHero `imageSrc`.
 - **Owner:** ADCCI design / brand.
 
 ### [PARTNERS] Partner logo images for marquee
-- **What:** `LogoMarquee` on the Partners page shows placeholder tiles for 14 partner organisations (ADDED, ADIO, Khalifa Fund, Hub71, ADGM, FCSC, plus 8 international chamber logos). Once real SVG/PNG logos are provided, add them as `imageLabel` (or swap `LogoTile` to use `<Image>` by updating the marquee items with actual `imageSrc` paths).
-- **Affects:** `frontend/app/[locale]/about/partners/page.tsx` — `marqueeItems` array; also update `frontend/components/blocks/LogoMarquee.tsx` if direct image rendering is needed.
+- **What:** `LogoMarquee` shows honest placeholder chips for 14 partner organisations (ADDED, ADIO, Khalifa Fund, Hub71, ADGM, FCSC, plus 8 international chamber logos). Once real SVG/PNG logos are provided, update the marquee items with actual `imageSrc` paths (and extend `LogoMarquee.tsx` to render `<Image>` if needed).
+- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx` — `marqueeItems` array; `frontend/components/blocks/LogoMarquee.tsx` if direct image rendering is needed.
 - **Owner:** Muna Al Ghafri (per wireframe data note).
 
 ### [PARTNERS] Business Councils — full verified list by region
-- **What:** The 5 regional lists in the Global Chamber Network section are sourced from the wireframe and may be incomplete. Full verified lists per region needed.
+- **What:** The 5 regional lists in the Global Chamber Network section (now a numbered editorial list) are sourced from the wireframe and may be incomplete. Full verified lists per region needed.
 - **Affects:** `frontend/messages/en.json` and `ar.json` keys `partners.network.r0Body` – `r4Body`.
 - **Owner:** International Relations team / ADCCI.
+
+### [LEADERSHIP / GOVERNANCE] Board committee images
+- **What:** The governance `KeyStrengthsSection` cycles through `about/` placeholder images for its 5 committees. Distinct imagery (or an icon treatment) would elevate the section.
+- **Affects:** `frontend/app/[locale]/explore/leadership/page.tsx` — `COMMITTEE_IMAGES`.
+- **Owner:** ADCCI design / brand.
 
 ### [FOOTER] Social media URLs
 - **What:** LinkedIn, X, and Instagram links in the footer use `href="#"` placeholders. Replace with real ADCCI social profile URLs.
