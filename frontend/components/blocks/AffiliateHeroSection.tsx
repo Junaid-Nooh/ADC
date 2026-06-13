@@ -53,6 +53,7 @@ export default function AffiliateHeroSection({
               alt={logoAlt}
               width={logoWidth}
               height={logoHeight}
+              loading="eager"
               className="h-40 w-auto"
             />
           </div>

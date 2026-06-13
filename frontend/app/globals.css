@@ -161,6 +161,22 @@
      nav-split: two-row tier floor (utility strip + primary row)
      -------------------------------------------------------------------------- */
   --breakpoint-nav-split: 1240px;
+
+  /* --------------------------------------------------------------------------
+     Navigation panel grid — shared column/gutter/padding/rail values
+     Single source of truth for MegaPanel layout. Values match Tailwind scale:
+       col-min  = min-w-[120px]
+       gutter   = gap-8   (32px)
+       padding  = p-8     (32px)
+       rail     = w-72    (288px / 18rem)
+       max-w    = unified cap for all menus (was 1100px / 1280px)
+     -------------------------------------------------------------------------- */
+  --nav-panel-col-min: 120px;
+  --nav-panel-gutter: 2rem;
+  --nav-panel-padding: 2rem;
+  --nav-rail-width: 18rem;
+  --nav-panel-max-w: min(95vw, 1280px);
+  --nav-panel-min-w: min(95vw, 500px);
 }
 
 /* Explicit @variant declaration so Turbopack generates the responsive modifier.
@@ -368,6 +384,12 @@
    against any hero frame, including bright ones. */
 @utility nav-hero-scrim {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+}
+
+/* Navigation panel column unit — enforces the shared grid minimum per column.
+   Apply to every link-group column inside MegaPanel so all menus share the same column unit. */
+@utility nav-panel-col {
+  min-width: var(--nav-panel-col-min);
 }
 
 

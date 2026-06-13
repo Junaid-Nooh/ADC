@@ -26,7 +26,6 @@ export interface NavItemConfig {
   panelType: PanelType;
   groups: NavGroup[];
   rail?: NavRail;
-  wide?: boolean;
 }
 
 export interface NavLinkTranslated {
@@ -55,7 +54,6 @@ export interface NavItemTranslated {
   panelType: PanelType;
   groups: NavGroupTranslated[];
   rail?: NavRailTranslated;
-  wide?: boolean;
 }
 
 export function buildNavItems(locale: string): NavItemConfig[] {
@@ -87,7 +85,6 @@ export function buildNavItems(locale: string): NavItemConfig[] {
       id: "grow",
       labelKey: "grow",
       panelType: "mega",
-      wide: true,
       groups: [
         {
           headingKey: "panels.grow.ecosystemHeading",

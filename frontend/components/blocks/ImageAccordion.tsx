@@ -56,6 +56,7 @@ export default function ImageAccordion({
               src={items[active].image}
               alt=""
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
               aria-hidden="true"
             />

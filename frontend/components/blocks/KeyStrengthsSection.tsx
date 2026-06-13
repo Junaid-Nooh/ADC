@@ -107,14 +107,16 @@ export default function KeyStrengthsSection({
                       >
                         <div className="pb-6">
                           <p className="text-body-md text-surface/70 mb-5">{item.body}</p>
-                          <Image
-                            src={item.image}
-                            alt=""
-                            width={800}
-                            height={210}
-                            loading="lazy"
-                            className="w-full rounded-card object-cover h-panel-image"
-                          />
+                          <div className="relative w-full h-panel-image rounded-card overflow-hidden">
+                            <Image
+                              src={item.image}
+                              alt=""
+                              fill
+                              sizes="(max-width: 768px) 100vw, 40vw"
+                              className="object-cover"
+                              loading="lazy"
+                            />
+                          </div>
                         </div>
                       </motion.div>
                     )}

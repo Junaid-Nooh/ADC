@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -146,7 +146,7 @@ function SearchForm({ searchQuery, onQueryChange, onSubmit, onClose, inputRef, p
         type="button"
         onClick={onClose}
         aria-label={closeAriaLabel}
-        className="shrink-0 flex items-center justify-center w-7 h-7 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 text-foreground-subtle hover:text-foreground hover:bg-scrim-5"
+        className="shrink-0 flex items-center justify-center w-11 h-11 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 text-foreground-subtle hover:text-foreground hover:bg-scrim-5"
       >
         <CloseIcon />
       </button>
@@ -163,9 +163,10 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
   const router = useRouter();
   const tier = useNavTier();
 
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [panelOffset, setPanelOffset] = useState(0);
-  const stagedOffsetRef = useRef(0);
+  const [{ openId, isSwitching }, setNavState] = useState<{ openId: string | null; isSwitching: boolean }>({ openId: null, isSwitching: false });
+  const setOpenId = useCallback((id: string | null) => {
+    setNavState(prev => ({ openId: id, isSwitching: prev.openId !== null && id !== null }));
+  }, []);
   const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const navRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -179,11 +180,49 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
 
   const reduced = useReducedMotion();
 
+  // Per-trigger panel positioning. When openId changes, measure the active trigger's
+  // distance from the page-x content edge and animate the panel to that position.
+  // isSwitching is true when we're moving from one open panel to another — in that case
+  // the old panel exits instantly (no linger) and the panel container slides to the trigger.
+  const [panelInlineStart, setPanelInlineStart] = useState(0);
+  const panelContainerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!openId) return;
+    const trigger = triggerRefs.current.get(openId);
+    const bar = barRef.current;
+    if (!trigger || !bar) return;
+    const isRTL = getComputedStyle(document.documentElement).direction === "rtl";
+    const barPaddingStart = parseFloat(getComputedStyle(bar).paddingInlineStart) || 0;
+    const barRect = bar.getBoundingClientRect();
+    const triggerRect = trigger.getBoundingClientRect();
+    let offset = isRTL
+      ? barRect.right - barPaddingStart - triggerRect.right
+      : triggerRect.left - barRect.left - barPaddingStart;
+    offset = Math.max(0, offset);
+    // In RTL, clamp so the panel's inline-end (left) edge stays within the content area.
+    // The panel is already in the DOM at this point (useLayoutEffect fires after the
+    // React DOM commit), so we can measure its rendered width before setting state.
+    if (isRTL && panelContainerRef.current) {
+      const panelEl = panelContainerRef.current.querySelector<HTMLElement>(`#nav-panel-${openId}`);
+      if (panelEl) {
+        const panelWidth = panelEl.getBoundingClientRect().width;
+        const barPaddingEnd = parseFloat(getComputedStyle(bar).paddingInlineEnd) || 0;
+        const contentLeft = barRect.left + barPaddingEnd;
+        const contentRight = barRect.right - barPaddingStart;
+        const projectedLeft = contentRight - offset - panelWidth;
+        if (projectedLeft < contentLeft) {
+          offset = Math.max(0, contentRight - panelWidth - contentLeft);
+        }
+      }
+    }
+    setPanelInlineStart(offset);
+  }, [openId]);
+
   const navItems: NavItemTranslated[] = useMemo(() => buildNavItems(locale).map((item) => ({
     id: item.id,
     label: t(item.labelKey as Parameters<typeof t>[0]),
     panelType: item.panelType,
-    wide: item.wide,
     groups: item.groups.map((group) => ({
       heading: group.headingKey ? t(group.headingKey as Parameters<typeof t>[0]) : undefined,
       headingHref: group.headingHref,
@@ -204,51 +243,10 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
 
   const close = useCallback(() => {
     setOpenId(null);
-    stagedOffsetRef.current = 0;
-    // panelOffset resets in onExitComplete — don't touch it here or the panel drags left mid-exit.
-  }, []);
-
-  // Computes the offset for `id` and writes it to stagedOffsetRef — does NOT call
-  // setPanelOffset. Callers decide when to flush: immediately (open from null) or
-  // after the exit animation completes (switch between panels).
-  const stageOffset = useCallback((id: string) => {
-    const item = navItems.find((i) => i.id === id);
-    const visibleGroupCount = item?.groups.filter((g) => g.links.length > 0).length ?? 0;
-    if (visibleGroupCount >= 2) { stagedOffsetRef.current = 0; return; }
-
-    const trigger = triggerRefs.current.get(id);
-    const bar = barRef.current;
-    if (!trigger || !bar) { stagedOffsetRef.current = 0; return; }
-
-    const barRect = bar.getBoundingClientRect();
-    const trigRect = trigger.getBoundingClientRect();
-    const barPaddingStart = parseFloat(getComputedStyle(bar).paddingInlineStart);
-    const contentWidth = barRect.width - barPaddingStart * 2;
-    const isRTL = getComputedStyle(document.documentElement).direction === "rtl";
-
-    const triggerOffset = isRTL
-      ? barRect.right - barPaddingStart - trigRect.right
-      : trigRect.left - barRect.left - barPaddingStart;
-
-    const PANEL_EST = 340;
-    stagedOffsetRef.current = Math.min(Math.max(0, triggerOffset), Math.max(0, contentWidth - PANEL_EST));
-  }, [navItems]);
+  }, [setOpenId]);
 
   const toggle = (id: string) => {
-    const isClosing = openId === id;
-    if (isClosing) {
-      setOpenId(null);
-      stagedOffsetRef.current = 0;
-      // panelOffset resets in onExitComplete — don't touch it here.
-      return;
-    }
-    stageOffset(id);
-    if (openId === null) {
-      // Nothing exiting — apply offset immediately so panel enters at the right position.
-      setPanelOffset(stagedOffsetRef.current);
-    }
-    // When switching panels, offset is applied in AnimatePresence onExitComplete so the
-    // exiting panel never jumps to the new trigger's position mid-animation.
+    if (openId === id) { setOpenId(null); return; }
     setOpenId(id);
   };
 
@@ -364,7 +362,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
         <div ref={stripRegionRef} className="relative flex items-center">
 
           {/* Pill container */}
-          <div className={`flex items-center p-1 rounded-xl ${isTransparent ? "bg-surface/10" : "bg-foreground/[0.06]"}`}>
+          <div className={`flex items-center p-1 rounded-xl ${isTransparent ? "bg-surface/10" : "bg-foreground/6"}`}>
 
             {/* Find Businesses */}
             <Link
@@ -379,7 +377,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
               {t("findBusinesses")}
             </Link>
 
-            <span aria-hidden="true" className={`w-px h-[18px] ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
+            <span aria-hidden="true" className={`w-px h-4.5 ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
 
             {/* Login */}
             <Link
@@ -394,7 +392,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
               {t("login")}
             </Link>
 
-            <span aria-hidden="true" className={`w-px h-[18px] ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
+            <span aria-hidden="true" className={`w-px h-4.5 ${isTransparent ? "bg-surface/20" : "bg-foreground/12"}`} />
 
             {/* Language toggle */}
             <Link
@@ -452,7 +450,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={`nav-panel-${item.id}`}
-                aria-haspopup="true"
+                aria-haspopup="dialog"
                 onClick={() => toggle(item.id)}
                 className={`relative flex items-center gap-1 nav-split:px-3 nav-split:py-2 nav-split:text-body-sm min-h-[44px] rounded-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
                   isOpen ? `${activeLabelColor} font-semibold` : `font-medium ${labelColor}`
@@ -495,7 +493,7 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
 
             {/* CTA — visible at all tiers (responsive label) */}
             <Button
-              variant={isTransparent ? "solid-light" : "brand"}
+              variant={isTransparent ? "outline-light" : "brand"}
               size="sm"
               href={`/${locale}/join`}
             >
@@ -503,14 +501,16 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
               <span className="sm:hidden">{t("joinShort")}</span>
             </Button>
 
-            {/* Search overlay — expands over the right cluster when active */}
+            {/* Search overlay — expands over the right cluster when active.
+                Uses scaleX instead of width to avoid per-frame layout recalculation. */}
             <AnimatePresence>
               {isSearchOpen && tier === "split" && (
                 <motion.div
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: "20vw", transition: reduced ? { duration: 0 } : transitions.base }}
-                  exit={{ opacity: 0, width: 0, transition: reduced ? { duration: 0 } : transitions.exit }}
-                  className="absolute inset-y-0 end-0 flex items-center overflow-hidden bg-surface rounded-lg shadow-card"
+                  initial={{ opacity: 0, scaleX: 0 }}
+                  animate={{ opacity: 1, scaleX: 1, transition: reduced ? { duration: 0 } : transitions.base }}
+                  exit={{ opacity: 0, scaleX: 0, transition: reduced ? { duration: 0 } : transitions.exit }}
+                  style={{ transformOrigin: locale === "ar" ? "left" : "right" }}
+                  className="absolute inset-y-0 end-0 w-[20vw] flex items-center overflow-hidden bg-surface rounded-lg shadow-card"
                 >
                   <SearchForm {...searchFormProps} />
                 </motion.div>
@@ -530,14 +530,22 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
         </div>
       </div>
 
-      {/* Panel container */}
+      {/* Panel container — slides to sit below the active trigger button.
+          The motion.div animates marginInlineStart (spring) when switching between items,
+          instant on first open. mode="popLayout" keeps the exiting panel out of flow.
+          switching=true makes MegaPanel exit instantly so the old panel never lingers. */}
       <div className="absolute top-full start-0 end-0 pointer-events-none overflow-x-clip">
         <div className="page-x pt-3 pb-4">
-          <div style={{ marginInlineStart: panelOffset }}>
-            <AnimatePresence
-              mode="wait"
-              onExitComplete={() => setPanelOffset(stagedOffsetRef.current)}
-            >
+          <motion.div
+            ref={panelContainerRef}
+            animate={{ marginInlineStart: `${panelInlineStart}px` }}
+            transition={
+              reduced ? { duration: 0 }
+              : isSwitching ? { type: "spring", stiffness: 500, damping: 44, mass: 0.6 }
+              : { duration: 0 }
+            }
+          >
+            <AnimatePresence mode="popLayout">
               {openId && openItem && (
                 <MegaPanel
                   key={openId}
@@ -545,12 +553,12 @@ export default function DesktopNav({ isTransparent, locale, altHref, stripHidden
                   label={openItem.label}
                   groups={openItem.groups}
                   rail={openItem.rail}
-                  wide={openItem.wide}
+                  switching={isSwitching}
                   onLinkClick={close}
                 />
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

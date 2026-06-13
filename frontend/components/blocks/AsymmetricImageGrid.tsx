@@ -46,7 +46,7 @@ export default function AsymmetricImageGrid({
     >
       <motion.div className="w-2/5 pt-16 shrink-0" variants={reduced ? {} : imgV}>
         <div className="relative aspect-[3/4] rounded-card overflow-hidden">
-          <Image src={images[0]} alt={alts[0]} fill className="object-cover" />
+          <Image src={images[0]} alt={alts[0]} fill sizes="(max-width: 1024px) 40vw, 20vw" className="object-cover" />
         </div>
       </motion.div>
 
@@ -55,13 +55,13 @@ export default function AsymmetricImageGrid({
           className="relative aspect-video w-3/4 rounded-card overflow-hidden"
           variants={reduced ? {} : imgV}
         >
-          <Image src={images[1]} alt={alts[1]} fill className="object-cover" />
+          <Image src={images[1]} alt={alts[1]} fill sizes="(max-width: 1024px) 75vw, 40vw" className="object-cover" />
         </motion.div>
         <motion.div
           className="relative aspect-[4/3] rounded-card overflow-hidden"
           variants={reduced ? {} : imgV}
         >
-          <Image src={images[2]} alt={alts[2]} fill className="object-cover" />
+          <Image src={images[2]} alt={alts[2]} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
         </motion.div>
       </div>
     </motion.div>

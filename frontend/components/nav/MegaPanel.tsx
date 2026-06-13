@@ -10,11 +10,11 @@ interface MegaPanelProps {
   label: string;
   groups: NavGroupTranslated[];
   rail?: NavRailTranslated;
-  wide?: boolean;
+  switching?: boolean;
   onLinkClick: () => void;
 }
 
-export default function MegaPanel({ id, label, groups, rail, wide, onLinkClick }: MegaPanelProps) {
+export default function MegaPanel({ id, label, groups, rail, switching, onLinkClick }: MegaPanelProps) {
   const reduced = useReducedMotion();
   const visibleGroups = groups.filter((g) => g.links.length > 0);
 
@@ -30,25 +30,25 @@ export default function MegaPanel({ id, label, groups, rail, wide, onLinkClick }
       }}
       exit={{
         opacity: 0, y: -4,
-        transition: reduced ? { duration: 0 } : transitions.exit,
+        transition: (reduced || switching) ? { duration: 0 } : transitions.exit,
       }}
-      className={`pointer-events-auto flex flex-wrap xl:flex-nowrap xl:w-max bg-surface rounded-media shadow-card-hover ring-1 ring-foreground/5 overflow-hidden ${wide ? "max-w-[min(95vw,1280px)]" : "max-w-[min(95vw,1100px)]"}`}
+      className="pointer-events-auto flex flex-wrap nav-split:flex-nowrap nav-split:w-max bg-surface rounded-media shadow-card-hover ring-1 ring-foreground/5 overflow-hidden max-w-[var(--nav-panel-max-w)]"
     >
       {/* Link columns */}
-      <div className="flex flex-wrap xl:flex-nowrap gap-8 p-8">
+      <div className="flex flex-wrap nav-split:flex-nowrap gap-[var(--nav-panel-gutter)] p-[var(--nav-panel-padding)] border-e border-divider/40">
         {visibleGroups.map((group, gi) => (
-          <div key={gi} className="flex flex-col gap-3 min-w-[120px]">
+          <div key={gi} className="flex flex-col gap-3 nav-panel-col">
             {group.heading && (
               group.headingHref ? (
                 <Link
                   href={group.headingHref}
                   onClick={onLinkClick}
-                  className="text-ui-sm font-semibold text-foreground-subtle uppercase tracking-widest hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
+                  className="text-ui-sm font-semibold text-foreground-subtle hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
                 >
                   {group.heading}
                 </Link>
               ) : (
-                <p className="text-ui-sm font-semibold text-foreground-subtle uppercase tracking-widest">
+                <p className="text-ui-sm font-semibold text-foreground-subtle">
                   {group.heading}
                 </p>
               )
@@ -79,9 +79,9 @@ export default function MegaPanel({ id, label, groups, rail, wide, onLinkClick }
 
       {/* Feature rail */}
       {rail && (
-        <div className="w-full xl:w-72 shrink-0 bg-scrim-5 pt-8 pb-6 px-6 flex flex-col justify-between gap-6">
+        <div className="w-full xl:w-[var(--nav-rail-width)] shrink-0 bg-scrim-5 pt-8 pb-6 px-6 flex flex-col justify-between gap-6">
           <div className="flex flex-col gap-4">
-            <span className="text-ui-sm font-semibold text-brand uppercase tracking-widest">
+            <span className="text-ui-sm font-semibold text-brand">
               {rail.kicker}
             </span>
             <div className="flex flex-col gap-2">
