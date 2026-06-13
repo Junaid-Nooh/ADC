@@ -23,6 +23,9 @@ All page files live under `frontend/app/[locale]/`. All wireframes live under `d
 | `affiliates/adbwc/page.tsx` | `/affiliates/adbwc` | None (direct composition) | Full affiliate deep-dive. |
 | `affiliates/efa/page.tsx` | `/affiliates/efa` | None (direct composition) | Full affiliate deep-dive. |
 | `explore/about-us/page.tsx` | `/explore/about-us` | None (direct composition) | Reference page. Chairman section, Vision block, Journey, Leadership. |
+| `explore/history/page.tsx` | `/explore/history` | None (direct composition) | Elevated (section 01). `TimelineSection` block (signature moment); EditorialAbout, glass CTA, stats. Milestone images pending (text-only). |
+| `explore/leadership/page.tsx` | `/explore/leadership` | None (direct composition) | Elevated (section 01). Tabbed `PeopleGrid` (Board/Executive) with honest empty states; governance committees; CTA. Names/photos pending. |
+| `explore/partners/page.tsx` | `/explore/partners` | None (direct composition) | Elevated (section 01). Numbered editorial Global Chamber Network; marquee, gov partners, stats. Logos/imagery pending. |
 
 ---
 
@@ -32,9 +35,6 @@ Pages that are wired and render but need design elevation, content depth, or blo
 
 | Page file | URL | Template | Wireframe | Key gaps |
 |---|---|---|---|---|
-| `explore/history/page.tsx` | `/explore/history` | None / direct | `v2.2/explore-history.html` | 112 lines — implemented but not reference-grade; timeline milestone images are placeholder |
-| `explore/leadership/page.tsx` | `/explore/leadership` | None / direct | `v2.2/explore-leadership.html` | 160 lines — board/executive grid exists; leadership photos and names are placeholder per HUMAN-TASKS.md |
-| `explore/partners/page.tsx` | `/explore/partners` | None / direct | `v2.2/explore-partners.html` | 141 lines — partner marquee exists; 14 partner logos are placeholder per HUMAN-TASKS.md |
 | `services/page.tsx` | `/services` | `DetailPageTemplate.tsx` | (check v2.2) | ServicesFilterSection, testimonials, FAQs present — needs design elevation |
 | `membership/join/page.tsx` | `/membership/join` | `DetailPageTemplate.tsx` | (check v2.2) | Benefits, tiers, process, FAQs present — needs design elevation |
 | `whats-on/events/page.tsx` | `/whats-on/events` | `ListingPageTemplate.tsx` | (check v2.2) | Upcoming/past event cards, filters present — needs design elevation |
