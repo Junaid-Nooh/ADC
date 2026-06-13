@@ -11,7 +11,6 @@ export { default as FAQSection } from './FAQSection';
 export { default as ImageAccordion } from './ImageAccordion';
 export { default as KeyStrengthsSection } from './KeyStrengthsSection';
 export type { KeyStrengthItem, KeyStrengthsSectionProps } from './KeyStrengthsSection';
-export { default as KeyStrengthsTab } from './KeyStrengthsTab';
 export { default as GlobalLatestNewsEvents } from './GlobalLatestNewsEvents';
 export { default as LatestNewsEventsSection } from './LatestNewsEventsSection';
 export { default as LeadershipGrid } from './LeadershipGrid';

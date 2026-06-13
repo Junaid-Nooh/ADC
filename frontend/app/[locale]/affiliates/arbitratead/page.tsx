@@ -5,7 +5,7 @@ import StatsBar from '@/components/blocks/StatsBar';
 import LeadershipGrid from '@/components/blocks/LeadershipGrid';
 import OfferingsTab from '@/components/blocks/OfferingsTab';
 import VisionMissionTab from '@/components/blocks/VisionMissionTab';
-import KeyStrengthsTab from '@/components/blocks/KeyStrengthsTab';
+import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import GlobalLatestNewsEvents from '@/components/blocks/GlobalLatestNewsEvents';
 import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
 import NetworkAffiliatesStrip from '@/components/blocks/NetworkAffiliatesStrip';
@@ -65,7 +65,21 @@ export default async function ArbitrateADPage({
         }))}
       />
 
-      <KeyStrengthsTab />
+      <KeyStrengthsSection
+        eyebrow={t('strengths.eyebrow')}
+        title={t('strengths.title')}
+        items={([0, 1, 2, 3, 4] as const).map((i) => ({
+          title: t(`strengths.item${i}Title`),
+          body: t(`strengths.item${i}Body`),
+          image: [
+            '/images/arbitrateAD/arbitrate-about-1.png',
+            '/images/arbitratead-about-right.png',
+            '/images/arbitratead-process-02.png',
+            '/images/arbitrateAD/arbitrate-about-2.png',
+            '/images/arbitratead-process-03.png',
+          ][i],
+        }))}
+      />
 
       <StatsBar
         layout="editorial"

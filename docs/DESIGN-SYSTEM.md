@@ -32,9 +32,9 @@ When the wireframes, the Figma file, and the existing built code disagree:
 ```
 Layer 5  Page templates   DetailPage, ListingPage, HubPage, FormPage, ContentPage
 Layer 4  Blocks           CalendarGrid, CardGrid, CTABanner, EventsCarousel, FAQSection,
-                          ImageAccordion, KeyStrengthsTab, LeadershipGrid, LogoMarquee,
-                          NewsletterBlock, OfferingsTab, PageHero, ProgrammeStrip,
-                          SearchAndFilters, StatsBar, VisionMissionPanel, VisionMissionTab
+                          ImageAccordion, KeyStrengthsSection, LeadershipGrid, LogoMarquee,
+                          NewsletterBlock, OfferingsTab, PageHero, PeopleGrid, ProgrammeStrip,
+                          SearchAndFilters, StatsBar, TimelineSection, VisionMissionPanel, VisionMissionTab
 Layer 3  Components       Button, Card (variants), Badge, Input, Textarea, Select,
                           FieldLabel, FieldError, Accordion, Tabs, Carousel,
                           Breadcrumb, Pill, IconArrow, ImagePlaceholder
