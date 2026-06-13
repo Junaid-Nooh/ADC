@@ -15,12 +15,15 @@ interface FormPageTemplateProps {
   hero: HeroProps;
   formSlot: ReactNode;
   sidePanelSlot?: ReactNode;
+  /** Optional sections rendered full-width below the form, before the footer (e.g. FAQ, CTA). */
+  children?: ReactNode;
 }
 
 export default function FormPageTemplate({
   hero,
   formSlot,
   sidePanelSlot,
+  children,
 }: FormPageTemplateProps) {
   return (
     <>
@@ -34,6 +37,7 @@ export default function FormPageTemplate({
           {sidePanelSlot && <aside className="lg:col-span-5">{sidePanelSlot}</aside>}
         </div>
       </main>
+      {children}
       <Footer />
     </>
   );
