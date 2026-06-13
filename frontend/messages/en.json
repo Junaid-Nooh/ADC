@@ -905,109 +905,269 @@
       "catalogueCta": "View Service Catalogue"
     }
   },
-  "join": {
-    "hero": {
-      "eyebrow": "Join the Chamber",
-      "title": "Become Part of Abu Dhabi's Business Community",
-      "body": "Membership gives you access to services, market intelligence, global connections, and the collective voice of Abu Dhabi's private sector."
-    },
-    "benefits": {
-      "eyebrow": "Member Benefits",
-      "title": "What Membership Unlocks",
-      "b0Title": "Trade Documentation",
-      "b0Body": "Certificates of Origin, commercial attestation, and document legalisation — processed online within 24–48 hours.",
-      "b1Title": "Market Intelligence",
-      "b1Body": "Access to ADCCI's economic research, sector reports, and business environment intelligence.",
-      "b2Title": "Global Network",
-      "b2Body": "Connect to 170+ countries through bilateral trade agreements and international chamber partnerships.",
-      "b3Title": "Policy Voice",
-      "b3Body": "Participate in Working Groups and contribute your sector's priorities to Abu Dhabi's policy agenda.",
-      "b4Title": "Events & Networking",
-      "b4Body": "Exclusive invitations to member-only roundtables, forums, and networking events.",
-      "b5Title": "Dispute Resolution",
-      "b5Body": "Priority access to arbitrateAD's commercial dispute resolution services at member rates."
+  "membership": {
+    "overview": {
+      "hero": {
+        "eyebrow": "Membership",
+        "title": "Abu Dhabi's Most Connected Business Community",
+        "body": "With over 150,000 members and 55+ years of advocacy, ADCCI membership connects you to Abu Dhabi's business community, government decision-makers, and international markets.",
+        "joinCta": "Join or Apply",
+        "learnCta": "Learn More",
+        "imageLabel": "Abu Dhabi business community"
+      },
+      "stats": {
+        "ariaLabel": "Membership at a glance",
+        "s0Value": "150K+",
+        "s0Label": "Active Members",
+        "s1Value": "55+",
+        "s1Label": "Years of Advocacy",
+        "s2Value": "300+",
+        "s2Label": "Annual Events"
+      },
+      "benefits": {
+        "eyebrow": "Membership Benefits",
+        "title": "What Membership Gives You",
+        "b0Title": "Policy Advocacy",
+        "b0Body": "Your voice in shaping Abu Dhabi's business regulations, trade policies, and economic development agenda at the highest levels of government.",
+        "b1Title": "Market Access",
+        "b1Body": "Privileged access to Abu Dhabi's procurement ecosystem, government tender opportunities, trade delegations, and international market-entry programmes.",
+        "b2Title": "Networking & Events",
+        "b2Body": "300+ annual events including industry forums, business matchmaking sessions, gala dinners, and CEO roundtables with government officials.",
+        "b3Title": "Exclusive Services",
+        "b3Body": "Priority access to ADCCI's business services: certificates of origin, attestation, arbitration, business intelligence, and SME support programmes."
+      },
+      "outcomes": {
+        "eyebrow": "Outcomes",
+        "title": "What Members Gain",
+        "o0Title": "Credibility Boost",
+        "o0Body": "ADCCI membership signals legitimacy and trustworthiness. Display your membership badge, issue authenticated certificates of origin, and gain recognition across Abu Dhabi's business ecosystem.",
+        "o0ImageLabel": "Member credibility",
+        "o1Title": "Government Relations",
+        "o1Body": "Direct access to government briefings, policy consultations, and regulatory updates. ADCCI bridges the gap between business and government — ensuring your interests are heard.",
+        "o1ImageLabel": "Government relations",
+        "o2Title": "Resource Access",
+        "o2Body": "Unlock a curated library of business tools, market reports, templates, and intelligence resources — plus priority assistance from ADCCI's specialist advisory teams.",
+        "o2ImageLabel": "Resource library"
+      },
+      "tiersSection": {
+        "eyebrow": "Membership Tiers",
+        "title": "Choose Your Membership",
+        "body": "Pricing to be confirmed — contact the membership team for current rates."
+      },
+      "testimonials": {
+        "eyebrow": "Member Voices",
+        "title": "Trusted by Abu Dhabi's Business Community",
+        "note": "Placeholder content — awaiting approved member testimonials.",
+        "t0Quote": "[Placeholder testimonial — awaiting an approved member quote.]",
+        "t0Name": "Member name — TBC",
+        "t0Role": "Title, Company — TBC",
+        "t0Sector": "Construction & Infrastructure",
+        "t1Quote": "[Placeholder testimonial — awaiting an approved member quote.]",
+        "t1Name": "Member name — TBC",
+        "t1Role": "Title, Company — TBC",
+        "t1Sector": "Technology & Innovation",
+        "t2Quote": "[Placeholder testimonial — awaiting an approved member quote.]",
+        "t2Name": "Member name — TBC",
+        "t2Role": "Title, Company — TBC",
+        "t2Sector": "International Trade"
+      },
+      "howItWorks": {
+        "eyebrow": "How It Works",
+        "title": "How to Join",
+        "s0Title": "Choose Your Membership Type",
+        "s0Body": "Review our membership tiers and select the one that best matches your business size, goals, and level of engagement with ADCCI's ecosystem.",
+        "s1Title": "Submit Your Application",
+        "s1Body": "Complete the online application form with your company details, trade licence information, and contact information. The process takes around 10 minutes.",
+        "s2Title": "Provide Documentation",
+        "s2Body": "Upload required documents: valid trade licence, company profile, authorised signatory details, and any additional documents specific to your membership tier.",
+        "s3Title": "Get Approved and Activated",
+        "s3Body": "Applications are typically reviewed within a few business days (timeframe to be confirmed). Upon approval, your membership is activated and you receive full access to all ADCCI member benefits."
+      }
     },
     "tiers": {
-      "eyebrow": "Membership Tiers",
-      "title": "Choose Your Membership",
-      "t0Name": "Sole Proprietor",
-      "t0Price": "AED 800",
-      "t0Period": "/year",
-      "t0Desc": "For individual traders and sole proprietors licensed in Abu Dhabi.",
-      "t1Name": "SME",
-      "t1Price": "AED 1,500",
-      "t1Period": "/year",
-      "t1Desc": "For small and medium enterprises with up to 250 employees.",
-      "t1Badge": "Most Popular",
-      "t2Name": "Corporate",
-      "t2Price": "AED 5,000",
-      "t2Period": "/year",
-      "t2Desc": "For large enterprises and multinationals requiring full access.",
-      "applyLabel": "Apply Now →"
+      "priceTbc": "Pricing — to be confirmed",
+      "priceTbcNote": "Contact the membership team for current rates.",
+      "recommendedBadge": "Recommended",
+      "annualFeeLabel": "Annual Fee",
+      "applyCta": "Apply — {tier}",
+      "standard": {
+        "tagline": "Standard",
+        "name": "Standard Membership",
+        "description": "Ideal for individual businesses, startups, and entrepreneurs establishing their Abu Dhabi presence.",
+        "features": {
+          "f0": "Chamber membership certificate",
+          "f1": "Access to ADCCI events and networking",
+          "f2": "Publications and reports library",
+          "f3": "Business directory listing"
+        }
+      },
+      "advanced": {
+        "tagline": "Advanced",
+        "name": "Advanced Membership",
+        "description": "Designed for growing businesses seeking deeper engagement with ADCCI's ecosystem and programmes.",
+        "features": {
+          "f0": "All Standard benefits",
+          "f1": "Priority event registration",
+          "f2": "Access to matchmaking programmes",
+          "f3": "Members-only resources and toolkits",
+          "f4": "Dedicated account manager"
+        }
+      },
+      "corporate": {
+        "tagline": "Corporate",
+        "name": "Corporate Membership",
+        "description": "For established corporations and large enterprises seeking maximum engagement and visibility within ADCCI's ecosystem.",
+        "features": {
+          "f0": "All Advanced benefits",
+          "f1": "Board-level engagement and roundtables",
+          "f2": "Custom research and sector reports",
+          "f3": "Speaking opportunities at ADCCI events",
+          "f4": "Multi-entity membership options",
+          "f5": "Dedicated advisory team"
+        }
+      }
     },
-    "process": {
-      "eyebrow": "How to Apply",
-      "title": "Membership in 3 Steps",
-      "s0Title": "Prepare Your Documents",
-      "s0Body": "Valid trade licence, Emirates ID of owner/authorised signatory, and establishment card (if applicable).",
-      "s1Title": "Submit Online",
-      "s1Body": "Complete the application form on the ADCCI Member Portal. Takes less than 15 minutes.",
-      "s2Title": "Get Activated",
-      "s2Body": "Applications are reviewed within 2–3 business days. You'll receive your membership certificate digitally."
+    "apply": {
+      "hero": {
+        "eyebrow": "Join the Chamber",
+        "title": "Become a Member of Abu Dhabi Chamber",
+        "body": "Join over 150,000 businesses that have chosen Abu Dhabi Chamber as their gateway to the emirate's most powerful business network. Applications are simple and fast.",
+        "imageLabel": "Apply for membership"
+      },
+      "stepperAriaLabel": "Application progress",
+      "steps": {
+        "company": "Company",
+        "contact": "Contact",
+        "documents": "Documents",
+        "review": "Review"
+      },
+      "stepHeading": {
+        "companyTitle": "Company details",
+        "companyBody": "Tell us about your business.",
+        "contactTitle": "Contact details",
+        "contactBody": "Who should we reach about this application?",
+        "documentsTitle": "Supporting documents",
+        "documentsBody": "Attach your trade licence and authorised signatory ID.",
+        "reviewTitle": "Review and submit",
+        "reviewBody": "Check your details before submitting your application."
+      },
+      "fields": {
+        "companyName": "Company name",
+        "companyNamePlaceholder": "Your registered company name",
+        "companyType": "Company type",
+        "companyTypePlaceholder": "Select type…",
+        "sector": "Sector",
+        "sectorPlaceholder": "Select sector…",
+        "tier": "Membership tier",
+        "tierPlaceholder": "Select tier…",
+        "tradeNo": "Trade licence number",
+        "tradeNoPlaceholder": "e.g. CN-1234567",
+        "contactName": "Contact name",
+        "contactNamePlaceholder": "Full name of the authorised contact",
+        "contactTitle": "Title / role",
+        "contactTitlePlaceholder": "e.g. Managing Director",
+        "email": "Email address",
+        "emailPlaceholder": "contact@company.com",
+        "phone": "Phone number",
+        "phonePlaceholder": "+971 2 XXX XXXX",
+        "message": "Tell us about your business",
+        "messageOptional": "Optional",
+        "messagePlaceholder": "Brief description of your business, your goals, and what you're hoping to gain from ADCCI membership…"
+      },
+      "companyTypes": {
+        "llc": "LLC",
+        "sole": "Sole Proprietorship",
+        "freezone": "Free Zone Entity",
+        "branch": "Branch Office",
+        "rep": "Representative Office",
+        "pjsc": "Public Joint Stock Company"
+      },
+      "sectors": {
+        "energy": "Energy & Utilities",
+        "technology": "Technology & Innovation",
+        "construction": "Construction & Infrastructure",
+        "finance": "Financial Services",
+        "healthcare": "Healthcare",
+        "tourism": "Tourism & Hospitality",
+        "manufacturing": "Manufacturing",
+        "retail": "Retail & Consumer",
+        "education": "Education",
+        "other": "Other"
+      },
+      "documents": {
+        "tradeLicence": "Trade licence",
+        "emiratesId": "Authorised signatory ID (Emirates ID or passport)",
+        "companyProfile": "Company profile",
+        "companyProfileOptional": "Optional",
+        "uploadCta": "Browse files",
+        "uploadPrompt": "Drag and drop, or",
+        "uploadHint": "PDF, JPG, or PNG — max 10 MB",
+        "selectedFile": "Selected",
+        "remove": "Remove"
+      },
+      "consent": "I confirm the information provided is accurate, and I agree to ADCCI's Terms and Conditions and Privacy Policy.",
+      "validation": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid phone number.",
+        "fileRequired": "Please attach this document.",
+        "consent": "Please confirm before submitting."
+      },
+      "nav": {
+        "back": "Back",
+        "next": "Continue",
+        "submit": "Submit application"
+      },
+      "note": "Applications are reviewed within a few business days (timeframe to be confirmed). We'll email an acknowledgement once we receive your application.",
+      "summary": {
+        "title": "Your selection",
+        "annualFeeLabel": "Annual Fee",
+        "changeTier": "Change tier",
+        "whatToExpectTitle": "What to expect",
+        "e0": "Application submitted and an acknowledgement emailed (timeframe to be confirmed).",
+        "e1": "The membership team reviews your application and may request additional documents.",
+        "e2": "A decision is communicated within a few business days (timeframe to be confirmed).",
+        "e3": "Membership activated, certificate issued, and welcome pack sent.",
+        "helpTitle": "Need help with your application?",
+        "helpBody": "Our membership team is available Sunday–Thursday, 8 AM – 5 PM GST.",
+        "helpCta": "Contact the membership team"
+      },
+      "review": {
+        "title": "Your details",
+        "edit": "Edit",
+        "noFile": "Not attached",
+        "emptyValue": "—"
+      },
+      "success": {
+        "title": "Application received",
+        "body": "Thank you. We've received your membership application and our team will be in touch shortly.",
+        "nextTitle": "What happens next",
+        "n0": "You'll receive an email acknowledgement (timeframe to be confirmed).",
+        "n1": "Our membership team reviews your application and documents.",
+        "n2": "Once approved, your membership is activated and your certificate is issued.",
+        "backCta": "Back to membership"
+      }
     },
     "faqs": {
       "eyebrow": "Common Questions",
-      "title": "Membership FAQs",
-      "q0": "Who is eligible to join?",
-      "a0": "Any company or sole proprietor licensed and registered in the Emirate of Abu Dhabi is eligible. This includes mainland and free zone companies.",
-      "q1": "Can I upgrade my membership tier?",
-      "a1": "Yes. Upgrades can be made at any time via the member portal. Prorated fees apply for the remainder of your membership year.",
-      "q2": "How does renewal work?",
-      "a2": "You'll receive a renewal reminder 30 days before expiry. Renewals are processed through the member portal in one click. Auto-renewal is available.",
-      "q3": "What documents do I need?",
-      "a3": "Valid trade licence, Emirates ID of the owner/authorised signatory, and company establishment card (if applicable)."
+      "title": "Common Questions",
+      "q0": "Who is eligible to join ADCCI?",
+      "a0": "Any business legally registered and operating in the UAE — particularly in Abu Dhabi — is eligible to apply for ADCCI membership. This includes mainland companies, free zone entities, branch offices, and representative offices. Individual entrepreneurs with a valid trade licence may also apply.",
+      "q1": "What documents are required for the application?",
+      "a1": "Standard requirements for all tiers include a valid trade licence (copy), the authorised signatory's Emirates ID or passport, and a company profile or brief business description. Corporate tier applicants may be asked to provide additional company financials or board resolution documents.",
+      "q2": "How long does the application process take?",
+      "a2": "Completed applications with all required documents are typically reviewed within a few business days (timeframe to be confirmed). If additional documentation is required, the membership team will contact you directly. Once approved, your membership is activated and your certificate is issued digitally.",
+      "q3": "How does membership renewal work?",
+      "a3": "Membership is renewed annually. ADCCI will notify you ahead of your renewal date with a renewal invoice and instructions. Renewals can be completed online through the ADCCI member portal. If your trade licence has changed since your last renewal, you will be asked to upload the updated licence.",
+      "q4": "Can we enrol multiple entities under one membership?",
+      "a4": "Yes — Corporate membership includes multi-entity options for corporate groups, holding companies, and businesses with multiple branches operating in Abu Dhabi. Each entity requires its own trade licence, but they can be managed under a single corporate account with consolidated reporting. Please contact the membership team to discuss the appropriate structure for your group."
     },
     "cta": {
+      "eyebrow": "Get Started",
       "title": "Ready to Join?",
-      "body": "Take the first step toward full access to Abu Dhabi's business ecosystem.",
-      "applyCta": "Apply for Membership →",
-      "contactCta": "Talk to Our Team →"
-    }
-  },
-  "joinApply": {
-    "hero": {
-      "eyebrow": "Membership Application",
-      "title": "Apply for ADCCI Membership",
-      "body": "Complete your application in a few simple steps. Most applicants are approved within 2–3 business days."
-    },
-    "form": {
-      "eyebrow": "Your Details",
-      "title": "Tell Us About Your Business",
-      "companyName": "Company / Trade Name",
-      "tradeNo": "Trade Licence Number",
-      "licenceAuthority": "Licensing Authority",
-      "industry": "Industry / Sector",
-      "employeeCount": "Number of Employees",
-      "tier": "Membership Tier",
-      "contactName": "Authorised Signatory Name",
-      "contactTitle": "Signatory Title / Role",
-      "email": "Business Email",
-      "phone": "Phone Number",
-      "documents": "Supporting Documents",
-      "tradeLicence": "Trade Licence (PDF)",
-      "emiratesId": "Emirates ID (PDF)",
-      "establishmentCard": "Establishment Card (if applicable)",
-      "submit": "Submit Application →",
-      "note": "By submitting this form, you agree to ADCCI's membership terms and conditions. Applications are reviewed within 2–3 business days."
-    },
-    "sidebar": {
-      "title": "What Happens Next",
-      "s0": "We'll review your application and documents within 2–3 business days.",
-      "s1": "If additional information is needed, we'll contact you directly.",
-      "s2": "Once approved, you'll receive your membership certificate and portal access by email.",
-      "helpTitle": "Need Help?",
-      "helpBody": "Our membership team is available Sunday–Thursday, 8 AM – 3:30 PM.",
-      "helpCta": "Contact Us →"
+      "body": "Become part of Abu Dhabi's most influential business community. Applications take around 10 minutes.",
+      "primaryCta": "Join or Apply",
+      "secondaryCta": "Have questions? Contact us"
     }
   },
   "contact": {

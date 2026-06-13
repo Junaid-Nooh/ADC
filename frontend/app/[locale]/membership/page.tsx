@@ -1,109 +1,127 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
+import HubPageTemplate from '@/components/templates/HubPageTemplate';
+import StatsBar from '@/components/blocks/StatsBar';
+import FeatureGrid from '@/components/blocks/FeatureGrid';
+import CardGrid from '@/components/blocks/CardGrid';
+import TestimonialGrid from '@/components/blocks/TestimonialGrid';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
-import Accordion from '@/components/Accordion';
-import Button from '@/components/Button';
+import TierCard from '@/components/membership/TierCard';
+import { MEMBERSHIP_TIERS } from '@/lib/membership-tiers';
 
-export default async function JoinPage() {
-  const t = await getTranslations('join');
+interface Props {
+  params: Promise<{ locale: string }>;
+}
 
-  const faqItems = [
-    { question: t('faqs.q0'), answer: t('faqs.a0') },
-    { question: t('faqs.q1'), answer: t('faqs.a1') },
-    { question: t('faqs.q2'), answer: t('faqs.a2') },
-    { question: t('faqs.q3'), answer: t('faqs.a3') },
-  ];
+export default async function MembershipOverviewPage({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'membership' });
+
+  const joinHref = `/${locale}/membership/join`;
+
+  const stats = [0, 1, 2].map((i) => ({
+    label: t(`overview.stats.s${i}Label`),
+    value: t(`overview.stats.s${i}Value`),
+  }));
+
+  const benefits = [0, 1, 2, 3].map((i) => ({
+    title: t(`overview.benefits.b${i}Title`),
+    body: t(`overview.benefits.b${i}Body`),
+  }));
+
+  const outcomes = [0, 1, 2].map((i) => ({
+    id: `o${i}`,
+    title: t(`overview.outcomes.o${i}Title`),
+    body: t(`overview.outcomes.o${i}Body`),
+    imageLabel: t(`overview.outcomes.o${i}ImageLabel`),
+  }));
+
+  const testimonials = [0, 1, 2].map((i) => ({
+    quote: t(`overview.testimonials.t${i}Quote`),
+    name: t(`overview.testimonials.t${i}Name`),
+    role: t(`overview.testimonials.t${i}Role`),
+    sector: t(`overview.testimonials.t${i}Sector`),
+  }));
+
+  const steps = [0, 1, 2, 3].map((i) => ({
+    title: t(`overview.howItWorks.s${i}Title`),
+    body: t(`overview.howItWorks.s${i}Body`),
+  }));
 
   return (
-    <>
-      <Navbar />
+    <HubPageTemplate
+      hero={{
+        eyebrow: t('overview.hero.eyebrow'),
+        title: t('overview.hero.title'),
+        body: t('overview.hero.body'),
+        cta: { label: t('overview.hero.joinCta'), href: joinHref },
+        secondaryCta: { label: t('overview.hero.learnCta'), href: '#tiers' },
+        imageLabel: t('overview.hero.imageLabel'),
+      }}
+      closingCta={{
+        eyebrow: t('cta.eyebrow'),
+        title: t('cta.title'),
+        body: t('cta.body'),
+        primaryCta: { label: t('cta.primaryCta'), href: joinHref },
+        secondaryCta: { label: t('cta.secondaryCta'), href: `/${locale}/contact` },
+        variant: 'dark',
+      }}
+    >
+      <StatsBar stats={stats} layout="grid" variant="light" ariaLabel={t('overview.stats.ariaLabel')} />
 
-      <PageHero
-        eyebrow={t('hero.eyebrow')}
-        title={t('hero.title')}
-        body={t('hero.body')}
-        size="md"
-        imageLabel="Join ADCCI"
+      <FeatureGrid
+        header={{ eyebrow: t('overview.benefits.eyebrow'), title: t('overview.benefits.title') }}
+        items={benefits}
+        columns={4}
       />
 
-      {/* Benefits */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader eyebrow={t('benefits.eyebrow')} title={t('benefits.title')} className="mb-12" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {([0, 1, 2, 3, 4, 5] as const).map((i) => (
-            <div key={i} className="border-t border-black/10 pt-6">
-              <div className="w-8 h-8 rounded-full bg-brand-blue/10 flex items-center justify-center mb-4">
-                <span className="text-[13px] font-semibold text-brand-blue">{i + 1}</span>
-              </div>
-              <h3 className="text-[18px] font-medium mb-2">{t(`benefits.b${i}Title`)}</h3>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed">{t(`benefits.b${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Membership tiers */}
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
-        <SectionHeader eyebrow={t('tiers.eyebrow')} title={t('tiers.title')} className="mb-12" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {([0, 1, 2] as const).map((i) => (
-            <div key={i} className={`border rounded-lg p-8 bg-white relative ${i === 1 ? 'border-brand-blue shadow-sm' : 'border-black/8'}`}>
-              {i === 1 && (
-                <span className="absolute -top-3 start-8 bg-brand-blue text-white text-[11px] font-semibold px-3 py-1 rounded-full">
-                  {t('tiers.t1Badge')}
-                </span>
-              )}
-              <h3 className="text-[20px] font-medium mb-2">{t(`tiers.t${i}Name`)}</h3>
-              <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-[36px] font-medium">{t(`tiers.t${i}Price`)}</span>
-                <span className="text-[14px] text-black/40">{t(`tiers.t${i}Period`)}</span>
-              </div>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed mb-6">
-                {t(`tiers.t${i}Desc`)}
-              </p>
-              <Button variant="outline-dark" size="md" href="/membership/join" className="w-full justify-center">
-                {t('tiers.applyLabel')}
-              </Button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Application process */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader eyebrow={t('process.eyebrow')} title={t('process.title')} className="mb-12" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {([0, 1, 2] as const).map((i) => (
-            <div key={i}>
-              <div className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center text-[14px] text-black/40 mb-5">
-                {i + 1}
-              </div>
-              <h3 className="text-[22px] font-medium mb-3">{t(`process.s${i}Title`)}</h3>
-              <p className="text-[16px] font-light text-black/55 leading-relaxed">{t(`process.s${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQs */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-[360px_1fr] gap-20">
-          <SectionHeader eyebrow={t('faqs.eyebrow')} title={t('faqs.title')} />
-          <Accordion items={faqItems} />
-        </div>
-      </section>
-
-      <CTABanner
-        title={t('cta.title')}
-        body={t('cta.body')}
-        primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }}
-        secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}
+      <CardGrid
+        header={{ eyebrow: t('overview.outcomes.eyebrow'), title: t('overview.outcomes.title') }}
+        items={outcomes}
+        variant="news"
+        columns={3}
       />
 
-      <Footer />
-    </>
+      {/* Membership tiers — signature section; tinted so the white cards lift */}
+      <section id="tiers" className="page-x section-y-md bg-scrim-5">
+        <SectionHeader
+          eyebrow={t('overview.tiersSection.eyebrow')}
+          title={t('overview.tiersSection.title')}
+          body={t('overview.tiersSection.body')}
+          className="mb-12"
+        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {MEMBERSHIP_TIERS.map((tier) => (
+            <TierCard
+              key={tier.id}
+              id={tier.id}
+              tagline={t(`tiers.${tier.id}.tagline`)}
+              name={t(`tiers.${tier.id}.name`)}
+              description={t(`tiers.${tier.id}.description`)}
+              features={tier.featureKeys.map((k) => t(`tiers.${tier.id}.features.${k}`))}
+              recommended={tier.recommended}
+              recommendedLabel={t('tiers.recommendedBadge')}
+              annualFeeLabel={t('tiers.annualFeeLabel')}
+              priceTbcLabel={t('tiers.priceTbc')}
+              priceTbcNote={t('tiers.priceTbcNote')}
+              ctaLabel={t('tiers.applyCta', { tier: t(`tiers.${tier.id}.tagline`) })}
+              ctaHref={`${joinHref}?tier=${tier.id}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      <TestimonialGrid
+        header={{ eyebrow: t('overview.testimonials.eyebrow'), title: t('overview.testimonials.title') }}
+        note={t('overview.testimonials.note')}
+        items={testimonials}
+      />
+
+      <FeatureGrid
+        header={{ eyebrow: t('overview.howItWorks.eyebrow'), title: t('overview.howItWorks.title') }}
+        items={steps}
+        columns={4}
+        numbered
+      />
+    </HubPageTemplate>
   );
 }

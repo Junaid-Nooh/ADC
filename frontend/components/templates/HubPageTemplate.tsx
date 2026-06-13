@@ -10,6 +10,7 @@ interface HeroProps {
   title: string;
   body?: string;
   cta?: { label: string; href?: string };
+  secondaryCta?: { label: string; href?: string };
   breadcrumb?: { label: string; href?: string }[];
   imageLabel?: string;
 }
