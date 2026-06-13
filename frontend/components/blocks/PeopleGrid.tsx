@@ -1,0 +1,275 @@
+'use client';
+
+import { useId, useState } from 'react';
+import Image from 'next/image';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import SectionHeader from '@/components/SectionHeader';
+import ImagePlaceholder from '@/components/ImagePlaceholder';
+import TextLink from '@/components/TextLink';
+import Grid from '@/components/primitives/Grid';
+import { transitions, spring } from '@/lib/motion';
+
+export interface Person {
+  id: string;
+  /** Absent ⇒ pending card: neutral silhouette + role only. Never fabricate a name. */
+  name?: string;
+  role: string;
+  bio?: string;
+  href?: string;
+  imageSrc?: string;
+}
+
+export interface PeopleGroup {
+  id: string;
+  label: string;
+  people: Person[];
+  /** Quiet line rendered under the grid, e.g. "Further appointments to be announced." */
+  note?: string;
+}
+
+export interface PeopleGridProps {
+  header?: { eyebrow?: string; title: string; body?: string };
+  groups: PeopleGroup[];
+  ctaLabel?: string;
+  /** 'stacked' (default) renders each group in sequence. 'tabbed' shows one group at a time. */
+  variant?: 'stacked' | 'tabbed';
+  /** aria-label used to suffix pending (nameless) cards. Default: "To be announced". */
+  pendingLabel?: string;
+}
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
+const itemV = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: transitions.modal },
+};
+
+/** Neutral person glyph — used when a real photo and name are not yet available. */
+function Silhouette() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="h-1/2 w-1/2 text-foreground-subtle"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="32" cy="24" r="12" fill="currentColor" opacity="0.5" />
+      <path
+        d="M12 56c0-11.046 8.954-20 20-20s20 8.954 20 20"
+        fill="currentColor"
+        opacity="0.5"
+      />
+    </svg>
+  );
+}
+
+function PersonGridCard({
+  person,
+  ctaLabel,
+  pendingLabel,
+  reduced,
+}: {
+  person: Person;
+  ctaLabel: string;
+  pendingLabel: string;
+  reduced: boolean;
+}) {
+  const { name, role, bio, href, imageSrc } = person;
+  const pending = !name;
+
+  return (
+    <motion.article
+      variants={reduced ? undefined : itemV}
+      whileHover={reduced ? undefined : { y: -4 }}
+      transition={transitions.base}
+      aria-label={pending ? `${role} — ${pendingLabel}` : undefined}
+    >
+      <div className="aspect-portrait rounded-card overflow-hidden mb-4 relative bg-scrim-5 flex items-center justify-center">
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={name ?? role}
+            fill
+            className="object-cover object-top"
+            sizes="(max-width: 768px) 100vw, 33vw"
+          />
+        ) : pending ? (
+          <Silhouette />
+        ) : (
+          <ImagePlaceholder className="h-full w-full" label={name} />
+        )}
+      </div>
+      {name && <h3 className="text-display-3 text-foreground mb-1">{name}</h3>}
+      <p className="text-body-lg font-light text-foreground-muted">{role}</p>
+      {bio && <p className="text-body-md font-light text-foreground-muted mt-2">{bio}</p>}
+      {!pending && href && (
+        <div className="mt-3">
+          <TextLink href={href} direction="end" size="sm">
+            {ctaLabel}
+          </TextLink>
+        </div>
+      )}
+    </motion.article>
+  );
+}
+
+function GroupCards({
+  group,
+  ctaLabel,
+  pendingLabel,
+  reduced,
+  /** tabbed panels animate on mount; stacked groups animate on scroll-into-view */
+  mode,
+}: {
+  group: PeopleGroup;
+  ctaLabel: string;
+  pendingLabel: string;
+  reduced: boolean;
+  mode: 'scroll' | 'mount';
+}) {
+  const motionProps =
+    mode === 'mount'
+      ? { initial: 'hidden' as const, animate: 'visible' as const }
+      : {
+          initial: 'hidden' as const,
+          whileInView: 'visible' as const,
+          viewport: VIEWPORT,
+        };
+
+  return (
+    <>
+      <motion.div variants={reduced ? undefined : listV} {...motionProps}>
+        <Grid cols={1} mdCols={2} lgCols={3} gap={8}>
+          {group.people.map((person) => (
+            <PersonGridCard
+              key={person.id}
+              person={person}
+              ctaLabel={ctaLabel}
+              pendingLabel={pendingLabel}
+              reduced={reduced}
+            />
+          ))}
+        </Grid>
+      </motion.div>
+      {group.note && (
+        <p className="text-body-md font-light text-foreground-muted mt-8">{group.note}</p>
+      )}
+    </>
+  );
+}
+
+export default function PeopleGrid({
+  header,
+  groups,
+  ctaLabel = 'View profile',
+  variant = 'stacked',
+  pendingLabel = 'To be announced',
+}: PeopleGridProps) {
+  const reduced = useReducedMotion() ?? false;
+  const tablistId = useId();
+  const [activeId, setActiveId] = useState(groups[0]?.id);
+  const activeIndex = Math.max(0, groups.findIndex((g) => g.id === activeId));
+  const activeGroup = groups[activeIndex] ?? groups[0];
+
+  const isTabbed = variant === 'tabbed' && groups.length > 1;
+
+  const onTabKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const dir = e.key === 'ArrowRight' ? 1 : -1;
+    const next = (activeIndex + dir + groups.length) % groups.length;
+    setActiveId(groups[next].id);
+  };
+
+  return (
+    <section className="page-x section-y-md" aria-label={header?.eyebrow ?? undefined}>
+      {header && (
+        <SectionHeader
+          eyebrow={header.eyebrow}
+          title={header.title}
+          body={header.body}
+          className="mb-12"
+        />
+      )}
+
+      {isTabbed ? (
+        <>
+          {/* Tab row */}
+          <div
+            role="tablist"
+            aria-label={header?.title ?? header?.eyebrow}
+            onKeyDown={onTabKeyDown}
+            className="flex gap-8 border-b border-divider mb-12"
+          >
+            {groups.map((group) => {
+              const selected = group.id === activeGroup.id;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  role="tab"
+                  id={`${tablistId}-tab-${group.id}`}
+                  aria-selected={selected}
+                  aria-controls={`${tablistId}-panel-${group.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActiveId(group.id)}
+                  className={`relative pb-4 text-heading-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm ${
+                    selected ? 'text-foreground' : 'text-foreground-muted hover:text-foreground'
+                  }`}
+                >
+                  {group.label}
+                  {selected && (
+                    <motion.span
+                      layoutId={`${tablistId}-indicator`}
+                      transition={reduced ? { duration: 0 } : spring}
+                      className="absolute inset-x-0 -bottom-px h-0.5 bg-brand"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active panel */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeGroup.id}
+              id={`${tablistId}-panel-${activeGroup.id}`}
+              role="tabpanel"
+              aria-labelledby={`${tablistId}-tab-${activeGroup.id}`}
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0, transition: reduced ? { duration: 0 } : transitions.modal }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, transition: transitions.exit }}
+            >
+              <GroupCards
+                group={activeGroup}
+                ctaLabel={ctaLabel}
+                pendingLabel={pendingLabel}
+                reduced={reduced}
+                mode="mount"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </>
+      ) : (
+        <div className="flex flex-col gap-16">
+          {groups.map((group) => (
+            <div key={group.id}>
+              {groups.length > 1 && (
+                <h3 className="text-heading-1 font-medium text-foreground mb-8">{group.label}</h3>
+              )}
+              <GroupCards
+                group={group}
+                ctaLabel={ctaLabel}
+                pendingLabel={pendingLabel}
+                reduced={reduced}
+                mode="scroll"
+              />
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
