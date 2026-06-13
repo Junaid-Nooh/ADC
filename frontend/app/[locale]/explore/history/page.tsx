@@ -2,8 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
+import TimelineSection from '@/components/blocks/TimelineSection';
 import FullBleedGlassSection from '@/components/blocks/FullBleedGlassSection';
 import EditorialAboutSection from '@/components/blocks/EditorialAboutSection';
 import GlobalLineTrack from '@/components/GlobalLineTrack';
@@ -51,37 +51,16 @@ export default async function OurHistoryPage({ params }: Props) {
         primaryCta={{ label: t('cta.aboutLabel'), href: `/${locale}/explore/about-us` }}
       />
 
-      {/* Timeline — text-only until milestone images are available (see HUMAN-TASKS.md) */}
-      {/* section-top-md only — no bottom gap; FullBleedGlassSection follows directly */}
-      <section className="page-x section-top-md" aria-label={t('timeline.eyebrow')}>
-        <SectionHeader
-          eyebrow={t('timeline.eyebrow')}
-          title={t('timeline.title')}
-          className="mb-12"
-        />
-
-        <div>
-          {MILESTONES.map((idx) => (
-            <div
-              key={idx}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 py-16 border-t border-divider items-start"
-            >
-              <p className="text-display-2 font-light text-foreground-muted tabular-nums leading-none">
-                {t(`timeline.m${idx}Year`)}
-              </p>
-              <div>
-                <h3 className="text-heading-1 font-medium text-foreground mb-4">
-                  {t(`timeline.m${idx}Title`)}
-                </h3>
-                <p className="text-body-lg font-light text-foreground-muted">
-                  {t(`timeline.m${idx}Body`)}
-                </p>
-              </div>
-            </div>
-          ))}
-          <div className="border-t border-divider" />
-        </div>
-      </section>
+      {/* Timeline — milestone images pending (see HUMAN-TASKS.md); degrades to text-only */}
+      <TimelineSection
+        eyebrow={t('timeline.eyebrow')}
+        title={t('timeline.title')}
+        items={MILESTONES.map((idx) => ({
+          year: t(`timeline.m${idx}Year`),
+          title: t(`timeline.m${idx}Title`),
+          body: t(`timeline.m${idx}Body`),
+        }))}
+      />
 
       {/* Legacy CTA */}
       <FullBleedGlassSection
@@ -90,7 +69,7 @@ export default async function OurHistoryPage({ params }: Props) {
         title={t('legacy.title')}
         paragraphs={[t('legacy.body')]}
         ctaLabel={t('legacy.cta')}
-        ctaHref={`/${locale}/about`}
+        ctaHref={`/${locale}/explore/about-us`}
       />
 
       {/* Impact stats */}

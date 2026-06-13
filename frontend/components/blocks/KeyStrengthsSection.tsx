@@ -97,11 +97,11 @@ export default function KeyStrengthsSection({
                         initial={{ height: 0 }}
                         animate={{
                           height: 'auto',
-                          transition: reduced ? { duration: 0 } : transitions.reveal,
+                          transition: reduced ? { duration: 0 } : transitions.accordionSwap,
                         }}
                         exit={{
                           height: 0,
-                          transition: reduced ? { duration: 0 } : transitions.exit,
+                          transition: reduced ? { duration: 0 } : transitions.accordionSwap,
                         }}
                         className="overflow-hidden"
                       >

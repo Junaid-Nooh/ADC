@@ -591,6 +591,7 @@
     }
   },
   "leadership": {
+    "pendingLabel": "[TRANSLATE] To be announced",
     "hero": {
       "eyebrow": "[TRANSLATE] Our Leadership",
       "title": "[TRANSLATE] Guided by Vision. Driven by Purpose.",
@@ -598,33 +599,24 @@
     },
     "board": {
       "eyebrow": "[TRANSLATE] Board of Directors",
-      "title": "[TRANSLATE] Guided by Vision. Driven by Purpose.",
       "body": "[TRANSLATE] The Chamber's Board of Directors sets strategic direction, ensures governance, and oversees programmes and services that serve Abu Dhabi's business community.",
       "chairmanRole": "[TRANSLATE] Chairman",
       "chairmanName": "[TRANSLATE] Ahmed Jasim Al Zaabi",
       "viewProfile": "[TRANSLATE] View profile",
-      "m1Name": "[TRANSLATE] Board Member",
-      "m1Role": "[TRANSLATE] Board Member",
-      "m2Name": "[TRANSLATE] Board Member",
-      "m2Role": "[TRANSLATE] Board Member",
-      "m3Name": "[TRANSLATE] Board Member",
+      "pendingNote": "[TRANSLATE] Further board appointments to be announced.",
+      "m1Name": "[TRANSLATE] Dr. Ali Saeed bin Harmal Al Dhaheri",
+      "m1Role": "[TRANSLATE] First Vice Chairman",
+      "m2Name": "[TRANSLATE] H.E Shamis Ali Khalfan Al Dhaheri",
+      "m2Role": "[TRANSLATE] Second Vice Chairman",
       "m3Role": "[TRANSLATE] Board Member",
-      "m4Name": "[TRANSLATE] Board Member",
-      "m4Role": "[TRANSLATE] Board Member",
-      "m5Name": "[TRANSLATE] Board Member",
-      "m5Role": "[TRANSLATE] Board Member",
-      "m6Name": "[TRANSLATE] Board Member",
-      "m6Role": "[TRANSLATE] Board Member",
-      "m7Name": "[TRANSLATE] Board Member",
-      "m7Role": "[TRANSLATE] Board Member",
-      "m8Name": "[TRANSLATE] Board Member",
-      "m8Role": "[TRANSLATE] Board Member"
+      "m4Role": "[TRANSLATE] Board Member"
     },
     "executive": {
       "eyebrow": "[TRANSLATE] Executive Team",
       "title": "[TRANSLATE] The Team Leading the Chamber",
       "body": "[TRANSLATE] Our Executive Leadership team translates the Board's strategic direction into programmes, services, and outcomes that create real value for Abu Dhabi's business community every day.",
-      "dgName": "[Pending]",
+      "dgRole": "[TRANSLATE] Director General",
+      "dgUnit": "[TRANSLATE] Office of the Director General",
       "viewProfile": "[TRANSLATE] View Profile",
       "m0Name": "[TRANSLATE] Department Director",
       "m0Role": "[TRANSLATE] Finance & Administration",
@@ -637,7 +629,8 @@
       "m4Name": "[TRANSLATE] Department Director",
       "m4Role": "[TRANSLATE] Communications & Marketing",
       "m5Name": "[TRANSLATE] Department Director",
-      "m5Role": "[TRANSLATE] Human Resources"
+      "m5Role": "[TRANSLATE] Human Resources",
+      "pendingNote": "[TRANSLATE] Director names to be announced."
     },
     "governance": {
       "eyebrow": "[TRANSLATE] Governance",
