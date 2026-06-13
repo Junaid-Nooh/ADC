@@ -332,33 +332,24 @@
    [dir="rtl"] mirrors every anchor so the dark zone follows the text column in Arabic. */
 @utility bg-bei-gradient {
   background:
-    /* Large white bloom — top-right corner, very opaque to match reference */
-    radial-gradient(ellipse 72% 65% at 105% -5%,  rgba(255, 255, 255, 0.95),  transparent),
-    /* Light periwinkle wash — upper-right quadrant */
-    radial-gradient(ellipse 65% 60% at 96%  22%,  rgba(210, 228, 255, 0.88),  transparent),
-    /* Medium bright blue — right-center */
-    radial-gradient(ellipse 50% 62% at 100% 58%,  rgba(60,  128, 255, 0.78),  transparent),
-    /* Vivid blue anchor — bottom-right */
-    radial-gradient(ellipse 60% 52% at 100% 96%,  #2979ff,                    transparent),
-    /* Dark teal — left column */
-    radial-gradient(ellipse 45% 78% at 2%   52%,  #0a1628,                    transparent),
-    /* Dark anchor — bottom-left */
-    radial-gradient(ellipse 65% 52% at 0%  100%,  #050c1a,                    transparent),
-    /* Blue-teal — top-left accent */
-    radial-gradient(ellipse 48% 52% at 5%   6%,   rgba(15, 80, 200, 0.60),    transparent),
-    /* Base — drives the dark-left → light-right split */
-    linear-gradient(108deg, #050c1a 0%, #0c1a32 22%, #173050 42%, #4a78c0 64%, #bed6f5 82%, #eef5ff 100%);
+    /* Top-left: cyan */
+    radial-gradient(ellipse 65% 60% at 0%    0%,    #00b4d8,  transparent),
+    /* Bottom-left: near-black */
+    radial-gradient(ellipse 65% 60% at 0%    100%,  #030c18,  transparent),
+    /* Bottom-right: vivid blue */
+    radial-gradient(ellipse 65% 60% at 100%  100%,  #1a5fff,  transparent),
+    /* Base: white — top-right corner stays white naturally */
+    #ffffff;
 }
 [dir="rtl"] .bg-bei-gradient {
   background:
-    radial-gradient(ellipse 72% 65% at -5%  -5%,  rgba(255, 255, 255, 0.95),  transparent),
-    radial-gradient(ellipse 65% 60% at 4%   22%,  rgba(210, 228, 255, 0.88),  transparent),
-    radial-gradient(ellipse 50% 62% at 0%   58%,  rgba(60,  128, 255, 0.78),  transparent),
-    radial-gradient(ellipse 60% 52% at 0%   96%,  #2979ff,                    transparent),
-    radial-gradient(ellipse 45% 78% at 98%  52%,  #0a1628,                    transparent),
-    radial-gradient(ellipse 65% 52% at 100% 100%, #050c1a,                    transparent),
-    radial-gradient(ellipse 48% 52% at 95%  6%,   rgba(15, 80, 200, 0.60),    transparent),
-    linear-gradient(252deg, #050c1a 0%, #0c1a32 22%, #173050 42%, #4a78c0 64%, #bed6f5 82%, #eef5ff 100%);
+    /* Top-right: cyan (mirrored) */
+    radial-gradient(ellipse 65% 60% at 100%  0%,    #00b4d8,  transparent),
+    /* Bottom-right: near-black */
+    radial-gradient(ellipse 65% 60% at 100%  100%,  #030c18,  transparent),
+    /* Bottom-left: vivid blue */
+    radial-gradient(ellipse 65% 60% at 0%    100%,  #1a5fff,  transparent),
+    #ffffff;
 }
 
 /* Top-entry section fade — smooth bleed from a white section above into a dark full-bleed section.

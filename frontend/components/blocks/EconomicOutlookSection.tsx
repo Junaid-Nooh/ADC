@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { transitions, spring, EASING } from "@/lib/motion";
@@ -103,6 +104,7 @@ export interface EconomicSlide {
   body: string;
   meta?: string;    // "Mar 2026 · 26 pages" — shown at card bottom
   iconSrc?: string; // per-slide override; falls back to GLASS_ICONS cycling
+  href?: string;    // destination when active card is clicked
 }
 
 interface EconomicOutlookSectionProps {
@@ -142,16 +144,20 @@ export default function EconomicOutlookSection({
 }: EconomicOutlookSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
+  const router = useRouter();
   // Framer's animate.x operates in physical space — RTL requires inverting the offset.
   const isRTL = locale === "ar";
   const total = slides.length;
 
   const goTo = useCallback(
-    (i: number) => setActiveIndex(((i % total) + total) % total),
+    // Clamped (not circular) — nav buttons disable at boundaries; wrap would skip the disabled UX.
+    (i: number) => setActiveIndex(Math.max(0, Math.min(i, total - 1))),
     [total],
   );
   const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
+  const atStart = activeIndex === 0;
+  const atEnd = activeIndex === total - 1;
 
   const rawOffset = activeIndex * CARD_STEP;
   const cardsX = isRTL ? rawOffset - PEEK : -rawOffset + PEEK;
@@ -192,6 +198,8 @@ export default function EconomicOutlookSection({
             prevAriaLabel={prevAriaLabel}
             nextAriaLabel={nextAriaLabel}
             variant="ghost-dark"
+            prevDisabled={atStart}
+            nextDisabled={atEnd}
           />
         </motion.div>
 
@@ -286,6 +294,8 @@ export default function EconomicOutlookSection({
             prevAriaLabel={prevAriaLabel}
             nextAriaLabel={nextAriaLabel}
             variant="ghost-dark"
+            prevDisabled={atStart}
+            nextDisabled={atEnd}
           />
         </motion.div>
 
@@ -321,18 +331,19 @@ export default function EconomicOutlookSection({
                 : offset === -1 ? 0.12
                 : offset > 2 ? 0.2
                 : 0;
+              const blur = offset < 0 ? 'blur(4px)' : 'blur(0px)';
               const iconSrc = slide.iconSrc ?? GLASS_ICONS[i % GLASS_ICONS.length];
 
               return (
                 <motion.button
                   key={slide.id}
-                  onClick={() => goTo(i)}
-                  animate={{ opacity }}
+                  onClick={() => { if (!isActive) { goTo(i); return; } if (slide.href) router.push(slide.href); }}
+                  animate={{ opacity, filter: reduced ? 'blur(0px)' : blur }}
                   transition={reduced ? { duration: 0 } : transitions.modal}
                   aria-current={isActive ? "true" : undefined}
                   aria-hidden={opacity === 0 ? "true" : undefined}
-                  aria-label={slide.title}
-                  className="relative overflow-hidden rounded-feature w-110 h-110 shrink-0 flex flex-col p-6 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20"
+                  aria-label={isActive && slide.href ? `${readCtaLabel}: ${slide.title}` : slide.title}
+                  className={`group relative overflow-hidden rounded-feature w-110 h-110 shrink-0 flex flex-col p-6 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20 ${isActive && slide.href ? 'cursor-pointer' : 'cursor-default'}`}
                 >
                   <Image
                     src="/images/home/icon-bg.png"
@@ -367,16 +378,18 @@ export default function EconomicOutlookSection({
                     />
                   </div>
 
-                  {/* Bottom: metadata + View Report button */}
+                  {/* Bottom: metadata + View Report — CTA only shown for active card */}
                   <div className="relative z-10 flex flex-col gap-3">
                     {slide.meta && (
                       <p className="text-badge text-surface/50">{slide.meta}</p>
                     )}
-                    {/* TODO: wire href to real sector-report PDF/page URL when published */}
-                    <span className="inline-flex items-center gap-2 self-start bg-foreground text-surface rounded-pill px-5 py-3 text-body-sm font-semibold">
-                      <ViewReportIcon />
-                      {readCtaLabel}
-                    </span>
+                    {isActive && (
+                      // Decorative pill — parent motion.button owns the interaction; <button> inside <button> is invalid HTML
+                      <span aria-hidden="true" className="inline-flex items-center gap-2 self-start rounded-pill bg-foreground text-surface px-5 py-2 text-body-sm font-medium">
+                        <ViewReportIcon />
+                        {readCtaLabel}
+                      </span>
+                    )}
                   </div>
                 </motion.button>
               );

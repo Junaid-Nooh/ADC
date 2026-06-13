@@ -7,6 +7,8 @@ interface CarouselNavProps {
   prevAriaLabel: string;
   nextAriaLabel: string;
   variant?: "bordered" | "ghost-dark" | "ghost";
+  prevDisabled?: boolean;
+  nextDisabled?: boolean;
 }
 
 export default function CarouselNav({
@@ -15,13 +17,15 @@ export default function CarouselNav({
   prevAriaLabel,
   nextAriaLabel,
   variant,
+  prevDisabled = false,
+  nextDisabled = false,
 }: CarouselNavProps) {
   return (
     <div className="flex items-center gap-2">
-      <NavIconButton onClick={onPrev} ariaLabel={prevAriaLabel} variant={variant}>
+      <NavIconButton onClick={onPrev} ariaLabel={prevAriaLabel} variant={variant} disabled={prevDisabled}>
         <IconArrow direction="start" size={14} />
       </NavIconButton>
-      <NavIconButton onClick={onNext} ariaLabel={nextAriaLabel} variant={variant}>
+      <NavIconButton onClick={onNext} ariaLabel={nextAriaLabel} variant={variant} disabled={nextDisabled}>
         <IconArrow direction="end" size={14} />
       </NavIconButton>
     </div>

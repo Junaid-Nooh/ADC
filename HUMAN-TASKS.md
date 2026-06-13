@@ -229,3 +229,8 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** The "Browse Partner Offers" and "Confirm Your Membership" step refer to a Member Portal. The actual Member Portal URL needs to be wired into the browse CTAs.
 - **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — intro and catalogue Browse buttons (`href="/membership"` is a placeholder).
 - **Owner:** IT / Membership team.
+
+### [HOME / SECTOR REPORTS] Real sector-report URLs for BEI carousel
+- **What:** The three sector-report cards on the home page Economic Outlook carousel use `href="#"` as a placeholder. Each card should link to the published report PDF or detail page.
+- **Affects:** `frontend/app/[locale]/page.tsx` — `slides` array passed to `<EconomicOutlookSection>` (slide0, slide1, slide2 `href` props).
+- **Owner:** Content / Research team — needs the published PDF URLs or report detail page paths for the three BEI sector reports.

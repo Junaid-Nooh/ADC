@@ -6,6 +6,7 @@ interface NavIconButtonProps {
   children: React.ReactNode;
   variant?: NavIconButtonVariant;
   className?: string;
+  disabled?: boolean;
 }
 
 const VARIANTS: Record<NavIconButtonVariant, string> = {
@@ -23,13 +24,15 @@ export default function NavIconButton({
   children,
   variant = "bordered",
   className = "",
+  disabled = false,
 }: NavIconButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className={`rounded-full flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${VARIANTS[variant]} ${className}`}
+      disabled={disabled}
+      className={`rounded-full flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-30 disabled:cursor-not-allowed ${VARIANTS[variant]} ${className}`}
     >
       {children}
     </button>

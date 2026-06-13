@@ -1,15 +1,17 @@
 import Link from 'next/link';
 import type { ComponentPropsWithoutRef } from 'react';
 
-type Variant = 'outline-light' | 'outline-dark' | 'brand' | 'solid-dark' | 'solid-light';
+type Variant = 'outline-light' | 'outline-dark' | 'brand' | 'solid-dark' | 'solid-light' | 'pill-invert';
 type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
-  'outline-light': 'border border-surface/40 text-surface hover:bg-surface/10 backdrop-blur-subtle',
-  'outline-dark': 'border border-foreground/20 text-foreground hover:bg-brand hover:text-surface hover:border-brand',
-  brand: 'bg-brand text-surface hover:bg-brand-accent',
-  'solid-dark': 'bg-foreground text-surface hover:bg-foreground/80',
-  'solid-light': 'bg-surface text-foreground hover:bg-scrim-10',
+  'outline-light': 'rounded-btn border border-surface/40 text-surface hover:bg-surface/10 backdrop-blur-subtle',
+  'outline-dark':  'rounded-btn border border-foreground/20 text-foreground hover:bg-brand hover:text-surface hover:border-brand',
+  brand:           'rounded-btn bg-brand text-surface hover:bg-brand-accent',
+  'solid-dark':    'rounded-btn bg-foreground text-surface hover:bg-foreground/80',
+  'solid-light':   'rounded-btn bg-surface text-foreground hover:bg-scrim-10',
+  // Dark pill that inverts to light on hover — for use on dark/image backgrounds
+  'pill-invert':   'rounded-pill bg-foreground text-surface hover:bg-surface hover:text-foreground',
 };
 
 const SIZES: Record<Size, string> = {
@@ -30,7 +32,7 @@ type ButtonProps = SharedProps & { href?: never } & Omit<ComponentPropsWithoutRe
 
 export default function Button(props: LinkProps | ButtonProps) {
   const { variant = 'outline-dark', size = 'md', className = '', children, ...rest } = props;
-  const base = `flex items-center justify-center gap-2 rounded-btn transition-colors font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  const base = `flex items-center justify-center gap-2 transition-colors font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
 
   if ('href' in rest && rest.href) {
     const { href, ...linkRest } = rest as LinkProps;
