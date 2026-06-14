@@ -72,16 +72,19 @@ export default async function ConnectHubPage({ params }: { params: Promise<{ loc
         ]}
       />
 
-      <StatsBar
-        layout="editorial"
-        ariaLabel={t('stats.label')}
-        stats={[
-          { label: t('stats.s0Label'), value: t('stats.s0Value') },
-          { label: t('stats.s1Label'), value: t('stats.s1Value') },
-          { label: t('stats.s2Label'), value: t('stats.s2Value') },
-          { label: t('stats.s3Label'), value: t('stats.s3Value') },
-        ]}
-      />
+      {/* scrim-5 tint: alternates the surface so StatsBar doesn't double up on white with the closing CTA below */}
+      <div className="bg-scrim-5">
+        <StatsBar
+          layout="editorial"
+          ariaLabel={t('stats.label')}
+          stats={[
+            { label: t('stats.s0Label'), value: t('stats.s0Value') },
+            { label: t('stats.s1Label'), value: t('stats.s1Value') },
+            { label: t('stats.s2Label'), value: t('stats.s2Value') },
+            { label: t('stats.s3Label'), value: t('stats.s3Value') },
+          ]}
+        />
+      </div>
     </HubPageTemplate>
   );
 }

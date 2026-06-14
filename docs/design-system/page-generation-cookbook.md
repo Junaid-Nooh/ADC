@@ -83,6 +83,8 @@ For each section pattern: where to hunt, and what to take. Pull 3–5 strong ref
 | Logo / partner wall | brand & client-roster pages | per-row count, mono vs colour, hover, avoiding the "sea of logos" |
 | Report / insight cards | research & think-tank sites, sector-report microsites | cover treatment, metadata hierarchy, carousel vs grid choice |
 | Accordion / FAQ | docs & support sites, refined SaaS FAQs | open/close motion, density, keeping answers scannable |
+| Services / offerings set | accelerator & product "what we offer", institutional service pages | how one shared visual anchors a set of items, image-vs-text weight, detail revealed on demand (→ `HubOfferingsSection`) |
+| Differentiators / "why choose us" | premium B2B, law/finance, fund sites | how a small claim-led set earns one bold dark moment without shouting (→ `KeyStrengthsSection`, the earned dark band) |
 | Closing CTA band | most strong marketing sites | how a final ask earns the loudest surface without reading as an ad |
 
 General hunting grounds to keep open: Awwwards, Godly, SiteInspire, Land-book, Httpster (web design); Mobbin (real UI flows, best for forms/listings/search); Codrops (motion and interaction technique with adaptable demos); and written UX research/best-practice pieces for the *why*, not just the *what*. Search the precise pattern name plus terms like "awwwards", "best [pattern] web design", "[pattern] interaction".
@@ -125,7 +127,17 @@ The pages keep coming out as "nice SaaS": equal-weight bordered-box grids, tidy 
 | Testimonial / quote cards | **`TestimonialSpotlight`** (type-led rotating featured quote with a `CarouselRail`) for a signature moment, or **`TestimonialGrid`** for a quieter set. Attribution is an honest `<Monogram>`, never a stock face. |
 | Generic dark CTA band (text-left, buttons-right) | **`ClosingCTASection`** — the established image-collage closing treatment, site-wide. The flat-black `CTABanner` `dark` variant is retired for closing CTAs (`brand`/`light` survive as deliberate colored accent bands only). |
 
-**The root fix held.** The editorial alternatives above now exist as real, token-composed, previewable blocks (`EditorialIndex`, `MembershipComparison`, `ReceiptPanel`, `TestimonialSpotlight`, `ClosingCTASection`, `StatsBar` `centered`, the guided multi-step form) — exactly because, as predicted, every section reverts to the grid when the grid is all that exists. Keep this honest: when a new editorial composition is earned, build it as a block and register it the same PR, so the *next* page's first reach is editorial, not SaaS. The lesson is structural, not exhortative — adjectives don't fix the drift, blocks do.
+**Picking the editorial treatment for a set of items.** "Don't use a box grid" now has more than one answer, so pick by *what the set is* and *how much each item carries* — not by habit:
+
+| The set is… | Reach for | Why |
+|---|---|---|
+| A flat list of benefits/points, no per-item imagery | **`EditorialIndex`** | Full-width numbered rows, big type, internal hairlines. The lightest editorial list; stays on a light surface. |
+| A set of **services/offerings**, each with its own image + a few feature bullets + a CTA | **`HubOfferingsSection`** (wraps `ImageAccordion`) | One shared visual crossfades as you open each item; scannable titles, detail on demand. The hub "ways we help" pattern. |
+| **Differentiators / "why choose us"** — a small claim-led set that deserves a signature moment | **`KeyStrengthsSection`** | The earned dark glass-accordion band. Use **at most one earned dark interior section per page** (see Surface alternation) — it's a moment, not a default. |
+
+Don't stack two of these back-to-back if both are heavy (e.g. `KeyStrengthsSection` then a dark/brand band) — put a light section between. When the same `SectionHeader` + block composition is wanted on a second page, build it as a **props-driven block**, never a copy hardcoded to one page's i18n namespace (that's the `OfferingsTab`→`HubOfferingsSection` / `KeyStrengthsTab`→`KeyStrengthsSection` lesson — see "Codify anything new", step 5).
+
+**The root fix held.** The editorial alternatives above now exist as real, token-composed, previewable blocks (`EditorialIndex`, `HubOfferingsSection`, `MembershipComparison`, `ReceiptPanel`, `TestimonialSpotlight`, `ClosingCTASection`, `StatsBar` `centered`, the guided multi-step form) — exactly because, as predicted, every section reverts to the grid when the grid is all that exists. Keep this honest: when a new editorial composition is earned, build it as a block and register it the same PR, so the *next* page's first reach is editorial, not SaaS. The lesson is structural, not exhortative — adjectives don't fix the drift, blocks do.
 
 **Process.** Run the steal-like-an-artist matrix per section, pick an editorial composition, reskin into the language, run the Purpose test, build it as a reusable block, codify it. The matrix supplies *what good looks like*; this section supplies *what to stop doing*.
 
@@ -223,6 +235,8 @@ The difference between "visibly placeholder" and "looks broken":
 
 Every placeholder image and icon stand-in is logged in `HUMAN-TASKS.md` with what the final asset should be. "Looks polished" must never mean "forgotten" — the manifest is what lets a page read production-ready while staying honestly unfinished.
 
+**Swapping a text-list block for an image-bearing one multiplies the manifest.** Moving from a text list (`EditorialIndex`, a `ProgrammeCluster` rail) to an image block (`ImageAccordion`/`HubOfferingsSection`, `KeyStrengthsSection`) means *every item* now needs an image (and `KeyStrengthsSection` also needs a background) — assets the old data never carried. Budget the placeholders and the `HUMAN-TASKS.md` entry up front as part of the swap; never ship empty or 0-byte image paths (`<Image>` fails silently).
+
 ---
 
 ## Surface alternation rhythm
@@ -232,9 +246,10 @@ Sections alternate light ↔ subtle tint so rhythm comes from contrast, never fr
 - Default: `bg-surface` (white).
 - Alternate: `bg-scrim-5` (5% black). Wrap the block: `<div className="bg-scrim-5">…</div>` (most blocks render their own `section-y-*` padding, so the wrapper just supplies the tint).
 - Dark (`bg-section-dark`) and brand (`bg-brand`) are **earned** — VisionMission/KeyStrengths panels, and the closing CTA band only.
+- **Most surfaces are light.** A page carries **at most one earned dark interior section** (the hero is already a dark photo — don't add a second heavy zone lightly). Two heavy surfaces (dark + dark, or dark + brand) must never be adjacent — put a light/scrim-5 section between them. If a swap leaves a heavy band with nothing light after it before the CTA, that's a regression.
 - **Never** `border-t` / `border-b` on a `<section>` or wrapper to separate sections.
 
-A typical hub cadence: hero → strip(scrim-5) → section(white) → section(scrim-5) → … → CTA(brand). Keep adjacent sections from doubling up on the same surface.
+A typical hub cadence: hero(dark photo) → section(white) → KeyStrengths(dark, the one earned interior band) → section(scrim-5) → CTA(light `ClosingCTASection`). Keep adjacent sections from doubling up on the same surface — two whites in a row is flat (tint one `bg-scrim-5`); two heavies in a row is loud (separate them). Note the standard `ClosingCTASection` is **light** (`bg-surface`), not a dark/brand band — so it does not count as the page's earned dark moment.
 
 ---
 
@@ -313,7 +328,7 @@ If you invent or refine a component:
 2. Register it in `PATTERN-LEDGER.md` (correct section: Blocks / Templates / Primitives / Form components / Composition rules) with a one-line rationale and a **supersession flag** if it improves on an older pattern. Export it from the relevant barrel (`components/blocks/index.ts`, `components/form/index.ts`). When something is *superseded* (e.g. `TierCard` → `MembershipComparison`), delete it and flip the ledger row — don't leave a dead component and a stale "canonical" line.
 3. New design values become tokens in `globals.css @theme` — no one-off colors or magic numbers.
 4. **Motion is codified too.** Durations, easings, and transitions live in `lib/motion.ts` — never inline in a component, even bespoke cinematic values. If a signature section needs a 0.9s slide or a 1.6s line-draw that exceeds the base scale, add a named token (`transitions.slideIn`, `transitions.draw`, `DURATION.count`) rather than a magic number. Orchestration `delay`s may stay inline; the duration/easing may not.
-5. **Extract on the second use.** The moment the same helper, inline SVG, or sub-structure appears twice, lift it: a shared `lib/*` util (e.g. `lib/initials.ts`), a single-purpose icon following the `IconArrow` convention (e.g. `IconCheck`), or a primitive (e.g. `Monogram`). Two copies is the signal; don't wait for three.
+5. **Extract on the second use.** The moment the same helper, inline SVG, or sub-structure appears twice, lift it: a shared `lib/*` util (e.g. `lib/initials.ts`), a single-purpose icon following the `IconArrow` convention (e.g. `IconCheck`), or a primitive (e.g. `Monogram`). Two copies is the signal; don't wait for three. **A block hardcoded to one page's i18n namespace is the same smell** — when the composition is wanted on a second page, generalise it into a props-driven block and let the original delegate to it (the `OfferingsTab`→`HubOfferingsSection` and `KeyStrengthsTab`→`KeyStrengthsSection` precedents), rather than copying the JSX under a new namespace.
 
 ---
 

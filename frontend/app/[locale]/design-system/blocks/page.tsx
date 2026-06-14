@@ -17,6 +17,7 @@ import {
   VisionMissionPanel,
   ProgrammeStrip,
   ProgrammeCluster,
+  HubOfferingsSection,
   FeatureGrid,
   EditorialIndex,
   TestimonialGrid,
@@ -277,6 +278,17 @@ export default function BlocksPage() {
             { id: 'opps', eyebrow: 'Opportunities', title: 'International Opportunities', body: 'Tenders and partnerships sourced through ADCCI’s global network.', href: '#' },
             { id: 'tenders', eyebrow: 'Tenders', title: 'Global Tenders Hub', body: 'Open international procurement, searchable and delivered to members.', href: '#' },
             { id: 'corridors', eyebrow: 'Trade routes', title: 'Chamber Corridors', body: 'Bilateral trade programmes and missions with partner countries.', href: '#' },
+          ]}
+        />
+      </Section>
+
+      <Section title="HubOfferingsSection" description="The 'ways we help' services section for hub pages: a SectionHeader above an ImageAccordion (one shared image crossfades as you open each item; each item shows body + feature bullets + a CTA). Generalises the arbitrateAD OfferingsTab so every hub presents its services identically. Reach for this over ProgrammeCluster when each service deserves its own imagery + feature detail.">
+        <HubOfferingsSection
+          header={{ eyebrow: 'Our services', title: 'Four ways we help you grow', body: 'Curated connections, market intelligence, and structured pathways that help Abu Dhabi businesses expand regionally and globally.' }}
+          items={[
+            { title: 'Business Matchmaking', body: 'Curated B2B introductions connecting Abu Dhabi companies with qualified buyers, suppliers, and partners.', features: ['Every introduction qualified for relevance', 'Drawn from a network of 30,000+ members', 'In-person or virtual, with follow-up support'], image: '/images/arbitratead-offerings.png', ctaLabel: 'Explore matchmaking', ctaHref: '#' },
+            { title: 'International Opportunities', body: 'Tenders, partnerships, and business development sourced through the Chamber’s global network.', features: ['170+ chamber partnerships worldwide', 'Priority markets across four continents', 'Bilateral trade and joint-venture pathways'], image: '/images/arbitrateAD/arbitrate-about-1.png', ctaLabel: 'Explore opportunities', ctaHref: '#' },
+            { title: 'Global Tenders Hub', body: 'Open international procurement opportunities — searchable, filterable, and delivered to members.', features: ['Government and SOE procurement', 'International tenders across 170+ countries', 'Supplier qualification support'], image: '/images/arbitrateAD/arbitrate-about-2.png', ctaLabel: 'Browse the tenders hub', ctaHref: '#' },
           ]}
         />
       </Section>
