@@ -1,36 +1,94 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import ClosingCTASection from '@/components/blocks/ClosingCTASection';
-import Button from '@/components/Button';
+import { ListingPageTemplate } from '@/components/templates';
+import {
+  IllustrativeNotice,
+  OpportunityListing,
+  ProcessFlow,
+  RequestInterestForm,
+} from '@/components/blocks';
+import type { OpportunityItem } from '@/components/OpportunityCard';
 
-export default async function InternationalOpportunitiesPage() {
-  const t = await getTranslations('internationalOpportunities');
+export default async function InternationalOpportunitiesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'internationalOpportunities' });
+
+  // Illustrative sample opportunities — text from i18n, no real feed (HUMAN-TASK).
+  const items: OpportunityItem[] = [0, 1, 2, 3, 4, 5].map((i) => ({
+    id: `o${i}`,
+    type: t(`samples.s${i}Type`),
+    title: t(`samples.s${i}Title`),
+    meta: t(`samples.s${i}Meta`),
+    tags: [t(`samples.s${i}Tag0`), t(`samples.s${i}Tag1`)],
+    body: t('listing.sampleBody'),
+    category: t(`samples.s${i}Category`),
+  }));
+
   return (
-    <>
-      <Navbar />
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="International Opportunities" />
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-16 items-center">
-          <div>
-            <SectionHeader eyebrow={t('about.eyebrow')} title={t('about.title')} body={t('about.body')} />
-            <Button variant="outline-dark" size="md" href="/grow/connect" className="mt-8">{t('about.cta')}</Button>
-          </div>
-          <div className="h-[360px] img-ph rounded-lg" />
-        </div>
-      </section>
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
-        <SectionHeader eyebrow={t('markets.eyebrow')} title={t('markets.title')} className="mb-10" />
-        <div className="flex flex-wrap gap-3">
-          {(['m0','m1','m2','m3','m4','m5','m6','m7'] as const).map((k) => (
-            <span key={k} className="px-5 py-2.5 border border-black/15 rounded-lg text-[14px] text-black/60">{t(`markets.${k}`)}</span>
-          ))}
-        </div>
-      </section>
-      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/membership' }} secondaryCta={{ label: t('cta.missionsCta'), href: '/grow/connect/trade-missions' }} />
-      <Footer />
-    </>
+    <ListingPageTemplate
+      hero={{
+        title: t('hero.title'),
+        imageSrc: '/images/placeholders/membership-apply-hero.png',
+        imageLabel: 'International opportunities',
+        cta: { label: t('register.title'), href: '#register' },
+      }}
+    >
+      <IllustrativeNotice ariaLabel={t('notice.aria')}>{t('notice.text')}</IllustrativeNotice>
+
+      <OpportunityListing
+        items={items}
+        ctaFallback={t('listing.ctaFallback')}
+        columns={3}
+        allFilterId="all"
+        search={{ placeholder: t('listing.searchPlaceholder'), ariaLabel: t('listing.searchAria') }}
+        filters={[
+          { id: 'all', label: t('listing.filterAll') },
+          { id: 'jv', label: t('listing.filterJv') },
+          { id: 'partner', label: t('listing.filterPartner') },
+          { id: 'entry', label: t('listing.filterEntry') },
+        ]}
+        filtersAriaLabel={t('listing.filtersAria')}
+        empty={{
+          title: t('listing.emptyTitle'),
+          body: t('listing.emptyBody'),
+          cta: { label: t('listing.emptyCta'), href: '#register' },
+        }}
+      />
+
+      <ProcessFlow
+        eyebrow={t('how.eyebrow')}
+        title={t('how.title')}
+        steps={[0, 1, 2].map((i) => ({ title: t(`how.s${i}Title`), body: t(`how.s${i}Body`) }))}
+      />
+
+      <RequestInterestForm
+        id="register"
+        eyebrow={t('register.eyebrow')}
+        title={t('register.title')}
+        body={t('register.body')}
+        submitLabel={t('register.submit')}
+        success={{ title: t('register.successTitle'), body: t('register.successBody') }}
+        requiredMsg={t('form.required')}
+        invalidEmailMsg={t('form.invalidEmail')}
+        fields={[
+          { id: 'company', label: t('register.company'), required: true },
+          { id: 'email', label: t('register.email'), type: 'email', required: true },
+          {
+            id: 'market',
+            label: t('register.market'),
+            type: 'select',
+            required: true,
+            placeholder: t('register.marketPlaceholder'),
+            options: [
+              { value: 'india', label: t('register.marketIndia') },
+              { value: 'china', label: t('register.marketChina') },
+              { value: 'europe', label: t('register.marketEurope') },
+              { value: 'gcc', label: t('register.marketGcc') },
+              { value: 'other', label: t('register.marketOther') },
+            ],
+          },
+          { id: 'objectives', label: t('register.objectives'), type: 'textarea', placeholder: t('register.objectivesPlaceholder') },
+        ]}
+      />
+    </ListingPageTemplate>
   );
 }
