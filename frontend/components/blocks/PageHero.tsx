@@ -217,7 +217,7 @@ export default function PageHero({
             >
               {cta && (
                 <Button
-                  variant={dark ? 'brand' : 'outline-dark'}
+                  variant={dark ? 'outline-light' : 'outline-dark'}
                   size="lg"
                   href={cta.href}
                   className="self-start"
@@ -231,7 +231,6 @@ export default function PageHero({
                   size="lg"
                   direction="end"
                   tone={dark ? 'light' : 'default'}
-                  className="self-start"
                 >
                   {secondaryCta.label}
                 </TextLink>

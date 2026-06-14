@@ -209,6 +209,29 @@ for a section, that's signal a block is missing — propose one rather than ship
 
 Pick one primary split point (`lg:` / 1024px). Touch targets: 44×44 px minimum on anything tappable.
 
+## Hero copy — title only, no eyebrow, no body
+
+A `<PageHero>` (every size — `sm`, `md`, `full`) carries **one descriptive title plus the CTA(s) — nothing else**. Do not pass `eyebrow` or `body`. Whatever you'd have put in the standfirst/description gets folded into the title so a single confident line does the work.
+
+```tsx
+// ✓ hero = title + CTA only
+hero={{
+  title: t('hero.title'),            // the descriptive line itself
+  cta: { label: t('hero.cta'), href },
+  imageSrc: '...',
+}}
+
+// ✗ eyebrow + short title + separate body paragraph
+hero={{
+  eyebrow: t('hero.eyebrow'),
+  title: t('hero.title'),
+  body: t('hero.body'),
+  ...
+}}
+```
+
+Eyebrow + body still belong on in-page `<SectionHeader>`s — just not on the page hero. **Exception:** `<AffiliateHeroSection>` is a different component with its own canonical glass-panel spec (eyebrow + body inside the panel) — this rule is about `PageHero` only.
+
 ## Button groups
 
 A **button group** is any `flex` row containing two or more `<Button>` / `<TextLink>` / `<BackLink>` elements.
@@ -395,5 +418,6 @@ Every carousel section on this site follows the same three-zone structure. Do no
 - No raw shadows on cards.
 - No button groups with `gap-3` or any gap other than `gap-4`.
 - No CTA pair rendered as two equal-weight `<Button>` elements — the secondary action is a `<TextLink>` (tone-aware on dark/colored backgrounds).
+- No `eyebrow` or `body` passed to `<PageHero>` — hero copy is the title alone (folds the description in). `<AffiliateHeroSection>` exempt.
 - No raw `<a>`/`<Link>` with inline className where `<TextLink>` applies.
 - No `border-b` or `border-t` on page-level `<section>` or wrapper `<div>` elements used as section dividers.

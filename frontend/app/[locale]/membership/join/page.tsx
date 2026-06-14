@@ -25,9 +25,7 @@ export default async function MembershipJoinPage({ params, searchParams }: Props
       <FormPageTemplate
         heroSize="md"
         hero={{
-          eyebrow: t('apply.hero.eyebrow'),
           title: t('apply.hero.title'),
-          body: t('apply.hero.body'),
           imageLabel: t('apply.hero.imageLabel'),
           // Placeholder — curated set; see HUMAN-TASKS for real membership photography
           imageSrc: '/images/placeholders/membership-apply-hero.png',

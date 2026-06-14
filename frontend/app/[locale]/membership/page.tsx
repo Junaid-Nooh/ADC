@@ -56,11 +56,8 @@ export default async function MembershipOverviewPage({ params }: Props) {
       heroSize="full"
       hero={{
         showCrosshair: true,
-        eyebrow: t('overview.hero.eyebrow'),
         title: t('overview.hero.title'),
-        body: t('overview.hero.body'),
         cta: { label: t('overview.hero.joinCta'), href: joinHref },
-        secondaryCta: { label: t('overview.hero.learnCta'), href: '#tiers' },
         imageLabel: t('overview.hero.imageLabel'),
         // Placeholder — curated set; see HUMAN-TASKS for real membership photography
         imageSrc: '/images/placeholders/membership-hero.png',

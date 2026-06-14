@@ -908,11 +908,8 @@
   "membership": {
     "overview": {
       "hero": {
-        "eyebrow": "[TRANSLATE] Membership",
-        "title": "[TRANSLATE] Abu Dhabi's Most Connected Business Community",
-        "body": "[TRANSLATE] With over 150,000 members and 55+ years of advocacy, ADCCI membership connects you to Abu Dhabi's business community, government decision-makers, and international markets.",
-        "joinCta": "[TRANSLATE] Join or Apply",
-        "learnCta": "[TRANSLATE] Learn More",
+        "title": "[TRANSLATE] With over 150,000 members and 55+ years of advocacy, ADCCI membership connects you to Abu Dhabi's business community, government decision-makers, and international markets.",
+        "joinCta": "[TRANSLATE] Apply Now",
         "imageLabel": "[TRANSLATE] Abu Dhabi business community"
       },
       "stats": {
@@ -1018,9 +1015,7 @@
     },
     "apply": {
       "hero": {
-        "eyebrow": "[TRANSLATE] Join the Chamber",
-        "title": "[TRANSLATE] Become a Member of Abu Dhabi Chamber",
-        "body": "[TRANSLATE] Join over 150,000 businesses that have chosen Abu Dhabi Chamber as their gateway to the emirate's most powerful business network. Applications are simple and fast.",
+        "title": "[TRANSLATE] Join over 150,000 businesses that have chosen Abu Dhabi Chamber as their gateway to the emirate's most powerful business network.",
         "imageLabel": "[TRANSLATE] Apply for membership"
       },
       "stepperAriaLabel": "[TRANSLATE] Application progress",
