@@ -57,6 +57,8 @@
   --color-glass-60: rgba(255, 255, 255, 0.60);
   --color-glass-72: rgba(255, 255, 255, 0.72);
   --color-glass-gray-35: rgba(168, 168, 168, 0.35);
+  /* Megamenu featured spotlight tint — near-opaque milky frost (see the glass-spotlight utility). */
+  --color-glass-spotlight: rgba(255, 255, 255, 0.98);
 
   /* Event-type tinted badges (semantic, derived from wireframe palette) */
   --color-event-conference: #0082F0;
@@ -398,6 +400,24 @@
    Apply to every link-group column inside MegaPanel so all menus share the same column unit. */
 @utility nav-panel-col {
   min-width: var(--nav-panel-col-min);
+}
+
+/* Frosted spotlight surface — near-opaque milky panel that lifts the featured rail off the
+   hero behind the open menu, the single material moment in the menu. Backdrop-blur isn't used
+   (the rail lives inside the transform-animated sticky header, and a transformed ancestor
+   disables descendant backdrop-filter in Chromium) — the high-alpha tint carries the frost.
+   Reduced-transparency users get a fully opaque elevated surface. */
+@utility glass-spotlight {
+  background-color: var(--color-glass-spotlight);
+  /* Tileable desaturated fractal-noise grain layered over the milky tint — fakes the frosted
+     speckle since backdrop-filter is unavailable here. stitchTiles keeps the repeat seamless. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='gs'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.5' intercept='0.5'/%3E%3CfeFuncG type='linear' slope='0.5' intercept='0.5'/%3E%3CfeFuncB type='linear' slope='0.5' intercept='0.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gs)' opacity='0.45'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-spotlight {
+    background-color: var(--color-surface-raised);
+    background-image: none;
+  }
 }
 
 
