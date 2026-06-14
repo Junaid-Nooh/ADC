@@ -326,16 +326,15 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Note:** Bespoke photography for each is a brand task; the immediate dev fix is to stop shipping the grey placeholder.
 
 ### Grow hub imagery — placeholders wired in sub-run 3a (added 2026-06-14)
-- **What:** The Grow overview hubs ship with **real, licensed atmospheric placeholders** (no grey heroes) pending bespoke Grow photography. Pages: `/grow` (merged Grow + Connect landing), `/grow/innovate`, `/grow/shape-policy`. (`/grow/connect` now redirects to `/grow`.)
+- **What:** The Grow hubs ship with **real, licensed atmospheric placeholders** (no grey heroes) pending bespoke Grow photography. Pages: `/grow/connect` (merged Connect & Grow landing — `/grow` redirects here), `/grow/innovate`, `/grow/shape-policy`.
   - **Heroes (all three hubs):** `/images/placeholders/membership-hero.png` — shared neutral interim hub hero.
-  - **`ProgrammeCluster` lead images:** `/grow` → `arbitratead-offerings.png`; `/grow/innovate` → `arbitratead-process-01.png`; `/grow/shape-policy` → `arbitratead-about-right.png`.
-  - **`/grow` "more ways to grow" `CardGrid`:** Innovate → `arbitratead-process-02.png`; Shape Policy → `arbitratead-about-left.png`; Insights → `arbitratead-process-03.png`.
+  - **`ProgrammeCluster` lead images:** `/grow/connect` → `arbitratead-offerings.png`; `/grow/innovate` → `arbitratead-process-01.png`; `/grow/shape-policy` → `arbitratead-about-right.png`.
 - **Why:** Atmospheric stand-ins assert no fact (cookbook imagery doctrine) and keep the pages reading as designed; the arbitrateAD/membership assets are a consistent interim set, not final Grow art.
 - **Once available:** Swap in bespoke Gulf-register Grow photography — one hero per hub + one atmospheric image per cluster/card. Replace the `imageSrc` values in each `frontend/app/[locale]/grow/**/page.tsx`.
 - **Owner:** Design/brand (photography) + Frontend dev (swap).
 
 ### Grow hub stats — confirm or supply real figures (added 2026-06-14)
-- **What:** `/grow` renders a `StatsBar` whose values are honest `000+` / `00+` placeholders (the wireframe marked these `[TBC]`; prior JSON values like `2,400+` were unconfirmed and removed per content-honesty rules).
-- **Affects:** `frontend/messages/{en,ar}.json` → `grow.stats.*`.
+- **What:** `/grow/connect` renders a `StatsBar` whose values are honest `000+` / `00+` placeholders (the wireframe marked these `[TBC]`; prior JSON values like `2,400+` were unconfirmed and removed per content-honesty rules).
+- **Affects:** `frontend/messages/{en,ar}.json` → `connect.stats.*`.
 - **Once available:** Replace the placeholder values with confirmed figures (members connected, supply chains, B2B meetings, countries reached / trade missions, introductions, priority markets).
 - **Owner:** ADCCI Business Connect & Services (data) + Frontend dev (wiring).

@@ -1477,7 +1477,7 @@
       "resourcesCta": "[TRANSLATE] All Resources →"
     }
   },
-  "grow": {
+  "connect": {
     "hero": {
       "title": "[TRANSLATE] Connect and grow your business across Abu Dhabi and global markets"
     },
@@ -1527,19 +1527,6 @@
       "s2Value": "00+",
       "s3Label": "[TRANSLATE] Trade Missions",
       "s3Value": "00+"
-    },
-    "pathways": {
-      "eyebrow": "[TRANSLATE] Beyond connections",
-      "title": "[TRANSLATE] More ways to grow with the Chamber",
-      "p0Title": "[TRANSLATE] Innovate and Accelerate",
-      "p0Body": "[TRANSLATE] ESG certification, exclusive partner offers, and capability-building for businesses future-proofing for the digital economy.",
-      "p0Cta": "[TRANSLATE] Explore Innovate",
-      "p1Title": "[TRANSLATE] Shape Policy",
-      "p1Body": "[TRANSLATE] Working groups, policy agendas, and business councils that channel member insight into the decisions shaping Abu Dhabi's economy.",
-      "p1Cta": "[TRANSLATE] Explore Shape Policy",
-      "p2Title": "[TRANSLATE] Business Insights",
-      "p2Body": "[TRANSLATE] Sector reports and economic intelligence to help you decide where, and when, to grow.",
-      "p2Cta": "[TRANSLATE] Explore Insights"
     },
     "cta": {
       "title": "[TRANSLATE] Your growth starts here",

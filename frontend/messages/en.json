@@ -1477,7 +1477,7 @@
       "resourcesCta": "All Resources →"
     }
   },
-  "grow": {
+  "connect": {
     "hero": {
       "title": "Connect and grow your business across Abu Dhabi and global markets"
     },
@@ -1527,19 +1527,6 @@
       "s2Value": "00+",
       "s3Label": "Trade Missions",
       "s3Value": "00+"
-    },
-    "pathways": {
-      "eyebrow": "Beyond connections",
-      "title": "More ways to grow with the Chamber",
-      "p0Title": "Innovate and Accelerate",
-      "p0Body": "ESG certification, exclusive partner offers, and capability-building for businesses future-proofing for the digital economy.",
-      "p0Cta": "Explore Innovate",
-      "p1Title": "Shape Policy",
-      "p1Body": "Working groups, policy agendas, and business councils that channel member insight into the decisions shaping Abu Dhabi's economy.",
-      "p1Cta": "Explore Shape Policy",
-      "p2Title": "Business Insights",
-      "p2Body": "Sector reports and economic intelligence to help you decide where, and when, to grow.",
-      "p2Cta": "Explore Insights"
     },
     "cta": {
       "title": "Your growth starts here",
