@@ -1479,66 +1479,114 @@
   },
   "grow": {
     "hero": {
-      "eyebrow": "Connect and Grow",
-      "title": "Strengthening Connections. Powering Growth.",
-      "body": "Abu Dhabi Chamber's Connect and Grow programme embeds local businesses into priority value chains and fosters a collaborative network that creates real commercial opportunity."
+      "title": "Grow your business across Abu Dhabi and global markets"
     },
-    "programmes": {
-      "eyebrow": "Our Programme",
-      "title": "Building the Links That Drive Business Forward",
-      "body": "Four integrated programmes designed to create real, commercially meaningful connections across Abu Dhabi's private sector and beyond.",
-      "p0Title": "Supply Chain Integration",
-      "p0Body": "We connect local businesses with large corporates and government entities — helping SMEs qualify as suppliers and enabling buyers to source locally with confidence.",
-      "p1Title": "Business Matchmaking",
-      "p1Body": "Curated B2B introductions that connect Abu Dhabi companies with the right partners locally and internationally. Structured to deliver qualified meetings, not just referrals.",
-      "p2Title": "Procurement Hub",
-      "p2Body": "A digital platform connecting ADCCI members with local government and SOE tender opportunities, supplier databases, and qualification requirements.",
-      "p3Title": "Commercial Directory",
-      "p3Body": "Abu Dhabi's most comprehensive business directory — making local companies visible, searchable, and accessible to buyers, investors, and partners."
+    "pillars": {
+      "eyebrow": "Grow your business",
+      "title": "Four pathways to commercial growth",
+      "body": "Connections, capability, and a seat at the policy table — the Chamber's growth programmes meet your business wherever it is on its journey.",
+      "lead": {
+        "eyebrow": "Connect",
+        "title": "Connect and Grow",
+        "body": "Curated B2B matchmaking, international opportunities, global tenders, and bilateral trade corridors — the connections that turn into contracts.",
+        "ctaLabel": "Explore Connect and Grow"
+      },
+      "item0": {
+        "eyebrow": "Innovate",
+        "title": "Innovate and Accelerate",
+        "body": "ESG certification, exclusive partner offers, and capability-building for businesses future-proofing for the digital economy."
+      },
+      "item1": {
+        "eyebrow": "Shape policy",
+        "title": "Shape Policy",
+        "body": "Working groups, policy agendas, and business councils that channel member insight into the decisions shaping Abu Dhabi's economy."
+      },
+      "item2": {
+        "eyebrow": "Insights",
+        "title": "Business Insights",
+        "body": "Sector reports and economic intelligence to help you decide where, and when, to grow."
+      }
     },
-    "eligibility": {
-      "eyebrow": "Programme Eligibility",
-      "title": "Built for Every Stage of Your Business Journey",
-      "e0Title": "SMEs and Growing Companies",
-      "e0Body": "Access large buyer networks, qualify for supply chains, and secure contracts that were previously hard to reach.",
-      "e0Cta": "Learn More →",
-      "e1Title": "Large Corporates and Government Entities",
-      "e1Body": "Find qualified local suppliers, meet procurement commitments, and source from a trusted directory of Abu Dhabi businesses.",
-      "e1Cta": "Learn More →",
-      "e2Title": "Investors and International Partners",
-      "e2Body": "Identify established local companies, explore joint venture opportunities, and connect with the right counterparts through a trusted institutional platform.",
-      "e2Cta": "Learn More →"
+    "whyGrow": {
+      "eyebrow": "Who it's for",
+      "title": "Built for every stage of your business journey",
+      "r0Title": "SMEs and growing companies",
+      "r0Body": "Access large buyer networks, qualify for supply chains, and secure contracts that were previously hard to reach.",
+      "r1Title": "Established and international businesses",
+      "r1Body": "Scale into new markets, access larger deals, and strengthen partnerships through the Chamber's regional and global network.",
+      "r2Title": "Investors and partners entering Abu Dhabi",
+      "r2Body": "Identify established local companies, explore joint ventures, and connect with the right counterparts through a trusted institutional platform."
     },
     "stats": {
+      "label": "Grow programme impact",
       "s0Label": "Members Connected",
-      "s0Value": "2,400+",
+      "s0Value": "000+",
       "s1Label": "Supply Chains",
-      "s1Value": "180+",
+      "s1Value": "000+",
       "s2Label": "B2B Meetings",
-      "s2Value": "3,200+",
+      "s2Value": "000+",
       "s3Label": "Countries Reached",
-      "s3Value": "45+"
-    },
-    "getConnected": {
-      "eyebrow": "Get Started",
-      "title": "Start Building the Right Connections",
-      "body": "ADCCI's Business Connect & Services team works directly with members to identify the right connection opportunities.",
-      "a0Title": "Explore Business Matchmaking",
-      "a0Body": "Curated B2B introductions connecting you with the right partners and buyers locally and internationally.",
-      "a0Cta": "Learn More →",
-      "a1Title": "Search the Commercial Directory",
-      "a1Body": "Abu Dhabi's most comprehensive business directory — discover companies, suppliers, and partners across all sectors.",
-      "a1Cta": "Search Directory →",
-      "a2Title": "Contact the BC&S Team",
-      "a2Body": "Speak directly with the Business Connect & Services team about the opportunities best suited to your business.",
-      "a2Cta": "Contact Us →",
-      "memberNote": "Connect and Grow programmes are available to ADCCI members.",
-      "memberCta": "Join to get access →"
+      "s3Value": "00+"
     },
     "cta": {
-      "title": "Your Growth Starts Here",
-      "joinCta": "Become a Member →",
-      "contactCta": "Contact BC&S Team →"
+      "title": "Your growth starts here",
+      "joinCta": "Become a member",
+      "contactCta": "Contact the BC&S team"
+    }
+  },
+  "connect": {
+    "hero": {
+      "title": "Strengthening connections, powering growth across global markets"
+    },
+    "cluster": {
+      "eyebrow": "Our services",
+      "title": "Four ways we help you grow",
+      "body": "Services designed to help Abu Dhabi businesses expand regionally and globally through curated connections, intelligence, and structured pathways.",
+      "lead": {
+        "eyebrow": "Connections",
+        "title": "Business Matchmaking",
+        "body": "Curated B2B introductions connecting Abu Dhabi companies with qualified buyers, suppliers, investors, and partners — locally and across our global chamber network.",
+        "ctaLabel": "Explore matchmaking"
+      },
+      "item0": {
+        "eyebrow": "Opportunities",
+        "title": "International Opportunities",
+        "body": "Tenders, partnerships, and business development sourced through the Chamber's global network and bilateral agreements."
+      },
+      "item1": {
+        "eyebrow": "Tenders",
+        "title": "Global Tenders Hub",
+        "body": "Open international procurement opportunities — searchable, filterable, and delivered directly to members."
+      },
+      "item2": {
+        "eyebrow": "Trade routes",
+        "title": "Trade Missions",
+        "body": "Dedicated bilateral trade programmes and missions with partner countries, with structured market-entry support."
+      }
+    },
+    "whoFor": {
+      "eyebrow": "Who this is for",
+      "title": "Built for every stage of your business journey",
+      "r0Title": "Early-stage exporter",
+      "r0Body": "You have a product or service ready for international markets but need intelligence, contacts, and support navigating unfamiliar territory.",
+      "r1Title": "Established business",
+      "r1Body": "You already trade internationally and want to scale into new markets, access larger deals, or strengthen existing partnerships through our network.",
+      "r2Title": "International company entering Abu Dhabi",
+      "r2Body": "You are a foreign company establishing in Abu Dhabi and need introductions to local partners, investors, and sector stakeholders."
+    },
+    "stats": {
+      "label": "Connect and Grow impact",
+      "s0Label": "Trade missions organised",
+      "s0Value": "00+",
+      "s1Label": "Business introductions made",
+      "s1Value": "000+",
+      "s2Label": "Priority markets covered",
+      "s2Value": "00+"
+    },
+    "cta": {
+      "title": "Start building the right connections",
+      "primaryCta": "Contact the Business Connect team",
+      "secondaryCta": "Become a member"
     }
   },
   "businessMatchmaking": {
@@ -1681,31 +1729,49 @@
   },
   "innovate": {
     "hero": {
-      "eyebrow": "Innovate",
-      "title": "Growing Abu Dhabi's Innovation Economy",
-      "body": "ADCCI's Innovate programme supports companies at every stage of their innovation journey — from ideation to scale."
+      "title": "Future-proofing your business for Abu Dhabi's innovation economy"
     },
-    "about": {
-      "eyebrow": "The Programme",
-      "title": "From Idea to Impact",
-      "body": "Whether you're a startup finding product-market fit or an established business transforming for the digital economy, ADCCI's Innovate programme provides the structure, connections, and capital access you need.",
-      "cta": "Apply to Innovate →"
+    "cluster": {
+      "eyebrow": "Tools & support",
+      "title": "Tools and support for business innovation",
+      "body": "From ESG certification to exclusive partner offers and capability-building — the Innovate programme helps you adopt the technologies and practices that keep you competitive.",
+      "lead": {
+        "eyebrow": "Member benefit",
+        "title": "Member Privileges",
+        "body": "Exclusive offers from strategic partners — AI tools, platforms, logistics, and financial services — reserved for Chamber members.",
+        "ctaLabel": "Explore Member Privileges"
+      },
+      "item0": {
+        "eyebrow": "Certification",
+        "title": "Sustainability Label",
+        "body": "A business-driven ESG certification that strengthens competitiveness and unlocks commercial and procurement opportunities."
+      },
+      "item1": {
+        "eyebrow": "Training",
+        "title": "Upskilling & Training",
+        "body": "Workshops and certifications in digital transformation, AI adoption, and cybersecurity for your team."
+      },
+      "item2": {
+        "eyebrow": "Advisory",
+        "title": "Advisory Services",
+        "body": "One-to-one advisory sessions on innovation strategy and ESG topics with Chamber specialists."
+      }
     },
-    "offerings": {
-      "o0Title": "Member Privileges",
-      "o0Body": "ADCCI's accelerator programme for high-growth startups and SMEs — mentorship, investor access, and market connections.",
-      "o0Cta": "Member Privileges →",
-      "o1Title": "Sustainability Label",
-      "o1Body": "Certify your business's ESG credentials and unlock government procurement access.",
-      "o1Cta": "Sustainability Label →",
-      "o2Title": "Upskilling Programme",
-      "o2Body": "Capability development for businesses navigating digital transformation and sustainable growth.",
-      "o2Cta": "Upskilling →"
+    "businessCase": {
+      "eyebrow": "The business case",
+      "title": "Why innovation pays",
+      "body": "Businesses that invest in innovation consistently outperform peers in revenue growth, access to capital, and talent retention. In Abu Dhabi's evolving economy, the question is no longer whether to innovate — it is how quickly.",
+      "r0Title": "Meet supply chain requirements",
+      "r0Body": "Large buyers and government entities increasingly require ESG compliance from suppliers and partners.",
+      "r1Title": "Access new financing",
+      "r1Body": "Banks and financial institutions are integrating ESG performance into lending decisions and rate terms.",
+      "r2Title": "Compete in priority sectors",
+      "r2Body": "Clean energy, technology, and advanced manufacturing reward businesses that demonstrate innovation capability."
     },
     "cta": {
-      "title": "Ready to Innovate?",
-      "applyCta": "Apply Now →",
-      "contactCta": "Contact the Team →"
+      "title": "Ready to innovate?",
+      "applyCta": "Speak to the Innovate team",
+      "contactCta": "Become a member"
     }
   },
   "memberPrivileges": {
@@ -2928,31 +2994,43 @@
   },
   "shapePolicy": {
     "hero": {
-      "eyebrow": "Shape Policy",
-      "title": "Giving Abu Dhabi Business a Voice",
-      "body": "ADCCI's policy engagement programmes connect the private sector to the decisions that shape Abu Dhabi's economic future."
+      "title": "Giving Abu Dhabi business a voice in the decisions that shape its economy"
     },
-    "about": {
-      "eyebrow": "Our Role",
-      "title": "From Consultation to Legislation",
-      "body": "We sit at the intersection of business and government, channelling member insights into working groups, policy agendas, and ministerial consultations.",
-      "cta": "Get Involved"
+    "cluster": {
+      "eyebrow": "Get involved",
+      "title": "Three ways to shape policy",
+      "body": "We sit at the intersection of business and government, channelling member insight into working groups, policy agendas, and the councils that represent every corner of Abu Dhabi's economy.",
+      "lead": {
+        "eyebrow": "Agenda",
+        "title": "Policy Agenda",
+        "body": "The Chamber's annual policy priorities, key initiatives, and the legislative milestones we are driving on behalf of members.",
+        "ctaLabel": "View the agenda"
+      },
+      "item0": {
+        "eyebrow": "Working groups",
+        "title": "Working Groups",
+        "body": "Sector-specific groups where member companies shape the Chamber's policy submissions and stakeholder engagements."
+      },
+      "item1": {
+        "eyebrow": "Councils",
+        "title": "Business Councils",
+        "body": "Councils representing the full breadth of Abu Dhabi's commercial ecosystem, from energy to retail."
+      }
     },
-    "offerings": {
-      "o0Title": "Policy Agenda",
-      "o0Body": "ADCCI's annual policy priorities, key initiatives, and the legislative milestones we are driving on behalf of members.",
-      "o0Cta": "View Agenda",
-      "o1Title": "Working Groups",
-      "o1Body": "Sector-specific groups where member companies shape the Chamber's policy submissions and stakeholder engagements.",
-      "o1Cta": "Join a Group",
-      "o2Title": "Business Councils",
-      "o2Body": "Twenty-three councils representing the full breadth of Abu Dhabi's commercial ecosystem, from energy to retail.",
-      "o2Cta": "Find a Council"
+    "role": {
+      "eyebrow": "Our role",
+      "title": "From consultation to legislation",
+      "r0Title": "Channel member insight",
+      "r0Body": "We gather the private sector's priorities through councils and working groups and turn them into evidence-based positions.",
+      "r1Title": "Engage government",
+      "r1Body": "We carry those positions into ministerial consultations and the legislative process on members' behalf.",
+      "r2Title": "Report back",
+      "r2Body": "We keep members informed of the agenda, the outcomes, and the milestones achieved on their behalf."
     },
     "cta": {
-      "title": "Shape the Future of Business in Abu Dhabi",
+      "title": "Shape the future of business in Abu Dhabi",
       "applyCta": "Join the Chamber",
-      "contactCta": "Contact the Policy Team"
+      "contactCta": "Contact the policy team"
     }
   },
   "businessCouncils": {
