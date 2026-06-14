@@ -16,12 +16,12 @@ export default async function InternationalOpportunitiesPage({ params }: { param
 
   // Interim Lucide icons (flat) per opportunity — HUMAN-TASK: replace with the bespoke isometric set.
   const oppIcons = [
-    <Cpu key="i" strokeWidth={1.25} />,
-    <Factory key="i" strokeWidth={1.25} />,
-    <Truck key="i" strokeWidth={1.25} />,
-    <Leaf key="i" strokeWidth={1.25} />,
-    <Ship key="i" strokeWidth={1.25} />,
-    <HeartPulse key="i" strokeWidth={1.25} />,
+    <Cpu key="cpu" strokeWidth={1.25} />,
+    <Factory key="factory" strokeWidth={1.25} />,
+    <Truck key="truck" strokeWidth={1.25} />,
+    <Leaf key="leaf" strokeWidth={1.25} />,
+    <Ship key="ship" strokeWidth={1.25} />,
+    <HeartPulse key="heart" strokeWidth={1.25} />,
   ];
 
   return (

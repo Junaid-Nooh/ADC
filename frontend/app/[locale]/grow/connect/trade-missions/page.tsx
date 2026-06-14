@@ -25,9 +25,9 @@ export default async function TradeMissionsPage({ params }: { params: Promise<{ 
 
   // Interim Lucide icons per highlight — HUMAN-TASK: replace with bespoke set / real photography.
   const highlightIcons = [
-    <Handshake key="i" strokeWidth={1.25} />,
-    <Users key="i" strokeWidth={1.25} />,
-    <LineChart key="i" strokeWidth={1.25} />,
+    <Handshake key="handshake" strokeWidth={1.25} />,
+    <Users key="users" strokeWidth={1.25} />,
+    <LineChart key="linechart" strokeWidth={1.25} />,
   ];
 
   // 2026 destinations — China, Korea, US, UK (per Business Connect content brief).
