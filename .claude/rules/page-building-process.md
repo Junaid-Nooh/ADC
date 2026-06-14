@@ -108,9 +108,9 @@ All must pass before committing.
 
 **Never use `VisionMissionTab` on a non-arbitrateAD page.**
 
-## ProcessStepsSection — only when images exist
+## ProcessStepsSection — the single "how it works" block
 
-`ProcessStepsSection` takes `steps[].image` as a required string path. Skip this section entirely if per-page step images don't exist. The wireframe marks this section `badge-opt` (optional) on all current affiliate pages. Document the missing images in HUMAN-TASKS.md.
+`ProcessStepsSection` is the one "how it works / what to expect" block — always a **horizontal numbered carousel** (ordinal → dot-line divider → optional image → title → body), never a vertical text list. `steps[].image` is **optional**: text-only steps render the identical card minus the media, so a flow looks the same whether or not per-step images exist. (The former `ProcessFlow` block is retired/merged in; don't reach for it.) When images are still placeholders, document them in HUMAN-TASKS.md.
 
 ## GlobalLatestNewsEvents — never rebuild inline
 

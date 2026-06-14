@@ -27,6 +27,9 @@ export interface AffiliateSpotlightSectionProps {
   variant?: 'dark-bleed' | 'light-editorial';
   /** light-editorial only: apply bg-scrim-5 instead of bg-surface for alternating row tint. */
   tinted?: boolean;
+  /** light-editorial only: render just the image/text grid with no section wrapper,
+   *  padding, or background — so several can be stacked inside one parent container. */
+  embedded?: boolean;
 }
 
 export default function AffiliateSpotlightSection({
@@ -49,6 +52,7 @@ export default function AffiliateSpotlightSection({
   panelSide = 'start',
   variant = 'dark-bleed',
   tinted = false,
+  embedded = false,
 }: AffiliateSpotlightSectionProps) {
   const ctaRow = (
     <div className="flex items-center gap-4 flex-wrap">
@@ -79,14 +83,22 @@ export default function AffiliateSpotlightSection({
           fill
           className="object-cover object-center"
         />
-        <div className="absolute bottom-0 inset-x-0 p-8 pointer-events-none">
-          <div className="inline-flex flex-col bg-surface/90 backdrop-blur-sm rounded-card px-5 py-3">
-            <p className="text-ui-sm font-semibold text-foreground-muted uppercase tracking-wider">
-              {eyebrow}
-            </p>
-            <p className="text-heading-1 font-semibold text-foreground">{title}</p>
+        {tags.length > 0 && (
+          <div
+            className={`absolute bottom-6 z-10 flex max-w-[80%] flex-wrap gap-2 ${
+              panelSide === 'start' ? 'start-6 justify-start' : 'end-6 justify-end'
+            }`}
+          >
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-scrim-40 px-4 py-1.5 text-body-sm text-surface backdrop-blur-badge"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
-        </div>
+        )}
       </div>
     );
 
@@ -96,29 +108,29 @@ export default function AffiliateSpotlightSection({
         <h2 className="text-display-2 text-foreground">{title}</h2>
         <p className="text-body-md font-light text-foreground-muted">{subtitle}</p>
         <p className="text-body-md text-foreground">{description}</p>
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <InfoPill key={tag}>{tag}</InfoPill>
-            ))}
-          </div>
-        )}
         {ctaRow}
       </div>
     );
+
+    const grid = (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {panelSide === 'start' ? (
+          <>{imageCol}{textCol}</>
+        ) : (
+          <>{textCol}{imageCol}</>
+        )}
+      </div>
+    );
+
+    // embedded: bare grid, so a parent can stack several in one container at a tight gap.
+    if (embedded) return grid;
 
     return (
       <section
         id={id}
         className={`page-x section-y-lg ${tinted ? 'bg-scrim-5' : 'bg-surface'}`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {panelSide === 'start' ? (
-            <>{imageCol}{textCol}</>
-          ) : (
-            <>{textCol}{imageCol}</>
-          )}
-        </div>
+        {grid}
       </section>
     );
   }

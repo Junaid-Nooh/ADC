@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
+import IconStar from '../IconStar';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 import Button from '@/components/Button';
@@ -65,7 +66,7 @@ export default function ImageAccordion({
       </div>
 
       {/* Accordion */}
-      <div className='flex justify-between flex-col h-full'  >
+      <div className="flex flex-col gap-6">
         {items.map((item, i) => {
           const isOpen = active === i;
           return (
@@ -75,7 +76,7 @@ export default function ImageAccordion({
                 onClick={() => setActive(i)}
                 aria-expanded={isOpen}
                 aria-controls={`ia-panel-${i}`}
-                className="w-full flex items-center justify-between pb-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                className="w-full flex items-center justify-between pb-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
               >
                 <span
                   className={`text-heading-1 transition-colors ${
@@ -117,18 +118,7 @@ export default function ImageAccordion({
                         <div className="space-y-3 mb-8">
                           {item.features.map((feature, f) => (
                             <div key={f} className="flex items-start gap-3">
-                              <svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 12 12"
-                                className="shrink-0 mt-1 text-brand"
-                                aria-hidden="true"
-                              >
-                                <path
-                                  d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5Z"
-                                  fill="currentColor"
-                                />
-                              </svg>
+                              <IconStar size={12} className="shrink-0 mt-1 text-brand" />
                               <span className="text-body-md text-foreground-muted">{feature}</span>
                             </div>
                           ))}

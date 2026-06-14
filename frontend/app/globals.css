@@ -33,6 +33,9 @@
   --color-foreground: #000000;
   --color-foreground-muted: #545454;
   --color-foreground-subtle: #A0A0A0;
+  /* Accessible placeholder/hint grey — 4.9:1 on white (passes WCAG AA);
+     foreground-subtle (#A0A0A0, 2.6:1) is decorative-only and fails as text. */
+  --color-foreground-placeholder: #6E6E6E;
   --color-divider: #E1E1E1;
   --color-border-strong: #CDCDCD;
   --color-brand: #0082F0;

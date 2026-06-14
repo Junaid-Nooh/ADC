@@ -235,6 +235,10 @@
       "item7Title": "Arbitration Training for In-House Counsel",
       "item7Date": "1 Dec 2026",
       "item7Location": "Abu Dhabi"
+    },
+    "form": {
+      "optional": "(optional)",
+      "errorSummary": "Please fix the following:"
     }
   },
   "home": {
@@ -1551,28 +1555,55 @@
   },
   "businessMatchmaking": {
     "hero": {
-      "eyebrow": "Business Matchmaking",
-      "title": "The Right Partner, Delivered.",
-      "body": "Curated B2B introductions that connect Abu Dhabi companies with qualified buyers, suppliers, and partners — locally and internationally."
-    },
-    "about": {
-      "eyebrow": "The Programme",
-      "title": "Connections That Create Contracts",
-      "body": "ADCCI's Business Matchmaking programme goes beyond referrals — our team qualifies every introduction, ensuring that every meeting is commercially relevant and positioned for real outcomes.",
-      "cta": "Apply for Matchmaking →"
+      "title": "Curated B2B introductions — not cold contacts — connecting Abu Dhabi companies with qualified buyers, suppliers, and partners"
     },
     "how": {
-      "eyebrow": "How It Works",
-      "title": "From Application to Meeting",
-      "s0": "Profile your business and define your ideal partner or buyer",
-      "s1": "Our team identifies and qualifies matches from our network of 30,000+ members",
-      "s2": "Structured introductions are arranged — in-person or virtual",
-      "s3": "Follow-up support from our BC&S team to progress the relationship"
+      "eyebrow": "How matchmaking works",
+      "title": "From profile to partnership",
+      "s0Title": "Profile your business",
+      "s0Body": "Tell us who you are and define your ideal partner, buyer, or supplier.",
+      "s1Title": "We qualify the match",
+      "s1Body": "Our team identifies and vets relevant counterparts from a network of 30,000+ members.",
+      "s2Title": "Meet, with intent",
+      "s2Body": "Structured introductions are arranged in person or virtually — every meeting commercially relevant.",
+      "s3Title": "Progress the relationship",
+      "s3Body": "Follow-up support from our team to move from a first meeting to real outcomes."
     },
-    "cta": {
-      "title": "Find Your Next Partner",
-      "applyCta": "Apply Now →",
-      "contactCta": "Contact the Team →"
+    "request": {
+      "eyebrow": "Get started",
+      "title": "Request a match",
+      "body": "Share a little about your business and what you're looking for. Our team handles the rest.",
+      "company": "Company name",
+      "email": "Work email",
+      "sector": "Your sector",
+      "looking": "What partner are you looking for?",
+      "lookingPlaceholder": "Describe your ideal buyer, supplier, or partner…",
+      "submit": "Request a match",
+      "successTitle": "Request received",
+      "successBody": "Our matchmaking team will review your request and be in touch. (Demo only — no data is sent.)",
+      "point0": "Tap into a network of 30,000+ Abu Dhabi businesses",
+      "point1": "Every introduction is vetted for commercial relevance",
+      "point2": "Our matchmaking team replies within 2 business days",
+      "assurance": "We'll only use your details to make the introduction — no spam, ever.",
+      "lookingHint": "A sentence or two is plenty — our team takes it from here.",
+      "sectorSelectPlaceholder": "Select your sector",
+      "successNext": "Explore more ways to connect",
+      "sectorOptions": {
+        "energy": "Energy & Utilities",
+        "technology": "Technology & Innovation",
+        "construction": "Construction & Infrastructure",
+        "finance": "Financial Services",
+        "healthcare": "Healthcare",
+        "tourism": "Tourism & Hospitality",
+        "manufacturing": "Manufacturing",
+        "retail": "Retail & Consumer",
+        "education": "Education",
+        "other": "Other"
+      }
+    },
+    "form": {
+      "required": "This field is required",
+      "invalidEmail": "Enter a valid email address"
     }
   },
   "marketExpansion": {
@@ -1654,58 +1685,170 @@
   },
   "globalTendersHub": {
     "hero": {
-      "eyebrow": "Global Tenders Hub",
-      "title": "Access Tenders Across 170+ Countries",
-      "body": "ADCCI's Global Tenders Hub aggregates government, SOE, and corporate procurement opportunities from across Abu Dhabi and our international partner network."
+      "title": "Government, state-owned, and corporate tenders from Abu Dhabi and 170+ partner markets — in one place"
     },
-    "about": {
-      "eyebrow": "The Platform",
-      "title": "Procurement Opportunities at Scale",
-      "body": "The Global Tenders Hub gives ADCCI members direct access to verified tender opportunities across Abu Dhabi and internationally — all in one platform.",
-      "cta": "Browse Tenders →"
+    "listing": {
+      "eyebrow": "Open tenders",
+      "title": "Tenders worth bidding for",
+      "ctaFallback": "View tender"
     },
-    "features": {
-      "f0Title": "Abu Dhabi Government Tenders",
-      "f0Body": "Direct access to active procurement opportunities from Abu Dhabi's government entities and SOEs.",
-      "f1Title": "International Opportunities",
-      "f1Body": "Tenders from ADCCI's global chamber network across 170+ countries.",
-      "f2Title": "Supplier Qualification",
-      "f2Body": "ADCCI helps members qualify for tender participation — with training, documentation, and introduction support."
+    "samples": {
+      "s0Title": "Infrastructure works framework agreement",
+      "s0Meta": "Closing 30 Jun 2026",
+      "s0Tag0": "Abu Dhabi",
+      "s1Title": "Utilities supply and maintenance",
+      "s1Meta": "Closing 15 Jul 2026",
+      "s1Tag0": "Abu Dhabi",
+      "s2Title": "Logistics and freight services",
+      "s2Meta": "Closing 31 Jul 2026",
+      "s2Tag0": "GCC",
+      "s3Title": "Healthcare equipment procurement",
+      "s3Meta": "Closing 12 Aug 2026",
+      "s3Tag0": "Abu Dhabi",
+      "s4Title": "IT systems integration programme",
+      "s4Meta": "Closing 28 Aug 2026",
+      "s4Tag0": "Abu Dhabi",
+      "s5Title": "Facilities management contract",
+      "s5Meta": "Closing 09 Sep 2026",
+      "s5Tag0": "GCC"
     },
-    "cta": {
-      "title": "Unlock Procurement Opportunities",
-      "joinCta": "Become a Member →",
-      "tendersCta": "Browse Tenders →"
+    "how": {
+      "eyebrow": "Bidding with the Chamber",
+      "title": "How to bid",
+      "s0Title": "Review the opportunity",
+      "s0Body": "Check eligibility, scope, and documents — the Chamber's team can help you assess fit before you commit.",
+      "s1Title": "Prepare your submission",
+      "s1Body": "Compile qualifications and pricing, with support on documentation and supplier registration where needed.",
+      "s2Title": "Submit and track",
+      "s2Body": "Submit through the issuing authority and stay updated on outcomes and follow-on opportunities."
+    },
+    "alerts": {
+      "eyebrow": "Stay ahead",
+      "title": "Set up tender alerts",
+      "body": "Tell us your sectors and markets, and we'll let you know when matching tenders open.",
+      "company": "Company name",
+      "email": "Work email",
+      "sectors": "Sectors of interest",
+      "sectorsPlaceholder": "e.g. Construction, Energy, Technology",
+      "submit": "Set up alerts",
+      "successTitle": "You're on the list",
+      "successBody": "We'll email you when tenders matching your sectors open. (Demo only — no data is sent.)",
+      "point0": "Be first to know about relevant public tenders",
+      "point1": "Filtered to the sectors and markets you choose",
+      "point2": "A free service for Abu Dhabi Chamber members",
+      "assurance": "We'll only email you about tenders you opt into. Unsubscribe anytime.",
+      "sectorsHint": "List the sectors or keywords you want alerts for."
+    },
+    "form": {
+      "required": "This field is required",
+      "invalidEmail": "Enter a valid email address"
     }
   },
   "internationalOpportunities": {
     "hero": {
-      "eyebrow": "International Opportunities",
-      "title": "Abu Dhabi's Gateway to the World",
-      "body": "ADCCI's international programme connects member businesses with opportunities across priority markets — from bilateral trade to joint ventures."
+      "title": "A curated gateway to international business opportunities for Abu Dhabi companies"
     },
-    "about": {
-      "eyebrow": "The Programme",
-      "title": "Structured Access to Global Markets",
-      "body": "Leveraging Abu Dhabi's strategic position and ADCCI's global network of 170+ chamber partnerships, we create structured pathways for member businesses to access international markets.",
-      "cta": "Learn More →"
+    "intro": {
+      "eyebrow": "Current opportunities",
+      "title": "Live international opportunities",
+      "body": "Partnership proposals, joint ventures, and market-entry invitations sourced through Abu Dhabi Chamber's international partners, chambers, and embassies — refreshed as new opportunities are surfaced."
     },
-    "markets": {
-      "eyebrow": "Priority Markets",
-      "title": "Where We Focus",
-      "m0": "India",
-      "m1": "China",
-      "m2": "Germany",
-      "m3": "USA",
-      "m4": "UK",
-      "m5": "Singapore",
-      "m6": "Saudi Arabia",
-      "m7": "Egypt"
+    "spotlights": {
+      "s0Eyebrow": "Trade Missions",
+      "s0Title": "Join a curated international trade mission",
+      "s0Subtitle": "Structured delegations to priority markets",
+      "s0Body": "Structured outbound and inbound delegations to priority markets — China, Korea, the United States, and the United Kingdom in 2026 — built around sector objectives, with pre-qualified meetings and full logistical coordination.",
+      "s0Tag0": "2026: China · Korea · US · UK",
+      "s0Tag1": "Pre-qualified meetings",
+      "s0Tag2": "Full logistics",
+      "s0Cta": "View trade missions",
+      "s1Eyebrow": "Global Tenders Hub",
+      "s1Title": "Compete for international procurement",
+      "s1Subtitle": "Regional and international tenders, one gateway",
+      "s1Body": "Regional and international tenders aggregated from trade partners, government procurement portals, and multilateral development banks — then filtered for relevance to Abu Dhabi-based businesses.",
+      "s1Tag0": "Government portals",
+      "s1Tag1": "Multilateral banks",
+      "s1Tag2": "Filtered for Abu Dhabi",
+      "s1Cta": "Browse global tenders"
     },
-    "cta": {
-      "title": "Go Global with ADCCI",
-      "joinCta": "Become a Member →",
-      "missionsCta": "View Trade Missions →"
+    "story": {
+      "title": "What members say",
+      "body": "Outcomes from businesses we've supported into international markets.",
+      "quote": "Abu Dhabi Chamber opened a door to the Korean market that would have taken us years to navigate alone. The trade mission was structured, professional, and delivered real meetings with real buyers.",
+      "name": "Member spotlight",
+      "role": "Managing Director, Abu Dhabi member company",
+      "prevAria": "Previous testimonial",
+      "nextAria": "Next testimonial"
+    },
+    "contact": {
+      "eyebrow": "Get started",
+      "title": "Ready to expand internationally?",
+      "body": "Our International Opportunities team will help you identify the right markets and access the services that match your growth objectives.",
+      "contactCta": "Contact the team",
+      "registerCta": "Register your interest"
+    },
+    "listing": {
+      "readCta": "Register interest",
+      "prevAria": "Previous opportunity",
+      "nextAria": "Next opportunity"
+    },
+    "samples": {
+      "s0Title": "Technology partnership opportunity",
+      "s0Meta": "Joint venture · Closes 30 Jun 2026",
+      "s0Body": "A Southeast Asian technology group is seeking an Abu Dhabi joint-venture partner to co-develop and localise digital products for the region.",
+      "s1Title": "Manufacturing sector partnership",
+      "s1Meta": "Partnership · Closes 15 Jul 2026",
+      "s1Body": "An Indian manufacturer is looking for a UAE partner to establish regional production and distribution across the GCC.",
+      "s2Title": "Distribution and market-entry mandate",
+      "s2Meta": "Market entry · Closes 31 Aug 2026",
+      "s2Body": "A European consumer-goods brand seeks a distributor to lead its entry into the Abu Dhabi and wider GCC market.",
+      "s3Title": "Renewable energy co-investment",
+      "s3Meta": "Joint venture · Closes 20 Sep 2026",
+      "s3Body": "A GCC developer invites co-investment in a portfolio of utility-scale renewable energy projects across the region.",
+      "s4Title": "Logistics and supply-chain alliance",
+      "s4Meta": "Partnership · Closes 10 Oct 2026",
+      "s4Body": "A Chinese logistics operator is forming a supply-chain alliance with UAE partners along the trade corridor.",
+      "s5Title": "Healthcare services market entry",
+      "s5Meta": "Market entry · Closes 28 Oct 2026",
+      "s5Body": "A healthcare provider is seeking a local partner to launch specialised services in the Saudi Arabian market."
+    },
+    "how": {
+      "eyebrow": "How to participate",
+      "title": "From interest to introduction",
+      "s0Title": "Register your interest",
+      "s0Body": "Join the Chamber and tell us the markets and the kind of opportunity you're targeting — a venture, a partner, or a route to market.",
+      "s1Title": "Complete your business profile",
+      "s1Body": "Share your sector, capabilities, and goals. A fuller profile means sharper matches and better-qualified introductions.",
+      "s2Title": "Get matched to opportunities",
+      "s2Body": "Receive curated international leads, tender alerts, and mission invitations aligned to your objectives — delivered and supported by our team."
+    },
+    "register": {
+      "eyebrow": "Get matched",
+      "title": "Register your interest",
+      "body": "Tell us your target markets and what you're looking for, and our team will surface relevant opportunities.",
+      "company": "Company name",
+      "email": "Work email",
+      "market": "Target market",
+      "marketPlaceholder": "Select a market",
+      "marketIndia": "India",
+      "marketChina": "China",
+      "marketEurope": "Europe",
+      "marketGcc": "GCC",
+      "marketOther": "Other / multiple",
+      "objectives": "What are you looking for?",
+      "objectivesPlaceholder": "Briefly describe your goals…",
+      "submit": "Register interest",
+      "successTitle": "Thank you",
+      "successBody": "Our international team will be in touch about relevant opportunities. (Demo only — no data is sent.)",
+      "point0": "Reach cross-border JV, partnership and market-entry leads",
+      "point1": "Matched to the markets you're targeting",
+      "point2": "Guided by our international partnerships team",
+      "assurance": "Your details stay with the international partnerships team.",
+      "objectivesHint": "A sentence or two on your goals is enough to get started."
+    },
+    "form": {
+      "required": "This field is required",
+      "invalidEmail": "Enter a valid email address"
     }
   },
   "innovate": {
@@ -1825,44 +1968,103 @@
   },
   "tradeMissions": {
     "hero": {
-      "eyebrow": "Trade Missions",
-      "title": "Trade Corridors Built for Business",
-      "body": "ADCCI's Trade Missions programme creates structured bilateral trade pathways between Abu Dhabi and priority international markets."
-    },
-    "about": {
-      "eyebrow": "The Programme",
-      "title": "Connecting Markets. Creating Opportunity.",
-      "body": "Trade Missions leverages ADCCI's bilateral MoU network to create structured, supported trade pathways for Abu Dhabi businesses — with local partners, government introductions, and ADCCI support at every stage.",
-      "cta": "Explore Missions →"
+      "title": "Structured trade missions and dedicated market corridors connecting Abu Dhabi businesses to priority global markets"
     },
     "corridors": {
-      "eyebrow": "Active Corridors",
-      "title": "Priority Trade Lanes",
-      "c0": "Abu Dhabi ↔ India",
-      "c1": "Abu Dhabi ↔ China",
-      "c2": "Abu Dhabi ↔ Germany",
-      "c3": "Abu Dhabi ↔ USA",
-      "c4": "Abu Dhabi ↔ UK",
-      "c5": "Abu Dhabi ↔ Singapore"
+      "eyebrow": "Chamber Corridors",
+      "title": "Dedicated channels into priority markets",
+      "body": "Chamber Corridors are structured partnerships with government and ecosystem partners, export-support entities, and international counterparts — dedicated channels that help Abu Dhabi businesses reach priority markets, connect with trusted counterparts, and pursue cross-border growth through institutional collaboration.",
+      "cta": "Register your interest",
+      "c0Title": "Facilitated introductions",
+      "c0Body": "Warm, qualified introductions to local companies, institutions, and partner chambers in your target markets — so engagement begins from a position of trust rather than a cold start.",
+      "c0Feature0": "Counterparts pre-qualified to your sector",
+      "c0Feature1": "Introductions brokered through partner chambers",
+      "c0Feature2": "Access to local institutions and government contacts",
+      "c1Title": "Priority event access",
+      "c1Body": "Priority access to the joint trade events, business forums, and delegations that move through each corridor — the rooms where real partnerships are formed.",
+      "c1Feature0": "Joint trade events and business forums",
+      "c1Feature1": "Inbound and outbound delegations",
+      "c1Feature2": "Sector roundtables with partner markets",
+      "c2Title": "Market intelligence",
+      "c2Body": "Ecosystem insights and market intelligence shared through partner chambers — the on-the-ground knowledge that de-risks entry into an unfamiliar market.",
+      "c2Feature0": "Sector and regulatory briefings",
+      "c2Feature1": "Partner-chamber ecosystem insights",
+      "c2Feature2": "Market entry-readiness guidance",
+      "c3Title": "On-the-ground support",
+      "c3Body": "Hands-on support navigating local market environments and engagement frameworks, so structured, lasting collaboration replaces one-off, transactional contact.",
+      "c3Feature0": "Guidance on local engagement frameworks",
+      "c3Feature1": "Coordinated through Business Connect & Services",
+      "c3Feature2": "Ongoing, structured relationship management"
     },
-    "cta": {
-      "title": "Enter a New Market",
-      "applyCta": "Apply Now →",
-      "contactCta": "Contact Us →"
+    "calendar": {
+      "eyebrow": "2026 calendar",
+      "title": "2026 trade mission calendar",
+      "body": "In 2026 the Chamber is organising trade missions to China, Korea, the United States, and the United Kingdom — helping local businesses explore opportunities, build partnerships, and expand their international presence. Participation details, schedules, and objectives are shared closer to the dates. For mission details, contact bd@adcci.gov.ae.",
+      "ctaFallback": "Register interest",
+      "datesTbc": "Dates TBC"
     },
-    "upcoming": {
-      "eyebrow": "2026 Missions Calendar",
-      "title": "Upcoming Trade Missions",
-      "m0Destination": "Germany — Hannover Messe",
-      "m0Date": "April 22–26, 2026",
-      "m0Sector": "Manufacturing · Energy · Technology",
-      "m1Destination": "Singapore — FinTech Festival",
-      "m1Date": "November 5–9, 2026",
-      "m1Sector": "Financial Services · Technology",
-      "m2Destination": "India — CII Partnership Summit",
-      "m2Date": "October 14–17, 2026",
-      "m2Sector": "Trade · Agriculture · Infrastructure",
-      "applyCta": "Apply"
+    "markets": {
+      "m0Title": "China",
+      "m1Title": "Korea",
+      "m2Title": "United States",
+      "m3Title": "United Kingdom"
+    },
+    "expect": {
+      "eyebrow": "What to expect",
+      "title": "What a trade mission includes",
+      "s0Title": "Pre-mission briefing",
+      "s0Body": "Market intelligence and a curated agenda before you travel.",
+      "s1Title": "Qualified B2B meetings",
+      "s1Body": "Pre-arranged introductions with vetted counterparts in-market.",
+      "s2Title": "Roundtables and access",
+      "s2Body": "Government and institutional access alongside sector roundtables.",
+      "s3Title": "Post-mission follow-up",
+      "s3Body": "Support to turn conversations into agreements after you return."
+    },
+    "highlights": {
+      "eyebrow": "Past missions",
+      "title": "Highlights from previous missions",
+      "body": "After each mission we publish summaries of the business engagements facilitated and feedback from participating members.",
+      "h0Title": "Curated B2B meetings",
+      "h0Body": "Delegates met pre-qualified buyers, distributors, and partners matched to their sector and objectives.",
+      "h0Date": "Post-mission summary",
+      "h1Title": "Roundtables and forums",
+      "h1Body": "Group sessions with local chambers, business councils, and industry associations built broader market connections.",
+      "h1Date": "Post-mission summary",
+      "h2Title": "Outcomes and follow-up",
+      "h2Body": "Structured follow-up tracked commitments, introductions, and next steps after each delegation returned.",
+      "h2Date": "Post-mission summary",
+      "readCta": "Read summary",
+      "prevAria": "Previous highlight",
+      "nextAria": "Next highlight"
+    },
+    "register": {
+      "eyebrow": "Join a mission",
+      "title": "Register your interest",
+      "body": "Tell us which markets matter to you, and we'll keep you informed as missions are confirmed.",
+      "company": "Company name",
+      "email": "Work email",
+      "mission": "Mission of interest",
+      "missionPlaceholder": "Select a market",
+      "missionChina": "China",
+      "missionKorea": "Korea",
+      "missionUS": "United States",
+      "missionUK": "United Kingdom",
+      "missionOther": "Other / multiple",
+      "objectives": "Your objectives",
+      "objectivesPlaceholder": "What do you hope to achieve…",
+      "submit": "Register interest",
+      "successTitle": "Thank you",
+      "successBody": "Our trade missions team will keep you informed as the calendar is confirmed. (Demo only — no data is sent.)",
+      "point0": "Join curated delegations to priority markets",
+      "point1": "Meet pre-qualified counterparts abroad",
+      "point2": "Briefings and logistics handled for you",
+      "assurance": "Your details stay with the trade missions team.",
+      "objectivesHint": "A sentence or two on your goals is enough to get started."
+    },
+    "form": {
+      "required": "This field is required",
+      "invalidEmail": "Enter a valid email address"
     }
   },
   "policyAgenda": {

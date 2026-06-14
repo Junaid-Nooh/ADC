@@ -120,7 +120,9 @@ The pages keep coming out as "nice SaaS": equal-weight bordered-box grids, tidy 
 | Default (banned first reach) | Editorial alternative (the block to reach for) |
 |---|---|
 | Feature/benefit grid (N equal bordered boxes, icon+title+text) | **`EditorialIndex`** — full-width numbered rows, big type, internal hairline rules. `FeatureGrid` survives only for genuine grids and no-image numbered flows; even then it lifts via surface+shadow, never a hairline box. |
-| Numbered "how it works" step grid (01–04 boxes) | `ProcessStepsSection` (with per-step images) or `FeatureGrid` `numbered` (no images); for a guided in-form sequence, `ReceiptPanel`'s connected vertical "what to expect" list. The move is a sequence with connective motion, not four equal boxes. |
+| Numbered "how it works" step grid (01–04 boxes) | **`ProcessStepsSection`** — the single "how it works" block: a horizontal numbered carousel (ordinal → dot-line divider → optional image → title → body). `image` is **optional** — text-only steps render the *same* card minus the media, so a flow looks identical whether or not assets exist (the old `ProcessFlow` + image-only rule are retired). For a guided in-form sequence, `ReceiptPanel`'s connected vertical "what to expect" list. The move is a sequence with connective motion, not four equal boxes. |
+| Two "routes from here" / programme spotlights | **`AffiliateSpotlightSection`** `variant="light-editorial"` — image card + eyebrow/title/subtitle/body + tag pills in the image corner (direction-aware) + Learn-More button. Stack several in one container with `embedded` (no per-item section padding). Reusable beyond the affiliates hub. |
+| Curated card carousel (reports, opportunities, programmes) | **`SectorReportsSection`** — glass-icon cards on a framing `CarouselRail`, active card click-through. Reusable beyond home via props: `icon` (a Lucide/`Icon*` node), `ctaArrow`, `hideCustomLine`, and an optional `reportTag` (omit to hide the per-card badge). |
 | Stat row (3 stats + dividers) | **`StatsBar layout="centered"`** — oversized display numerals with a scroll-triggered count-up; or `layout="editorial"` for label/value/desc rows. The grid+dividers layout is for global/campaign bands only. |
 | 3-up pricing / tier cards (the SaaS plans grid) | **`MembershipComparison`** — an editorial feature-rows × tier-columns matrix; the recommended tier reads through a quiet brand-tinted column + badge, never a heavier bordered box, and pricing is stated once in the header. |
 | Form + right sidebar (dashboard onboarding) | the **multi-step guided form** pattern (`useMultiStepForm` + `Stepper` + `FormField`), one field-group at a time in a generous single column; the "your selection" side panel is **`ReceiptPanel`** (an elegant receipt/ticket), never a card-in-a-card. Reassuring inline microcopy — premium concierge, not SaaS signup. |
@@ -228,8 +230,11 @@ The difference between "visibly placeholder" and "looks broken":
 
 ### Iconography
 
-- Use the **one icon set** the design system already standardizes on. Never leave an empty box where an icon belongs; never mix icon families.
-- A missing icon is sourced from the same family and added to the system, not improvised.
+**`lucide-react` is the project icon library** (added 2026-06-15) — the default source for UI / feature / content glyphs. Use `currentColor` (the parent sets colour via `text-*`) and control size with `[&>svg]:w-* [&>svg]:h-*` or the `size` prop; keep them `aria-hidden` when decorative. Two narrow exceptions stay **hand-rolled** as single-glyph `Icon*` components (`{ size?, className? }`, `viewBox`-based, `currentColor`, `aria-hidden`): (1) **brand-specific marks** that no library carries (`IconArrow`, `IconStar`, the crosshair/star motif), and (2) glyphs that must match a bespoke set still pending from design — logged in `HUMAN-TASKS.md`. The international-opportunities cards use Lucide (`Cpu`/`Factory`/`Truck`/…) as the interim set until the bespoke **isometric** line-icons land.
+
+- **Need an icon? Reach for Lucide first**; only add an `Icon*` component for a brand mark Lucide can't supply. Never inline a raw `<svg>` inside a block — if a glyph appears in 2+ places, extract it (e.g. the brand bullet star → `IconStar`, shared by `ImageAccordion` features and the form aside).
+- Never leave an empty box where an icon belongs; **don't mix Lucide with another general icon library** — Lucide is the one general set, hand-rolled `Icon*` are brand marks only.
+- **No `success` / green token exists** — positive affordances (valid-field tick, success state, list bullets) use `text-brand`. Don't invent a green hex; Figma owns colour.
 
 ### Tracking
 
@@ -276,6 +281,7 @@ Non-negotiable for an institutional site. Most is inherited from templates/block
 - **Sticky anchor nav** (HubPageTemplate `anchors`) is a labelled nav with current-section indication, keyboard-operable, and does not trap focus.
 - **Images** carry meaningful `alt` (from `imageLabel`/content), or empty `alt=""` if purely decorative. No alt that just says "image."
 - **Contrast** meets WCAG AA: hero text over photo (see Heroes), and any text on `bg-scrim-5` / `bg-brand` / `bg-section-dark`.
+- **Text-colour token floor.** `foreground-placeholder` (`#6E6E6E`, 4.9:1) is the lightest token valid for *text* — hints, placeholders, captions. `foreground-subtle` (`#A0A0A0`, 2.6:1) is **decorative-only** (icon washes, hairline-adjacent), **never a text colour** — it fails AA and the failure hides in light-grey helper copy.
 - **Targets** are ≥44px (the whole label is the target on checkboxes/cards).
 - **Focus** is always visible (rings), distinct from hover and from any active-underline state.
 - **Motion** is gated by `useReducedMotion()` / `prefers-reduced-motion` — Ken Burns, scroll reveals, hover transitions all collapse.
@@ -294,7 +300,11 @@ Non-negotiable for an institutional site. Most is inherited from templates/block
 
 ---
 
-## Forms — the multi-step pattern
+## Forms
+
+Two patterns. A long, gated application → **the multi-step flow**. A short embedded lead/inquiry/"request" form → **the in-page two-panel form**. Both are dependency-free and share the `components/form/` primitives.
+
+### The multi-step flow
 
 The flagship form pattern (Membership Application; Contact will reuse it) is **dependency-free** (no react-hook-form/zod) and lives at `frontend/components/membership/MembershipApplicationForm.tsx`, demoed at `/design-system/templates/membership-application`.
 
@@ -307,6 +317,23 @@ Building blocks (all in `components/form/` unless noted; see `PATTERN-LEDGER.md`
 - Consent checkbox and file-upload dropzone are composed inline inside the form (whole label is the 44px target; the dashed dropzone is one of the legitimate hairline exceptions). There is no `Checkbox`/`FileUpload` component to import — keep them as inline field patterns unless a second use earns extraction.
 
 Pattern shape: `useMultiStepForm` model → per-step validation on Continue/Submit gates advance → inline `FieldError` ("what went wrong + how to fix") → live selection summary side panel rendered as a **`ReceiptPanel`** (`MembershipSummaryPanel` is the data wrapper) → in-page **success state** (no backend yet; submit just flips to success — flag the real endpoint as a HUMAN-TASK). Errors and labels are RTL-safe via logical properties. Guard motion with `useReducedMotion()`.
+
+### In-page lead / inquiry form — the two-panel pattern
+
+For a short embedded form (request a match, register interest, tender alerts), use **`RequestInterestForm`** (`components/blocks/`) — all four Grow → Connect leaves share it. It is a **two-panel split, not a centred shadowed card**: a value/trust **aside** (eyebrow/title/body + `IconStar` benefit bullets + an assurance line) beside a single-column form card. The aside is what turns a form into a conversion moment — the "why" sits next to the "do". Omit `aside` and it falls back to a centred column (design-system demo).
+
+These rules are baked into the component — match them in **any** new form, and never regress them when editing one:
+
+- **Single column.** Never pair independent fields side by side — an orphaned half-row is the tell. Short *related* sub-fields (city / postcode) are the only exception.
+- **Labels: sentence-case, full-contrast** (`FieldLabel`). Never UPPERCASE + letter-spacing — it reads ~10% slower, and Arabic has no caps, so the EN/AR labels diverge.
+- **Mark optional, not required.** `FormField markRequired={false} optional={!required}` puts an "(optional)" tag on the few optional fields instead of asterisks down every required one (`required` still drives `aria-required`).
+- **Guidance is persistent `hint` text** (below the label), never a vanishing placeholder. Placeholders are minimal examples only.
+- **Validate on blur**, reward-early / punish-late (clear the error live the moment a flagged field is fixed); show a positive tick on valid fields; render a **focusable error summary** on failed submit.
+- **Autofill + RTL:** pass `autoComplete` (`organization` / `email`), `type="email"`, and `dir="auto"` on email/free-text so addresses and numbers stay LTR inside an Arabic layout.
+- **Constrained answers are a `Select`** (it renders its own chevron), not a free-text box.
+- **End well (peak-end):** the success state confirms receipt, sets a response-time expectation, and offers a next-step link. No backend yet — flag the endpoint as a HUMAN-TASK.
+
+Hint/placeholder text uses `foreground-placeholder`, never `foreground-subtle` (see **Accessibility baseline** → text-colour token floor).
 
 ---
 
@@ -329,6 +356,8 @@ If you invent or refine a component:
 3. New design values become tokens in `globals.css @theme` — no one-off colors or magic numbers.
 4. **Motion is codified too.** Durations, easings, and transitions live in `lib/motion.ts` — never inline in a component, even bespoke cinematic values. If a signature section needs a 0.9s slide or a 1.6s line-draw that exceeds the base scale, add a named token (`transitions.slideIn`, `transitions.draw`, `DURATION.count`) rather than a magic number. Orchestration `delay`s may stay inline; the duration/easing may not.
 5. **Extract on the second use.** The moment the same helper, inline SVG, or sub-structure appears twice, lift it: a shared `lib/*` util (e.g. `lib/initials.ts`), a single-purpose icon following the `IconArrow` convention (e.g. `IconCheck`), or a primitive (e.g. `Monogram`). Two copies is the signal; don't wait for three. **A block hardcoded to one page's i18n namespace is the same smell** — when the composition is wanted on a second page, generalise it into a props-driven block and let the original delegate to it (the `OfferingsTab`→`HubOfferingsSection` and `KeyStrengthsTab`→`KeyStrengthsSection` precedents), rather than copying the JSX under a new namespace.
+
+   **Second consumer needs it to differ? Add a prop, never fork.** When an existing shared block (or primitive) must look or behave differently on a new page, extend it with a prop whose **default preserves every current consumer** — never copy it into a page-specific variant. Booleans/enums that gate a deviation are the pattern: `SectorReportsSection` gained `ctaArrow`, `hideCustomLine`, optional `reportTag`, and an `icon` slot; `AffiliateSpotlightSection` gained `embedded` (bare grid for tight stacking) and direction-aware image-corner pills; `ProcessStepsSection` absorbed the text-only case as `image?`. The home page and affiliates hub stayed byte-identical because each default was the old behaviour. If a change would alter an existing consumer, it's a prop with the wrong default — fix the default, don't fork.
 
 ---
 

@@ -9,8 +9,11 @@ interface HeroProps {
   title: string;
   body?: string;
   cta?: { label: string; href?: string };
+  secondaryCta?: { label: string; href?: string };
   breadcrumb?: { label: string; href?: string }[];
   imageLabel?: string;
+  /** Real atmospheric image — required for a finished hero (no grey placeholder). */
+  imageSrc?: string;
 }
 
 interface DetailPageTemplateProps {
@@ -35,7 +38,8 @@ export default function DetailPageTemplate({
     <>
       <Navbar />
       <PageHero {...hero} size="md" />
-      <main>{children}</main>
+      {/* bg-page: warm off-white floor so white cards lift via surface + shadow */}
+      <main className="bg-page">{children}</main>
       {closingCta && <ClosingCTASection {...closingCta} />}
       <Footer />
     </>

@@ -9,7 +9,9 @@ import {
   FAQSection,
   LogoMarquee,
   CardGrid,
-  SearchAndFilters,
+  MasonryCardGrid,
+  ProcessStepsSection,
+  RequestInterestForm,
   CalendarGrid,
   LeadershipGrid,
   PeopleGrid,
@@ -120,23 +122,52 @@ export default function BlocksPage() {
         />
       </Section>
 
-      <Section title="SearchAndFilters">
-        <SearchAndFilters
-          searchPlaceholder="Search businesses, events, articles…"
-          searchAriaLabel="Search"
-          filtersAriaLabel="Filter by category"
-          sortAriaLabel="Sort results"
-          filters={[
-            { id: 'all', label: 'All' },
-            { id: 'trade', label: 'Trade' },
-            { id: 'legal', label: 'Legal' },
-            { id: 'finance', label: 'Finance' },
+      <Section title="MasonryCardGrid" description="The Connect listing block: Pinterest-style multi-column flow with an optional sticky left-rail header. Two card treatments — a borderless image card (image on top, content below) and a filled brand-accent card — mixed on an alternating rhythm (every 3rd → accent) unless an item sets `variant`. Image cards cycle varied aspect ratios for a true masonry stagger. Used for opportunity / tender / destination listings (Global Tenders, Trade Missions).">
+        <MasonryCardGrid
+          header={{ eyebrow: 'Illustrative', title: 'Opportunities in focus' }}
+          items={[
+            { id: '0', badge: 'Closes 30 Jun 2026', title: 'Infrastructure works framework agreement', location: 'Abu Dhabi', image: '/images/arbitratead-about-left.png', ctaLabel: 'View details', href: '#' },
+            { id: '1', badge: 'Dates TBC', title: 'China — trade mission', body: 'Illustrative destination card.', image: '/images/arbitratead-about-right.png', ctaLabel: 'Register interest', href: '#' },
+            { id: '2', badge: 'Closes 15 Jul 2026', title: 'Renewable energy co-investment', location: 'GCC', image: '/images/arbitrateAD/arbitrate-about-1.png', ctaLabel: 'View details', href: '#' },
           ]}
-          sortOptions={[
-            { value: 'recent', label: 'Most recent' },
-            { value: 'az', label: 'A → Z' },
+        />
+      </Section>
+
+      <Section title="ProcessStepsSection" description="Numbered process steps in a horizontal carousel (the arbitrateAD treatment): ordinal → dot-line divider → optional image → title → body. Text-only steps use the identical card minus the media, so image and text flows look the same — always horizontal, never a vertical list. Replaces the former ProcessFlow + ProcessStepsSection pair.">
+        <ProcessStepsSection
+          eyebrow="Bidding with the Chamber — text only"
+          title="How to bid"
+          steps={[
+            { title: 'Review the opportunity', body: 'Check eligibility, scope, and documents before you commit.' },
+            { title: 'Prepare your submission', body: 'Compile qualifications and pricing, with documentation support.' },
+            { title: 'Submit and track', body: 'Submit through the issuing authority and stay updated on outcomes.' },
           ]}
-          resultsSummary="173,241 results"
+        />
+        <ProcessStepsSection
+          eyebrow="With per-step images"
+          title="Initiating a case"
+          steps={[
+            { image: '/images/arbitrateAD/arbitrate-about-1.png', title: 'Submit a request', body: 'File your request through the online portal with case details.' },
+            { image: '/images/arbitrateAD/arbitrate-about-2.png', title: 'Review & assignment', body: 'The team reviews the submission and assigns a qualified panel.' },
+            { image: '/images/arbitratead-offerings.png', title: 'Proceedings', body: 'The process takes place in person, virtually, or hybrid.' },
+          ]}
+        />
+      </Section>
+
+      <Section title="RequestInterestForm" description="Flagship in-page request form (not form-plus-sidebar): a centred raised card with client validation and in-page success. Doubles as a varied page close.">
+        <RequestInterestForm
+          eyebrow="Get started"
+          title="Request a match"
+          body="Share a little about your business and what you're looking for."
+          submitLabel="Request a match"
+          success={{ title: 'Request received', body: 'Our team will be in touch. (Demo only — no data is sent.)' }}
+          requiredMsg="This field is required"
+          invalidEmailMsg="Enter a valid email address"
+          fields={[
+            { id: 'company', label: 'Company name', required: true },
+            { id: 'email', label: 'Work email', type: 'email', required: true },
+            { id: 'looking', label: 'What partner are you looking for?', type: 'textarea', placeholder: 'Describe your ideal partner…' },
+          ]}
         />
       </Section>
 
