@@ -352,8 +352,9 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 ## Grow → Connect leaves — sub-run 3b (added 2026-06-14)
 
 ### Connect listings — wire the real feeds (no live data exists)
-- **What:** `/grow/connect/global-tenders`, `/grow/connect/international-opportunities`, and `/grow/connect/trade-missions` render **illustrative sample items** (clearly labelled by an `IllustrativeNotice` banner). There is no real tender / opportunity / mission feed behind them.
-- **Why it's blocking:** The sample deadlines, authorities, markets, and mission dates are plausible-looking placeholders. They must be replaced by a real source before launch — a fake deadline can mislead a business into acting. Until then the notice must stay.
+- **What:** `/grow/connect/global-tenders`, `/grow/connect/international-opportunities`, and `/grow/connect/trade-missions` render **illustrative sample items**. There is no real tender / opportunity / mission feed behind them.
+- **Note (2026-06-15):** The `IllustrativeNotice` banner was **removed from `international-opportunities`** (its `notice.*` keys were deleted) at the client's request when that page was reworked into a hub. The banner **still stands on `global-tenders` and `trade-missions`**.
+- **Why it's blocking:** The sample deadlines, authorities, markets, and mission dates are plausible-looking placeholders. They must be replaced by a real source before launch — a fake deadline can mislead a business into acting. On the two pages that still show the notice, it must stay until the feed is live.
 - **Where:** Sample text lives in `frontend/messages/{en,ar}.json` → `globalTendersHub.samples.*`, `internationalOpportunities.samples.*`, `tradeMissions.samples.*`. The page builds `OpportunityItem[]` in `frontend/app/[locale]/grow/connect/**/page.tsx`.
 - **Once available:** Feed `OpportunityListing` from the real data source (CMS/API), drop the `IllustrativeNotice`, give each item a real `href` to a detail page, and translate the AR (`[TRANSLATE]` markers).
 - **Owner:** ADCCI Business Connect & Services (data/feed) + Frontend dev (wiring).
@@ -362,11 +363,20 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** The four leaves ship with **real, licensed atmospheric placeholders** (no grey heroes), pending bespoke Grow photography.
   - Heroes: `global-tenders` → `/images/arbitratead-bg.png`; `international-opportunities` → `/images/placeholders/membership-apply-hero.png`; `trade-missions` → `/images/arbitrateAD/why-arbitrate-bg.png`; `matchmaking` → `/images/placeholders/membership-hero.png`.
   - Mission cards (`trade-missions`): reuse `arbitratead-about-left.png`, `arbitratead-about-right.png`, `arbitrateAD/arbitrate-about-1.png`, `arbitrateAD/arbitrate-about-2.png` (`MISSION_IMAGES` in the page).
-  - Matchmaking process steps (`matchmaking`): the "How matchmaking works" section now uses `ProcessStepsSection` (image carousel) and reuses `arbitratead-process-01..04.png` as the four step images.
-- **Once available:** Swap in Gulf-register Grow photography — one hero per page + one image per mission card + four matchmaking process-step images.
+  - Process steps (all leaves): every "How it works / How to participate / What to expect" section uses `ProcessStepsSection` in **image-carousel mode**, reusing `arbitratead-process-01..04.png` as step images — `matchmaking` (4), `international-opportunities` (3), `global-tenders` (3), `trade-missions` (4).
+- **Once available:** Swap in Gulf-register Grow photography — one hero per page + one image per mission card + per-leaf process-step images.
 - **Owner:** Design/brand (photography) + Frontend dev (swap).
 
 ### Connect forms — backend wiring
 - **What:** The tender-alerts / register-interest / request-a-match forms (`RequestInterestForm`) are **UI + client validation only** with an in-page success state ("Demo only — no data is sent"). No submission is persisted or emailed.
 - **Once available:** Wire each form to the real endpoint (CRM / mailing list / matchmaking intake) and remove the "Demo only" note from the success copy (`*.successBody` keys).
 - **Owner:** Backend / integrations + Frontend dev.
+
+### International Opportunities hub — spotlight images, success story, AR translation (added 2026-06-15)
+- **What:** `/grow/connect/international-opportunities` was rebuilt as a sub-hub (per `docs/wireframes/v2.2/grow-connect-international-opportunities.html` + the `Business Connect.docx` brief, p6). New sections ship with placeholders:
+  - **Spotlight images** (`SpotlightLinkSection`): Trade Missions → `/images/arbitrateAD/arbitrate-about-2.png`; Global Tenders → `/images/arbitratead-offerings.png`. Need bespoke imagery for each programme.
+  - **Opportunity card icons** (`SectorReportsSection`): the curated-opportunities carousel now uses **interim flat Lucide icons** (`Cpu`, `Factory`, `Truck`, `Leaf`, `Ship`, `HeartPulse` — one per opportunity, via the new `icon` slot on `SectorReportSlide`). These are placeholders. **Source the bespoke isometric line-icon set** (the box/basket+arrow style in Figma, matching the home page's 3D glass icons) from IconScout / Streamline / the designer, drop the SVGs in `/public`, and swap them onto the slides' `icon` (or `iconSrc`). The flat Lucide set does not match the isometric house style.
+  - **Member success story** (`TestimonialSpotlight`): the quote/name/role (`story.*` keys) is a **placeholder** drawn from the wireframe's sample (Korea trade-mission). Needs a real, attributable member testimonial — see also "Supply real member testimonials" above.
+- **Translation:** the whole `internationalOpportunities` namespace in `messages/ar.json` is `[TRANSLATE]` (124 keys) — needs Arabic.
+- **Once available:** Swap the two spotlight images, replace the success-story quote with a real one, translate AR.
+- **Owner:** Design/brand (imagery) + ADCCI Business Connect (testimonial) + translation vendor.

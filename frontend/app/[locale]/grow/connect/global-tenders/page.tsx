@@ -3,7 +3,7 @@ import { ListingPageTemplate } from '@/components/templates';
 import {
   IllustrativeNotice,
   OpportunityListing,
-  ProcessFlow,
+  ProcessStepsSection,
   RequestInterestForm,
 } from '@/components/blocks';
 import type { OpportunityItem } from '@/components/OpportunityCard';
@@ -54,10 +54,10 @@ export default async function GlobalTendersPage({ params }: { params: Promise<{ 
         }}
       />
 
-      <ProcessFlow
+      <ProcessStepsSection
         eyebrow={t('how.eyebrow')}
         title={t('how.title')}
-        steps={[0, 1, 2].map((i) => ({ title: t(`how.s${i}Title`), body: t(`how.s${i}Body`) }))}
+        steps={[0, 1, 2].map((i) => ({ title: t(`how.s${i}Title`), body: t(`how.s${i}Body`), image: `/images/arbitratead-process-0${i + 1}.png` }))}
       />
 
       <RequestInterestForm

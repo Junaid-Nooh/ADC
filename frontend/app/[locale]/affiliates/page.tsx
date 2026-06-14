@@ -109,156 +109,160 @@ export default async function AffiliatesHubPage({
           label={t('anchorNav.label')}
         />
 
-        {/* ── 04 AFFILIATE SPOTLIGHT SECTIONS ── */}
+        {/* ── 04 AFFILIATE SPOTLIGHTS — one container, tight stack (mirrors international-opportunities).
+             Each affiliate keeps its anchor id on a wrapper div (embedded spotlights have no section). ── */}
+        <section className="page-x section-y-lg bg-surface">
+          <div className="flex flex-col gap-16 lg:gap-24">
+            <div id="arbitratead" className="scroll-mt-32">
+              <AffiliateSpotlightSection
+                embedded
+                variant="light-editorial"
+                bgImage="/images/arbitratead-bg.png"
+                eyebrow={t('arbitratead.eyebrow')}
+                title={t('arbitratead.title')}
+                subtitle={t('arbitratead.subtitle')}
+                description={t('arbitratead.description')}
+                tags={[
+                  t('arbitratead.tag0'),
+                  t('arbitratead.tag1'),
+                  t('arbitratead.tag2'),
+                  t('arbitratead.tag3'),
+                ]}
+                learnMoreLabel={t('arbitratead.learnMore')}
+                learnMoreHref={`/${locale}/affiliates/arbitratead`}
+                websiteLabel={t('arbitratead.website')}
+                websiteHref="https://arbitratead.ae"
+                panelSide="start"
+              />
+            </div>
 
-        {/* arbitrateAD — dark-bleed, panel start */}
-        <AffiliateSpotlightSection
-          id="arbitratead"
-          variant="dark-bleed"
-          bgImage="/images/arbitratead-bg.png"
-          logoAlt={t('arbitratead.title')}
-          eyebrow={t('arbitratead.eyebrow')}
-          title={t('arbitratead.title')}
-          subtitle={t('arbitratead.subtitle')}
-          description={t('arbitratead.description')}
-          tags={[
-            t('arbitratead.tag0'),
-            t('arbitratead.tag1'),
-            t('arbitratead.tag2'),
-            t('arbitratead.tag3'),
-          ]}
-          learnMoreLabel={t('arbitratead.learnMore')}
-          learnMoreHref={`/${locale}/affiliates/arbitratead`}
-          websiteLabel={t('arbitratead.website')}
-          websiteHref="https://arbitratead.ae"
-          panelSide="start"
-        />
+            <div id="skea" className="scroll-mt-32">
+              <AffiliateSpotlightSection
+                embedded
+                variant="light-editorial"
+                bgImage="/images/arbitratead-about-right.png"
+                eyebrow={t('skea.eyebrow')}
+                title={t('skea.title')}
+                subtitle={t('skea.subtitle')}
+                description={t('skea.description')}
+                tags={[
+                  t('skea.tag0'),
+                  t('skea.tag1'),
+                  t('skea.tag2'),
+                ]}
+                learnMoreLabel={t('skea.learnMore')}
+                learnMoreHref={`/${locale}/affiliates/skea`}
+                websiteLabel={t('skea.website')}
+                websiteHref="https://skea.ae"
+                panelSide="end"
+              />
+            </div>
 
-        {/* SKEA — light-editorial, image end, bg-surface */}
-        <AffiliateSpotlightSection
-          id="skea"
-          variant="light-editorial"
-          tinted={false}
-          bgImage="/images/arbitratead-about-right.png"
-          eyebrow={t('skea.eyebrow')}
-          title={t('skea.title')}
-          subtitle={t('skea.subtitle')}
-          description={t('skea.description')}
-          tags={[
-            t('skea.tag0'),
-            t('skea.tag1'),
-            t('skea.tag2'),
-          ]}
-          learnMoreLabel={t('skea.learnMore')}
-          learnMoreHref={`/${locale}/affiliates/skea`}
-          websiteLabel={t('skea.website')}
-          websiteHref="https://skea.ae"
-          panelSide="end"
-        />
+            <div id="adybc" className="scroll-mt-32">
+              <AffiliateSpotlightSection
+                embedded
+                variant="light-editorial"
+                bgImage="/images/arbitratead-about-left.png"
+                eyebrow={t('adybc.eyebrow')}
+                title={t('adybc.title')}
+                subtitle={t('adybc.subtitle')}
+                description={t('adybc.description')}
+                tags={[
+                  t('adybc.stage1Title'),
+                  t('adybc.stage2Title'),
+                  t('adybc.stage3Title'),
+                ]}
+                learnMoreLabel={t('adybc.learnMore')}
+                learnMoreHref={`/${locale}/affiliates/adybc`}
+                websiteLabel={t('adybc.website')}
+                websiteHref="https://adybc.ae"
+                panelSide="start"
+              />
+            </div>
 
-        {/* ADYBC — dark-bleed, panel start */}
-        <AffiliateSpotlightSection
-          id="adybc"
-          variant="dark-bleed"
-          bgImage="/images/arbitratead-about-left.png"
-          logoAlt={t('adybc.title')}
-          eyebrow={t('adybc.eyebrow')}
-          title={t('adybc.title')}
-          subtitle={t('adybc.subtitle')}
-          description={t('adybc.description')}
-          tags={[
-            t('adybc.stage1Title'),
-            t('adybc.stage2Title'),
-            t('adybc.stage3Title'),
-          ]}
-          learnMoreLabel={t('adybc.learnMore')}
-          learnMoreHref={`/${locale}/affiliates/adybc`}
-          websiteLabel={t('adybc.website')}
-          websiteHref="https://adybc.ae"
-          panelSide="start"
-        />
+            <div id="adbwc" className="scroll-mt-32">
+              <AffiliateSpotlightSection
+                embedded
+                variant="light-editorial"
+                bgImage="/images/arbitratead-process-02.png"
+                eyebrow={t('adbwc.eyebrow')}
+                title={t('adbwc.title')}
+                subtitle={t('adbwc.subtitle')}
+                description={t('adbwc.description')}
+                tags={[
+                  t('adbwc.tag0'),
+                  t('adbwc.tag1'),
+                  t('adbwc.tag2'),
+                  t('adbwc.tag3'),
+                ]}
+                learnMoreLabel={t('adbwc.learnMore')}
+                learnMoreHref={`/${locale}/affiliates/adbwc`}
+                panelSide="end"
+              />
+            </div>
 
-        {/* ADBWC — light-editorial, image end, bg-scrim-5 */}
-        <AffiliateSpotlightSection
-          id="adbwc"
-          variant="light-editorial"
-          tinted={true}
-          bgImage="/images/arbitratead-process-02.png"
-          eyebrow={t('adbwc.eyebrow')}
-          title={t('adbwc.title')}
-          subtitle={t('adbwc.subtitle')}
-          description={t('adbwc.description')}
-          tags={[
-            t('adbwc.tag0'),
-            t('adbwc.tag1'),
-            t('adbwc.tag2'),
-            t('adbwc.tag3'),
-          ]}
-          learnMoreLabel={t('adbwc.learnMore')}
-          learnMoreHref={`/${locale}/affiliates/adbwc`}
-          panelSide="end"
-        />
+            <div id="efa" className="scroll-mt-32">
+              <AffiliateSpotlightSection
+                embedded
+                variant="light-editorial"
+                bgImage="/images/arbitratead-process-03.png"
+                eyebrow={t('efa.eyebrow')}
+                title={t('efa.title')}
+                subtitle={t('efa.subtitle')}
+                description={t('efa.description')}
+                tags={[
+                  t('efa.franchisors'),
+                  t('efa.franchisees'),
+                ]}
+                learnMoreLabel={t('efa.learnMore')}
+                learnMoreHref={`/${locale}/affiliates/efa`}
+                panelSide="start"
+              />
+            </div>
 
-        {/* EFA — dark-bleed, panel start */}
-        <AffiliateSpotlightSection
-          id="efa"
-          variant="dark-bleed"
-          bgImage="/images/arbitratead-process-03.png"
-          logoAlt={t('efa.title')}
-          eyebrow={t('efa.eyebrow')}
-          title={t('efa.title')}
-          subtitle={t('efa.subtitle')}
-          description={t('efa.description')}
-          tags={[
-            t('efa.franchisors'),
-            t('efa.franchisees'),
-          ]}
-          learnMoreLabel={t('efa.learnMore')}
-          learnMoreHref={`/${locale}/affiliates/efa`}
-          panelSide="start"
-        />
+            <div id="adsm" className="scroll-mt-32">
+              <AffiliateSpotlightSection
+                embedded
+                variant="light-editorial"
+                bgImage="/images/arbitratead-offerings.png"
+                eyebrow={t('adsm.eyebrow')}
+                title={t('adsm.title')}
+                subtitle={t('adsm.subtitle')}
+                description={t('adsm.description')}
+                tags={[
+                  t('adsm.tag0'),
+                  t('adsm.tag1'),
+                  t('adsm.tag2'),
+                  t('adsm.tag3'),
+                ]}
+                learnMoreLabel={t('adsm.learnMore')}
+                learnMoreHref={`/${locale}/affiliates/adsm`}
+                panelSide="end"
+              />
+            </div>
 
-        {/* ADSM — light-editorial, image end, bg-surface */}
-        <AffiliateSpotlightSection
-          id="adsm"
-          variant="light-editorial"
-          tinted={false}
-          bgImage="/images/arbitratead-offerings.png"
-          eyebrow={t('adsm.eyebrow')}
-          title={t('adsm.title')}
-          subtitle={t('adsm.subtitle')}
-          description={t('adsm.description')}
-          tags={[
-            t('adsm.tag0'),
-            t('adsm.tag1'),
-            t('adsm.tag2'),
-            t('adsm.tag3'),
-          ]}
-          learnMoreLabel={t('adsm.learnMore')}
-          learnMoreHref={`/${locale}/affiliates/adsm`}
-          panelSide="end"
-        />
-
-        {/* ADFBC — dark-bleed, panel start */}
-        <AffiliateSpotlightSection
-          id="adfbc"
-          variant="dark-bleed"
-          bgImage="/images/arbitratead-process-04.png"
-          logoAlt={t('adfbc.title')}
-          eyebrow={t('adfbc.eyebrow')}
-          title={t('adfbc.title')}
-          subtitle={t('adfbc.subtitle')}
-          description={t('adfbc.description')}
-          tags={[
-            t('adfbc.tag0'),
-            t('adfbc.tag1'),
-            t('adfbc.tag2'),
-            t('adfbc.tag3'),
-          ]}
-          learnMoreLabel={t('adfbc.learnMore')}
-          learnMoreHref={`/${locale}/affiliates/adfbc`}
-          panelSide="start"
-        />
+            <div id="adfbc" className="scroll-mt-32">
+              <AffiliateSpotlightSection
+                embedded
+                variant="light-editorial"
+                bgImage="/images/arbitratead-process-04.png"
+                eyebrow={t('adfbc.eyebrow')}
+                title={t('adfbc.title')}
+                subtitle={t('adfbc.subtitle')}
+                description={t('adfbc.description')}
+                tags={[
+                  t('adfbc.tag0'),
+                  t('adfbc.tag1'),
+                  t('adfbc.tag2'),
+                  t('adfbc.tag3'),
+                ]}
+                learnMoreLabel={t('adfbc.learnMore')}
+                learnMoreHref={`/${locale}/affiliates/adfbc`}
+                panelSide="start"
+              />
+            </div>
+          </div>
+        </section>
 
         {/* ── 05 CTA SECTION ── */}
         <section className="page-x section-y-lg">

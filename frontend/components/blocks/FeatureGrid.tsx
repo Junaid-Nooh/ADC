@@ -26,6 +26,8 @@ interface FeatureGridProps {
   columns?: 2 | 3 | 4;
   /** Render a large ordinal (01, 02…) instead of an eyebrow — for sequenced/"how it works" content. */
   numbered?: boolean;
+  /** Anchor target for in-page sub-nav. */
+  id?: string;
   className?: string;
 }
 
@@ -40,12 +42,13 @@ export default function FeatureGrid({
   items,
   columns = 3,
   numbered = false,
+  id,
   className = '',
 }: FeatureGridProps) {
   const reduced = useReducedMotion();
 
   return (
-    <section className={`page-x section-y-md ${className}`.trim()}>
+    <section id={id} className={`page-x section-y-md ${className}`.trim()}>
       {header && <SectionHeader {...header} className="mb-12" />}
       <motion.div
         className={`grid grid-cols-1 sm:grid-cols-2 ${LG_COLS[columns]} gap-6`}

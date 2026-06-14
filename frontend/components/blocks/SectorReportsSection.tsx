@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { transitions, spring } from "@/lib/motion";
 import CarouselRail from "@/components/primitives/CarouselRail";
+import IconArrow from "@/components/IconArrow";
 
 // ── Card dimensions — CARD_W must stay in sync with w-110 (440px); CARD_GAP with gap-6 (24px)
 const CARD_W = 440;
@@ -102,7 +103,8 @@ export interface SectorReportSlide {
   title: string;
   body: string;
   meta?: string;    // "Mar 2026 · 26 pages" — shown at card bottom
-  iconSrc?: string; // per-slide override; falls back to GLASS_ICONS cycling
+  icon?: ReactNode; // SVG/component icon (e.g. a Lucide icon); takes precedence over iconSrc
+  iconSrc?: string; // image icon; falls back to GLASS_ICONS cycling
   href?: string;    // destination when active card is clicked
 }
 
@@ -116,7 +118,11 @@ interface SectorReportsSectionProps {
   eyebrow?: string;
   sectionTitle?: string;
   sectionBody?: string;
-  reportTag?: string;   // category badge rendered on every card ("Sectorial")
+  reportTag?: string;   // category badge rendered on every card ("Sectorial"); omit to hide
+  /** CTA presentation: false (default) → leading circle-dot "view" glyph; true → trailing arrow. */
+  ctaArrow?: boolean;
+  /** Hide the decorative curved-beam SectionLine (desktop). Default false. */
+  hideCustomLine?: boolean;
 }
 
 // ── View Report icon — circle with inner dot (matches AD Chamber One portal) ──
@@ -141,6 +147,8 @@ export default function SectorReportsSection({
   sectionTitle = "",
   sectionBody = "",
   reportTag = "",
+  ctaArrow = false,
+  hideCustomLine = false,
 }: SectorReportsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
@@ -243,16 +251,20 @@ export default function SectorReportsSection({
                   <p className="relative z-10 text-ui-md font-bold text-surface leading-snug">
                     {slide.title}
                   </p>
-                  {/* Icon */}
-                  <div className="relative z-10 flex-1 flex items-center justify-center">
-                    <Image
-                      src={iconSrc}
-                      alt=""
-                      width={110}
-                      height={110}
-                      className="object-contain"
-                      aria-hidden="true"
-                    />
+                  {/* Icon — component icon (Lucide) takes precedence over the image */}
+                  <div className="relative z-10 flex-1 flex items-center justify-center text-surface">
+                    {slide.icon ? (
+                      <span aria-hidden="true" className="[&>svg]:w-24 [&>svg]:h-24">{slide.icon}</span>
+                    ) : (
+                      <Image
+                        src={iconSrc}
+                        alt=""
+                        width={110}
+                        height={110}
+                        className="object-contain"
+                        aria-hidden="true"
+                      />
+                    )}
                   </div>
                   {/* Meta + CTA */}
                   <div className="relative z-10 flex flex-col gap-3">
@@ -260,8 +272,17 @@ export default function SectorReportsSection({
                       <p className="text-badge text-surface/50">{slide.meta}</p>
                     )}
                     <span className="inline-flex items-center gap-2 self-start bg-foreground text-surface rounded-pill px-4 py-2.5 text-badge font-semibold">
-                      <ViewReportIcon />
-                      {readCtaLabel}
+                      {ctaArrow ? (
+                        <>
+                          {readCtaLabel}
+                          <IconArrow direction="end" size={12} />
+                        </>
+                      ) : (
+                        <>
+                          <ViewReportIcon />
+                          {readCtaLabel}
+                        </>
+                      )}
                     </span>
                   </div>
                 </motion.button>
@@ -298,7 +319,7 @@ export default function SectorReportsSection({
         </motion.div>
 
         {/* Curved-top vertical beam separator */}
-        <SectionLine reduced={reduced} />
+        {!hideCustomLine && <SectionLine reduced={reduced} />}
 
         {/* Card carousel */}
         <motion.div
@@ -360,16 +381,20 @@ export default function SectorReportsSection({
                     {slide.title}
                   </p>
 
-                  {/* 3D glass icon — large, centered in available space */}
-                  <div className="relative z-10 flex-1 flex items-center justify-center">
-                    <Image
-                      src={iconSrc}
-                      alt=""
-                      width={200}
-                      height={200}
-                      className="object-contain"
-                      aria-hidden="true"
-                    />
+                  {/* Icon — component icon (Lucide) takes precedence over the image */}
+                  <div className="relative z-10 flex-1 flex items-center justify-center text-surface">
+                    {slide.icon ? (
+                      <span aria-hidden="true" className="[&>svg]:w-40 [&>svg]:h-40">{slide.icon}</span>
+                    ) : (
+                      <Image
+                        src={iconSrc}
+                        alt=""
+                        width={200}
+                        height={200}
+                        className="object-contain"
+                        aria-hidden="true"
+                      />
+                    )}
                   </div>
 
                   {/* Bottom: metadata + View Report — CTA only shown for active card */}
@@ -380,8 +405,17 @@ export default function SectorReportsSection({
                     {isActive && (
                       // Decorative pill — parent motion.button owns the interaction; <button> inside <button> is invalid HTML
                       <span aria-hidden="true" className="inline-flex items-center gap-2 self-start rounded-pill bg-foreground text-surface px-5 py-2 text-body-sm font-medium">
-                        <ViewReportIcon />
-                        {readCtaLabel}
+                        {ctaArrow ? (
+                          <>
+                            {readCtaLabel}
+                            <IconArrow direction="end" size={14} />
+                          </>
+                        ) : (
+                          <>
+                            <ViewReportIcon />
+                            {readCtaLabel}
+                          </>
+                        )}
                       </span>
                     )}
                   </div>

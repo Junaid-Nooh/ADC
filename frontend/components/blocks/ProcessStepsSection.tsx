@@ -6,35 +6,45 @@ import Carousel from '@/components/Carousel';
 import SectionHeader from '@/components/SectionHeader';
 
 export interface ProcessStep {
-  image: string;
+  /** Optional per-step image. Present → media card; absent → text-only card with
+   *  the same ordinal + dot-line header, so image and text steps read identically. */
+  image?: string;
   title: string;
   body: string;
 }
 
 export interface ProcessStepsSectionProps {
-  eyebrow: string;
-  title: string;
+  eyebrow?: string;
+  title?: string;
+  body?: string;
   steps: ProcessStep[];
+  className?: string;
 }
 
 /**
- * Numbered process steps in a horizontal carousel.
- * Each card: large ordinal number → dot-line divider → image → title → body.
- * Uses the shared `Carousel`, which renders bottom-start nav arrows so later
- * steps (often cut off at the viewport edge) always have a reach affordance.
+ * Canonical "how it works" block — numbered process steps in a horizontal
+ * carousel (the arbitrateAD treatment): each card is a large ordinal → dot-line
+ * divider → optional image → title → body, on the shared `Carousel` with
+ * bottom-start nav. Text-only steps (no `image`) use the identical card minus
+ * the media, so an image flow and a text flow look the same — just horizontal,
+ * never a vertical list. Replaces the former `ProcessFlow` + `ProcessStepsSection`
+ * pair with a single component.
  */
 export default function ProcessStepsSection({
   eyebrow,
   title,
+  body,
   steps,
+  className = '',
 }: ProcessStepsSectionProps) {
   const tc = useTranslations('common');
 
   return (
-    <section className="relative page-x section-y-md overflow-hidden">
+    <section className={`relative page-x section-y-md overflow-hidden ${className}`.trim()}>
       <SectionHeader
         eyebrow={eyebrow}
         title={title}
+        body={body}
         size="xl"
         titleClassName="max-w-[520px]"
         className="mb-12"
@@ -57,13 +67,15 @@ export default function ProcessStepsSection({
               <div className="flex-1 h-px bg-border-strong" />
             </div>
 
-            <Image
-              src={step.image}
-              alt=""
-              width={440}
-              height={260}
-              className="w-full rounded-card object-cover mb-6 h-card-lg"
-            />
+            {step.image && (
+              <Image
+                src={step.image}
+                alt=""
+                width={440}
+                height={260}
+                className="w-full rounded-card object-cover mb-6 h-card-lg"
+              />
+            )}
 
             <h3 className="text-heading-1 font-medium mb-4">{step.title}</h3>
             <p className="text-body-md text-foreground-muted">{step.body}</p>

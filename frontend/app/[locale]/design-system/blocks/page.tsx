@@ -14,7 +14,7 @@ import {
   OpportunityListing,
   EmptyState,
   IllustrativeNotice,
-  ProcessFlow,
+  ProcessStepsSection,
   RequestInterestForm,
   CalendarGrid,
   LeadershipGrid,
@@ -206,14 +206,23 @@ export default function BlocksPage() {
         />
       </Section>
 
-      <Section title="ProcessFlow" description="Editorial 'how it works' sequence — the system answer to the SaaS 01–04 step grid. Vertical narrative: a large light numeral anchors each step on a spacing rhythm, not a row of identical boxes.">
-        <ProcessFlow
-          eyebrow="Bidding with the Chamber"
+      <Section title="ProcessStepsSection" description="Numbered process steps in a horizontal carousel (the arbitrateAD treatment): ordinal → dot-line divider → optional image → title → body. Text-only steps use the identical card minus the media, so image and text flows look the same — always horizontal, never a vertical list. Replaces the former ProcessFlow + ProcessStepsSection pair.">
+        <ProcessStepsSection
+          eyebrow="Bidding with the Chamber — text only"
           title="How to bid"
           steps={[
             { title: 'Review the opportunity', body: 'Check eligibility, scope, and documents before you commit.' },
             { title: 'Prepare your submission', body: 'Compile qualifications and pricing, with documentation support.' },
             { title: 'Submit and track', body: 'Submit through the issuing authority and stay updated on outcomes.' },
+          ]}
+        />
+        <ProcessStepsSection
+          eyebrow="With per-step images"
+          title="Initiating a case"
+          steps={[
+            { image: '/images/arbitrateAD/arbitrate-about-1.png', title: 'Submit a request', body: 'File your request through the online portal with case details.' },
+            { image: '/images/arbitrateAD/arbitrate-about-2.png', title: 'Review & assignment', body: 'The team reviews the submission and assigns a qualified panel.' },
+            { image: '/images/arbitratead-offerings.png', title: 'Proceedings', body: 'The process takes place in person, virtually, or hybrid.' },
           ]}
         />
       </Section>

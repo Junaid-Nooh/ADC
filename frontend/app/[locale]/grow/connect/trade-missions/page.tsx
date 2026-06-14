@@ -3,7 +3,7 @@ import { ListingPageTemplate } from '@/components/templates';
 import {
   IllustrativeNotice,
   OpportunityListing,
-  ProcessFlow,
+  ProcessStepsSection,
   RequestInterestForm,
 } from '@/components/blocks';
 import type { OpportunityItem } from '@/components/OpportunityCard';
@@ -62,10 +62,10 @@ export default async function TradeMissionsPage({ params }: { params: Promise<{ 
         }}
       />
 
-      <ProcessFlow
+      <ProcessStepsSection
         eyebrow={t('expect.eyebrow')}
         title={t('expect.title')}
-        steps={[0, 1, 2, 3].map((i) => ({ title: t(`expect.s${i}Title`), body: t(`expect.s${i}Body`) }))}
+        steps={[0, 1, 2, 3].map((i) => ({ title: t(`expect.s${i}Title`), body: t(`expect.s${i}Body`), image: `/images/arbitratead-process-0${i + 1}.png` }))}
       />
 
       <RequestInterestForm
