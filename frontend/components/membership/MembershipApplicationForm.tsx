@@ -286,7 +286,7 @@ export default function MembershipApplicationForm() {
         className="rounded-card bg-surface shadow-card p-8"
       >
         <CheckCircle />
-        <h2 className="text-display-2 text-foreground mt-6 mb-3">{t('success.title')}</h2>
+        <h2 className="text-display-2 text-foreground mt-6 mb-4">{t('success.title')}</h2>
         <p className="text-body-md text-foreground-muted mb-8 max-w-[48ch]">{t('success.body')}</p>
         <p className="text-ui-md text-foreground-subtle mb-4">{t('success.nextTitle')}</p>
         <ol className="flex flex-col gap-4 mb-8">
