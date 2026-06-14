@@ -1,36 +1,55 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import ClosingCTASection from '@/components/blocks/ClosingCTASection';
-import Button from '@/components/Button';
+import { HubPageTemplate } from '@/components/templates';
+import { ProgrammeCluster, EditorialIndex } from '@/components/blocks';
 
-export default async function InnovatePage() {
-  const t = await getTranslations('innovate');
+export default async function InnovateHubPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'innovate' });
+  const L = (p: string) => `/${locale}${p}`;
+
   return (
-    <>
-      <Navbar />
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Innovate" />
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="max-w-[680px]">
-          <SectionHeader eyebrow={t('about.eyebrow')} title={t('about.title')} body={t('about.body')} />
-          <Button variant="outline-dark" size="md" href="/contact" className="mt-8">{t('about.cta')}</Button>
-        </div>
-      </section>
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {([0, 1, 2] as const).map((i) => (
-            <div key={i} className="border border-black/8 rounded-lg p-6 bg-white">
-              <h3 className="text-[18px] font-medium mb-2">{t(`offerings.o${i}Title`)}</h3>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed mb-4">{t(`offerings.o${i}Body`)}</p>
-              <Button variant="outline-dark" size="sm" href={['/grow/innovate/member-privileges', '/grow/innovate/sustainability-label', '/affiliates/adsm'][i]}>{t(`offerings.o${i}Cta`)}</Button>
-            </div>
-          ))}
-        </div>
-      </section>
-      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }} secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }} />
-      <Footer />
-    </>
+    <HubPageTemplate
+      hero={{
+        title: t('hero.title'),
+        cta: { label: t('cta.applyCta'), href: L('/contact') },
+        imageSrc: '/images/placeholders/membership-hero.png',
+        imageLabel: 'Innovate and Accelerate',
+      }}
+      closingCta={{
+        title: t('cta.title'),
+        primaryCta: { label: t('cta.applyCta'), href: L('/contact') },
+        secondaryCta: { label: t('cta.contactCta'), href: L('/membership/join') },
+      }}
+    >
+      <ProgrammeCluster
+        header={{ eyebrow: t('cluster.eyebrow'), title: t('cluster.title'), body: t('cluster.body') }}
+        lead={{
+          id: 'member-privileges',
+          eyebrow: t('cluster.lead.eyebrow'),
+          title: t('cluster.lead.title'),
+          body: t('cluster.lead.body'),
+          ctaLabel: t('cluster.lead.ctaLabel'),
+          href: L('/grow/innovate/member-privileges'),
+          imageSrc: '/images/arbitratead-process-01.png',
+          imageLabel: t('cluster.lead.title'),
+        }}
+        items={[
+          { id: 'sustainability-label', eyebrow: t('cluster.item0.eyebrow'), title: t('cluster.item0.title'), body: t('cluster.item0.body'), href: L('/grow/innovate/sustainability-label') },
+          { id: 'upskilling', eyebrow: t('cluster.item1.eyebrow'), title: t('cluster.item1.title'), body: t('cluster.item1.body'), href: L('/contact') },
+          { id: 'advisory', eyebrow: t('cluster.item2.eyebrow'), title: t('cluster.item2.title'), body: t('cluster.item2.body'), href: L('/contact') },
+        ]}
+      />
+
+      <div className="bg-scrim-5">
+        <EditorialIndex
+          header={{ eyebrow: t('businessCase.eyebrow'), title: t('businessCase.title'), body: t('businessCase.body') }}
+          items={[
+            { title: t('businessCase.r0Title'), body: t('businessCase.r0Body') },
+            { title: t('businessCase.r1Title'), body: t('businessCase.r1Body') },
+            { title: t('businessCase.r2Title'), body: t('businessCase.r2Body') },
+          ]}
+        />
+      </div>
+    </HubPageTemplate>
   );
 }

@@ -324,3 +324,17 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Why:** Same root cause as membership — a grey hero passes `tsc`/HTTP 200 and fails the eyes test. Each is a small change (the template `HeroProps` already accept `imageSrc`).
 - **Owner:** Frontend dev (wiring) + Design/brand (real photography). Dev-only `design-system/*` demo pages are exempt (404 in prod).
 - **Note:** Bespoke photography for each is a brand task; the immediate dev fix is to stop shipping the grey placeholder.
+
+### Grow hub imagery — placeholders wired in sub-run 3a (added 2026-06-14)
+- **What:** The four Grow overview hubs now ship with **real, licensed atmospheric placeholders** (no grey heroes) pending bespoke Grow photography:
+  - **Heroes (all four hubs):** `/images/placeholders/membership-hero.png` — shared neutral interim hub hero (`/grow`, `/grow/connect`, `/grow/innovate`, `/grow/shape-policy`).
+  - **`ProgrammeCluster` lead images:** `/grow` → `arbitratead-bg.png`; `/grow/connect` → `arbitratead-offerings.png`; `/grow/innovate` → `arbitratead-process-01.png`; `/grow/shape-policy` → `arbitratead-about-right.png`.
+- **Why:** Atmospheric stand-ins assert no fact (cookbook imagery doctrine) and keep the pages reading as designed; the arbitrateAD/membership assets are a consistent interim set, not final Grow art.
+- **Once available:** Swap in bespoke Gulf-register Grow photography — one hero per hub + one atmospheric lead image per programme cluster. Replace the `imageSrc` values in each `frontend/app/[locale]/grow/**/page.tsx`.
+- **Owner:** Design/brand (photography) + Frontend dev (swap).
+
+### Grow hub stats — confirm or supply real figures (added 2026-06-14)
+- **What:** `/grow` and `/grow/connect` render a `StatsBar` whose values are honest `000+` / `00+` placeholders (the wireframe marked these `[TBC]`; prior JSON values like `2,400+` were unconfirmed and removed per content-honesty rules).
+- **Affects:** `frontend/messages/{en,ar}.json` → `grow.stats.*`, `connect.stats.*`.
+- **Once available:** Replace the placeholder values with confirmed figures (members connected, supply chains, B2B meetings, countries reached / trade missions, introductions, priority markets).
+- **Owner:** ADCCI Business Connect & Services (data) + Frontend dev (wiring).

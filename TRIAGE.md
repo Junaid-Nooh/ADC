@@ -38,13 +38,13 @@ Pages that are wired and render but need design elevation, content depth, or blo
 | `services/page.tsx` | `/services` | `DetailPageTemplate.tsx` | (check v2.2) | ServicesFilterSection, testimonials, FAQs present — needs design elevation |
 | `membership/join/page.tsx` | `/membership/join` | `DetailPageTemplate.tsx` | (check v2.2) | Benefits, tiers, process, FAQs present — needs design elevation |
 | `whats-on/events/page.tsx` | `/whats-on/events` | `ListingPageTemplate.tsx` | (check v2.2) | Upcoming/past event cards, filters present — needs design elevation |
-| `grow/page.tsx` | `/grow` | None / direct | `v2.2/grow.html` (check) | 116 lines — 3-4 section tiles wired, shallow content |
+| `grow/page.tsx` | `/grow` | `HubPageTemplate.tsx` | `v2.2/grow.html` (check) | Elevated (sub-run 3a). Section hub: `ProgrammeCluster` (pillars) + `EditorialIndex` who-it's-for + editorial `StatsBar`. Hero + cluster-lead imagery are atmospheric placeholders (HUMAN-TASK); stats are honest `000+` placeholders (HUMAN-TASK). |
 | `grow/innovate/member-privileges/page.tsx` | `/grow/innovate/member-privileges` | `DetailPageTemplate.tsx` | `v2.2/grow-innovate-chamber-boost.html` (closest) | 125 lines — intro, catalogue, steps, partner section; needs visual elevation |
 | `grow/connect/trade-missions/page.tsx` | `/grow/connect/trade-missions` | `DetailPageTemplate.tsx` | `v2.2/grow-connect.html` | 65 lines — wired but minimal content |
 | `grow/ecosystem/business-councils/page.tsx` | `/grow/ecosystem/business-councils` | `HubPageTemplate.tsx` | `v2.2/grow-ecosystem-business-councils.html` | 65 lines — wired, minimal |
-| `grow/shape-policy/page.tsx` | `/grow/shape-policy` | `HubPageTemplate.tsx` | `v2.2/grow-shape-policy.html` | 55 lines — hub scaffold with sub-nav links |
+| `grow/shape-policy/page.tsx` | `/grow/shape-policy` | `HubPageTemplate.tsx` | `v2.2/grow-shape-policy.html` | Elevated (sub-run 3a). `ProgrammeCluster` (Agenda lead + Working Groups + Councils) + `EditorialIndex` "our role". Hero/lead imagery are atmospheric placeholders (HUMAN-TASK). |
 | `grow/shape-policy/working-groups/page.tsx` | `/grow/shape-policy/working-groups` | `DetailPageTemplate.tsx` | `v2.2/grow-shape-policy-working-groups.html` | 67 lines — minimal |
-| `grow/connect/page.tsx` | `/grow/connect` | `HubPageTemplate.tsx` | `v2.2/grow-connect.html` | 42 lines — intro + sub-nav links only |
+| `grow/connect/page.tsx` | `/grow/connect` | `HubPageTemplate.tsx` | `v2.2/grow-connect.html` | Elevated (sub-run 3a). Rebuilt as a real Connect hub on new `connect` namespace (was mis-wired to `marketExpansion`). `ProgrammeCluster` (4 leaves) + `EditorialIndex` who-this-is-for + editorial `StatsBar`. Hero/lead imagery + stats are placeholders (HUMAN-TASK). |
 | `grow/connect/matchmaking/page.tsx` | `/grow/connect/matchmaking` | `DetailPageTemplate.tsx` | `v2.2/grow-connect-matchmaking.html` | 44 lines — minimal |
 | `grow/connect/global-tenders/page.tsx` | `/grow/connect/global-tenders` | `ListingPageTemplate.tsx` | `v2.2/grow-connect-global-tenders.html` | 38 lines — minimal |
 | `grow/connect/international-opportunities/page.tsx` | `/grow/connect/international-opportunities` | `ListingPageTemplate.tsx` | `v2.2/grow-connect-international-opportunities.html` | 36 lines — minimal |
@@ -61,7 +61,7 @@ Pages that exist as route scaffolding only (hero + minimal content, or ~36–42 
 | `affiliates/adsm/page.tsx` | `/affiliates/adsm` | None (direct, full affiliate pattern) | (check v2) | Hero + about + stats + CTABanner only — needs full 13-block affiliate deep-dive |
 | `affiliates/adfbc/page.tsx` | `/affiliates/adfbc` | None (direct, full affiliate pattern) | (check v2) | Same stub pattern as ADSM |
 | `grow/insights/page.tsx` | `/grow/insights` | `HubPageTemplate.tsx` | `v2.2/grow-insights.html` | 42 lines — BEI/reports listing not yet built |
-| `grow/innovate/page.tsx` | `/grow/innovate` | `HubPageTemplate.tsx` | `v2.2/grow-innovate.html` | 36 lines — sub-nav scaffold only |
+| `grow/innovate/page.tsx` | `/grow/innovate` | `HubPageTemplate.tsx` | `v2.2/grow-innovate.html` | Elevated (sub-run 3a). `ProgrammeCluster` (Member Privileges lead + Sustainability Label + Upskilling + Advisory) + `EditorialIndex` business-case. Hero/lead imagery are atmospheric placeholders (HUMAN-TASK). |
 | `grow/shape-policy/agenda/page.tsx` | `/grow/shape-policy/agenda` | `DetailPageTemplate.tsx` | `v2.2/grow-shape-policy-agenda.html` | 36 lines — stub |
 | `whats-on/news/page.tsx` | `/whats-on/news` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
 | `whats-on/gallery/page.tsx` | `/whats-on/gallery` | `ListingPageTemplate.tsx` | (check v2.2) | Not yet built |
