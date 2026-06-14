@@ -1479,69 +1479,12 @@
   },
   "grow": {
     "hero": {
-      "title": "Grow your business across Abu Dhabi and global markets"
-    },
-    "pillars": {
-      "eyebrow": "Grow your business",
-      "title": "Four pathways to commercial growth",
-      "body": "Connections, capability, and a seat at the policy table — the Chamber's growth programmes meet your business wherever it is on its journey.",
-      "lead": {
-        "eyebrow": "Connect",
-        "title": "Connect and Grow",
-        "body": "Curated B2B matchmaking, international opportunities, global tenders, and bilateral trade corridors — the connections that turn into contracts.",
-        "ctaLabel": "Explore Connect and Grow"
-      },
-      "item0": {
-        "eyebrow": "Innovate",
-        "title": "Innovate and Accelerate",
-        "body": "ESG certification, exclusive partner offers, and capability-building for businesses future-proofing for the digital economy."
-      },
-      "item1": {
-        "eyebrow": "Shape policy",
-        "title": "Shape Policy",
-        "body": "Working groups, policy agendas, and business councils that channel member insight into the decisions shaping Abu Dhabi's economy."
-      },
-      "item2": {
-        "eyebrow": "Insights",
-        "title": "Business Insights",
-        "body": "Sector reports and economic intelligence to help you decide where, and when, to grow."
-      }
-    },
-    "whyGrow": {
-      "eyebrow": "Who it's for",
-      "title": "Built for every stage of your business journey",
-      "r0Title": "SMEs and growing companies",
-      "r0Body": "Access large buyer networks, qualify for supply chains, and secure contracts that were previously hard to reach.",
-      "r1Title": "Established and international businesses",
-      "r1Body": "Scale into new markets, access larger deals, and strengthen partnerships through the Chamber's regional and global network.",
-      "r2Title": "Investors and partners entering Abu Dhabi",
-      "r2Body": "Identify established local companies, explore joint ventures, and connect with the right counterparts through a trusted institutional platform."
-    },
-    "stats": {
-      "label": "Grow programme impact",
-      "s0Label": "Members Connected",
-      "s0Value": "000+",
-      "s1Label": "Supply Chains",
-      "s1Value": "000+",
-      "s2Label": "B2B Meetings",
-      "s2Value": "000+",
-      "s3Label": "Countries Reached",
-      "s3Value": "00+"
-    },
-    "cta": {
-      "title": "Your growth starts here",
-      "joinCta": "Become a member",
-      "contactCta": "Contact the BC&S team"
-    }
-  },
-  "connect": {
-    "hero": {
-      "title": "Strengthening connections, powering growth across global markets"
+      "title": "Connect and grow your business across Abu Dhabi and global markets"
     },
     "cluster": {
       "eyebrow": "Our services",
       "title": "Four ways we help you grow",
-      "body": "Services designed to help Abu Dhabi businesses expand regionally and globally through curated connections, intelligence, and structured pathways.",
+      "body": "Curated connections, market intelligence, and structured pathways that help Abu Dhabi businesses expand regionally and globally.",
       "lead": {
         "eyebrow": "Connections",
         "title": "Business Matchmaking",
@@ -1565,7 +1508,7 @@
       }
     },
     "whoFor": {
-      "eyebrow": "Who this is for",
+      "eyebrow": "Who it's for",
       "title": "Built for every stage of your business journey",
       "r0Title": "Early-stage exporter",
       "r0Body": "You have a product or service ready for international markets but need intelligence, contacts, and support navigating unfamiliar territory.",
@@ -1576,17 +1519,32 @@
     },
     "stats": {
       "label": "Connect and Grow impact",
-      "s0Label": "Trade missions organised",
-      "s0Value": "00+",
-      "s1Label": "Business introductions made",
+      "s0Label": "Members Connected",
+      "s0Value": "000+",
+      "s1Label": "Business Introductions",
       "s1Value": "000+",
-      "s2Label": "Priority markets covered",
-      "s2Value": "00+"
+      "s2Label": "Priority Markets",
+      "s2Value": "00+",
+      "s3Label": "Trade Missions",
+      "s3Value": "00+"
+    },
+    "pathways": {
+      "eyebrow": "Beyond connections",
+      "title": "More ways to grow with the Chamber",
+      "p0Title": "Innovate and Accelerate",
+      "p0Body": "ESG certification, exclusive partner offers, and capability-building for businesses future-proofing for the digital economy.",
+      "p0Cta": "Explore Innovate",
+      "p1Title": "Shape Policy",
+      "p1Body": "Working groups, policy agendas, and business councils that channel member insight into the decisions shaping Abu Dhabi's economy.",
+      "p1Cta": "Explore Shape Policy",
+      "p2Title": "Business Insights",
+      "p2Body": "Sector reports and economic intelligence to help you decide where, and when, to grow.",
+      "p2Cta": "Explore Insights"
     },
     "cta": {
-      "title": "Start building the right connections",
-      "primaryCta": "Contact the Business Connect team",
-      "secondaryCta": "Become a member"
+      "title": "Your growth starts here",
+      "joinCta": "Become a member",
+      "contactCta": "Contact the BC&S team"
     }
   },
   "businessMatchmaking": {

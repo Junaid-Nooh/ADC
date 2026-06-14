@@ -15,6 +15,8 @@ export default async function ShapePolicyHubPage({ params }: { params: Promise<{
         cta: { label: t('cta.applyCta'), href: L('/membership/join') },
         imageSrc: '/images/placeholders/membership-hero.png',
         imageLabel: 'Shape Policy',
+        showCrosshair: true,
+        crosshairVertical: true,
       }}
       closingCta={{
         title: t('cta.title'),

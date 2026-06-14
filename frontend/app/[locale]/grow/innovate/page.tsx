@@ -15,6 +15,8 @@ export default async function InnovateHubPage({ params }: { params: Promise<{ lo
         cta: { label: t('cta.applyCta'), href: L('/contact') },
         imageSrc: '/images/placeholders/membership-hero.png',
         imageLabel: 'Innovate and Accelerate',
+        showCrosshair: true,
+        crosshairVertical: true,
       }}
       closingCta={{
         title: t('cta.title'),

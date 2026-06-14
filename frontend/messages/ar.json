@@ -1479,69 +1479,12 @@
   },
   "grow": {
     "hero": {
-      "title": "[TRANSLATE] Grow your business across Abu Dhabi and global markets"
-    },
-    "pillars": {
-      "eyebrow": "[TRANSLATE] Grow your business",
-      "title": "[TRANSLATE] Four pathways to commercial growth",
-      "body": "[TRANSLATE] Connections, capability, and a seat at the policy table — the Chamber's growth programmes meet your business wherever it is on its journey.",
-      "lead": {
-        "eyebrow": "[TRANSLATE] Connect",
-        "title": "[TRANSLATE] Connect and Grow",
-        "body": "[TRANSLATE] Curated B2B matchmaking, international opportunities, global tenders, and bilateral trade corridors — the connections that turn into contracts.",
-        "ctaLabel": "[TRANSLATE] Explore Connect and Grow"
-      },
-      "item0": {
-        "eyebrow": "[TRANSLATE] Innovate",
-        "title": "[TRANSLATE] Innovate and Accelerate",
-        "body": "[TRANSLATE] ESG certification, exclusive partner offers, and capability-building for businesses future-proofing for the digital economy."
-      },
-      "item1": {
-        "eyebrow": "[TRANSLATE] Shape policy",
-        "title": "[TRANSLATE] Shape Policy",
-        "body": "[TRANSLATE] Working groups, policy agendas, and business councils that channel member insight into the decisions shaping Abu Dhabi's economy."
-      },
-      "item2": {
-        "eyebrow": "[TRANSLATE] Insights",
-        "title": "[TRANSLATE] Business Insights",
-        "body": "[TRANSLATE] Sector reports and economic intelligence to help you decide where, and when, to grow."
-      }
-    },
-    "whyGrow": {
-      "eyebrow": "[TRANSLATE] Who it's for",
-      "title": "[TRANSLATE] Built for every stage of your business journey",
-      "r0Title": "[TRANSLATE] SMEs and growing companies",
-      "r0Body": "[TRANSLATE] Access large buyer networks, qualify for supply chains, and secure contracts that were previously hard to reach.",
-      "r1Title": "[TRANSLATE] Established and international businesses",
-      "r1Body": "[TRANSLATE] Scale into new markets, access larger deals, and strengthen partnerships through the Chamber's regional and global network.",
-      "r2Title": "[TRANSLATE] Investors and partners entering Abu Dhabi",
-      "r2Body": "[TRANSLATE] Identify established local companies, explore joint ventures, and connect with the right counterparts through a trusted institutional platform."
-    },
-    "stats": {
-      "label": "[TRANSLATE] Grow programme impact",
-      "s0Label": "[TRANSLATE] Members Connected",
-      "s0Value": "000+",
-      "s1Label": "[TRANSLATE] Supply Chains",
-      "s1Value": "000+",
-      "s2Label": "[TRANSLATE] B2B Meetings",
-      "s2Value": "000+",
-      "s3Label": "[TRANSLATE] Countries Reached",
-      "s3Value": "00+"
-    },
-    "cta": {
-      "title": "[TRANSLATE] Your growth starts here",
-      "joinCta": "[TRANSLATE] Become a member",
-      "contactCta": "[TRANSLATE] Contact the BC&S team"
-    }
-  },
-  "connect": {
-    "hero": {
-      "title": "[TRANSLATE] Strengthening connections, powering growth across global markets"
+      "title": "[TRANSLATE] Connect and grow your business across Abu Dhabi and global markets"
     },
     "cluster": {
       "eyebrow": "[TRANSLATE] Our services",
       "title": "[TRANSLATE] Four ways we help you grow",
-      "body": "[TRANSLATE] Services designed to help Abu Dhabi businesses expand regionally and globally through curated connections, intelligence, and structured pathways.",
+      "body": "[TRANSLATE] Curated connections, market intelligence, and structured pathways that help Abu Dhabi businesses expand regionally and globally.",
       "lead": {
         "eyebrow": "[TRANSLATE] Connections",
         "title": "[TRANSLATE] Business Matchmaking",
@@ -1565,7 +1508,7 @@
       }
     },
     "whoFor": {
-      "eyebrow": "[TRANSLATE] Who this is for",
+      "eyebrow": "[TRANSLATE] Who it's for",
       "title": "[TRANSLATE] Built for every stage of your business journey",
       "r0Title": "[TRANSLATE] Early-stage exporter",
       "r0Body": "[TRANSLATE] You have a product or service ready for international markets but need intelligence, contacts, and support navigating unfamiliar territory.",
@@ -1576,17 +1519,32 @@
     },
     "stats": {
       "label": "[TRANSLATE] Connect and Grow impact",
-      "s0Label": "[TRANSLATE] Trade missions organised",
-      "s0Value": "00+",
-      "s1Label": "[TRANSLATE] Business introductions made",
+      "s0Label": "[TRANSLATE] Members Connected",
+      "s0Value": "000+",
+      "s1Label": "[TRANSLATE] Business Introductions",
       "s1Value": "000+",
-      "s2Label": "[TRANSLATE] Priority markets covered",
-      "s2Value": "00+"
+      "s2Label": "[TRANSLATE] Priority Markets",
+      "s2Value": "00+",
+      "s3Label": "[TRANSLATE] Trade Missions",
+      "s3Value": "00+"
+    },
+    "pathways": {
+      "eyebrow": "[TRANSLATE] Beyond connections",
+      "title": "[TRANSLATE] More ways to grow with the Chamber",
+      "p0Title": "[TRANSLATE] Innovate and Accelerate",
+      "p0Body": "[TRANSLATE] ESG certification, exclusive partner offers, and capability-building for businesses future-proofing for the digital economy.",
+      "p0Cta": "[TRANSLATE] Explore Innovate",
+      "p1Title": "[TRANSLATE] Shape Policy",
+      "p1Body": "[TRANSLATE] Working groups, policy agendas, and business councils that channel member insight into the decisions shaping Abu Dhabi's economy.",
+      "p1Cta": "[TRANSLATE] Explore Shape Policy",
+      "p2Title": "[TRANSLATE] Business Insights",
+      "p2Body": "[TRANSLATE] Sector reports and economic intelligence to help you decide where, and when, to grow.",
+      "p2Cta": "[TRANSLATE] Explore Insights"
     },
     "cta": {
-      "title": "[TRANSLATE] Start building the right connections",
-      "primaryCta": "[TRANSLATE] Contact the Business Connect team",
-      "secondaryCta": "[TRANSLATE] Become a member"
+      "title": "[TRANSLATE] Your growth starts here",
+      "joinCta": "[TRANSLATE] Become a member",
+      "contactCta": "[TRANSLATE] Contact the BC&S team"
     }
   },
   "businessMatchmaking": {
