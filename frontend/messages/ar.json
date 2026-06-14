@@ -963,46 +963,45 @@
       }
     },
     "tiers": {
-      "priceTbc": "[TRANSLATE] Pricing — to be confirmed",
-      "priceTbcNote": "[TRANSLATE] Your final rate is confirmed during review.",
       "recommendedBadge": "[TRANSLATE] Recommended",
-      "annualFeeLabel": "[TRANSLATE] Annual Fee",
       "applyCta": "[TRANSLATE] Apply — {tier}",
+      "comparisonCaption": "[TRANSLATE] Membership tier comparison",
+      "includedAria": "[TRANSLATE] Included",
+      "notIncludedAria": "[TRANSLATE] Not included",
+      "groups": {
+        "foundation": "[TRANSLATE] Core membership",
+        "engagement": "[TRANSLATE] Growth & engagement",
+        "enterprise": "[TRANSLATE] Enterprise & influence"
+      },
+      "features": {
+        "certificate": "[TRANSLATE] Chamber membership certificate",
+        "events": "[TRANSLATE] Access to ADCCI events and networking",
+        "reports": "[TRANSLATE] Publications and reports library",
+        "directory": "[TRANSLATE] Business directory listing",
+        "priorityEvents": "[TRANSLATE] Priority event registration",
+        "matchmaking": "[TRANSLATE] Access to matchmaking programmes",
+        "toolkits": "[TRANSLATE] Members-only resources and toolkits",
+        "accountManager": "[TRANSLATE] Dedicated account manager",
+        "boardRoundtables": "[TRANSLATE] Board-level engagement and roundtables",
+        "customResearch": "[TRANSLATE] Custom research and sector reports",
+        "speaking": "[TRANSLATE] Speaking opportunities at ADCCI events",
+        "multiEntity": "[TRANSLATE] Multi-entity membership options",
+        "advisory": "[TRANSLATE] Dedicated advisory team"
+      },
       "standard": {
         "tagline": "[TRANSLATE] Standard",
         "name": "[TRANSLATE] Standard Membership",
-        "description": "[TRANSLATE] Ideal for individual businesses, startups, and entrepreneurs establishing their Abu Dhabi presence.",
-        "features": {
-          "f0": "[TRANSLATE] Chamber membership certificate",
-          "f1": "[TRANSLATE] Access to ADCCI events and networking",
-          "f2": "[TRANSLATE] Publications and reports library",
-          "f3": "[TRANSLATE] Business directory listing"
-        }
+        "description": "[TRANSLATE] Ideal for individual businesses, startups, and entrepreneurs establishing their Abu Dhabi presence."
       },
       "advanced": {
         "tagline": "[TRANSLATE] Advanced",
         "name": "[TRANSLATE] Advanced Membership",
-        "description": "[TRANSLATE] Designed for growing businesses seeking deeper engagement with ADCCI's ecosystem and programmes.",
-        "features": {
-          "f0": "[TRANSLATE] All Standard benefits",
-          "f1": "[TRANSLATE] Priority event registration",
-          "f2": "[TRANSLATE] Access to matchmaking programmes",
-          "f3": "[TRANSLATE] Members-only resources and toolkits",
-          "f4": "[TRANSLATE] Dedicated account manager"
-        }
+        "description": "[TRANSLATE] Designed for growing businesses seeking deeper engagement with ADCCI's ecosystem and programmes."
       },
       "corporate": {
         "tagline": "[TRANSLATE] Corporate",
         "name": "[TRANSLATE] Corporate Membership",
-        "description": "[TRANSLATE] For established corporations and large enterprises seeking maximum engagement and visibility within ADCCI's ecosystem.",
-        "features": {
-          "f0": "[TRANSLATE] All Advanced benefits",
-          "f1": "[TRANSLATE] Board-level engagement and roundtables",
-          "f2": "[TRANSLATE] Custom research and sector reports",
-          "f3": "[TRANSLATE] Speaking opportunities at ADCCI events",
-          "f4": "[TRANSLATE] Multi-entity membership options",
-          "f5": "[TRANSLATE] Dedicated advisory team"
-        }
+        "description": "[TRANSLATE] For established corporations and large enterprises seeking maximum engagement and visibility within ADCCI's ecosystem."
       }
     },
     "apply": {

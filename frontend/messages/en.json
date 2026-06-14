@@ -963,46 +963,45 @@
       }
     },
     "tiers": {
-      "priceTbc": "Pricing — to be confirmed",
-      "priceTbcNote": "Your final rate is confirmed during review.",
       "recommendedBadge": "Recommended",
-      "annualFeeLabel": "Annual Fee",
       "applyCta": "Apply — {tier}",
+      "comparisonCaption": "Membership tier comparison",
+      "includedAria": "Included",
+      "notIncludedAria": "Not included",
+      "groups": {
+        "foundation": "Core membership",
+        "engagement": "Growth & engagement",
+        "enterprise": "Enterprise & influence"
+      },
+      "features": {
+        "certificate": "Chamber membership certificate",
+        "events": "Access to ADCCI events and networking",
+        "reports": "Publications and reports library",
+        "directory": "Business directory listing",
+        "priorityEvents": "Priority event registration",
+        "matchmaking": "Access to matchmaking programmes",
+        "toolkits": "Members-only resources and toolkits",
+        "accountManager": "Dedicated account manager",
+        "boardRoundtables": "Board-level engagement and roundtables",
+        "customResearch": "Custom research and sector reports",
+        "speaking": "Speaking opportunities at ADCCI events",
+        "multiEntity": "Multi-entity membership options",
+        "advisory": "Dedicated advisory team"
+      },
       "standard": {
         "tagline": "Standard",
         "name": "Standard Membership",
-        "description": "Ideal for individual businesses, startups, and entrepreneurs establishing their Abu Dhabi presence.",
-        "features": {
-          "f0": "Chamber membership certificate",
-          "f1": "Access to ADCCI events and networking",
-          "f2": "Publications and reports library",
-          "f3": "Business directory listing"
-        }
+        "description": "Ideal for individual businesses, startups, and entrepreneurs establishing their Abu Dhabi presence."
       },
       "advanced": {
         "tagline": "Advanced",
         "name": "Advanced Membership",
-        "description": "Designed for growing businesses seeking deeper engagement with ADCCI's ecosystem and programmes.",
-        "features": {
-          "f0": "All Standard benefits",
-          "f1": "Priority event registration",
-          "f2": "Access to matchmaking programmes",
-          "f3": "Members-only resources and toolkits",
-          "f4": "Dedicated account manager"
-        }
+        "description": "Designed for growing businesses seeking deeper engagement with ADCCI's ecosystem and programmes."
       },
       "corporate": {
         "tagline": "Corporate",
         "name": "Corporate Membership",
-        "description": "For established corporations and large enterprises seeking maximum engagement and visibility within ADCCI's ecosystem.",
-        "features": {
-          "f0": "All Advanced benefits",
-          "f1": "Board-level engagement and roundtables",
-          "f2": "Custom research and sector reports",
-          "f3": "Speaking opportunities at ADCCI events",
-          "f4": "Multi-entity membership options",
-          "f5": "Dedicated advisory team"
-        }
+        "description": "For established corporations and large enterprises seeking maximum engagement and visibility within ADCCI's ecosystem."
       }
     },
     "apply": {

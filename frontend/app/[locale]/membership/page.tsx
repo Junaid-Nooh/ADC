@@ -3,9 +3,8 @@ import HubPageTemplate from '@/components/templates/HubPageTemplate';
 import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import ProcessStepsSection from '@/components/blocks/ProcessStepsSection';
 import TestimonialSpotlight from '@/components/blocks/TestimonialSpotlight';
-import SectionHeader from '@/components/SectionHeader';
-import TierCard from '@/components/membership/TierCard';
-import { MEMBERSHIP_TIERS } from '@/lib/membership-tiers';
+import MembershipComparison from '@/components/blocks/MembershipComparison';
+import { MEMBERSHIP_TIERS, MEMBERSHIP_FEATURES, FEATURE_GROUPS, tierIncludesFeature } from '@/lib/membership-tiers';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -43,6 +42,29 @@ export default async function MembershipOverviewPage({ params }: Props) {
     title: t(`overview.howItWorks.s${i}Title`),
     body: t(`overview.howItWorks.s${i}Body`),
     image: `/images/placeholders/membership-step-${i + 1}.png`,
+  }));
+
+  // Comparison matrix: tier columns + capability rows grouped by theme.
+  const comparisonTiers = MEMBERSHIP_TIERS.map((tier) => ({
+    id: tier.id,
+    tagline: t(`tiers.${tier.id}.tagline`),
+    name: t(`tiers.${tier.id}.name`),
+    description: t(`tiers.${tier.id}.description`),
+    recommended: tier.recommended,
+    ctaLabel: t('tiers.applyCta', { tier: t(`tiers.${tier.id}.tagline`) }),
+    ctaHref: `${joinHref}?tier=${tier.id}`,
+  }));
+
+  const comparisonGroups = FEATURE_GROUPS.map((groupKey) => ({
+    label: t(`tiers.groups.${groupKey}`),
+    features: MEMBERSHIP_FEATURES.filter((f) => f.group === groupKey).map((feature) => ({
+      label: t(`tiers.features.${feature.key}`),
+      included: {
+        standard: tierIncludesFeature('standard', feature),
+        advanced: tierIncludesFeature('advanced', feature),
+        corporate: tierIncludesFeature('corporate', feature),
+      },
+    })),
   }));
 
   return (
@@ -85,35 +107,21 @@ export default async function MembershipOverviewPage({ params }: Props) {
         items={outcomes}
       />
 
-      {/* Membership tiers — signature section. Cards lift via surface + shadow
-          against the off-white page floor; no scrim band (grey-on-grey reads SaaS). */}
-      <section id="tiers" className="page-x section-y-md">
-        <SectionHeader
-          eyebrow={t('overview.tiersSection.eyebrow')}
-          title={t('overview.tiersSection.title')}
-          body={t('overview.tiersSection.body')}
-          className="mb-12"
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {MEMBERSHIP_TIERS.map((tier) => (
-            <TierCard
-              key={tier.id}
-              id={tier.id}
-              tagline={t(`tiers.${tier.id}.tagline`)}
-              name={t(`tiers.${tier.id}.name`)}
-              description={t(`tiers.${tier.id}.description`)}
-              features={tier.featureKeys.map((k) => t(`tiers.${tier.id}.features.${k}`))}
-              recommended={tier.recommended}
-              recommendedLabel={t('tiers.recommendedBadge')}
-              annualFeeLabel={t('tiers.annualFeeLabel')}
-              priceTbcLabel={t('tiers.priceTbc')}
-              priceTbcNote={t('tiers.priceTbcNote')}
-              ctaLabel={t('tiers.applyCta', { tier: t(`tiers.${tier.id}.tagline`) })}
-              ctaHref={`${joinHref}?tier=${tier.id}`}
-            />
-          ))}
-        </div>
-      </section>
+      {/* Membership tiers — signature section. An editorial comparison matrix
+          (feature rows × tier columns); the recommended tier reads through a
+          quiet brand-tinted column + badge, never a SaaS-style bordered box. */}
+      <MembershipComparison
+        id="tiers"
+        eyebrow={t('overview.tiersSection.eyebrow')}
+        title={t('overview.tiersSection.title')}
+        body={t('overview.tiersSection.body')}
+        recommendedLabel={t('tiers.recommendedBadge')}
+        includedAria={t('tiers.includedAria')}
+        notIncludedAria={t('tiers.notIncludedAria')}
+        caption={t('tiers.comparisonCaption')}
+        tiers={comparisonTiers}
+        groups={comparisonGroups}
+      />
 
       <ProcessStepsSection
         eyebrow={t('overview.howItWorks.eyebrow')}

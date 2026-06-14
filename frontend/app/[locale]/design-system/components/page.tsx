@@ -9,7 +9,7 @@ import ImageAccordion from '@/components/blocks/ImageAccordion';
 import Tabs from '@/components/Tabs';
 import Carousel from '@/components/Carousel';
 import { Input, Textarea, Select, FieldLabel, FieldError, FormField } from '@/components/form';
-import TierCard from '@/components/membership/TierCard';
+import MembershipComparison from '@/components/blocks/MembershipComparison';
 import StepperDemo from './StepperDemo';
 
 export default function ComponentsPage() {
@@ -200,49 +200,47 @@ export default function ComponentsPage() {
         <StepperDemo />
       </Section>
 
-      <Section title="TierCard" description="Membership tier card. Consumes the shared tier source. Pricing is an honest 'to be confirmed' placeholder — never a number. The recommended tier carries a brand border + badge; the CTA preselects the tier on the Join page via ?tier=.">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl">
-          <TierCard
-            id="standard"
-            tagline="Standard"
-            name="Standard Membership"
-            description="Ideal for individual businesses, startups, and entrepreneurs."
-            features={['Membership certificate', 'Events and networking', 'Publications library', 'Directory listing']}
-            recommendedLabel="Recommended"
-            annualFeeLabel="Annual Fee"
-            priceTbcLabel="Pricing — to be confirmed"
-            priceTbcNote="Contact the membership team for current rates."
-            ctaLabel="Apply — Standard"
-            ctaHref="#"
-          />
-          <TierCard
-            id="advanced"
-            tagline="Advanced"
-            name="Advanced Membership"
-            description="For growing businesses seeking deeper engagement."
-            features={['All Standard benefits', 'Priority event registration', 'Matchmaking programmes', 'Members-only resources', 'Dedicated account manager']}
-            recommended
-            recommendedLabel="Recommended"
-            annualFeeLabel="Annual Fee"
-            priceTbcLabel="Pricing — to be confirmed"
-            priceTbcNote="Contact the membership team for current rates."
-            ctaLabel="Apply — Advanced"
-            ctaHref="#"
-          />
-          <TierCard
-            id="corporate"
-            tagline="Corporate"
-            name="Corporate Membership"
-            description="For large enterprises seeking maximum engagement and visibility."
-            features={['All Advanced benefits', 'Board-level roundtables', 'Custom research', 'Speaking opportunities', 'Multi-entity options', 'Dedicated advisory team']}
-            recommendedLabel="Recommended"
-            annualFeeLabel="Annual Fee"
-            priceTbcLabel="Pricing — to be confirmed"
-            priceTbcNote="Contact the membership team for current rates."
-            ctaLabel="Apply — Corporate"
-            ctaHref="#"
-          />
-        </div>
+      <Section title="MembershipComparison" description="Editorial tier comparison matrix (feature rows × tier columns) — the anti-SaaS replacement for a 3-up card grid. The recommended tier reads through a quiet brand-tinted column + badge; pricing is stated once in the header. Desktop renders a semantic table; mobile collapses to stacked per-tier panels. CTA hierarchy: one primary button (recommended) + text links.">
+        <MembershipComparison
+          eyebrow="Membership Tiers"
+          title="Choose Your Membership"
+          body="Pricing to be confirmed — contact the membership team for current rates."
+          recommendedLabel="Recommended"
+          includedAria="Included"
+          notIncludedAria="Not included"
+          caption="Membership tier comparison"
+          tiers={[
+            { id: 'standard', tagline: 'Standard', name: 'Standard Membership', description: 'Ideal for individual businesses, startups, and entrepreneurs.', recommended: false, ctaLabel: 'Apply — Standard', ctaHref: '#' },
+            { id: 'advanced', tagline: 'Advanced', name: 'Advanced Membership', description: 'For growing businesses seeking deeper engagement.', recommended: true, ctaLabel: 'Apply — Advanced', ctaHref: '#' },
+            { id: 'corporate', tagline: 'Corporate', name: 'Corporate Membership', description: 'For large enterprises seeking maximum engagement.', recommended: false, ctaLabel: 'Apply — Corporate', ctaHref: '#' },
+          ]}
+          groups={[
+            {
+              label: 'Core membership',
+              features: [
+                { label: 'Chamber membership certificate', included: { standard: true, advanced: true, corporate: true } },
+                { label: 'Access to ADCCI events and networking', included: { standard: true, advanced: true, corporate: true } },
+                { label: 'Publications and reports library', included: { standard: true, advanced: true, corporate: true } },
+              ],
+            },
+            {
+              label: 'Growth & engagement',
+              features: [
+                { label: 'Priority event registration', included: { standard: false, advanced: true, corporate: true } },
+                { label: 'Access to matchmaking programmes', included: { standard: false, advanced: true, corporate: true } },
+                { label: 'Dedicated account manager', included: { standard: false, advanced: true, corporate: true } },
+              ],
+            },
+            {
+              label: 'Enterprise & influence',
+              features: [
+                { label: 'Board-level engagement and roundtables', included: { standard: false, advanced: false, corporate: true } },
+                { label: 'Custom research and sector reports', included: { standard: false, advanced: false, corporate: true } },
+                { label: 'Dedicated advisory team', included: { standard: false, advanced: false, corporate: true } },
+              ],
+            },
+          ]}
+        />
       </Section>
     </>
   );
