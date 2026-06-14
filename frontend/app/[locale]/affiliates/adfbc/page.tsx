@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import TagPill from '@/components/TagPill';
 import Button from '@/components/Button';
 import Link from 'next/link';
@@ -40,7 +40,7 @@ export default async function AdfbcPage() {
         { label: t('stats.s2Label'), value: t('stats.s2Value') },
         { label: t('stats.s3Label'), value: t('stats.s3Value') },
       ]} />
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/contact' }} secondaryCta={{ label: t('cta.backCta'), href: '/network' }} />
+      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/contact' }} secondaryCta={{ label: t('cta.backCta'), href: '/network' }} />
       <Footer />
     </>
   );

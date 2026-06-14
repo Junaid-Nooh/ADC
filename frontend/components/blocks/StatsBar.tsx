@@ -1,8 +1,43 @@
 'use client';
-import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { useEffect, useRef, useState } from 'react';
+import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
+import { EASING, transitions } from '@/lib/motion';
 
 type Variant = 'dark' | 'brand' | 'light';
+
+/** Split "150K+" → { prefix:'', target:150, suffix:'K+' } for count-up. */
+function parseStat(value: string): { prefix: string; target: number | null; suffix: string } {
+  const m = value.match(/^(\D*)(\d[\d,]*)(.*)$/);
+  if (!m) return { prefix: '', target: null, suffix: value };
+  return { prefix: m[1], target: Number(m[2].replace(/,/g, '')), suffix: m[3] };
+}
+
+/** Counts the numeric part up from zero when scrolled into view (static under reduced motion). */
+function CountUpValue({ value, className }: { value: string; className: string }) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-80px 0px' });
+  const { prefix, target, suffix } = parseStat(value);
+  const [display, setDisplay] = useState(
+    target === null || reduced ? value : `${prefix}0${suffix}`,
+  );
+
+  useEffect(() => {
+    if (target === null || reduced || !inView) return;
+    const controls = animate(0, target, {
+      duration: 1.2,
+      ease: EASING.out,
+      onUpdate: (v) => setDisplay(`${prefix}${Math.round(v).toLocaleString()}${suffix}`),
+    });
+    return () => controls.stop();
+  }, [inView, target, reduced, prefix, suffix]);
+
+  return (
+    <p ref={ref} className={className}>
+      {display}
+    </p>
+  );
+}
 
 interface Stat {
   label: string;
@@ -13,7 +48,7 @@ interface Stat {
 interface StatsBarProps {
   stats: Stat[];
   variant?: Variant;
-  layout?: 'grid' | 'editorial';
+  layout?: 'grid' | 'editorial' | 'centered';
   ariaLabel?: string;
 }
 
@@ -54,6 +89,37 @@ const statV = {
 
 export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ariaLabel }: StatsBarProps) {
   const reduced = useReducedMotion();
+
+  if (layout === 'centered') {
+    return (
+      <section className="page-x section-y-md" aria-label={ariaLabel}>
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-8 text-center"
+          variants={listV}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+        >
+          {stats.map((stat, i) => (
+            <motion.div
+              key={i}
+              className="flex flex-col items-center"
+              variants={reduced ? {} : statV}
+            >
+              <CountUpValue
+                value={stat.value}
+                className="text-display-jumbo font-light leading-none text-foreground whitespace-pre-line"
+              />
+              <p className="text-body-md text-foreground-subtle mt-4">{stat.label}</p>
+              {stat.desc && (
+                <p className="text-body-sm text-foreground-muted mt-1 max-w-xs">{stat.desc}</p>
+              )}
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+    );
+  }
 
   if (layout === 'editorial') {
     return (

@@ -270,11 +270,20 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** Selecting a tier on `/membership` preselects it on `/membership/join` via `?tier=` (server-read, no backend needed today). If membership state must persist across sessions or tie to an account, that needs a backend.
 - **Owner:** Product / backend — only if cross-session persistence is required.
 
-### Atmospheric imagery for the membership Overview
-- **What:** The Overview hero and "Tangible Outcomes" cards use the standard labelled `ImagePlaceholder`, not real photography.
-- **Why:** Per the imagery doctrine these are *atmospheric* surfaces that want real, licensed, on-brand Gulf/Abu Dhabi photography (never grey blocks long-term).
+### Atmospheric imagery for the membership pages — UPDATED (2026-06-14)
+- **What:** The Overview hero, Join hero, and the 3 "Tangible Outcomes" cards now render **reused arbitrateAD/about photography as placeholders** (no longer the grey `ImagePlaceholder` hatch). Placeholders in use:
+  - Overview hero → `/images/arbitratead-bg.png`
+  - Join hero → `/images/arbitrateAD/ab-role-bg.png`
+  - Outcome cards → `/images/arbitrateAD/arbitrate-about-1.png`, `/images/arbitratead-about-right.png`, `/images/arbitrateAD/arbitrate-about-2.png`
+- **Why:** Per the imagery doctrine these *atmospheric* surfaces want real, licensed, on-brand Gulf/Abu Dhabi photography — the reused arbitrateAD assets are a stopgap, not final.
 - **Owner:** Brand / content.
-- **Once available:** Provide hero + 3 outcome images; wire `imageSrc` into `PageHero` and the outcome cards.
+- **Once available:** Replace the `imageSrc` paths in `frontend/app/[locale]/membership/page.tsx` (hero + `outcomeImages`) and `join/page.tsx` (hero) with bespoke membership photography.
+
+### Review the membership benefit-card icons
+- **What:** The 4 "What Membership Gives You" cards now carry placeholder line-icons (`PolicyAdvocacyIcon`, `MarketAccessIcon`, `NetworkingIcon`, `ExclusiveServicesIcon`) in `frontend/components/icons/MembershipIcons.tsx`. These are first-pass geometric glyphs, not brand-reviewed.
+- **Why:** Iconography should match the ADCCI visual language / Figma icon set once one exists.
+- **Owner:** Design / brand.
+- **Once decided:** Swap the SVG paths in `MembershipIcons.tsx` for the approved icons (the component API stays the same).
 
 ### Real member testimonials for the Overview
 - **What:** The Overview testimonials block renders **honest monogram placeholders** + bracketed placeholder quotes (names/roles marked "TBC"). See also "Supply real member testimonials" above.
@@ -286,3 +295,32 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** Several copy points say "a few business days (timeframe to be confirmed)" and the wireframe flagged ack/activation/renewal windows as TBC (e.g. acknowledgement within 1 hour, activation 24h, renewal reminder 30 days).
 - **Owner:** Membership team.
 - **Once confirmed:** Update `membership.apply.*` / `membership.faqs.*` / `membership.overview.howItWorks.*` with the real SLAs.
+
+---
+
+## Project-wide — pages still shipping the grey hero placeholder (audit 2026-06-14)
+
+### Closing-CTA imagery is shared across pages (added 2026-06-14)
+- **What:** The new `ClosingCTASection` (now the standard end-of-page CTA site-wide) renders a 3-image collage. ~24 pages migrated from the flat-black `CTABanner` currently fall back to the **default reused arbitrateAD trio** (`arbitratead-about-left`, `arbitrateAD/arbitrate-about-2`, `arbitratead-process-01`), so every footer CTA looks identical.
+- **Why:** Repetition reads as unfinished. Each page wants its own on-brand trio.
+- **Owner:** Design / brand (imagery) + frontend (pass `images={[...]}` per page).
+- **Once available:** Pass a per-page `images` trio to each `<ClosingCTASection>` (or `closingCta.images` via the template).
+
+### Membership "How to Join" + "What Members Gain" real photography (added 2026-06-14)
+- **What:** The Membership Overview now uses `ProcessStepsSection` (4 "How to Join" steps) and `KeyStrengthsSection` (3 "What Members Gain" outcomes), both reusing **arbitrateAD placeholder images** (`arbitratead-process-0{1..4}.png` and `arbitrateAD/arbitrate-about-*`).
+- **Owner:** Brand / content.
+- **Once available:** Replace the `image` paths in `frontend/app/[locale]/membership/page.tsx` (`steps` + `outcomeImages`).
+
+### Wire real hero imagery on the remaining grey-hero pages
+- **What:** Surfaced while fixing membership (the canary). These pages render `PageHero` / a template hero **without** an `imageSrc` or `videoSrc`, so they fall back to the grey diagonal-stripe placeholder — the prime wireframe signal (see the cookbook's wireframe test). Fix per page by passing a real `imageSrc` (reuse an existing atmospheric asset as a placeholder + log it here, exactly like membership):
+  - `affiliates/adfbc`, `affiliates/adsm`
+  - `contact`, `directory`, `faq`, `search`, `services`
+  - `grow/connect` + `connect/{global-tenders,international-opportunities,matchmaking,trade-missions}`
+  - `grow/ecosystem/business-councils`
+  - `grow/innovate` + `innovate/sustainability-label` (`innovate/member-privileges` already logged above)
+  - `grow/insights`
+  - `grow/shape-policy` + `shape-policy/{agenda,working-groups}`
+  - `whats-on/{events, events/past, events/upcoming, gallery, news, publications, reports, resources}`
+- **Why:** Same root cause as membership — a grey hero passes `tsc`/HTTP 200 and fails the eyes test. Each is a small change (the template `HeroProps` already accept `imageSrc`).
+- **Owner:** Frontend dev (wiring) + Design/brand (real photography). Dev-only `design-system/*` demo pages are exempt (404 in prod).
+- **Note:** Bespoke photography for each is a brand task; the immediate dev fix is to stop shipping the grey placeholder.

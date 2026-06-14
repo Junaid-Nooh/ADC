@@ -71,6 +71,7 @@ Token source: `frontend/app/globals.css` (`@theme` `--text-*`)
 - Title entrance: word-stagger at 55ms per word, `transitions.modal` + `EASING.out`
 - Content block: 3D perspective tilt entrance with orchestrated `blockV`, `titleV`, `bodyV`, `ctaV` variants
 - Sizes: `sm` for inner-page heroes (listing, form); `md` for hub and detail; `full` for home/campaign
+- **Always pass a real `imageSrc` (or `videoSrc`).** Without one the hero falls back to the grey hatch placeholder — the prime wireframe signal. Use a reused atmospheric asset as a placeholder if bespoke photography isn't ready, and log it in `HUMAN-TASKS.md`. On a dark hero the primary CTA renders solid (`brand`) and the secondary `outline-light` automatically — never a dark ghost button on a dark image. See the cookbook's "Imagery & iconography" + wireframe test.
 
 ### Section intro — `frontend/components/blocks/SectionHeader.tsx`
 - Eyebrow + title + optional body, left-aligned in most contexts

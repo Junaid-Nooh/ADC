@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import Button from '@/components/Button';
 
 export default async function GlobalTendersHubPage() {
@@ -31,7 +31,7 @@ export default async function GlobalTendersHubPage() {
           ))}
         </div>
       </section>
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/membership' }} secondaryCta={{ label: t('cta.tendersCta'), href: '/directory' }} />
+      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/membership' }} secondaryCta={{ label: t('cta.tendersCta'), href: '/directory' }} />
       <Footer />
     </>
   );

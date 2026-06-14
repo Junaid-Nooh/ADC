@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import StatsBar from '@/components/blocks/StatsBar';
 import Button from '@/components/Button';
 import ImagePlaceholder from '@/components/ImagePlaceholder';
@@ -104,7 +104,7 @@ export default async function ConnectAndGrowPage() {
         </div>
       </section>
 
-      <CTABanner
+      <ClosingCTASection
         title={t('cta.title')}
         primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}

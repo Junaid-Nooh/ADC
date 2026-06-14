@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import FormPageTemplate from '@/components/templates/FormPageTemplate';
 import FAQSection from '@/components/blocks/FAQSection';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import { MembershipFormProvider } from '@/components/membership/MembershipFormProvider';
 import MembershipApplicationForm from '@/components/membership/MembershipApplicationForm';
 import MembershipSummaryPanel from '@/components/membership/MembershipSummaryPanel';
@@ -23,23 +23,25 @@ export default async function MembershipJoinPage({ params, searchParams }: Props
   return (
     <MembershipFormProvider initialTier={initialTier}>
       <FormPageTemplate
+        heroSize="md"
         hero={{
           eyebrow: t('apply.hero.eyebrow'),
           title: t('apply.hero.title'),
           body: t('apply.hero.body'),
           imageLabel: t('apply.hero.imageLabel'),
+          // Placeholder — see HUMAN-TASKS for real membership photography
+          imageSrc: '/images/arbitrateAD/ab-role-bg.png',
         }}
         formSlot={<MembershipApplicationForm />}
         sidePanelSlot={<MembershipSummaryPanel />}
       >
         <FAQSection eyebrow={t('faqs.eyebrow')} title={t('faqs.title')} items={faqItems} />
-        <CTABanner
+        <ClosingCTASection
           eyebrow={t('cta.eyebrow')}
           title={t('cta.title')}
           body={t('cta.body')}
           primaryCta={{ label: t('cta.primaryCta'), href: `/${locale}/membership/join` }}
           secondaryCta={{ label: t('cta.secondaryCta'), href: `/${locale}/contact` }}
-          variant="dark"
         />
       </FormPageTemplate>
     </MembershipFormProvider>

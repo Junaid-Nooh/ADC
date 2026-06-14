@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import ImagePlaceholder from '@/components/ImagePlaceholder';
 
 const FILTERS = ['all', 'events', 'leadership', 'milestones', 'programmes'] as const;
@@ -47,7 +47,7 @@ export default async function GalleryPage() {
         </div>
       </section>
 
-      <CTABanner
+      <ClosingCTASection
         title={t('cta.title')}
         primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}

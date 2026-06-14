@@ -21,6 +21,7 @@ interface CardData {
   date?: string;
   location?: string;
   imageLabel?: string;
+  imageSrc?: string;
   href?: string;
   ctaLabel?: string;
   name?: string;

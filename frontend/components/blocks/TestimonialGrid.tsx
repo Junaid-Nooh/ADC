@@ -56,14 +56,14 @@ export default function TestimonialGrid({ header, items, note, className = '' }:
           <motion.figure
             key={i}
             variants={reduced ? {} : itemV}
-            className="flex flex-col rounded-card border border-divider bg-surface p-8"
+            className="flex flex-col rounded-card border border-divider bg-surface p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card"
           >
-            <span aria-hidden="true" className="text-display-1 leading-none text-brand/25 mb-4">
+            <span aria-hidden="true" className="text-display-0 leading-none text-brand/30 mb-4">
               &ldquo;
             </span>
             <blockquote className="text-body-md text-foreground-muted flex-1">{item.quote}</blockquote>
             <figcaption className="mt-6 flex items-center gap-4">
-              <span className="flex items-center justify-center w-11 h-11 rounded-full bg-scrim-5 border border-divider text-body-sm font-medium text-foreground-muted">
+              <span className="flex items-center justify-center w-11 h-11 rounded-full bg-brand/10 ring-1 ring-brand/20 text-body-sm font-medium text-brand">
                 {initials(item.name)}
               </span>
               <span className="flex flex-col">

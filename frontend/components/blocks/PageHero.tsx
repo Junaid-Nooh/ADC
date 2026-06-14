@@ -215,12 +215,22 @@ export default function PageHero({
               className="flex items-center gap-4 flex-wrap"
             >
               {cta && (
-                <Button variant="outline-dark" size="lg" href={cta.href} className="self-start">
+                <Button
+                  variant={dark ? 'brand' : 'outline-dark'}
+                  size="lg"
+                  href={cta.href}
+                  className="self-start"
+                >
                   {cta.label}
                 </Button>
               )}
               {secondaryCta && (
-                <Button variant="outline-dark" size="lg" href={secondaryCta.href} className="self-start">
+                <Button
+                  variant={dark ? 'outline-light' : 'outline-dark'}
+                  size="lg"
+                  href={secondaryCta.href}
+                  className="self-start"
+                >
                   {secondaryCta.label}
                 </Button>
               )}

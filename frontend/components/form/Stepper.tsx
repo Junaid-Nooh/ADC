@@ -98,7 +98,14 @@ export default function Stepper({ steps, current, onStepClick, className = '', a
                 )}
                 {label}
               </div>
-              {!isLast && <span aria-hidden="true" className="flex-1 h-px bg-divider ms-3 me-3" />}
+              {!isLast && (
+                <span
+                  aria-hidden="true"
+                  className={`flex-1 h-px ms-3 me-3 transition-colors duration-300 ${
+                    isComplete ? 'bg-brand/40' : 'bg-divider'
+                  }`}
+                />
+              )}
             </li>
           );
         })}

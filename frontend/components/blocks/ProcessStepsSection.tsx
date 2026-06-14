@@ -1,5 +1,8 @@
+'use client';
+
 import Image from 'next/image';
-import ScrollCarousel from '@/components/primitives/ScrollCarousel';
+import { useTranslations } from 'next-intl';
+import Carousel from '@/components/Carousel';
 import SectionHeader from '@/components/SectionHeader';
 
 export interface ProcessStep {
@@ -15,14 +18,18 @@ export interface ProcessStepsSectionProps {
 }
 
 /**
- * Numbered process steps in a horizontal scroll carousel.
+ * Numbered process steps in a horizontal carousel.
  * Each card: large ordinal number → dot-line divider → image → title → body.
+ * Uses the shared `Carousel`, which renders bottom-start nav arrows so later
+ * steps (often cut off at the viewport edge) always have a reach affordance.
  */
 export default function ProcessStepsSection({
   eyebrow,
   title,
   steps,
 }: ProcessStepsSectionProps) {
+  const tc = useTranslations('common');
+
   return (
     <section className="relative page-x section-y-md overflow-hidden">
       <SectionHeader
@@ -33,7 +40,12 @@ export default function ProcessStepsSection({
         className="mb-12"
       />
 
-      <ScrollCarousel>
+      <Carousel
+        itemWidth={460}
+        ariaLabel={title}
+        prevAriaLabel={tc('carousel.prev')}
+        nextAriaLabel={tc('carousel.next')}
+      >
         {steps.map((step, i) => (
           <div key={i} className="shrink-0 snap-start carousel-item-process flex flex-col">
             <p className="text-display-jumbo font-light text-scrim-10 leading-none mb-5">
@@ -57,7 +69,7 @@ export default function ProcessStepsSection({
             <p className="text-body-md text-foreground-muted">{step.body}</p>
           </div>
         ))}
-      </ScrollCarousel>
+      </Carousel>
     </section>
   );
 }

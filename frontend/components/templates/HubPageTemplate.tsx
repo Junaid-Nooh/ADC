@@ -3,7 +3,7 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PageHero from '../blocks/PageHero';
 import StickySubNav from '../StickySubNav';
-import CTABanner from '../blocks/CTABanner';
+import ClosingCTASection from '../blocks/ClosingCTASection';
 
 interface HeroProps {
   eyebrow?: string;
@@ -13,6 +13,8 @@ interface HeroProps {
   secondaryCta?: { label: string; href?: string };
   breadcrumb?: { label: string; href?: string }[];
   imageLabel?: string;
+  imageSrc?: string;
+  showCrosshair?: boolean;
 }
 
 interface AnchorItem {
@@ -23,6 +25,8 @@ interface AnchorItem {
 
 interface HubPageTemplateProps {
   hero: HeroProps;
+  /** Hero height. Defaults to `md`. Use `full` for an immersive landing hero. */
+  heroSize?: 'sm' | 'md' | 'full';
   anchors?: AnchorItem[];
   children: ReactNode;
   closingCta?: {
@@ -31,12 +35,13 @@ interface HubPageTemplateProps {
     body?: string;
     primaryCta?: { label: string; href?: string };
     secondaryCta?: { label: string; href?: string };
-    variant?: 'dark' | 'brand' | 'light';
+    images?: [string, string, string];
   };
 }
 
 export default function HubPageTemplate({
   hero,
+  heroSize = 'md',
   anchors,
   children,
   closingCta,
@@ -44,10 +49,10 @@ export default function HubPageTemplate({
   return (
     <>
       <Navbar />
-      <PageHero {...hero} size="md" />
+      <PageHero {...hero} size={heroSize} />
       {anchors && anchors.length > 0 && <StickySubNav items={anchors} />}
       <main>{children}</main>
-      {closingCta && <CTABanner {...closingCta} />}
+      {closingCta && <ClosingCTASection {...closingCta} />}
       <Footer />
     </>
   );

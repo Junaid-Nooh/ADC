@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
 import SectionHeader from '../SectionHeader';
@@ -15,6 +16,8 @@ export interface FeatureItem {
   body: string;
   /** Small label above the title; ignored when `numbered` is set. */
   eyebrow?: string;
+  /** A single brand-tinted icon above the title; ignored when `numbered` is set. */
+  icon?: ReactNode;
 }
 
 interface FeatureGridProps {
@@ -62,7 +65,10 @@ export default function FeatureGrid({
                 {String(i + 1).padStart(2, '0')}
               </p>
             ) : (
-              item.eyebrow && <p className="text-ui-md text-foreground-subtle mb-2">{item.eyebrow}</p>
+              <>
+                {item.icon && <div className="text-brand mb-4">{item.icon}</div>}
+                {item.eyebrow && <p className="text-ui-md text-foreground-subtle mb-2">{item.eyebrow}</p>}
+              </>
             )}
             <h3 className="text-heading-1 font-medium text-foreground mb-3">{item.title}</h3>
             <p className="text-body-sm text-foreground-muted">{item.body}</p>

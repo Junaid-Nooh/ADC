@@ -941,13 +941,10 @@
         "title": "[TRANSLATE] What Members Gain",
         "o0Title": "[TRANSLATE] Credibility Boost",
         "o0Body": "[TRANSLATE] ADCCI membership signals legitimacy and trustworthiness. Display your membership badge, issue authenticated certificates of origin, and gain recognition across Abu Dhabi's business ecosystem.",
-        "o0ImageLabel": "[TRANSLATE] Member credibility",
         "o1Title": "[TRANSLATE] Government Relations",
         "o1Body": "[TRANSLATE] Direct access to government briefings, policy consultations, and regulatory updates. ADCCI bridges the gap between business and government — ensuring your interests are heard.",
-        "o1ImageLabel": "[TRANSLATE] Government relations",
         "o2Title": "[TRANSLATE] Resource Access",
-        "o2Body": "[TRANSLATE] Unlock a curated library of business tools, market reports, templates, and intelligence resources — plus priority assistance from ADCCI's specialist advisory teams.",
-        "o2ImageLabel": "[TRANSLATE] Resource library"
+        "o2Body": "[TRANSLATE] Unlock a curated library of business tools, market reports, templates, and intelligence resources — plus priority assistance from ADCCI's specialist advisory teams."
       },
       "tiersSection": {
         "eyebrow": "[TRANSLATE] Membership Tiers",

@@ -16,7 +16,6 @@ export default function HubTemplateDemo() {
         { id: 'efa', label: 'EFA', href: '#efa' },
       ]}
       closingCta={{
-        variant: 'dark',
         title: 'Want to learn more?',
         primaryCta: { label: 'Contact us', href: '#' },
         secondaryCta: { label: 'Apply', href: '#' },

@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import Button from '@/components/Button';
 
 export default async function PublicationsPage() {
@@ -50,7 +50,7 @@ export default async function PublicationsPage() {
         </div>
       </section>
 
-      <CTABanner
+      <ClosingCTASection
         title={t('cta.title')}
         primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
       />

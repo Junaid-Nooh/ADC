@@ -9,10 +9,13 @@ interface HeroProps {
   body?: string;
   breadcrumb?: { label: string; href?: string }[];
   imageLabel?: string;
+  imageSrc?: string;
 }
 
 interface FormPageTemplateProps {
   hero: HeroProps;
+  /** Hero height. Defaults to `sm`. */
+  heroSize?: 'sm' | 'md' | 'full';
   formSlot: ReactNode;
   sidePanelSlot?: ReactNode;
   /** Optional sections rendered full-width below the form, before the footer (e.g. FAQ, CTA). */
@@ -21,6 +24,7 @@ interface FormPageTemplateProps {
 
 export default function FormPageTemplate({
   hero,
+  heroSize = 'sm',
   formSlot,
   sidePanelSlot,
   children,
@@ -28,7 +32,7 @@ export default function FormPageTemplate({
   return (
     <>
       <Navbar />
-      <PageHero {...hero} size="sm" />
+      <PageHero {...hero} size={heroSize} />
       <main className="page-x section-y-md">
         <div
           className={`grid gap-12 ${sidePanelSlot ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}

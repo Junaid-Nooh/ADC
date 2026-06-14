@@ -35,14 +35,13 @@ export default function MembershipSummaryPanel() {
           </span>
           <span className="flex flex-col">
             <span className="text-body-md font-medium text-foreground">{tierName}</span>
-            <span className="text-ui-md text-foreground-subtle">{t('annualFeeLabel')}</span>
+            <span className="text-ui-md text-foreground-subtle">
+              {t('annualFeeLabel')}: <span className="text-foreground-muted">{tTiers('priceTbc')}</span>
+            </span>
           </span>
         </div>
-        <div className="rounded-card bg-scrim-5 p-4 mb-4">
-          <p className="text-ui-md text-foreground-subtle mb-1">{t('annualFeeLabel')}</p>
-          <p className="text-body-lg font-medium text-brand">{tTiers('priceTbc')}</p>
-          <p className="text-ui-sm text-foreground-subtle mt-1">{tTiers('priceTbcNote')}</p>
-        </div>
+        {/* Pricing stays a quiet caption, never a slab — matches TierCard */}
+        <p className="text-ui-sm text-foreground-subtle mb-4">{tTiers('priceTbcNote')}</p>
         <TextLink size="sm" direction="end" onClick={() => goTo(0)}>
           {t('changeTier')}
         </TextLink>

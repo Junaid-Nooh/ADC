@@ -155,7 +155,7 @@ Affiliate pages never use `CTABanner`. The "Get Started" section is always built
 </section>
 ```
 
-`CTABanner` (`dark`/`light`/`brand`) is reserved for global and campaign landing pages — never affiliate pages.
+This inline pattern is now codified as the **`ClosingCTASection`** block (`frontend/components/blocks/ClosingCTASection.tsx`) — the **standard closing CTA for every page** (templates render `closingCta` through it). Prefer the block over hand-built JSX. The flat-black `CTABanner` `dark` variant is **retired** for closing CTAs; `CTABanner` `brand`/`light` survive only as deliberate colored accent bands.
 
 ## Button label strings — no arrows
 

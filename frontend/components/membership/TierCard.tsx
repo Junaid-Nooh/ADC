@@ -51,8 +51,8 @@ export default function TierCard({
 }: TierCardProps) {
   return (
     <div
-      className={`relative flex flex-col h-full rounded-card border bg-surface p-8 ${
-        recommended ? 'border-brand' : 'border-divider'
+      className={`group relative flex flex-col h-full rounded-card border bg-surface p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card ${
+        recommended ? 'border-brand ring-1 ring-brand/20 shadow-card' : 'border-divider'
       }`}
     >
       {recommended && (
@@ -65,11 +65,12 @@ export default function TierCard({
       <h3 className="text-display-3 font-medium text-foreground mb-3">{name}</h3>
       <p className="text-body-sm text-foreground-muted mb-6">{description}</p>
 
-      <div className="rounded-card bg-scrim-5 p-4 mb-6">
-        <p className="text-ui-md text-foreground-subtle mb-1">{annualFeeLabel}</p>
-        <p className="text-body-lg font-medium text-brand">{priceTbcLabel}</p>
-        {priceTbcNote && <p className="text-ui-sm text-foreground-subtle mt-1">{priceTbcNote}</p>}
-      </div>
+      {/* Pricing is deliberately quiet — a caption, not a slab. The tier name and
+          feature list lead; accent stays on the Recommended border/badge + CTA. */}
+      <p className="text-ui-md text-foreground-subtle mb-6">
+        {annualFeeLabel}: <span className="text-foreground-muted">{priceTbcLabel}</span>
+        {priceTbcNote && <span className="block mt-1 text-ui-sm">{priceTbcNote}</span>}
+      </p>
 
       <ul className="flex flex-col gap-3 mb-8">
         {features.map((feature, i) => (
