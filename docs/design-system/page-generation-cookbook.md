@@ -113,17 +113,19 @@ The pages keep coming out as "nice SaaS": equal-weight bordered-box grids, tidy 
 
 **Bold and minimal, not timid.** Minimalism here is the discipline that makes a bold move land: few elements, big moves, dramatic negative space, confident scale and type. Be striking. The only things to avoid are gimmick that fights the content or the institution's credibility, and clutter/noise. Negative space, scale, and type are the power moves, not decoration piled on. Minimal but striking is the target, never quiet-and-forgettable and never loud-for-its-own-sake.
 
-**Banned-as-default → editorial alternatives.** Each default SaaS form is banned as the *first reach*; use an editorial alternative or justify the grid if it's genuinely best.
+**Banned-as-default → editorial alternatives.** Each default SaaS form is banned as the *first reach*; use the named block or justify the grid if it's genuinely best. The alternatives in the right column are **real, shipped blocks now** — reach for them, don't rebuild them.
 
-| Default (banned first reach) | Editorial alternatives |
+| Default (banned first reach) | Editorial alternative (the block to reach for) |
 |---|---|
-| Feature/benefit grid (N equal bordered boxes, icon+title+text) | asymmetric feature (one large with imagery, rest secondary); editorial index (numbered rows, big type, hairline rules); alternating image/text bands; large-type statement list, no boxes |
-| Numbered "how it works" step grid (01–04 boxes) | vertical sequence with connective line + oversized numerals; sticky-scroll narrative; stepped/diagonal descent |
-| Stat row (3 stats + dividers) | oversized display numerals as a typographic moment; stats woven into a headline; stats layered over the hero edge; one dominant stat + secondaries |
-| Form + right sidebar (dashboard onboarding) | calm guided flow, one field-group at a time, generous single column, large type; "your selection" as an elegant receipt/ticket, not a card-in-a-card; reassuring inline microcopy (premium concierge/account flows, not SaaS signup) |
-| Generic dark CTA band (text-left, buttons-right) | the established closing treatment from the reference pages; or a full-bleed image-backed closing moment with an oversized typographic invitation |
+| Feature/benefit grid (N equal bordered boxes, icon+title+text) | **`EditorialIndex`** — full-width numbered rows, big type, internal hairline rules. `FeatureGrid` survives only for genuine grids and no-image numbered flows; even then it lifts via surface+shadow, never a hairline box. |
+| Numbered "how it works" step grid (01–04 boxes) | `ProcessStepsSection` (with per-step images) or `FeatureGrid` `numbered` (no images); for a guided in-form sequence, `ReceiptPanel`'s connected vertical "what to expect" list. The move is a sequence with connective motion, not four equal boxes. |
+| Stat row (3 stats + dividers) | **`StatsBar layout="centered"`** — oversized display numerals with a scroll-triggered count-up; or `layout="editorial"` for label/value/desc rows. The grid+dividers layout is for global/campaign bands only. |
+| 3-up pricing / tier cards (the SaaS plans grid) | **`MembershipComparison`** — an editorial feature-rows × tier-columns matrix; the recommended tier reads through a quiet brand-tinted column + badge, never a heavier bordered box, and pricing is stated once in the header. |
+| Form + right sidebar (dashboard onboarding) | the **multi-step guided form** pattern (`useMultiStepForm` + `Stepper` + `FormField`), one field-group at a time in a generous single column; the "your selection" side panel is **`ReceiptPanel`** (an elegant receipt/ticket), never a card-in-a-card. Reassuring inline microcopy — premium concierge, not SaaS signup. |
+| Testimonial / quote cards | **`TestimonialSpotlight`** (type-led rotating featured quote with a `CarouselRail`) for a signature moment, or **`TestimonialGrid`** for a quieter set. Attribution is an honest `<Monogram>`, never a stock face. |
+| Generic dark CTA band (text-left, buttons-right) | **`ClosingCTASection`** — the established image-collage closing treatment, site-wide. The flat-black `CTABanner` `dark` variant is retired for closing CTAs (`brand`/`light` survive as deliberate colored accent bands only). |
 
-**The root fix.** Build the editorial alternatives as real, reusable blocks in `/design-system` (`editorial-index`, `alternating-feature`, `stat-display`, `step-sequence`, `guided-form`, `receipt-panel`, and so on), each composed from tokens, previewable, and registered in `PATTERN-LEDGER.md`. Without this, every section reverts to the grid because the grid is all that exists.
+**The root fix held.** The editorial alternatives above now exist as real, token-composed, previewable blocks (`EditorialIndex`, `MembershipComparison`, `ReceiptPanel`, `TestimonialSpotlight`, `ClosingCTASection`, `StatsBar` `centered`, the guided multi-step form) — exactly because, as predicted, every section reverts to the grid when the grid is all that exists. Keep this honest: when a new editorial composition is earned, build it as a block and register it the same PR, so the *next* page's first reach is editorial, not SaaS. The lesson is structural, not exhortative — adjectives don't fix the drift, blocks do.
 
 **Process.** Run the steal-like-an-artist matrix per section, pick an editorial composition, reskin into the language, run the Purpose test, build it as a reusable block, codify it. The matrix supplies *what good looks like*; this section supplies *what to stop doing*.
 
@@ -138,8 +140,10 @@ The finish layer. A page can have the right composition and still read as a wire
 - **No colour slabs.** Demote metadata and pricing (e.g. "fee to be confirmed") to a quiet caption, not a filled box. Accent appears in only a couple of moments per screen.
 - **Type does the hierarchy.** Tight tracking on large type (≈ -0.02 to -0.03em above 32px); a felt weight/size gap between headline and body.
 - **Solid primary buttons,** real contrast; no ghost buttons that vanish on their background.
+- **CTA pairs are one primary `<Button>` + one secondary `<TextLink>`,** never two equal-weight buttons (that flattens the hierarchy and is a wireframe tell). The text link is tone-aware (`tone="light"` on dark/colored backgrounds). Closing CTAs use `size="sm"`, hero CTAs `size="lg"`. Button groups use `gap-4`.
 - **Heroes are composed,** with a real image and intent, never a text column beside a void. (See Heroes.)
-- **Spacing is a rhythm,** not arbitrary voids; generous ≠ undifferentiated.
+- **Spacing is a rhythm,** not arbitrary voids; generous ≠ undifferentiated. Layout spacing is strictly on the 8pt grid (`gap-5`/`mb-5` = 20px and `mb-3` = 12px are off-grid for structural use). The recurring rhythm: `SectionHeader` carries `mb-12`; a kicker/eyebrow sits tight to its title (`mb-3`, matching `SectionHeader`); a title/heading sits `mb-4` above its body.
+- **Cards lift one way.** The canonical card hover is shadow-only — `transition-shadow hover:shadow-card-hover` on `bg-surface shadow-card`. Don't invent a bespoke `hover:-translate-y-1` + `duration-200` lift on one card while the rest use the shadow pattern; consistency of the lift *is* the finish.
 
 ---
 
@@ -147,12 +151,12 @@ The finish layer. A page can have the right composition and still read as a wire
 
 | Template | Use when | Notes |
 |---|---|---|
-| `HubPageTemplate` | Multi-section hub with optional sticky anchor nav (Membership overview, Grow, Affiliates hub) | `anchors` → sticky sub-nav; `closingCta` → CTABanner. Hero size `md`. |
-| `DetailPageTemplate` | Single-focus inner page with optional closing CTA (programme/affiliate/news detail) | Hero + children + `closingCta`. |
-| `ListingPageTemplate` | Filter + cards + pagination (Events, News, Directory) | Hero `sm`. |
-| `FormPageTemplate` | Form + optional side panel + optional full-width `headerSlot` (Contact, Membership Application) | Hero `sm`. `headerSlot` holds a Stepper above the form/side-panel grid. |
-| `ContentPageTemplate` | Minimal hero + prose children (About, Vision) | — |
-| None (direct composition) | Reference-grade pages that compose sections directly (Home, affiliate deep-dives) | You own the `relative z-[20] bg-surface` post-hero wrapper per `global-line-depth.md`. |
+| `HubPageTemplate` | Multi-section hub with optional sticky anchor nav (Membership overview, Grow, Affiliates hub) | `anchors` → sticky sub-nav; `closingCta` → `ClosingCTASection`. `heroSize` `md` (default) or `full`. |
+| `DetailPageTemplate` | Single-focus inner page with optional closing CTA (programme/affiliate/news detail) | Hero + children + `closingCta` → `ClosingCTASection`. Hero `md`. |
+| `ListingPageTemplate` | Filter + cards + pagination (Events, News, Directory) | Hero `md`. |
+| `FormPageTemplate` | Form + optional side panel + full-width sections below (Contact, Membership Application) | `heroSize` `md`/`full`; `formSlot` + optional `sidePanelSlot` (the live-summary receipt) + full-width `children` (FAQ, closing CTA) below the grid. The Stepper renders *inside* the form component, not a template slot. |
+| `ContentPageTemplate` | Minimal hero + prose children (About, Vision) | Hero `md`. |
+| None (direct composition) | Reference-grade pages that compose sections directly (Home, affiliate deep-dives) | You own the `relative z-[20] bg-surface` post-hero wrapper per `global-line-depth.md`. Template-based pages don't carry the global line track, so they don't need it. |
 
 Templates render Navbar + `PageHero` + children + Footer for you. **No breadcrumbs** — do not pass a `breadcrumb` prop.
 
@@ -170,14 +174,14 @@ Hero treatment (size, whether it's a full Ken Burns photo or a lighter `sm` band
 
 ```tsx
 hero={{
-  eyebrow: t('hero.eyebrow'),
-  title: t('hero.title'),
-  body: t('hero.body'),
-  imageSrc: '/images/placeholders/hero-neutral.png', // shared neutral placeholder — real art is a HUMAN-TASK
+  title: t('hero.title'),                             // one confident descriptive line — fold the standfirst in
+  cta: { label: t('hero.cta'), href: `/${locale}/membership/join` },
+  imageSrc: '/images/placeholders/hero-neutral.png',  // shared neutral placeholder — real art is a HUMAN-TASK
   imageLabel: 'Page Name',                            // alt/label fallback only
 }}
 ```
 
+- **Hero copy is the title alone** (per `design-system.md`). A `PageHero` of any size carries one descriptive title + the CTA(s) — **no `eyebrow`, no `body`.** Whatever you'd have put in the standfirst gets folded into the title so a single confident line does the work. Eyebrow + body still belong on in-page `<SectionHeader>`s. The one exception is the glass-panel variant (`panel` prop / `<AffiliateHeroSection>`), whose card carries an eyebrow by spec.
 - `imageSrc` must point at a **non-empty** file. `next/image` fails silently on 0-byte files (`placeholder-hero.png` is 0 bytes — do **not** use it). Verify with `ls -la`.
 - `imageSrc` must be allowed by every template's `HeroProps` — thread it through if you add a new template.
 - `dark` defaults to `true` (the vignette); keep it for any photo hero.
@@ -197,7 +201,7 @@ Grey/black placeholder blocks are the single biggest "this is a wireframe" tell 
 ### Honest placeholders that still look polished
 
 The difference between "visibly placeholder" and "looks broken":
-- **Person you don't have a photo of** → a styled monogram/initial avatar or a tasteful neutral silhouette in the system's treatment. Honest and intentional. **Not** a stock face (implies a real person), **not** a grey diagonal-stripe box (reads as broken).
+- **Person you don't have a photo of** → the **`<Monogram>`** primitive (`components/primitives/Monogram.tsx`) — a styled initials avatar (tone/size aware) — or a tasteful neutral silhouette in the system's treatment. Honest and intentional. **Not** a stock face (implies a real person), **not** a grey diagonal-stripe box (reads as broken).
 - **Thing/place you don't have** → a branded placeholder card in the imagery treatment, not a raw grey block.
 - **Figures** → `000+` text, as in Content honesty.
 - The grey `ImagePlaceholder` is now reserved for genuine dev scaffolding only — never on a finished page.
@@ -280,15 +284,14 @@ Non-negotiable for an institutional site. Most is inherited from templates/block
 The flagship form pattern (Membership Application; Contact will reuse it) is **dependency-free** (no react-hook-form/zod) and lives at `frontend/components/membership/MembershipApplicationForm.tsx`, demoed at `/design-system/templates/membership-application`.
 
 Building blocks (all in `components/form/` unless noted; see `PATTERN-LEDGER.md` → Form components):
-- `FormField` — label + control + error/hint wrapper, `${htmlFor}-error` id convention. **Use this; don't hand-compose label+control+error.**
-- `Input` / `Select` / `Textarea` — set `invalid` + `aria-describedby={errors[x] ? "${id}-error" : undefined}`.
-- `Checkbox` — consent/opt-in; whole label is the 44px target.
-- `FileUpload` (`'use client'`) — click+drag dropzone, selected-file chip, `accept`/`maxBytes`.
-- `Stepper` (`components/Stepper.tsx`) — multi-step indicator; goes in `FormPageTemplate.headerSlot`.
-- `TierCard` (`components/TierCard.tsx`) — static (info + CTA) or selectable (`role="radio"`) tier card.
+- `useMultiStepForm` — the generic config-driven state machine (step index, values, per-field errors as i18n keys, touched, submitted). `next()` validates only the current step and gates advance; `back()`/`goTo()` move among visited steps. Domain-agnostic — pass a step/field/validator config. This is the engine; the membership form is just config + field set on top of it.
+- `FormField` — label + control + error/hint wrapper, `${htmlFor}-error` id convention, render-prop that wires `id`/`aria-invalid`/`aria-describedby` onto any control. **Use this; don't hand-compose label+control+error.**
+- `Input` / `Select` / `Textarea` — set `invalid`; `FormField` supplies the aria wiring. Focus is a soft `ring-brand/30` + `border-brand` (the deliberate input treatment — not the offset button ring).
+- `Stepper` (`components/form/Stepper.tsx`) — multi-step indicator with an animated `layoutId` fill. It renders **inside the form component** (top of the form), not a template slot.
 - `lib/form-validation.ts` — pure validators returning an i18n key (`validation.*`) or `null`; resolve with `t(key)`.
+- Consent checkbox and file-upload dropzone are composed inline inside the form (whole label is the 44px target; the dashed dropzone is one of the legitimate hairline exceptions). There is no `Checkbox`/`FileUpload` component to import — keep them as inline field patterns unless a second use earns extraction.
 
-Pattern shape: controlled `useState` model → per-step `collectErrors()` on Continue/Submit → inline `FieldError` ("what went wrong + how to fix") → live selection summary side panel → in-page **success state** (no backend yet; submit just flips to success — flag the real endpoint as a HUMAN-TASK). Errors and labels are RTL-safe via logical properties. Guard motion with `useReducedMotion()`.
+Pattern shape: `useMultiStepForm` model → per-step validation on Continue/Submit gates advance → inline `FieldError` ("what went wrong + how to fix") → live selection summary side panel rendered as a **`ReceiptPanel`** (`MembershipSummaryPanel` is the data wrapper) → in-page **success state** (no backend yet; submit just flips to success — flag the real endpoint as a HUMAN-TASK). Errors and labels are RTL-safe via logical properties. Guard motion with `useReducedMotion()`.
 
 ---
 
@@ -307,8 +310,10 @@ Pattern shape: controlled `useState` model → per-step `collectErrors()` on Con
 
 If you invent or refine a component:
 1. Add it to the relevant `/design-system` route (`components`, `blocks`, or a `templates/*` demo) with placeholder/sample props. Interactive demos that need handlers go in a small `'use client'` showcase rendered by the server page.
-2. Register it in `PATTERN-LEDGER.md` (correct section: Blocks / Templates / Primitives / Form components / Composition rules) with a one-line rationale and a **supersession flag** if it improves on an older pattern.
+2. Register it in `PATTERN-LEDGER.md` (correct section: Blocks / Templates / Primitives / Form components / Composition rules) with a one-line rationale and a **supersession flag** if it improves on an older pattern. Export it from the relevant barrel (`components/blocks/index.ts`, `components/form/index.ts`). When something is *superseded* (e.g. `TierCard` → `MembershipComparison`), delete it and flip the ledger row — don't leave a dead component and a stale "canonical" line.
 3. New design values become tokens in `globals.css @theme` — no one-off colors or magic numbers.
+4. **Motion is codified too.** Durations, easings, and transitions live in `lib/motion.ts` — never inline in a component, even bespoke cinematic values. If a signature section needs a 0.9s slide or a 1.6s line-draw that exceeds the base scale, add a named token (`transitions.slideIn`, `transitions.draw`, `DURATION.count`) rather than a magic number. Orchestration `delay`s may stay inline; the duration/easing may not.
+5. **Extract on the second use.** The moment the same helper, inline SVG, or sub-structure appears twice, lift it: a shared `lib/*` util (e.g. `lib/initials.ts`), a single-purpose icon following the `IconArrow` convention (e.g. `IconCheck`), or a primitive (e.g. `Monogram`). Two copies is the signal; don't wait for three.
 
 ---
 
@@ -324,6 +329,28 @@ Verification checks correctness. This checks whether the page is *good*. Run it 
 - **Coherence test.** Does the surface alternation read as rhythm, with no two adjacent sections on the same tint and no doubled CTAs?
 
 If a section fails, fix it here, not after a human flags it. This is the backstop against all three drifts: the wireframe (undercooked), the showreel (loud gimmick), and the boring (clean but forgettable SaaS).
+
+---
+
+## Normalize pass — the finishing sweep
+
+The Quality bar judges whether the page is *good*; this sweep makes the code *clean and on-system*. Run it once the page composes, before (or alongside) verification — and run it again whenever you've built a cluster of new blocks, because that's exactly when hand-rolled drift accumulates. It's "the kind of thing I do to polish these pages," made mechanical.
+
+**The sweep, in order:**
+1. **Tokens, not raw values.** No hex, named Tailwind colors, arbitrary `[...px]` utilities, or `style={{}}` for anything a token covers. (`/ds-check` greps this.)
+2. **Logical properties only.** No `ml/mr/pl/pr/left/right/text-left/...`. (`/rtl-check`.)
+3. **On the 8pt grid.** Layout spacing is `gap-4/6/8/...` and `mb-4/8/12/...`; `gap-5`/`mb-5` (20px) and structural `mb-3`/`gap-3` (12px) are off-grid. Kicker→title stays `mb-3` (the canonical `SectionHeader` exception); title→body is `mb-4`.
+4. **Highest layer that fits.** A hand-built CTA pair → `ClosingCTASection`; ad-hoc card JSX → `Card`/`FeatureGrid`; an inline section header → `SectionHeader`; a bespoke quote → `TestimonialGrid`/`TestimonialSpotlight`. If you wrote significant ad-hoc JSX, a block is missing — build it (see *When the system isn't enough*).
+5. **Motion codified.** No inline `duration:`/`ease:` in components; named tokens from `lib/motion.ts` (see Codify). No bespoke one-off card hover when the canonical shadow lift exists.
+6. **Extract duplication.** Same helper / inline SVG / sub-structure twice → lift to `lib/*` / a shared icon / a primitive (see Codify step 5).
+
+**Verify each finding against the actual rule before you "fix" it.** A normalize sweep (yours or an agent's) over-flags; churning false positives is its own defect. The ones that bit us, all *correct as written*:
+- **The global-line `z-[20] bg-surface` wrapper** is only needed on pages that render `GlobalLineTrack` (home + direct-composition). Template-based pages don't carry it — adding the wrapper there is a wrong, site-wide change.
+- **Form input focus rings** are a deliberate soft `ring-brand/30` + `border-brand`, *not* the offset button ring. Don't "fix" them to match buttons.
+- **Internal row rules** (`border-t`/`border-b` between list rows, e.g. `EditorialIndex`) and the **dashed file-upload dropzone** are allowed — the no-hairline rule is about *card edges* and *section dividers*, not these.
+- A `SectionHeader`'s built-in `whileInView` already reveals a server-component section's children — it isn't "missing an entrance animation."
+
+And **scope to what this change introduced.** When a stub page only had `CTABanner` swapped for `ClosingCTASection`, its pre-existing `bg-white`/`border-b` body is not yours to rewrite in this pass. Distinguish branch-introduced drift from pre-existing debt; note the latter, don't silently churn it.
 
 ---
 
@@ -364,10 +391,11 @@ Every page PR description includes this, checked off, each item linking back to 
 **Build**
 - [ ] Composed from system blocks; no significant ad-hoc Tailwind/JSX
 - [ ] No default SaaS composition shipped without justification (feature grid / step grid / stat row / form-with-sidebar / generic CTA band); editorial alternative used or the grid justified
-- [ ] Anything new/refined is codified in /design-system + PATTERN-LEDGER (this PR), with supersession flags
-- [ ] Hero has a real, non-empty imageSrc (not grey, not 0-byte, not another page's art) and a composed layout
-- [ ] Refinement bar met: surface hierarchy not hairline borders; one icon per feature card; no colour slabs; tight large-type tracking; solid (not ghost) primary buttons
+- [ ] Anything new/refined is codified in /design-system + PATTERN-LEDGER + the barrel (this PR), with supersession flags; superseded components deleted, not left dead
+- [ ] Hero is title-only (no eyebrow/body, except the glass-panel variant) with a real, non-empty imageSrc (not grey, not 0-byte, not another page's art) and a composed layout
+- [ ] Refinement bar met: surface hierarchy not hairline borders; one icon per feature card; no colour slabs; tight large-type tracking; solid (not ghost) primary buttons; CTA pairs are one Button + one TextLink (never two equal buttons)
 - [ ] Surface alternation correct; no border-line section separators
+- [ ] Normalize sweep done: on the 8pt grid, logical props only, motion codified in lib/motion.ts, duplication extracted; findings verified against the actual rule (no churned false positives or pre-existing debt)
 - [ ] One bold move, supported by clean sections so it lands
 
 **Content**
@@ -412,11 +440,11 @@ Hero, intro/about, programme phases, eligibility, application steps, related pro
 | Eligibility checklist | none yet → propose `Checklist` block if it reappears | invent (if reused) |
 | Application steps | `ProgrammeStrip` | reuse |
 | Related programmes | `CardGrid` (variant=`affiliate`, columns=3) | reuse |
-| Closing CTA | `CTABanner` (via `closingCta` prop) | reuse |
+| Closing CTA | `ClosingCTASection` (via `closingCta` prop) | reuse |
 
 ### Step 3 — Translations
 
-Add keys to both `en.json` and `ar.json` under one namespace (`chamberBoost`): `hero.{eyebrow,title,body,cta}`, `about.{title,body}`, `phases.{title,body}`, `phase{0..3}.{title,body}`, `step{0..2}.{eyebrow,title,body,feat0,feat1,cta}`, `related.{title,item0..2.{title,body,href}}`, `closing.{title,applyCta,contactCta}`. AR values get `[TRANSLATE]` until ready.
+Add keys to both `en.json` and `ar.json` under one namespace (`chamberBoost`): `hero.{title,cta}` (title only — no eyebrow/body on the hero), `about.{eyebrow,title,body}`, `phases.{title,body}`, `phase{0..3}.{title,body}`, `step{0..2}.{eyebrow,title,body,feat0,feat1,cta}`, `related.{title,item0..2.{title,body,href}}`, `closing.{title,applyCta,contactCta}`. AR values get `[TRANSLATE]` until ready.
 
 ### Step 4 — Page file
 
@@ -435,17 +463,15 @@ export default async function ChamberBoostPage({
   return (
     <DetailPageTemplate
       hero={{
-        eyebrow: t('hero.eyebrow'),
-        title: t('hero.title'),
-        body: t('hero.body'),
+        title: t('hero.title'),                            // title only — fold the standfirst in
         cta: { label: t('hero.cta'), href: `/${locale}/membership/join` },
         imageSrc: '/images/placeholders/hero-neutral.png', // real art → HUMAN-TASK
       }}
       closingCta={{
-        variant: 'brand',
         title: t('closing.title'),
         primaryCta: { label: t('closing.applyCta'), href: `/${locale}/membership/join` },
         secondaryCta: { label: t('closing.contactCta'), href: `/${locale}/contact` },
+        // no `variant` — ClosingCTASection is image-collage; pass `images` to override the default trio
       }}
     >
       <section className="page-x section-y-md">
@@ -508,6 +534,6 @@ Run the Quality bar (is the phases section a real signature or just three cards?
 Significant ad-hoc JSX after the loop is **signal, not failure**:
 - A block is **missing** → build it in `blocks/` (or a component in `components/`), codify it.
 - A token is **missing** → add it to `globals.css @theme`.
-- The wireframe has a section nothing covers, or the content deserves better than the nearest block → a new or refined block is warranted (this is how `TierCard`, `TestimonialGrid`, and the multi-step form pattern were born).
+- The wireframe has a section nothing covers, or the content deserves better than the nearest block → a new or refined block is warranted (this is how `MembershipComparison`, `EditorialIndex`, `TestimonialSpotlight`, `ReceiptPanel`, and the multi-step form pattern were born — each replacing a SaaS default with an editorial composition).
 
 Inventing better components is encouraged — but the new thing must speak the visual language, be token-only and RTL-aware, and land in `PATTERN-LEDGER.md` the same PR. The vocabulary grows; the language doesn't get reinterpreted per page.
