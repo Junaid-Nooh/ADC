@@ -1551,28 +1551,37 @@
   },
   "businessMatchmaking": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Business Matchmaking",
-      "title": "[TRANSLATE] The Right Partner, Delivered.",
-      "body": "[TRANSLATE] Curated B2B introductions that connect Abu Dhabi companies with qualified buyers, suppliers, and partners — locally and internationally."
-    },
-    "about": {
-      "eyebrow": "[TRANSLATE] The Programme",
-      "title": "[TRANSLATE] Connections That Create Contracts",
-      "body": "[TRANSLATE] ADCCI's Business Matchmaking programme goes beyond referrals — our team qualifies every introduction, ensuring that every meeting is commercially relevant and positioned for real outcomes.",
-      "cta": "[TRANSLATE] Apply for Matchmaking →"
+      "title": "[TRANSLATE] Curated B2B introductions — not cold contacts — connecting Abu Dhabi companies with qualified buyers, suppliers, and partners"
     },
     "how": {
-      "eyebrow": "[TRANSLATE] How It Works",
-      "title": "[TRANSLATE] From Application to Meeting",
-      "s0": "[TRANSLATE] Profile your business and define your ideal partner or buyer",
-      "s1": "[TRANSLATE] Our team identifies and qualifies matches from our network of 30,000+ members",
-      "s2": "[TRANSLATE] Structured introductions are arranged — in-person or virtual",
-      "s3": "[TRANSLATE] Follow-up support from our BC&S team to progress the relationship"
+      "eyebrow": "[TRANSLATE] How matchmaking works",
+      "title": "[TRANSLATE] From profile to partnership",
+      "s0Title": "[TRANSLATE] Profile your business",
+      "s0Body": "[TRANSLATE] Tell us who you are and define your ideal partner, buyer, or supplier.",
+      "s1Title": "[TRANSLATE] We qualify the match",
+      "s1Body": "[TRANSLATE] Our team identifies and vets relevant counterparts from a network of 30,000+ members.",
+      "s2Title": "[TRANSLATE] Meet, with intent",
+      "s2Body": "[TRANSLATE] Structured introductions are arranged in person or virtually — every meeting commercially relevant.",
+      "s3Title": "[TRANSLATE] Progress the relationship",
+      "s3Body": "[TRANSLATE] Follow-up support from our team to move from a first meeting to real outcomes."
     },
-    "cta": {
-      "title": "[TRANSLATE] Find Your Next Partner",
-      "applyCta": "[TRANSLATE] Apply Now →",
-      "contactCta": "[TRANSLATE] Contact the Team →"
+    "request": {
+      "eyebrow": "[TRANSLATE] Get started",
+      "title": "[TRANSLATE] Request a match",
+      "body": "[TRANSLATE] Share a little about your business and what you're looking for. Our team handles the rest.",
+      "company": "[TRANSLATE] Company name",
+      "email": "[TRANSLATE] Work email",
+      "sector": "[TRANSLATE] Your sector",
+      "sectorPlaceholder": "[TRANSLATE] e.g. Manufacturing, Technology, Logistics",
+      "looking": "[TRANSLATE] What partner are you looking for?",
+      "lookingPlaceholder": "[TRANSLATE] Describe your ideal buyer, supplier, or partner…",
+      "submit": "[TRANSLATE] Request a match",
+      "successTitle": "[TRANSLATE] Request received",
+      "successBody": "[TRANSLATE] Our matchmaking team will review your request and be in touch. (Demo only — no data is sent.)"
+    },
+    "form": {
+      "required": "[TRANSLATE] This field is required",
+      "invalidEmail": "[TRANSLATE] Enter a valid email address"
     }
   },
   "marketExpansion": {
@@ -1654,58 +1663,183 @@
   },
   "globalTendersHub": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Global Tenders Hub",
-      "title": "[TRANSLATE] Access Tenders Across 170+ Countries",
-      "body": "[TRANSLATE] ADCCI's Global Tenders Hub aggregates government, SOE, and corporate procurement opportunities from across Abu Dhabi and our international partner network."
+      "title": "[TRANSLATE] Government, state-owned, and corporate tenders from Abu Dhabi and 170+ partner markets — in one place"
     },
-    "about": {
-      "eyebrow": "[TRANSLATE] The Platform",
-      "title": "[TRANSLATE] Procurement Opportunities at Scale",
-      "body": "[TRANSLATE] The Global Tenders Hub gives ADCCI members direct access to verified tender opportunities across Abu Dhabi and internationally — all in one platform.",
-      "cta": "[TRANSLATE] Browse Tenders →"
+    "notice": {
+      "text": "[TRANSLATE] The tenders below are illustrative examples, not live opportunities. Verified tenders will appear here once the procurement feed is connected.",
+      "aria": "[TRANSLATE] Illustrative sample notice"
     },
-    "features": {
-      "f0Title": "[TRANSLATE] Abu Dhabi Government Tenders",
-      "f0Body": "[TRANSLATE] Direct access to active procurement opportunities from Abu Dhabi's government entities and SOEs.",
-      "f1Title": "[TRANSLATE] International Opportunities",
-      "f1Body": "[TRANSLATE] Tenders from ADCCI's global chamber network across 170+ countries.",
-      "f2Title": "[TRANSLATE] Supplier Qualification",
-      "f2Body": "[TRANSLATE] ADCCI helps members qualify for tender participation — with training, documentation, and introduction support."
+    "listing": {
+      "searchPlaceholder": "[TRANSLATE] Search tenders…",
+      "searchAria": "[TRANSLATE] Search tenders",
+      "filtersAria": "[TRANSLATE] Filter tenders by issuer",
+      "ctaFallback": "[TRANSLATE] View tender",
+      "filterAll": "[TRANSLATE] All",
+      "filterGov": "[TRANSLATE] Government",
+      "filterSoe": "[TRANSLATE] State-owned",
+      "filterCorp": "[TRANSLATE] Corporate",
+      "sampleBody": "[TRANSLATE] Illustrative listing — full tender details and documents will appear here once the feed is connected.",
+      "emptyTitle": "[TRANSLATE] No tenders match your filters",
+      "emptyBody": "[TRANSLATE] Try a broader search, or set up alerts to hear when matching tenders open.",
+      "emptyCta": "[TRANSLATE] Set up tender alerts"
     },
-    "cta": {
-      "title": "[TRANSLATE] Unlock Procurement Opportunities",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "tendersCta": "[TRANSLATE] Browse Tenders →"
+    "samples": {
+      "s0Type": "[TRANSLATE] Government",
+      "s0Title": "[TRANSLATE] Infrastructure works framework agreement",
+      "s0Meta": "[TRANSLATE] Closing 30 Jun 2026",
+      "s0Tag0": "[TRANSLATE] Abu Dhabi",
+      "s0Tag1": "[TRANSLATE] Construction",
+      "s0Category": "gov",
+      "s1Type": "[TRANSLATE] State-owned",
+      "s1Title": "[TRANSLATE] Utilities supply and maintenance",
+      "s1Meta": "[TRANSLATE] Closing 15 Jul 2026",
+      "s1Tag0": "[TRANSLATE] Abu Dhabi",
+      "s1Tag1": "[TRANSLATE] Energy",
+      "s1Category": "soe",
+      "s2Type": "[TRANSLATE] Corporate",
+      "s2Title": "[TRANSLATE] Logistics and freight services",
+      "s2Meta": "[TRANSLATE] Closing 31 Jul 2026",
+      "s2Tag0": "[TRANSLATE] GCC",
+      "s2Tag1": "[TRANSLATE] Logistics",
+      "s2Category": "corp",
+      "s3Type": "[TRANSLATE] Government",
+      "s3Title": "[TRANSLATE] Healthcare equipment procurement",
+      "s3Meta": "[TRANSLATE] Closing 12 Aug 2026",
+      "s3Tag0": "[TRANSLATE] Abu Dhabi",
+      "s3Tag1": "[TRANSLATE] Healthcare",
+      "s3Category": "gov",
+      "s4Type": "[TRANSLATE] State-owned",
+      "s4Title": "[TRANSLATE] IT systems integration programme",
+      "s4Meta": "[TRANSLATE] Closing 28 Aug 2026",
+      "s4Tag0": "[TRANSLATE] Abu Dhabi",
+      "s4Tag1": "[TRANSLATE] Technology",
+      "s4Category": "soe",
+      "s5Type": "[TRANSLATE] Corporate",
+      "s5Title": "[TRANSLATE] Facilities management contract",
+      "s5Meta": "[TRANSLATE] Closing 09 Sep 2026",
+      "s5Tag0": "[TRANSLATE] GCC",
+      "s5Tag1": "[TRANSLATE] Facilities",
+      "s5Category": "corp"
+    },
+    "how": {
+      "eyebrow": "[TRANSLATE] Bidding with the Chamber",
+      "title": "[TRANSLATE] How to bid",
+      "s0Title": "[TRANSLATE] Review the opportunity",
+      "s0Body": "[TRANSLATE] Check eligibility, scope, and documents — the Chamber's team can help you assess fit before you commit.",
+      "s1Title": "[TRANSLATE] Prepare your submission",
+      "s1Body": "[TRANSLATE] Compile qualifications and pricing, with support on documentation and supplier registration where needed.",
+      "s2Title": "[TRANSLATE] Submit and track",
+      "s2Body": "[TRANSLATE] Submit through the issuing authority and stay updated on outcomes and follow-on opportunities."
+    },
+    "alerts": {
+      "eyebrow": "[TRANSLATE] Stay ahead",
+      "title": "[TRANSLATE] Set up tender alerts",
+      "body": "[TRANSLATE] Tell us your sectors and markets, and we'll let you know when matching tenders open.",
+      "company": "[TRANSLATE] Company name",
+      "email": "[TRANSLATE] Work email",
+      "sectors": "[TRANSLATE] Sectors of interest",
+      "sectorsPlaceholder": "[TRANSLATE] e.g. Construction, Energy, Technology",
+      "submit": "[TRANSLATE] Set up alerts",
+      "successTitle": "[TRANSLATE] You're on the list",
+      "successBody": "[TRANSLATE] We'll email you when tenders matching your sectors open. (Demo only — no data is sent.)"
+    },
+    "form": {
+      "required": "[TRANSLATE] This field is required",
+      "invalidEmail": "[TRANSLATE] Enter a valid email address"
     }
   },
   "internationalOpportunities": {
     "hero": {
-      "eyebrow": "[TRANSLATE] International Opportunities",
-      "title": "[TRANSLATE] Abu Dhabi's Gateway to the World",
-      "body": "[TRANSLATE] ADCCI's international programme connects member businesses with opportunities across priority markets — from bilateral trade to joint ventures."
+      "title": "[TRANSLATE] Tenders, partnerships, and ventures sourced through Abu Dhabi Chamber's global network and bilateral agreements"
     },
-    "about": {
-      "eyebrow": "[TRANSLATE] The Programme",
-      "title": "[TRANSLATE] Structured Access to Global Markets",
-      "body": "[TRANSLATE] Leveraging Abu Dhabi's strategic position and ADCCI's global network of 170+ chamber partnerships, we create structured pathways for member businesses to access international markets.",
-      "cta": "[TRANSLATE] Learn More →"
+    "notice": {
+      "text": "[TRANSLATE] The opportunities below are illustrative examples, not live listings. Real opportunities will appear here once the partner feed is connected.",
+      "aria": "[TRANSLATE] Illustrative sample notice"
     },
-    "markets": {
-      "eyebrow": "[TRANSLATE] Priority Markets",
-      "title": "[TRANSLATE] Where We Focus",
-      "m0": "[TRANSLATE] India",
-      "m1": "[TRANSLATE] China",
-      "m2": "[TRANSLATE] Germany",
-      "m3": "[TRANSLATE] USA",
-      "m4": "[TRANSLATE] UK",
-      "m5": "[TRANSLATE] Singapore",
-      "m6": "[TRANSLATE] Saudi Arabia",
-      "m7": "[TRANSLATE] Egypt"
+    "listing": {
+      "searchPlaceholder": "[TRANSLATE] Search opportunities…",
+      "searchAria": "[TRANSLATE] Search opportunities",
+      "filtersAria": "[TRANSLATE] Filter opportunities by type",
+      "ctaFallback": "[TRANSLATE] View details",
+      "filterAll": "[TRANSLATE] All",
+      "filterJv": "[TRANSLATE] Joint venture",
+      "filterPartner": "[TRANSLATE] Partnership",
+      "filterEntry": "[TRANSLATE] Market entry",
+      "sampleBody": "[TRANSLATE] Illustrative listing — full opportunity details will appear here once the partner feed is connected.",
+      "emptyTitle": "[TRANSLATE] No opportunities match your filters",
+      "emptyBody": "[TRANSLATE] Try a broader search, or register your interest to hear about new opportunities first.",
+      "emptyCta": "[TRANSLATE] Register your interest"
     },
-    "cta": {
-      "title": "[TRANSLATE] Go Global with ADCCI",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "missionsCta": "[TRANSLATE] View Trade Missions →"
+    "samples": {
+      "s0Type": "[TRANSLATE] Joint venture",
+      "s0Title": "[TRANSLATE] Technology partnership opportunity",
+      "s0Meta": "[TRANSLATE] Deadline 30 Jun 2026",
+      "s0Tag0": "[TRANSLATE] Southeast Asia",
+      "s0Tag1": "[TRANSLATE] Technology",
+      "s0Category": "jv",
+      "s1Type": "[TRANSLATE] Partnership",
+      "s1Title": "[TRANSLATE] Manufacturing sector partnership",
+      "s1Meta": "[TRANSLATE] Deadline 15 Jul 2026",
+      "s1Tag0": "[TRANSLATE] India",
+      "s1Tag1": "[TRANSLATE] Manufacturing",
+      "s1Category": "partner",
+      "s2Type": "[TRANSLATE] Market entry",
+      "s2Title": "[TRANSLATE] Distribution and market-entry mandate",
+      "s2Meta": "[TRANSLATE] Deadline 31 Aug 2026",
+      "s2Tag0": "[TRANSLATE] Europe",
+      "s2Tag1": "[TRANSLATE] Consumer goods",
+      "s2Category": "entry",
+      "s3Type": "[TRANSLATE] Joint venture",
+      "s3Title": "[TRANSLATE] Renewable energy co-investment",
+      "s3Meta": "[TRANSLATE] Deadline 20 Sep 2026",
+      "s3Tag0": "[TRANSLATE] GCC",
+      "s3Tag1": "[TRANSLATE] Energy",
+      "s3Category": "jv",
+      "s4Type": "[TRANSLATE] Partnership",
+      "s4Title": "[TRANSLATE] Logistics and supply-chain alliance",
+      "s4Meta": "[TRANSLATE] Deadline 10 Oct 2026",
+      "s4Tag0": "[TRANSLATE] China",
+      "s4Tag1": "[TRANSLATE] Logistics",
+      "s4Category": "partner",
+      "s5Type": "[TRANSLATE] Market entry",
+      "s5Title": "[TRANSLATE] Healthcare services market entry",
+      "s5Meta": "[TRANSLATE] Deadline 28 Oct 2026",
+      "s5Tag0": "[TRANSLATE] Saudi Arabia",
+      "s5Tag1": "[TRANSLATE] Healthcare",
+      "s5Category": "entry"
+    },
+    "how": {
+      "eyebrow": "[TRANSLATE] How matching works",
+      "title": "[TRANSLATE] From interest to introduction",
+      "s0Title": "[TRANSLATE] Tell us what you're after",
+      "s0Body": "[TRANSLATE] Share your target markets and the kind of opportunity you want — a venture, a partner, or a route to market.",
+      "s1Title": "[TRANSLATE] We source and qualify",
+      "s1Body": "[TRANSLATE] Our international team draws on chambers, embassies, and partner networks to surface opportunities that fit.",
+      "s2Title": "[TRANSLATE] We make the introduction",
+      "s2Body": "[TRANSLATE] Qualified opportunities come to you with context, and the Chamber supports the first conversations."
+    },
+    "register": {
+      "eyebrow": "[TRANSLATE] Get matched",
+      "title": "[TRANSLATE] Register your interest",
+      "body": "[TRANSLATE] Tell us your target markets and what you're looking for, and our team will surface relevant opportunities.",
+      "company": "[TRANSLATE] Company name",
+      "email": "[TRANSLATE] Work email",
+      "market": "[TRANSLATE] Target market",
+      "marketPlaceholder": "[TRANSLATE] Select a market",
+      "marketIndia": "[TRANSLATE] India",
+      "marketChina": "[TRANSLATE] China",
+      "marketEurope": "[TRANSLATE] Europe",
+      "marketGcc": "[TRANSLATE] GCC",
+      "marketOther": "[TRANSLATE] Other / multiple",
+      "objectives": "[TRANSLATE] What are you looking for?",
+      "objectivesPlaceholder": "[TRANSLATE] Briefly describe your goals…",
+      "submit": "[TRANSLATE] Register interest",
+      "successTitle": "[TRANSLATE] Thank you",
+      "successBody": "[TRANSLATE] Our international team will be in touch about relevant opportunities. (Demo only — no data is sent.)"
+    },
+    "form": {
+      "required": "[TRANSLATE] This field is required",
+      "invalidEmail": "[TRANSLATE] Enter a valid email address"
     }
   },
   "innovate": {
@@ -1825,44 +1959,86 @@
   },
   "tradeMissions": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Trade Missions",
-      "title": "[TRANSLATE] Trade Corridors Built for Business",
-      "body": "[TRANSLATE] ADCCI's Trade Missions programme creates structured bilateral trade pathways between Abu Dhabi and priority international markets."
+      "title": "[TRANSLATE] Structured bilateral trade missions between Abu Dhabi and priority markets, with Chamber support at every stage"
     },
-    "about": {
-      "eyebrow": "[TRANSLATE] The Programme",
-      "title": "[TRANSLATE] Connecting Markets. Creating Opportunity.",
-      "body": "[TRANSLATE] Trade Missions leverages ADCCI's bilateral MoU network to create structured, supported trade pathways for Abu Dhabi businesses — with local partners, government introductions, and ADCCI support at every stage.",
-      "cta": "[TRANSLATE] Explore Missions →"
+    "notice": {
+      "text": "[TRANSLATE] The missions below are illustrative examples, not confirmed dates. The confirmed 2026 calendar will appear here once it is finalised.",
+      "aria": "[TRANSLATE] Illustrative sample notice"
     },
-    "corridors": {
-      "eyebrow": "[TRANSLATE] Active Corridors",
-      "title": "[TRANSLATE] Priority Trade Lanes",
-      "c0": "[TRANSLATE] Abu Dhabi ↔ India",
-      "c1": "[TRANSLATE] Abu Dhabi ↔ China",
-      "c2": "[TRANSLATE] Abu Dhabi ↔ Germany",
-      "c3": "[TRANSLATE] Abu Dhabi ↔ USA",
-      "c4": "[TRANSLATE] Abu Dhabi ↔ UK",
-      "c5": "[TRANSLATE] Abu Dhabi ↔ Singapore"
+    "calendar": {
+      "eyebrow": "[TRANSLATE] 2026 calendar",
+      "title": "[TRANSLATE] Upcoming missions",
+      "body": "[TRANSLATE] Outbound delegations and inbound trade visits across priority corridors.",
+      "ctaFallback": "[TRANSLATE] Register interest",
+      "filtersAria": "[TRANSLATE] Filter missions by status",
+      "filterAll": "[TRANSLATE] All",
+      "filterConfirmed": "[TRANSLATE] Confirmed",
+      "filterPlanned": "[TRANSLATE] Planned",
+      "sampleBody": "[TRANSLATE] Illustrative mission — confirmed dates and the delegation programme will appear here once finalised.",
+      "emptyTitle": "[TRANSLATE] No missions match your filters",
+      "emptyBody": "[TRANSLATE] Register your interest and we'll notify you as the 2026 calendar is confirmed.",
+      "emptyCta": "[TRANSLATE] Register your interest"
     },
-    "cta": {
-      "title": "[TRANSLATE] Enter a New Market",
-      "applyCta": "[TRANSLATE] Apply Now →",
-      "contactCta": "[TRANSLATE] Contact Us →"
+    "samples": {
+      "s0Type": "[TRANSLATE] Confirmed",
+      "s0Title": "[TRANSLATE] Germany — Hannover Messe",
+      "s0Meta": "[TRANSLATE] Apr 2026",
+      "s0Tag0": "[TRANSLATE] Manufacturing",
+      "s0Tag1": "[TRANSLATE] Energy",
+      "s0Category": "confirmed",
+      "s1Type": "[TRANSLATE] Planned",
+      "s1Title": "[TRANSLATE] Singapore — FinTech Festival",
+      "s1Meta": "[TRANSLATE] Nov 2026",
+      "s1Tag0": "[TRANSLATE] Financial services",
+      "s1Tag1": "[TRANSLATE] Technology",
+      "s1Category": "planned",
+      "s2Type": "[TRANSLATE] Confirmed",
+      "s2Title": "[TRANSLATE] India — Partnership Summit",
+      "s2Meta": "[TRANSLATE] Oct 2026",
+      "s2Tag0": "[TRANSLATE] Trade",
+      "s2Tag1": "[TRANSLATE] Infrastructure",
+      "s2Category": "confirmed",
+      "s3Type": "[TRANSLATE] Planned",
+      "s3Title": "[TRANSLATE] China — Trade delegation",
+      "s3Meta": "[TRANSLATE] Dates TBC",
+      "s3Tag0": "[TRANSLATE] Logistics",
+      "s3Tag1": "[TRANSLATE] Energy",
+      "s3Category": "planned"
     },
-    "upcoming": {
-      "eyebrow": "[TRANSLATE] 2026 Missions Calendar",
-      "title": "[TRANSLATE] Upcoming Trade Missions",
-      "m0Destination": "[TRANSLATE] Germany — Hannover Messe",
-      "m0Date": "[TRANSLATE] April 22–26, 2026",
-      "m0Sector": "[TRANSLATE] Manufacturing · Energy · Technology",
-      "m1Destination": "[TRANSLATE] Singapore — FinTech Festival",
-      "m1Date": "[TRANSLATE] November 5–9, 2026",
-      "m1Sector": "[TRANSLATE] Financial Services · Technology",
-      "m2Destination": "[TRANSLATE] India — CII Partnership Summit",
-      "m2Date": "[TRANSLATE] October 14–17, 2026",
-      "m2Sector": "[TRANSLATE] Trade · Agriculture · Infrastructure",
-      "applyCta": "[TRANSLATE] Apply"
+    "expect": {
+      "eyebrow": "[TRANSLATE] What to expect",
+      "title": "[TRANSLATE] On every mission",
+      "s0Title": "[TRANSLATE] Pre-mission briefing",
+      "s0Body": "[TRANSLATE] Market intelligence and a curated agenda before you travel.",
+      "s1Title": "[TRANSLATE] Qualified B2B meetings",
+      "s1Body": "[TRANSLATE] Pre-arranged introductions with vetted counterparts in-market.",
+      "s2Title": "[TRANSLATE] Roundtables and access",
+      "s2Body": "[TRANSLATE] Government and institutional access alongside sector roundtables.",
+      "s3Title": "[TRANSLATE] Post-mission follow-up",
+      "s3Body": "[TRANSLATE] Support to turn conversations into agreements after you return."
+    },
+    "register": {
+      "eyebrow": "[TRANSLATE] Join a mission",
+      "title": "[TRANSLATE] Register your interest",
+      "body": "[TRANSLATE] Tell us which markets matter to you, and we'll keep you informed as missions are confirmed.",
+      "company": "[TRANSLATE] Company name",
+      "email": "[TRANSLATE] Work email",
+      "mission": "[TRANSLATE] Mission of interest",
+      "missionPlaceholder": "[TRANSLATE] Select a market",
+      "missionGermany": "[TRANSLATE] Germany — Hannover Messe",
+      "missionSingapore": "[TRANSLATE] Singapore — FinTech Festival",
+      "missionIndia": "[TRANSLATE] India — Partnership Summit",
+      "missionChina": "[TRANSLATE] China — Trade delegation",
+      "missionOther": "[TRANSLATE] Other / multiple",
+      "objectives": "[TRANSLATE] Your objectives",
+      "objectivesPlaceholder": "[TRANSLATE] What do you hope to achieve…",
+      "submit": "[TRANSLATE] Register interest",
+      "successTitle": "[TRANSLATE] Thank you",
+      "successBody": "[TRANSLATE] Our trade missions team will keep you informed as the calendar is confirmed. (Demo only — no data is sent.)"
+    },
+    "form": {
+      "required": "[TRANSLATE] This field is required",
+      "invalidEmail": "[TRANSLATE] Enter a valid email address"
     }
   },
   "policyAgenda": {

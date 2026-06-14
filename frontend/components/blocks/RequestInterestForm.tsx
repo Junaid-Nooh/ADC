@@ -28,6 +28,8 @@ interface RequestInterestFormProps {
   /** Already-translated validation messages. */
   requiredMsg: string;
   invalidEmailMsg: string;
+  /** Anchor target so a hero CTA can scroll to the form. */
+  id?: string;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -48,6 +50,7 @@ export default function RequestInterestForm({
   success,
   requiredMsg,
   invalidEmailMsg,
+  id,
 }: RequestInterestFormProps) {
   const reduced = useReducedMotion();
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -67,7 +70,7 @@ export default function RequestInterestForm({
   };
 
   return (
-    <section className="page-x section-y-lg bg-scrim-5">
+    <section id={id} className="page-x section-y-lg bg-scrim-5 scroll-mt-24">
       <div className="mx-auto max-w-3xl">
         <SectionHeader eyebrow={eyebrow} title={title} body={body} className="mb-12" />
 

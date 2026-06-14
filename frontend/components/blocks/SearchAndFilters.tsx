@@ -58,26 +58,30 @@ export default function SearchAndFilters({
     onSearch?.(value);
   };
 
+  const hasSearch = Boolean(searchPlaceholder);
+
   return (
     <div className="page-x pt-12">
-      <form role="search" onSubmit={(e) => e.preventDefault()} className="max-w-md">
-        <label className="sr-only" htmlFor="search-input">{searchAriaLabel}</label>
-        <div className="flex items-center gap-3 border border-divider rounded-pill px-5 py-2.5 bg-surface focus-within:border-brand transition-colors">
-          <span aria-hidden="true" className="text-foreground-subtle">⌕</span>
-          <input
-            id="search-input"
-            type="search"
-            value={term}
-            onChange={(e) => handleSearch(e.target.value)}
-            placeholder={searchPlaceholder}
-            aria-label={searchAriaLabel}
-            className="flex-1 bg-transparent outline-none text-body-md placeholder:text-foreground-subtle"
-          />
-        </div>
-      </form>
+      {hasSearch && (
+        <form role="search" onSubmit={(e) => e.preventDefault()} className="max-w-md">
+          <label className="sr-only" htmlFor="search-input">{searchAriaLabel}</label>
+          <div className="flex items-center gap-3 border border-divider rounded-pill px-5 py-2.5 bg-surface focus-within:border-brand transition-colors">
+            <span aria-hidden="true" className="text-foreground-subtle">⌕</span>
+            <input
+              id="search-input"
+              type="search"
+              value={term}
+              onChange={(e) => handleSearch(e.target.value)}
+              placeholder={searchPlaceholder}
+              aria-label={searchAriaLabel}
+              className="flex-1 bg-transparent outline-none text-body-md placeholder:text-foreground-subtle"
+            />
+          </div>
+        </form>
+      )}
 
       {(filters.length > 0 || sortOptions.length > 0) && (
-        <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
+        <div className={`flex flex-wrap items-center justify-between gap-4 ${hasSearch ? 'mt-6' : ''}`}>
           {filters.length > 0 && (
             <div role="tablist" aria-label={filtersAriaLabel} className="flex flex-wrap gap-2">
               {filters.map((f) => {

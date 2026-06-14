@@ -87,10 +87,12 @@ export default function OpportunityCard({
 
         {body && <p className="text-body-md font-light text-foreground-muted mt-4">{body}</p>}
 
-        <span className="inline-flex items-center gap-1.5 text-body-sm text-brand-accent mt-auto pt-6">
-          {ctaLabel ?? ctaFallback}
-          <IconArrow direction="end" size={12} />
-        </span>
+        {href && (
+          <span className="inline-flex items-center gap-1.5 text-body-sm text-brand-accent mt-auto pt-6">
+            {ctaLabel ?? ctaFallback}
+            <IconArrow direction="end" size={12} />
+          </span>
+        )}
       </div>
     </Wrap>
   );

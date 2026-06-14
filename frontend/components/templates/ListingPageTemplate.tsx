@@ -9,6 +9,12 @@ interface HeroProps {
   body?: string;
   breadcrumb?: { label: string; href?: string }[];
   imageLabel?: string;
+  /** Real atmospheric image — required for a finished hero (no grey placeholder). */
+  imageSrc?: string;
+  cta?: { label: string; href?: string };
+  secondaryCta?: { label: string; href?: string };
+  showCrosshair?: boolean;
+  crosshairVertical?: boolean;
 }
 
 interface ListingPageTemplateProps {
@@ -29,7 +35,8 @@ export default function ListingPageTemplate({
       <Navbar />
       <PageHero {...hero} size="md" />
       {filtersSlot}
-      <main>{children}</main>
+      {/* bg-page: warm off-white floor so white listing cards lift via surface + shadow */}
+      <main className="bg-page">{children}</main>
       {paginationSlot && <div className="page-x section-y-sm">{paginationSlot}</div>}
       <Footer />
     </>
