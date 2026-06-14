@@ -16,7 +16,6 @@ import {
   TimelineSection,
   VisionMissionPanel,
   ProgrammeStrip,
-  ProgrammeCluster,
   HubOfferingsSection,
   FeatureGrid,
   EditorialIndex,
@@ -263,26 +262,7 @@ export default function BlocksPage() {
         />
       </Section>
 
-      <Section title="ProgrammeCluster" description="The editorial programme-hub composition: one lead programme given atmospheric-image weight beside a quieter rail of supporting programmes (navigable rows separated by internal hairline rules). Hierarchy and asymmetry replace the 4-up bordered-box grid as the first reach for a cluster of programmes.">
-        <ProgrammeCluster
-          header={{ eyebrow: 'Our programmes', title: 'Four ways we help you grow' }}
-          lead={{
-            id: 'matchmaking',
-            eyebrow: 'Flagship',
-            title: 'Business Matchmaking',
-            body: 'Curated B2B introductions connecting Abu Dhabi companies with the right partners, buyers, and investors — locally and across our global chamber network.',
-            href: '#',
-            ctaLabel: 'Explore matchmaking',
-          }}
-          items={[
-            { id: 'opps', eyebrow: 'Opportunities', title: 'International Opportunities', body: 'Tenders and partnerships sourced through ADCCI’s global network.', href: '#' },
-            { id: 'tenders', eyebrow: 'Tenders', title: 'Global Tenders Hub', body: 'Open international procurement, searchable and delivered to members.', href: '#' },
-            { id: 'corridors', eyebrow: 'Trade routes', title: 'Chamber Corridors', body: 'Bilateral trade programmes and missions with partner countries.', href: '#' },
-          ]}
-        />
-      </Section>
-
-      <Section title="HubOfferingsSection" description="The 'ways we help' services section for hub pages: a SectionHeader above an ImageAccordion (one shared image crossfades as you open each item; each item shows body + feature bullets + a CTA). Generalises the arbitrateAD OfferingsTab so every hub presents its services identically. Reach for this over ProgrammeCluster when each service deserves its own imagery + feature detail.">
+      <Section title="HubOfferingsSection" description="The 'ways we help' services section for hub pages: a SectionHeader above an ImageAccordion (one shared image crossfades as you open each item; each item shows body + feature bullets + a CTA). Generalises the arbitrateAD OfferingsTab so every hub presents its services identically. The first reach for a hub's services list when each service deserves its own imagery + feature detail.">
         <HubOfferingsSection
           header={{ eyebrow: 'Our services', title: 'Four ways we help you grow', body: 'Curated connections, market intelligence, and structured pathways that help Abu Dhabi businesses expand regionally and globally.' }}
           items={[

@@ -235,7 +235,7 @@ The difference between "visibly placeholder" and "looks broken":
 
 Every placeholder image and icon stand-in is logged in `HUMAN-TASKS.md` with what the final asset should be. "Looks polished" must never mean "forgotten" — the manifest is what lets a page read production-ready while staying honestly unfinished.
 
-**Swapping a text-list block for an image-bearing one multiplies the manifest.** Moving from a text list (`EditorialIndex`, a `ProgrammeCluster` rail) to an image block (`ImageAccordion`/`HubOfferingsSection`, `KeyStrengthsSection`) means *every item* now needs an image (and `KeyStrengthsSection` also needs a background) — assets the old data never carried. Budget the placeholders and the `HUMAN-TASKS.md` entry up front as part of the swap; never ship empty or 0-byte image paths (`<Image>` fails silently).
+**Swapping a text-list block for an image-bearing one multiplies the manifest.** Moving from a text list (`EditorialIndex`, a navigable link rail) to an image block (`ImageAccordion`/`HubOfferingsSection`, `KeyStrengthsSection`) means *every item* now needs an image (and `KeyStrengthsSection` also needs a background) — assets the old data never carried. Budget the placeholders and the `HUMAN-TASKS.md` entry up front as part of the swap; never ship empty or 0-byte image paths (`<Image>` fails silently).
 
 ---
 
