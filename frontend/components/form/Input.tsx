@@ -16,7 +16,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <input
       ref={ref}
       aria-invalid={invalid || undefined}
-      className={`w-full bg-surface text-foreground text-body-md px-4 py-3 rounded-btn border ${borderClass} placeholder:text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition-colors ${className}`.trim()}
+      className={`w-full bg-surface text-foreground text-body-md px-4 py-3 rounded-btn border ${borderClass} placeholder:text-foreground-placeholder outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition-colors ${className}`.trim()}
       {...rest}
     />
   );

@@ -362,7 +362,8 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** The four leaves ship with **real, licensed atmospheric placeholders** (no grey heroes), pending bespoke Grow photography.
   - Heroes: `global-tenders` → `/images/arbitratead-bg.png`; `international-opportunities` → `/images/placeholders/membership-apply-hero.png`; `trade-missions` → `/images/arbitrateAD/why-arbitrate-bg.png`; `matchmaking` → `/images/placeholders/membership-hero.png`.
   - Mission cards (`trade-missions`): reuse `arbitratead-about-left.png`, `arbitratead-about-right.png`, `arbitrateAD/arbitrate-about-1.png`, `arbitrateAD/arbitrate-about-2.png` (`MISSION_IMAGES` in the page).
-- **Once available:** Swap in Gulf-register Grow photography — one hero per page + one image per mission card.
+  - Matchmaking process steps (`matchmaking`): the "How matchmaking works" section now uses `ProcessStepsSection` (image carousel) and reuses `arbitratead-process-01..04.png` as the four step images.
+- **Once available:** Swap in Gulf-register Grow photography — one hero per page + one image per mission card + four matchmaking process-step images.
 - **Owner:** Design/brand (photography) + Frontend dev (swap).
 
 ### Connect forms — backend wiring

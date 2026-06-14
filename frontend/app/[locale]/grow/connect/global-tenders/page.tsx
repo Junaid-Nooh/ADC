@@ -65,14 +65,18 @@ export default async function GlobalTendersPage({ params }: { params: Promise<{ 
         eyebrow={t('alerts.eyebrow')}
         title={t('alerts.title')}
         body={t('alerts.body')}
+        aside={{
+          points: [0, 1, 2].map((i) => t(`alerts.point${i}`)),
+          assurance: t('alerts.assurance'),
+        }}
         submitLabel={t('alerts.submit')}
         success={{ title: t('alerts.successTitle'), body: t('alerts.successBody') }}
         requiredMsg={t('form.required')}
         invalidEmailMsg={t('form.invalidEmail')}
         fields={[
-          { id: 'company', label: t('alerts.company'), required: true },
-          { id: 'email', label: t('alerts.email'), type: 'email', required: true },
-          { id: 'sectors', label: t('alerts.sectors'), placeholder: t('alerts.sectorsPlaceholder'), full: true },
+          { id: 'company', label: t('alerts.company'), required: true, autoComplete: 'organization' },
+          { id: 'email', label: t('alerts.email'), type: 'email', required: true, autoComplete: 'email' },
+          { id: 'sectors', label: t('alerts.sectors'), hint: t('alerts.sectorsHint'), placeholder: t('alerts.sectorsPlaceholder') },
         ]}
       />
     </ListingPageTemplate>

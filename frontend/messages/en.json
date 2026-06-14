@@ -235,6 +235,10 @@
       "item7Title": "Arbitration Training for In-House Counsel",
       "item7Date": "1 Dec 2026",
       "item7Location": "Abu Dhabi"
+    },
+    "form": {
+      "optional": "(optional)",
+      "errorSummary": "Please fix the following:"
     }
   },
   "home": {
@@ -1577,7 +1581,26 @@
       "lookingPlaceholder": "Describe your ideal buyer, supplier, or partner…",
       "submit": "Request a match",
       "successTitle": "Request received",
-      "successBody": "Our matchmaking team will review your request and be in touch. (Demo only — no data is sent.)"
+      "successBody": "Our matchmaking team will review your request and be in touch. (Demo only — no data is sent.)",
+      "point0": "Tap into a network of 30,000+ Abu Dhabi businesses",
+      "point1": "Every introduction is vetted for commercial relevance",
+      "point2": "Our matchmaking team replies within 2 business days",
+      "assurance": "We'll only use your details to make the introduction — no spam, ever.",
+      "lookingHint": "A sentence or two is plenty — our team takes it from here.",
+      "sectorSelectPlaceholder": "Select your sector",
+      "successNext": "Explore more ways to connect",
+      "sectorOptions": {
+        "energy": "Energy & Utilities",
+        "technology": "Technology & Innovation",
+        "construction": "Construction & Infrastructure",
+        "finance": "Financial Services",
+        "healthcare": "Healthcare",
+        "tourism": "Tourism & Hospitality",
+        "manufacturing": "Manufacturing",
+        "retail": "Retail & Consumer",
+        "education": "Education",
+        "other": "Other"
+      }
     },
     "form": {
       "required": "This field is required",
@@ -1741,7 +1764,12 @@
       "sectorsPlaceholder": "e.g. Construction, Energy, Technology",
       "submit": "Set up alerts",
       "successTitle": "You're on the list",
-      "successBody": "We'll email you when tenders matching your sectors open. (Demo only — no data is sent.)"
+      "successBody": "We'll email you when tenders matching your sectors open. (Demo only — no data is sent.)",
+      "point0": "Be first to know about relevant public tenders",
+      "point1": "Filtered to the sectors and markets you choose",
+      "point2": "A free service for Abu Dhabi Chamber members",
+      "assurance": "We'll only email you about tenders you opt into. Unsubscribe anytime.",
+      "sectorsHint": "List the sectors or keywords you want alerts for."
     },
     "form": {
       "required": "This field is required",
@@ -1835,7 +1863,12 @@
       "objectivesPlaceholder": "Briefly describe your goals…",
       "submit": "Register interest",
       "successTitle": "Thank you",
-      "successBody": "Our international team will be in touch about relevant opportunities. (Demo only — no data is sent.)"
+      "successBody": "Our international team will be in touch about relevant opportunities. (Demo only — no data is sent.)",
+      "point0": "Reach cross-border JV, partnership and market-entry leads",
+      "point1": "Matched to the markets you're targeting",
+      "point2": "Guided by our international partnerships team",
+      "assurance": "Your details stay with the international partnerships team.",
+      "objectivesHint": "A sentence or two on your goals is enough to get started."
     },
     "form": {
       "required": "This field is required",
@@ -2034,7 +2067,12 @@
       "objectivesPlaceholder": "What do you hope to achieve…",
       "submit": "Register interest",
       "successTitle": "Thank you",
-      "successBody": "Our trade missions team will keep you informed as the calendar is confirmed. (Demo only — no data is sent.)"
+      "successBody": "Our trade missions team will keep you informed as the calendar is confirmed. (Demo only — no data is sent.)",
+      "point0": "Join curated delegations to priority markets",
+      "point1": "Meet pre-qualified counterparts abroad",
+      "point2": "Briefings and logistics handled for you",
+      "assurance": "Your details stay with the trade missions team.",
+      "objectivesHint": "A sentence or two on your goals is enough to get started."
     },
     "form": {
       "required": "This field is required",

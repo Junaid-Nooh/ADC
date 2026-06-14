@@ -17,6 +17,15 @@ interface FormFieldProps {
   /** Already-translated label. */
   label: string;
   required?: boolean;
+  /**
+   * Show the `*` required marker (default true for back-compat). Set false to use
+   * the "mark optional instead" convention — `required` still drives aria-required.
+   */
+  markRequired?: boolean;
+  /** Render an "(optional)" marker on this field (pairs with markRequired={false}). */
+  optional?: boolean;
+  /** Already-translated "(optional)" text. */
+  optionalLabel?: string;
   /** Already-translated error message; presence flips the control to invalid. */
   error?: string;
   /** Optional already-translated helper text, hidden while an error shows. */
@@ -34,7 +43,18 @@ interface FormFieldProps {
  * (`id`, `aria-invalid`, `aria-describedby`) so callers can't get it wrong.
  * Hook-free → usable in server or client components.
  */
-export default function FormField({ id, label, required, error, hint, className = '', children }: FormFieldProps) {
+export default function FormField({
+  id,
+  label,
+  required,
+  markRequired = true,
+  optional,
+  optionalLabel,
+  error,
+  hint,
+  className = '',
+  children,
+}: FormFieldProps) {
   const errorId = error ? `${id}-error` : undefined;
   const hintId = hint ? `${id}-hint` : undefined;
   const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
@@ -49,15 +69,20 @@ export default function FormField({ id, label, required, error, hint, className 
 
   return (
     <div className={className}>
-      <FieldLabel htmlFor={id} required={required}>
+      <FieldLabel
+        htmlFor={id}
+        required={markRequired && required}
+        optional={optional}
+        optionalLabel={optionalLabel}
+      >
         {label}
       </FieldLabel>
-      {children(control)}
       {hint && !error && (
-        <p id={hintId} className="mt-1.5 text-ui-sm text-foreground-subtle">
+        <p id={hintId} className="mb-2 text-body-sm text-foreground-placeholder">
           {hint}
         </p>
       )}
+      {children(control)}
       <FieldError id={errorId} message={error} />
     </div>
   );

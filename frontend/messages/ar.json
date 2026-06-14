@@ -235,6 +235,10 @@
       "item7Title": "[TRANSLATE] Arbitration Training for In-House Counsel",
       "item7Date": "[TRANSLATE] 1 Dec 2026",
       "item7Location": "[TRANSLATE] Abu Dhabi"
+    },
+    "form": {
+      "optional": "[TRANSLATE] (optional)",
+      "errorSummary": "[TRANSLATE] Please fix the following:"
     }
   },
   "home": {
@@ -1577,7 +1581,26 @@
       "lookingPlaceholder": "[TRANSLATE] Describe your ideal buyer, supplier, or partner…",
       "submit": "[TRANSLATE] Request a match",
       "successTitle": "[TRANSLATE] Request received",
-      "successBody": "[TRANSLATE] Our matchmaking team will review your request and be in touch. (Demo only — no data is sent.)"
+      "successBody": "[TRANSLATE] Our matchmaking team will review your request and be in touch. (Demo only — no data is sent.)",
+      "point0": "[TRANSLATE] Tap into a network of 30,000+ Abu Dhabi businesses",
+      "point1": "[TRANSLATE] Every introduction is vetted for commercial relevance",
+      "point2": "[TRANSLATE] Our matchmaking team replies within 2 business days",
+      "assurance": "[TRANSLATE] We'll only use your details to make the introduction — no spam, ever.",
+      "lookingHint": "[TRANSLATE] A sentence or two is plenty — our team takes it from here.",
+      "sectorSelectPlaceholder": "[TRANSLATE] Select your sector",
+      "successNext": "[TRANSLATE] Explore more ways to connect",
+      "sectorOptions": {
+        "energy": "[TRANSLATE] Energy & Utilities",
+        "technology": "[TRANSLATE] Technology & Innovation",
+        "construction": "[TRANSLATE] Construction & Infrastructure",
+        "finance": "[TRANSLATE] Financial Services",
+        "healthcare": "[TRANSLATE] Healthcare",
+        "tourism": "[TRANSLATE] Tourism & Hospitality",
+        "manufacturing": "[TRANSLATE] Manufacturing",
+        "retail": "[TRANSLATE] Retail & Consumer",
+        "education": "[TRANSLATE] Education",
+        "other": "[TRANSLATE] Other"
+      }
     },
     "form": {
       "required": "[TRANSLATE] This field is required",
@@ -1741,7 +1764,12 @@
       "sectorsPlaceholder": "[TRANSLATE] e.g. Construction, Energy, Technology",
       "submit": "[TRANSLATE] Set up alerts",
       "successTitle": "[TRANSLATE] You're on the list",
-      "successBody": "[TRANSLATE] We'll email you when tenders matching your sectors open. (Demo only — no data is sent.)"
+      "successBody": "[TRANSLATE] We'll email you when tenders matching your sectors open. (Demo only — no data is sent.)",
+      "point0": "[TRANSLATE] Be first to know about relevant public tenders",
+      "point1": "[TRANSLATE] Filtered to the sectors and markets you choose",
+      "point2": "[TRANSLATE] A free service for Abu Dhabi Chamber members",
+      "assurance": "[TRANSLATE] We'll only email you about tenders you opt into. Unsubscribe anytime.",
+      "sectorsHint": "[TRANSLATE] List the sectors or keywords you want alerts for."
     },
     "form": {
       "required": "[TRANSLATE] This field is required",
@@ -1835,7 +1863,12 @@
       "objectivesPlaceholder": "[TRANSLATE] Briefly describe your goals…",
       "submit": "[TRANSLATE] Register interest",
       "successTitle": "[TRANSLATE] Thank you",
-      "successBody": "[TRANSLATE] Our international team will be in touch about relevant opportunities. (Demo only — no data is sent.)"
+      "successBody": "[TRANSLATE] Our international team will be in touch about relevant opportunities. (Demo only — no data is sent.)",
+      "point0": "[TRANSLATE] Reach cross-border JV, partnership and market-entry leads",
+      "point1": "[TRANSLATE] Matched to the markets you're targeting",
+      "point2": "[TRANSLATE] Guided by our international partnerships team",
+      "assurance": "[TRANSLATE] Your details stay with the international partnerships team.",
+      "objectivesHint": "[TRANSLATE] A sentence or two on your goals is enough to get started."
     },
     "form": {
       "required": "[TRANSLATE] This field is required",
@@ -2034,7 +2067,12 @@
       "objectivesPlaceholder": "[TRANSLATE] What do you hope to achieve…",
       "submit": "[TRANSLATE] Register interest",
       "successTitle": "[TRANSLATE] Thank you",
-      "successBody": "[TRANSLATE] Our trade missions team will keep you informed as the calendar is confirmed. (Demo only — no data is sent.)"
+      "successBody": "[TRANSLATE] Our trade missions team will keep you informed as the calendar is confirmed. (Demo only — no data is sent.)",
+      "point0": "[TRANSLATE] Join curated delegations to priority markets",
+      "point1": "[TRANSLATE] Meet pre-qualified counterparts abroad",
+      "point2": "[TRANSLATE] Briefings and logistics handled for you",
+      "assurance": "[TRANSLATE] Your details stay with the trade missions team.",
+      "objectivesHint": "[TRANSLATE] A sentence or two on your goals is enough to get started."
     },
     "form": {
       "required": "[TRANSLATE] This field is required",

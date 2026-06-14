@@ -65,13 +65,17 @@ export default async function InternationalOpportunitiesPage({ params }: { param
         eyebrow={t('register.eyebrow')}
         title={t('register.title')}
         body={t('register.body')}
+        aside={{
+          points: [0, 1, 2].map((i) => t(`register.point${i}`)),
+          assurance: t('register.assurance'),
+        }}
         submitLabel={t('register.submit')}
         success={{ title: t('register.successTitle'), body: t('register.successBody') }}
         requiredMsg={t('form.required')}
         invalidEmailMsg={t('form.invalidEmail')}
         fields={[
-          { id: 'company', label: t('register.company'), required: true },
-          { id: 'email', label: t('register.email'), type: 'email', required: true },
+          { id: 'company', label: t('register.company'), required: true, autoComplete: 'organization' },
+          { id: 'email', label: t('register.email'), type: 'email', required: true, autoComplete: 'email' },
           {
             id: 'market',
             label: t('register.market'),
@@ -86,7 +90,7 @@ export default async function InternationalOpportunitiesPage({ params }: { param
               { value: 'other', label: t('register.marketOther') },
             ],
           },
-          { id: 'objectives', label: t('register.objectives'), type: 'textarea', placeholder: t('register.objectivesPlaceholder') },
+          { id: 'objectives', label: t('register.objectives'), type: 'textarea', hint: t('register.objectivesHint'), placeholder: t('register.objectivesPlaceholder') },
         ]}
       />
     </ListingPageTemplate>
