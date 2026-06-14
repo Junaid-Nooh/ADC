@@ -1,6 +1,7 @@
 import ImagePlaceholder from './ImagePlaceholder';
 import Badge from './Badge';
 import IconArrow from './IconArrow';
+import LinkOrDiv from './LinkOrDiv';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -21,19 +22,6 @@ interface CardProps {
   ctaLabel?: string;
   name?: string;
   role?: string;
-}
-
-function Wrap({
-  href,
-  className,
-  children,
-}: {
-  href?: string;
-  className: string;
-  children: React.ReactNode;
-}) {
-  if (href) return <Link href={href} className={className}>{children}</Link>;
-  return <div className={className}>{children}</div>;
 }
 
 /** Real image when `src` is set, otherwise the labelled hatch placeholder. */
@@ -90,7 +78,7 @@ export default function Card({
 
   if (variant === 'event' || variant === 'news') {
     return (
-      <Wrap
+      <LinkOrDiv
         href={href}
         className="group block rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow"
       >
@@ -114,13 +102,13 @@ export default function Card({
           </h3>
           {body && <p className="text-body-md font-light text-foreground-muted mt-2">{body}</p>}
         </div>
-      </Wrap>
+      </LinkOrDiv>
     );
   }
 
   if (variant === 'affiliate' || variant === 'business') {
     return (
-      <Wrap
+      <LinkOrDiv
         href={href}
         className="group block rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow"
       >
@@ -146,12 +134,12 @@ export default function Card({
             <IconArrow direction="end" size={12} />
           </span>
         </div>
-      </Wrap>
+      </LinkOrDiv>
     );
   }
 
   return (
-    <Wrap href={href} className="group block">
+    <LinkOrDiv href={href} className="group block">
       <div className="h-56 relative rounded-card overflow-hidden mb-4">
         <CardMedia src={imageSrc} label={imageLabel} />
         {badge && (
@@ -167,6 +155,6 @@ export default function Card({
         {ctaLabel ?? 'Learn more'}
         <IconArrow direction="end" size={12} />
       </span>
-    </Wrap>
+    </LinkOrDiv>
   );
 }

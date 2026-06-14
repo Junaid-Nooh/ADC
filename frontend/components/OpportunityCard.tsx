@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import ImagePlaceholder from './ImagePlaceholder';
 import Badge from './Badge';
 import IconArrow from './IconArrow';
+import LinkOrDiv from './LinkOrDiv';
 
 /**
  * One listing item shape for tenders, opportunities, and trade missions.
@@ -28,11 +28,6 @@ export interface OpportunityItem {
   category?: string;
 }
 
-function Wrap({ href, className, children }: { href?: string; className: string; children: React.ReactNode }) {
-  if (href) return <Link href={href} className={className}>{children}</Link>;
-  return <div className={className}>{children}</div>;
-}
-
 interface OpportunityCardProps extends Omit<OpportunityItem, 'id'> {
   ctaFallback: string;
 }
@@ -50,7 +45,7 @@ export default function OpportunityCard({
   ctaFallback,
 }: OpportunityCardProps) {
   return (
-    <Wrap
+    <LinkOrDiv
       href={href}
       className="group flex h-full flex-col rounded-card overflow-hidden bg-surface shadow-card hover:shadow-card-hover transition-shadow"
     >
@@ -94,6 +89,6 @@ export default function OpportunityCard({
           </span>
         )}
       </div>
-    </Wrap>
+    </LinkOrDiv>
   );
 }

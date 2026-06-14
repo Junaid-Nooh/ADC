@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import { transitions } from '@/lib/motion';
 import Button from '@/components/Button';
+import Badge from '@/components/Badge';
 import IconArrow from '@/components/IconArrow';
 import SectionHeader from '../SectionHeader';
 
@@ -90,11 +91,7 @@ function MasonryCardItem({ card, aspect }: { card: MasonryCard; aspect: string }
         className="group flex flex-col gap-4 rounded-media bg-brand p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       >
         <div className="flex items-start justify-between gap-4">
-          {card.badge && (
-            <span className="rounded-btn bg-glass-30 px-3 py-1 text-badge text-surface backdrop-blur-badge">
-              {card.badge}
-            </span>
-          )}
+          {card.badge && <Badge variant="glass-dark">{card.badge}</Badge>}
           <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-media">
             <Image src={card.image} alt={card.imageAlt || card.title} fill className="object-cover" sizes="56px" />
           </div>
@@ -123,8 +120,8 @@ function MasonryCardItem({ card, aspect }: { card: MasonryCard; aspect: string }
           className="object-cover object-center"
         />
         {card.badge && (
-          <span className="absolute top-3 start-3 rounded-btn bg-surface px-3 py-1 text-badge text-foreground shadow-card">
-            {card.badge}
+          <span className="absolute top-3 start-3">
+            <Badge variant="category" className="shadow-card">{card.badge}</Badge>
           </span>
         )}
       </div>

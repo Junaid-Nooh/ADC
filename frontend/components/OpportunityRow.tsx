@@ -1,12 +1,7 @@
-import Link from 'next/link';
 import Badge from './Badge';
 import IconArrow from './IconArrow';
+import LinkOrDiv from './LinkOrDiv';
 import type { OpportunityItem } from './OpportunityCard';
-
-function Wrap({ href, className, children }: { href?: string; className: string; children: React.ReactNode }) {
-  if (href) return <Link href={href} className={className}>{children}</Link>;
-  return <div className={className}>{children}</div>;
-}
 
 interface OpportunityRowProps extends Omit<OpportunityItem, 'id' | 'image' | 'imageLabel'> {
   ctaFallback: string;
@@ -33,9 +28,9 @@ export default function OpportunityRow({
   index,
 }: OpportunityRowProps) {
   return (
-    <Wrap
+    <LinkOrDiv
       href={href}
-      className="group grid grid-cols-1 items-baseline gap-x-6 gap-y-5 py-8 lg:grid-cols-[5rem_minmax(0,1fr)_auto] lg:gap-x-10 lg:py-10"
+      className="group grid grid-cols-1 items-baseline gap-x-6 gap-y-6 py-8 lg:grid-cols-[5rem_minmax(0,1fr)_auto] lg:gap-x-10 lg:py-10"
     >
       <span className="text-display-3 font-light leading-none tabular-nums text-foreground/15 transition-colors group-hover:text-brand/40">
         {String(index + 1).padStart(2, '0')}
@@ -53,7 +48,7 @@ export default function OpportunityRow({
           {title}
         </h3>
 
-        {body && <p className="text-body-md font-light text-foreground-muted mt-3 max-w-2xl">{body}</p>}
+        {body && <p className="text-body-md font-light text-foreground-muted mt-4 max-w-2xl">{body}</p>}
       </div>
 
       <div className="flex items-center justify-between gap-6 lg:flex-col lg:items-end lg:justify-start lg:gap-4 lg:text-end">
@@ -69,6 +64,6 @@ export default function OpportunityRow({
           </span>
         )}
       </div>
-    </Wrap>
+    </LinkOrDiv>
   );
 }

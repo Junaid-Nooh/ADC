@@ -12,6 +12,7 @@ import {
   CardGrid,
   SearchAndFilters,
   OpportunityListing,
+  MasonryCardGrid,
   EmptyState,
   IllustrativeNotice,
   ProcessStepsSection,
@@ -194,6 +195,17 @@ export default function BlocksPage() {
             { id: '0', type: 'Joint venture', title: 'Technology partnership opportunity', meta: 'Deadline 30 Jun 2026', tags: ['Southeast Asia', 'Technology'], body: 'Illustrative listing.', category: 'jv' },
             { id: '1', type: 'Partnership', title: 'Manufacturing sector partnership', meta: 'Deadline 15 Jul 2026', tags: ['India', 'Manufacturing'], body: 'Illustrative listing.', category: 'partner' },
             { id: '2', type: 'Joint venture', title: 'Renewable energy co-investment', meta: 'Deadline 20 Sep 2026', tags: ['GCC', 'Energy'], body: 'Illustrative listing.', category: 'jv' },
+          ]}
+        />
+      </Section>
+
+      <Section title="MasonryCardGrid" description="Pinterest-style multi-column flow with an optional sticky left-rail header. Two card treatments — a borderless image card (image on top, content below) and a filled brand-accent card — mixed on an alternating rhythm (every 3rd → accent) unless an item sets `variant`. Image cards cycle varied aspect ratios for a true masonry stagger. Use for editorial opportunity/destination listings where OpportunityListing's filter bar isn't needed.">
+        <MasonryCardGrid
+          header={{ eyebrow: 'Illustrative', title: 'Opportunities in focus' }}
+          items={[
+            { id: '0', badge: 'Closes 30 Jun 2026', title: 'Infrastructure works framework agreement', location: 'Abu Dhabi', image: '/images/arbitratead-about-left.png', ctaLabel: 'View details', href: '#' },
+            { id: '1', badge: 'Dates TBC', title: 'China — trade mission', body: 'Illustrative destination card.', image: '/images/arbitratead-about-right.png', ctaLabel: 'Register interest', href: '#' },
+            { id: '2', badge: 'Closes 15 Jul 2026', title: 'Renewable energy co-investment', location: 'GCC', image: '/images/arbitrateAD/arbitrate-about-1.png', ctaLabel: 'View details', href: '#' },
           ]}
         />
       </Section>
