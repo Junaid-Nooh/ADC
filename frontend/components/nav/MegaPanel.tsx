@@ -32,10 +32,11 @@ export default function MegaPanel({ id, label, groups, rail, switching, onLinkCl
         opacity: 0, y: -4,
         transition: (reduced || switching) ? { duration: 0 } : transitions.exit,
       }}
-      className="pointer-events-auto flex flex-wrap nav-split:flex-nowrap nav-split:w-max bg-surface rounded-media shadow-card-hover ring-1 ring-foreground/5 overflow-hidden max-w-[var(--nav-panel-max-w)]"
+      className="pointer-events-auto flex flex-wrap nav-split:flex-nowrap nav-split:w-max rounded-media shadow-card-hover ring-1 ring-foreground/5 overflow-hidden max-w-[var(--nav-panel-max-w)]"
     >
-      {/* Link columns */}
-      <div className="flex flex-wrap nav-split:flex-nowrap gap-[var(--nav-panel-gutter)] p-[var(--nav-panel-padding)] border-e border-divider/40">
+      {/* Link columns — the clean opaque panel surface. Carries bg-surface directly (the panel
+          root is transparent) so the featured rail can sit as its own distinct material. */}
+      <div className="flex flex-wrap nav-split:flex-nowrap gap-[var(--nav-panel-gutter)] p-[var(--nav-panel-padding)] bg-surface border-e border-divider/40">
         {visibleGroups.map((group, gi) => (
           <div key={gi} className="flex flex-col gap-3 nav-panel-col">
             {group.heading && (
@@ -77,9 +78,11 @@ export default function MegaPanel({ id, label, groups, rail, switching, onLinkCl
         ))}
       </div>
 
-      {/* Feature rail */}
+      {/* Featured rail — frosted spotlight. A near-opaque milky surface (`glass-spotlight`)
+          lifts it off the hero behind the open menu; the tint keeps the ink legible. Single
+          material moment in the menu — link columns stay on the clean opaque surface. */}
       {rail && (
-        <div className="w-full xl:w-[var(--nav-rail-width)] shrink-0 bg-scrim-5 pt-8 pb-6 px-6 flex flex-col justify-between gap-6">
+        <div className="w-full xl:w-[var(--nav-rail-width)] shrink-0 glass-spotlight pt-8 pb-6 px-6 flex flex-col justify-between gap-6">
           <div className="flex flex-col gap-4">
             <span className="text-ui-sm font-semibold text-brand">
               {rail.kicker}
@@ -92,10 +95,13 @@ export default function MegaPanel({ id, label, groups, rail, switching, onLinkCl
           <Link
             href={rail.href}
             onClick={onLinkClick}
-            className="inline-flex items-center gap-1.5 text-body-sm text-brand font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm self-start"
+            className="group inline-flex items-center gap-1.5 text-body-sm text-brand font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm self-start"
           >
             {rail.linkLabel}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="rtl:rotate-180">
+            <svg
+              width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none"
+            >
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </Link>
