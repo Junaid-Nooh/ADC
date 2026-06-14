@@ -13,7 +13,7 @@ const IMAGES: Record<number, string> = {
 };
 
 export default async function MarketIntelligencePage() {
-  const t = await getTranslations('marketIntelligence');
+  const t = await getTranslations('insights');
 
   return (
     <>

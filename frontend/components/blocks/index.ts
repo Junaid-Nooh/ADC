@@ -42,8 +42,6 @@ export { default as PageHero } from './PageHero';
 export { default as PeopleGrid } from './PeopleGrid';
 export type { Person, PeopleGroup, PeopleGridProps } from './PeopleGrid';
 export { default as ProgrammeStrip } from './ProgrammeStrip';
-export { default as ProgrammeCluster } from './ProgrammeCluster';
-export type { ProgrammeClusterItem, ProgrammeClusterProps } from './ProgrammeCluster';
 export { default as SearchAndFilters } from './SearchAndFilters';
 export { default as StatsBar } from './StatsBar';
 export { default as TimelineSection } from './TimelineSection';
