@@ -1489,22 +1489,37 @@
         "eyebrow": "[TRANSLATE] Connections",
         "title": "[TRANSLATE] Business Matchmaking",
         "body": "[TRANSLATE] Curated B2B introductions connecting Abu Dhabi companies with qualified buyers, suppliers, investors, and partners — locally and across our global chamber network.",
+        "f0": "[TRANSLATE] Every introduction qualified for commercial relevance",
+        "f1": "[TRANSLATE] Matches drawn from a network of 30,000+ members",
+        "f2": "[TRANSLATE] In-person or virtual meetings, with follow-up support",
         "ctaLabel": "[TRANSLATE] Explore matchmaking"
       },
       "item0": {
         "eyebrow": "[TRANSLATE] Opportunities",
         "title": "[TRANSLATE] International Opportunities",
-        "body": "[TRANSLATE] Tenders, partnerships, and business development sourced through the Chamber's global network and bilateral agreements."
+        "body": "[TRANSLATE] Tenders, partnerships, and business development sourced through the Chamber's global network and bilateral agreements.",
+        "f0": "[TRANSLATE] Access to 170+ chamber partnerships worldwide",
+        "f1": "[TRANSLATE] Priority markets across India, China, Germany, and the USA",
+        "f2": "[TRANSLATE] Bilateral trade and joint-venture pathways",
+        "ctaLabel": "[TRANSLATE] Explore opportunities"
       },
       "item1": {
         "eyebrow": "[TRANSLATE] Tenders",
         "title": "[TRANSLATE] Global Tenders Hub",
-        "body": "[TRANSLATE] Open international procurement opportunities — searchable, filterable, and delivered directly to members."
+        "body": "[TRANSLATE] Open international procurement opportunities — searchable, filterable, and delivered directly to members.",
+        "f0": "[TRANSLATE] Abu Dhabi government and SOE procurement opportunities",
+        "f1": "[TRANSLATE] International tenders across 170+ countries",
+        "f2": "[TRANSLATE] Supplier qualification, training, and documentation support",
+        "ctaLabel": "[TRANSLATE] Browse the tenders hub"
       },
       "item2": {
         "eyebrow": "[TRANSLATE] Trade routes",
         "title": "[TRANSLATE] Trade Missions",
-        "body": "[TRANSLATE] Dedicated bilateral trade programmes and missions with partner countries, with structured market-entry support."
+        "body": "[TRANSLATE] Dedicated bilateral trade programmes and missions with partner countries, with structured market-entry support.",
+        "f0": "[TRANSLATE] Structured bilateral corridors with priority markets",
+        "f1": "[TRANSLATE] Government introductions and local-partner matching",
+        "f2": "[TRANSLATE] Full ADCCI support before, during, and after each mission",
+        "ctaLabel": "[TRANSLATE] View trade missions"
       }
     },
     "whoFor": {
@@ -1600,15 +1615,36 @@
       "body": "[TRANSLATE] From quarterly economic bulletins to custom sector studies — ADCCI's market intelligence service gives you access to the same data used by Abu Dhabi's most strategic businesses.",
       "cta": "[TRANSLATE] Access Reports →"
     },
+    "cluster": {
+      "eyebrow": "[TRANSLATE] Our service",
+      "title": "[TRANSLATE] Intelligence built for decision-makers",
+      "body": "[TRANSLATE] From quarterly economic bulletins to bespoke sector studies — the data and analysis Abu Dhabi businesses need to grow with confidence."
+    },
     "offerings": {
       "o0Title": "[TRANSLATE] Quarterly Economic Bulletins",
       "o0Body": "[TRANSLATE] Abu Dhabi's economic performance across all major sectors — published quarterly.",
+      "o0F0": "[TRANSLATE] Performance across all major Abu Dhabi sectors",
+      "o0F1": "[TRANSLATE] Published every quarter",
+      "o0F2": "[TRANSLATE] Clear indicators for planning and benchmarking",
+      "o0Cta": "[TRANSLATE] Browse bulletins",
       "o1Title": "[TRANSLATE] Sector Reports",
       "o1Body": "[TRANSLATE] Deep-dive analysis into specific industries, from manufacturing to financial services.",
+      "o1F0": "[TRANSLATE] Deep-dive analysis by industry",
+      "o1F1": "[TRANSLATE] From manufacturing to financial services",
+      "o1F2": "[TRANSLATE] Commissioned and curated by ADCCI analysts",
+      "o1Cta": "[TRANSLATE] View sector reports",
       "o2Title": "[TRANSLATE] Investment Landscape Briefs",
       "o2Body": "[TRANSLATE] Opportunity mapping for investors assessing Abu Dhabi's business environment.",
+      "o2F0": "[TRANSLATE] Opportunity mapping for investors",
+      "o2F1": "[TRANSLATE] Abu Dhabi's business environment, assessed",
+      "o2F2": "[TRANSLATE] Sector and regulatory context in one brief",
+      "o2Cta": "[TRANSLATE] Read the briefs",
       "o3Title": "[TRANSLATE] Custom Research",
-      "o3Body": "[TRANSLATE] Bespoke research commissioned for specific business questions — available to Corporate members."
+      "o3Body": "[TRANSLATE] Bespoke research commissioned for specific business questions — available to Corporate members.",
+      "o3F0": "[TRANSLATE] Bespoke research for specific questions",
+      "o3F1": "[TRANSLATE] Commissioned to your brief",
+      "o3F2": "[TRANSLATE] Available to Corporate members",
+      "o3Cta": "[TRANSLATE] Request research"
     },
     "cta": {
       "title": "[TRANSLATE] Access the Intelligence",
@@ -1684,22 +1720,37 @@
         "eyebrow": "[TRANSLATE] Member benefit",
         "title": "[TRANSLATE] Member Privileges",
         "body": "[TRANSLATE] Exclusive offers from strategic partners — AI tools, platforms, logistics, and financial services — reserved for Chamber members.",
+        "f0": "[TRANSLATE] Exclusive partner rates on technology and cloud platforms",
+        "f1": "[TRANSLATE] Logistics, connectivity, and professional-development offers",
+        "f2": "[TRANSLATE] Built on the collective scale of 168,000+ businesses",
         "ctaLabel": "[TRANSLATE] Explore Member Privileges"
       },
       "item0": {
         "eyebrow": "[TRANSLATE] Certification",
         "title": "[TRANSLATE] Sustainability Label",
-        "body": "[TRANSLATE] A business-driven ESG certification that strengthens competitiveness and unlocks commercial and procurement opportunities."
+        "body": "[TRANSLATE] A business-driven ESG certification that strengthens competitiveness and unlocks commercial and procurement opportunities.",
+        "f0": "[TRANSLATE] Increasingly required for government and SOE tenders",
+        "f1": "[TRANSLATE] Signals ESG credibility to investors and partners",
+        "f2": "[TRANSLATE] Keeps you ahead of evolving UAE disclosure rules",
+        "ctaLabel": "[TRANSLATE] Apply for the Label"
       },
       "item1": {
         "eyebrow": "[TRANSLATE] Training",
         "title": "[TRANSLATE] Upskilling & Training",
-        "body": "[TRANSLATE] Workshops and certifications in digital transformation, AI adoption, and cybersecurity for your team."
+        "body": "[TRANSLATE] Workshops and certifications in digital transformation, AI adoption, and cybersecurity for your team.",
+        "f0": "[TRANSLATE] Workshops in digital transformation and AI adoption",
+        "f1": "[TRANSLATE] Cybersecurity and data-governance certifications",
+        "f2": "[TRANSLATE] Team capability-building led by Chamber specialists",
+        "ctaLabel": "[TRANSLATE] Speak to the team"
       },
       "item2": {
         "eyebrow": "[TRANSLATE] Advisory",
         "title": "[TRANSLATE] Advisory Services",
-        "body": "[TRANSLATE] One-to-one advisory sessions on innovation strategy and ESG topics with Chamber specialists."
+        "body": "[TRANSLATE] One-to-one advisory sessions on innovation strategy and ESG topics with Chamber specialists.",
+        "f0": "[TRANSLATE] One-to-one sessions on innovation strategy",
+        "f1": "[TRANSLATE] ESG and sustainability advisory with specialists",
+        "f2": "[TRANSLATE] Practical guidance tailored to your sector",
+        "ctaLabel": "[TRANSLATE] Speak to the team"
       }
     },
     "businessCase": {
@@ -2949,17 +3000,28 @@
         "eyebrow": "[TRANSLATE] Agenda",
         "title": "[TRANSLATE] Policy Agenda",
         "body": "[TRANSLATE] The Chamber's annual policy priorities, key initiatives, and the legislative milestones we are driving on behalf of members.",
+        "f0": "[TRANSLATE] Annual private-sector priorities carried to government",
+        "f1": "[TRANSLATE] Advocacy across diversification and business-environment reform",
+        "f2": "[TRANSLATE] Evidence-based positions on talent and digital transformation",
         "ctaLabel": "[TRANSLATE] View the agenda"
       },
       "item0": {
         "eyebrow": "[TRANSLATE] Working groups",
         "title": "[TRANSLATE] Working Groups",
-        "body": "[TRANSLATE] Sector-specific groups where member companies shape the Chamber's policy submissions and stakeholder engagements."
+        "body": "[TRANSLATE] Sector-specific groups where member companies shape the Chamber's policy submissions and stakeholder engagements.",
+        "f0": "[TRANSLATE] Sector-specific groups shaping Chamber policy submissions",
+        "f1": "[TRANSLATE] Direct input into stakeholder engagements",
+        "f2": "[TRANSLATE] Open to member companies across every sector",
+        "ctaLabel": "[TRANSLATE] Join a working group"
       },
       "item1": {
         "eyebrow": "[TRANSLATE] Councils",
         "title": "[TRANSLATE] Business Councils",
-        "body": "[TRANSLATE] Councils representing the full breadth of Abu Dhabi's commercial ecosystem, from energy to retail."
+        "body": "[TRANSLATE] Councils representing the full breadth of Abu Dhabi's commercial ecosystem, from energy to retail.",
+        "f0": "[TRANSLATE] 23 councils spanning every major sector",
+        "f1": "[TRANSLATE] Quarterly forums producing policy recommendations",
+        "f2": "[TRANSLATE] Direct access to government stakeholders",
+        "ctaLabel": "[TRANSLATE] Find your council"
       }
     },
     "role": {

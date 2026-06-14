@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { HubPageTemplate } from '@/components/templates';
-import { ProgrammeCluster, EditorialIndex } from '@/components/blocks';
+import { HubOfferingsSection, KeyStrengthsSection } from '@/components/blocks';
 
 export default async function ShapePolicyHubPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,34 +24,45 @@ export default async function ShapePolicyHubPage({ params }: { params: Promise<{
         secondaryCta: { label: t('cta.contactCta'), href: L('/contact') },
       }}
     >
-      <ProgrammeCluster
+      <HubOfferingsSection
         header={{ eyebrow: t('cluster.eyebrow'), title: t('cluster.title'), body: t('cluster.body') }}
-        lead={{
-          id: 'agenda',
-          eyebrow: t('cluster.lead.eyebrow'),
-          title: t('cluster.lead.title'),
-          body: t('cluster.lead.body'),
-          ctaLabel: t('cluster.lead.ctaLabel'),
-          href: L('/grow/shape-policy/agenda'),
-          imageSrc: '/images/arbitratead-about-right.png',
-          imageLabel: t('cluster.lead.title'),
-        }}
         items={[
-          { id: 'working-groups', eyebrow: t('cluster.item0.eyebrow'), title: t('cluster.item0.title'), body: t('cluster.item0.body'), href: L('/grow/shape-policy/working-groups') },
-          { id: 'business-councils', eyebrow: t('cluster.item1.eyebrow'), title: t('cluster.item1.title'), body: t('cluster.item1.body'), href: L('/grow/ecosystem/business-councils') },
+          {
+            title: t('cluster.lead.title'),
+            body: t('cluster.lead.body'),
+            features: [t('cluster.lead.f0'), t('cluster.lead.f1'), t('cluster.lead.f2')],
+            image: '/images/arbitratead-about-right.png',
+            ctaLabel: t('cluster.lead.ctaLabel'),
+            ctaHref: L('/grow/shape-policy/agenda'),
+          },
+          {
+            title: t('cluster.item0.title'),
+            body: t('cluster.item0.body'),
+            features: [t('cluster.item0.f0'), t('cluster.item0.f1'), t('cluster.item0.f2')],
+            image: '/images/arbitratead-offerings.png',
+            ctaLabel: t('cluster.item0.ctaLabel'),
+            ctaHref: L('/grow/shape-policy/working-groups'),
+          },
+          {
+            title: t('cluster.item1.title'),
+            body: t('cluster.item1.body'),
+            features: [t('cluster.item1.f0'), t('cluster.item1.f1'), t('cluster.item1.f2')],
+            image: '/images/arbitrateAD/arbitrate-about-1.png',
+            ctaLabel: t('cluster.item1.ctaLabel'),
+            ctaHref: L('/grow/ecosystem/business-councils'),
+          },
         ]}
       />
 
-      <div className="bg-scrim-5">
-        <EditorialIndex
-          header={{ eyebrow: t('role.eyebrow'), title: t('role.title') }}
-          items={[
-            { title: t('role.r0Title'), body: t('role.r0Body') },
-            { title: t('role.r1Title'), body: t('role.r1Body') },
-            { title: t('role.r2Title'), body: t('role.r2Body') },
-          ]}
-        />
-      </div>
+      <KeyStrengthsSection
+        eyebrow={t('role.eyebrow')}
+        title={t('role.title')}
+        items={[
+          { title: t('role.r0Title'), body: t('role.r0Body'), image: '/images/arbitrateAD/arbitrate-about-1.png' },
+          { title: t('role.r1Title'), body: t('role.r1Body'), image: '/images/arbitrateAD/arbitrate-about-2.png' },
+          { title: t('role.r2Title'), body: t('role.r2Body'), image: '/images/arbitratead-offerings.png' },
+        ]}
+      />
     </HubPageTemplate>
   );
 }

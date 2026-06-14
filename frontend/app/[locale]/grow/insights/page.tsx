@@ -2,9 +2,15 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
 import ClosingCTASection from '@/components/blocks/ClosingCTASection';
-import Button from '@/components/Button';
+import { HubOfferingsSection } from '@/components/blocks';
+
+const IMAGES: Record<number, string> = {
+  0: '/images/arbitratead-offerings.png',
+  1: '/images/arbitrateAD/arbitrate-about-1.png',
+  2: '/images/arbitrateAD/arbitrate-about-2.png',
+  3: '/images/arbitratead-about-right.png',
+};
 
 export default async function MarketIntelligencePage() {
   const t = await getTranslations('marketIntelligence');
@@ -12,31 +18,29 @@ export default async function MarketIntelligencePage() {
   return (
     <>
       <Navbar />
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Market Intelligence" />
+      <PageHero title={t('hero.title')} size="md" imageLabel="Market Intelligence" />
 
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-16 items-center">
-          <div>
-            <SectionHeader eyebrow={t('about.eyebrow')} title={t('about.title')} body={t('about.body')} />
-            <Button variant="outline-dark" size="md" href="/whats-on/resources" className="mt-8">{t('about.cta')}</Button>
-          </div>
-          <div className="h-[360px] img-ph rounded-lg" />
-        </div>
-      </section>
+      {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
+      <div className="relative z-[20] bg-surface">
+        <HubOfferingsSection
+          header={{ eyebrow: t('cluster.eyebrow'), title: t('cluster.title'), body: t('cluster.body') }}
+          items={([0, 1, 2, 3] as const).map((i) => ({
+            title: t(`offerings.o${i}Title`),
+            body: t(`offerings.o${i}Body`),
+            features: [t(`offerings.o${i}F0`), t(`offerings.o${i}F1`), t(`offerings.o${i}F2`)],
+            image: IMAGES[i],
+            ctaLabel: t(`offerings.o${i}Cta`),
+            ctaHref: '/whats-on/reports',
+          }))}
+        />
 
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {([0, 1, 2, 3] as const).map((i) => (
-            <div key={i} className="border border-black/8 rounded-lg p-6 bg-white">
-              <h3 className="text-[18px] font-medium mb-2">{t(`offerings.o${i}Title`)}</h3>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed">{t(`offerings.o${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/membership' }} secondaryCta={{ label: t('cta.reportsCta'), href: '/whats-on/reports' }} />
-      <Footer />
+        <ClosingCTASection
+          title={t('cta.title')}
+          primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
+          secondaryCta={{ label: t('cta.reportsCta'), href: '/whats-on/reports' }}
+        />
+        <Footer />
+      </div>
     </>
   );
 }

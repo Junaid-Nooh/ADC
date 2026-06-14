@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { HubPageTemplate } from '@/components/templates';
-import { ProgrammeCluster, EditorialIndex } from '@/components/blocks';
+import { HubOfferingsSection, KeyStrengthsSection } from '@/components/blocks';
 
 export default async function InnovateHubPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,35 +24,53 @@ export default async function InnovateHubPage({ params }: { params: Promise<{ lo
         secondaryCta: { label: t('cta.contactCta'), href: L('/membership/join') },
       }}
     >
-      <ProgrammeCluster
+      <HubOfferingsSection
         header={{ eyebrow: t('cluster.eyebrow'), title: t('cluster.title'), body: t('cluster.body') }}
-        lead={{
-          id: 'member-privileges',
-          eyebrow: t('cluster.lead.eyebrow'),
-          title: t('cluster.lead.title'),
-          body: t('cluster.lead.body'),
-          ctaLabel: t('cluster.lead.ctaLabel'),
-          href: L('/grow/innovate/member-privileges'),
-          imageSrc: '/images/arbitratead-process-01.png',
-          imageLabel: t('cluster.lead.title'),
-        }}
         items={[
-          { id: 'sustainability-label', eyebrow: t('cluster.item0.eyebrow'), title: t('cluster.item0.title'), body: t('cluster.item0.body'), href: L('/grow/innovate/sustainability-label') },
-          { id: 'upskilling', eyebrow: t('cluster.item1.eyebrow'), title: t('cluster.item1.title'), body: t('cluster.item1.body'), href: L('/contact') },
-          { id: 'advisory', eyebrow: t('cluster.item2.eyebrow'), title: t('cluster.item2.title'), body: t('cluster.item2.body'), href: L('/contact') },
+          {
+            title: t('cluster.lead.title'),
+            body: t('cluster.lead.body'),
+            features: [t('cluster.lead.f0'), t('cluster.lead.f1'), t('cluster.lead.f2')],
+            image: '/images/arbitratead-process-01.png',
+            ctaLabel: t('cluster.lead.ctaLabel'),
+            ctaHref: L('/grow/innovate/member-privileges'),
+          },
+          {
+            title: t('cluster.item0.title'),
+            body: t('cluster.item0.body'),
+            features: [t('cluster.item0.f0'), t('cluster.item0.f1'), t('cluster.item0.f2')],
+            image: '/images/arbitratead-offerings.png',
+            ctaLabel: t('cluster.item0.ctaLabel'),
+            ctaHref: L('/grow/innovate/sustainability-label'),
+          },
+          {
+            title: t('cluster.item1.title'),
+            body: t('cluster.item1.body'),
+            features: [t('cluster.item1.f0'), t('cluster.item1.f1'), t('cluster.item1.f2')],
+            image: '/images/arbitrateAD/arbitrate-about-1.png',
+            ctaLabel: t('cluster.item1.ctaLabel'),
+            ctaHref: L('/contact'),
+          },
+          {
+            title: t('cluster.item2.title'),
+            body: t('cluster.item2.body'),
+            features: [t('cluster.item2.f0'), t('cluster.item2.f1'), t('cluster.item2.f2')],
+            image: '/images/arbitrateAD/arbitrate-about-2.png',
+            ctaLabel: t('cluster.item2.ctaLabel'),
+            ctaHref: L('/contact'),
+          },
         ]}
       />
 
-      <div className="bg-scrim-5">
-        <EditorialIndex
-          header={{ eyebrow: t('businessCase.eyebrow'), title: t('businessCase.title'), body: t('businessCase.body') }}
-          items={[
-            { title: t('businessCase.r0Title'), body: t('businessCase.r0Body') },
-            { title: t('businessCase.r1Title'), body: t('businessCase.r1Body') },
-            { title: t('businessCase.r2Title'), body: t('businessCase.r2Body') },
-          ]}
-        />
-      </div>
+      <KeyStrengthsSection
+        eyebrow={t('businessCase.eyebrow')}
+        title={t('businessCase.title')}
+        items={[
+          { title: t('businessCase.r0Title'), body: t('businessCase.r0Body'), image: '/images/arbitrateAD/arbitrate-about-1.png' },
+          { title: t('businessCase.r1Title'), body: t('businessCase.r1Body'), image: '/images/arbitrateAD/arbitrate-about-2.png' },
+          { title: t('businessCase.r2Title'), body: t('businessCase.r2Body'), image: '/images/arbitratead-offerings.png' },
+        ]}
+      />
     </HubPageTemplate>
   );
 }
