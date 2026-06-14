@@ -26,6 +26,12 @@ interface SearchAndFiltersProps {
   onSortChange?: (value: string) => void;
 }
 
+/**
+ * Quiet, editorial filter row for listings — a slim search field above a row of
+ * restrained filter toggles, optional sort, and a result count. Search filters
+ * live on type (no loud submit button). Deliberately not SaaS table chrome.
+ * Token-only, RTL-safe; the active toggle uses a soft brand tint, not a hard invert.
+ */
 export default function SearchAndFilters({
   searchPlaceholder,
   filters = [],
@@ -47,37 +53,31 @@ export default function SearchAndFilters({
     onFilterChange?.(id);
   };
 
+  const handleSearch = (value: string) => {
+    setTerm(value);
+    onSearch?.(value);
+  };
+
   return (
-    <div className="page-x section-y-sm">
-      <form
-        role="search"
-        onSubmit={(e) => {
-          e.preventDefault();
-          onSearch?.(term);
-        }}
-        className="flex items-center gap-3 border border-divider rounded-pill px-5 py-3 mb-6 bg-surface"
-      >
-        <span aria-hidden="true" className="text-foreground-subtle">⌕</span>
+    <div className="page-x pt-12">
+      <form role="search" onSubmit={(e) => e.preventDefault()} className="max-w-md">
         <label className="sr-only" htmlFor="search-input">{searchAriaLabel}</label>
-        <input
-          id="search-input"
-          type="search"
-          value={term}
-          onChange={(e) => setTerm(e.target.value)}
-          placeholder={searchPlaceholder}
-          aria-label={searchAriaLabel}
-          className="flex-1 bg-transparent outline-none text-body-md"
-        />
-        <button
-          type="submit"
-          className="bg-brand text-surface text-body-sm font-medium px-5 py-1.5 rounded-pill"
-        >
-          {searchAriaLabel}
-        </button>
+        <div className="flex items-center gap-3 border border-divider rounded-pill px-5 py-2.5 bg-surface focus-within:border-brand transition-colors">
+          <span aria-hidden="true" className="text-foreground-subtle">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            value={term}
+            onChange={(e) => handleSearch(e.target.value)}
+            placeholder={searchPlaceholder}
+            aria-label={searchAriaLabel}
+            className="flex-1 bg-transparent outline-none text-body-md placeholder:text-foreground-subtle"
+          />
+        </div>
       </form>
 
       {(filters.length > 0 || sortOptions.length > 0) && (
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
           {filters.length > 0 && (
             <div role="tablist" aria-label={filtersAriaLabel} className="flex flex-wrap gap-2">
               {filters.map((f) => {
@@ -89,10 +89,10 @@ export default function SearchAndFilters({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleFilter(f.id)}
-                    className={`text-body-sm px-4 py-1.5 rounded-pill border transition-colors ${
+                    className={`text-body-sm px-4 py-1.5 rounded-pill transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
                       isActive
-                        ? 'bg-foreground text-surface border-foreground'
-                        : 'bg-surface text-foreground-muted border-divider hover:border-foreground'
+                        ? 'bg-brand/10 text-brand'
+                        : 'text-foreground-muted hover:text-foreground'
                     }`}
                   >
                     {f.label}
@@ -116,7 +116,7 @@ export default function SearchAndFilters({
       )}
 
       {resultsSummary && (
-        <p className="text-body-sm text-foreground-muted">{resultsSummary}</p>
+        <p className="text-body-sm text-foreground-muted mt-6">{resultsSummary}</p>
       )}
     </div>
   );
