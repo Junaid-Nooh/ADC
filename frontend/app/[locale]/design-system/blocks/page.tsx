@@ -16,6 +16,7 @@ import {
   TimelineSection,
   VisionMissionPanel,
   ProgrammeStrip,
+  ProgrammeCluster,
   FeatureGrid,
   EditorialIndex,
   TestimonialGrid,
@@ -257,6 +258,25 @@ export default function BlocksPage() {
               features: ['Market entry support', 'Logistics partners'],
               cta: { label: 'Learn more', href: '#' },
             },
+          ]}
+        />
+      </Section>
+
+      <Section title="ProgrammeCluster" description="The editorial programme-hub composition: one lead programme given atmospheric-image weight beside a quieter rail of supporting programmes (navigable rows separated by internal hairline rules). Hierarchy and asymmetry replace the 4-up bordered-box grid as the first reach for a cluster of programmes.">
+        <ProgrammeCluster
+          header={{ eyebrow: 'Our programmes', title: 'Four ways we help you grow' }}
+          lead={{
+            id: 'matchmaking',
+            eyebrow: 'Flagship',
+            title: 'Business Matchmaking',
+            body: 'Curated B2B introductions connecting Abu Dhabi companies with the right partners, buyers, and investors — locally and across our global chamber network.',
+            href: '#',
+            ctaLabel: 'Explore matchmaking',
+          }}
+          items={[
+            { id: 'opps', eyebrow: 'Opportunities', title: 'International Opportunities', body: 'Tenders and partnerships sourced through ADCCI’s global network.', href: '#' },
+            { id: 'tenders', eyebrow: 'Tenders', title: 'Global Tenders Hub', body: 'Open international procurement, searchable and delivered to members.', href: '#' },
+            { id: 'corridors', eyebrow: 'Trade routes', title: 'Chamber Corridors', body: 'Bilateral trade programmes and missions with partner countries.', href: '#' },
           ]}
         />
       </Section>
