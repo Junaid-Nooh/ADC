@@ -58,7 +58,7 @@ export default function FeatureGrid({
           <motion.div
             key={i}
             variants={reduced ? {} : itemV}
-            className="flex flex-col rounded-card border border-divider bg-surface p-8 transition-colors hover:border-foreground/30"
+            className="flex flex-col rounded-card bg-surface shadow-card p-8 transition-shadow hover:shadow-card-hover"
           >
             {numbered ? (
               <p className="text-display-2 font-light text-brand leading-none mb-5">

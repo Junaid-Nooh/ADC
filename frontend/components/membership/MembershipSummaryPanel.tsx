@@ -3,6 +3,7 @@
 import { useTranslations, useLocale } from 'next-intl';
 import Button from '@/components/Button';
 import TextLink from '@/components/TextLink';
+import ReceiptPanel from '@/components/blocks/ReceiptPanel';
 import { isMembershipTierId, DEFAULT_TIER_ID } from '@/lib/membership-tiers';
 import { useMembershipForm } from './MembershipFormProvider';
 
@@ -26,44 +27,28 @@ export default function MembershipSummaryPanel() {
 
   return (
     <div className="lg:sticky lg:top-28 flex flex-col gap-6">
-      {/* Your selection */}
-      <div className="rounded-card border border-divider bg-surface p-6">
-        <p className="text-ui-md text-foreground-subtle mb-4">{t('title')}</p>
-        <div className="flex items-center gap-3 mb-4">
-          <span className="flex items-center justify-center w-11 h-11 rounded-card bg-brand text-surface text-ui-md font-medium uppercase">
-            {tierTagline.slice(0, 3)}
-          </span>
-          <span className="flex flex-col">
-            <span className="text-body-md font-medium text-foreground">{tierName}</span>
-            <span className="text-ui-md text-foreground-subtle">
-              {t('annualFeeLabel')}: <span className="text-foreground-muted">{tTiers('priceTbc')}</span>
-            </span>
-          </span>
-        </div>
-        {/* Pricing stays a quiet caption, never a slab — matches TierCard */}
-        <p className="text-ui-sm text-foreground-subtle mb-4">{tTiers('priceTbcNote')}</p>
-        <TextLink size="sm" direction="end" onClick={() => goTo(0)}>
-          {t('changeTier')}
-        </TextLink>
-      </div>
+      {/* Selection + what-to-expect as a single elegant receipt surface */}
+      <ReceiptPanel
+        eyebrow={t('title')}
+        title={tierName}
+        badge={tierTagline.slice(0, 3)}
+        caption={
+          <>
+            {t('annualFeeLabel')}: <span className="text-foreground-muted">{tTiers('priceTbc')}</span>
+            <span className="block text-ui-sm mt-1">{tTiers('priceTbcNote')}</span>
+          </>
+        }
+        stepsTitle={t('whatToExpectTitle')}
+        steps={[0, 1, 2, 3].map((i) => ({ label: t(`e${i}`) }))}
+        footerSlot={
+          <TextLink size="sm" direction="end" onClick={() => goTo(0)}>
+            {t('changeTier')}
+          </TextLink>
+        }
+      />
 
-      {/* What to expect */}
-      <div className="rounded-card border border-divider bg-surface p-6">
-        <p className="text-ui-md text-foreground-subtle mb-4">{t('whatToExpectTitle')}</p>
-        <ol className="flex flex-col gap-4">
-          {[0, 1, 2, 3].map((i) => (
-            <li key={i} className="flex items-start gap-3">
-              <span className="flex items-center justify-center shrink-0 w-6 h-6 rounded-full bg-brand/10 text-brand text-ui-sm font-medium mt-0.5">
-                {i + 1}
-              </span>
-              <p className="text-body-sm text-foreground-muted">{t(`e${i}`)}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {/* Help */}
-      <div className="rounded-card border border-brand/20 bg-brand/5 p-6">
+      {/* Help — a quiet brand-tinted accent surface, not a bordered box */}
+      <div className="rounded-card bg-brand/5 p-6">
         <p className="text-body-sm font-medium text-foreground mb-2">{t('helpTitle')}</p>
         <p className="text-body-sm text-foreground-muted mb-4">{t('helpBody')}</p>
         <Button variant="outline-dark" size="sm" href={`/${locale}/contact`}>

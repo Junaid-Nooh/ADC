@@ -270,20 +270,19 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** Selecting a tier on `/membership` preselects it on `/membership/join` via `?tier=` (server-read, no backend needed today). If membership state must persist across sessions or tie to an account, that needs a backend.
 - **Owner:** Product / backend — only if cross-session persistence is required.
 
-### Atmospheric imagery for the membership pages — UPDATED (2026-06-14)
-- **What:** The Overview hero, Join hero, and the 3 "Tangible Outcomes" cards now render **reused arbitrateAD/about photography as placeholders** (no longer the grey `ImagePlaceholder` hatch). Placeholders in use:
-  - Overview hero → `/images/arbitratead-bg.png`
-  - Join hero → `/images/arbitrateAD/ab-role-bg.png`
-  - Outcome cards → `/images/arbitrateAD/arbitrate-about-1.png`, `/images/arbitratead-about-right.png`, `/images/arbitrateAD/arbitrate-about-2.png`
-- **Why:** Per the imagery doctrine these *atmospheric* surfaces want real, licensed, on-brand Gulf/Abu Dhabi photography — the reused arbitrateAD assets are a stopgap, not final.
+### Atmospheric imagery for the membership pages — UPDATED (2026-06-14, curated set)
+- **What:** All membership atmospheric imagery now points at a **single curated placeholder folder** `frontend/public/images/placeholders/` (copies of existing arbitrateAD/about assets, consistently renamed so real photography is a one-folder swap). The 12-image set:
+  - Overview hero → `membership-hero.png`; Join hero → `membership-apply-hero.png`
+  - "What Membership Gives You" benefits accordion (5 merged items) → reuses `membership-outcome-{1..3}.png` + `membership-step-{2,3}.png` (two benefit rows borrow step imagery until bespoke shots exist)
+  - "How to Join" steps → `membership-step-{1..4}.png`
+  - Closing-CTA collage (both pages) → `membership-closing-{1..3}.png`
+- **Why:** Per the imagery doctrine these *atmospheric* surfaces want real, licensed, on-brand Gulf/Abu Dhabi photography in one consistent grade — the reused arbitrateAD copies are a stopgap, not final.
 - **Owner:** Brand / content.
-- **Once available:** Replace the `imageSrc` paths in `frontend/app/[locale]/membership/page.tsx` (hero + `outcomeImages`) and `join/page.tsx` (hero) with bespoke membership photography.
+- **Once available:** Drop bespoke membership photography into `frontend/public/images/placeholders/` under the same filenames — no code change needed. (Paths are referenced in `membership/page.tsx` and `join/page.tsx`.)
 
-### Review the membership benefit-card icons
-- **What:** The 4 "What Membership Gives You" cards now carry placeholder line-icons (`PolicyAdvocacyIcon`, `MarketAccessIcon`, `NetworkingIcon`, `ExclusiveServicesIcon`) in `frontend/components/icons/MembershipIcons.tsx`. These are first-pass geometric glyphs, not brand-reviewed.
-- **Why:** Iconography should match the ADCCI visual language / Figma icon set once one exists.
-- **Owner:** Design / brand.
-- **Once decided:** Swap the SVG paths in `MembershipIcons.tsx` for the approved icons (the component API stays the same).
+### ~~Review the membership benefit-card icons~~ — RESOLVED (2026-06-14)
+- **What:** The light numbered "What Membership Gives You" list (`EditorialIndex` + `MembershipIcons`) was **merged into the dark "What Members Gain" accordion** (`KeyStrengthsSection`), deduped to 5 items, under the single heading "What Membership Gives You". The accordion shows imagery per item, not icons, so the placeholder line-icons are no longer rendered on the page.
+- **Note:** `MembershipIcons.tsx` and `EditorialIndex.tsx` remain in the codebase as unused reusable library assets — no brand review needed unless they're adopted elsewhere.
 
 ### Real member testimonials for the Overview
 - **What:** The Overview testimonials block renders **honest monogram placeholders** + bracketed placeholder quotes (names/roles marked "TBC"). See also "Supply real member testimonials" above.
@@ -306,10 +305,10 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Owner:** Design / brand (imagery) + frontend (pass `images={[...]}` per page).
 - **Once available:** Pass a per-page `images` trio to each `<ClosingCTASection>` (or `closingCta.images` via the template).
 
-### Membership "How to Join" + "What Members Gain" real photography (added 2026-06-14)
-- **What:** The Membership Overview now uses `ProcessStepsSection` (4 "How to Join" steps) and `KeyStrengthsSection` (3 "What Members Gain" outcomes), both reusing **arbitrateAD placeholder images** (`arbitratead-process-0{1..4}.png` and `arbitrateAD/arbitrate-about-*`).
+### Membership "How to Join" + "What Membership Gives You" real photography (added 2026-06-14)
+- **What:** Folded into the curated-set task above — the `ProcessStepsSection` steps and the merged `KeyStrengthsSection` benefits accordion (5 items) read from `frontend/public/images/placeholders/membership-step-{1..4}.png` and `membership-outcome-{1..3}.png` (two benefit rows also reuse `membership-step-{2,3}.png`).
 - **Owner:** Brand / content.
-- **Once available:** Replace the `image` paths in `frontend/app/[locale]/membership/page.tsx` (`steps` + `outcomeImages`).
+- **Once available:** Swap the files in place (same filenames) — see "Atmospheric imagery for the membership pages" above.
 
 ### Wire real hero imagery on the remaining grey-hero pages
 - **What:** Surfaced while fixing membership (the canary). These pages render `PageHero` / a template hero **without** an `imageSrc` or `videoSrc`, so they fall back to the grey diagonal-stripe placeholder — the prime wireframe signal (see the cookbook's wireframe test). Fix per page by passing a real `imageSrc` (reuse an existing atmospheric asset as a placeholder + log it here, exactly like membership):

@@ -71,7 +71,7 @@ Token source: `frontend/app/globals.css` (`@theme` `--text-*`)
 - Title entrance: word-stagger at 55ms per word, `transitions.modal` + `EASING.out`
 - Content block: 3D perspective tilt entrance with orchestrated `blockV`, `titleV`, `bodyV`, `ctaV` variants
 - Sizes: `sm` for inner-page heroes (listing, form); `md` for hub and detail; `full` for home/campaign
-- **Always pass a real `imageSrc` (or `videoSrc`).** Without one the hero falls back to the grey hatch placeholder — the prime wireframe signal. Use a reused atmospheric asset as a placeholder if bespoke photography isn't ready, and log it in `HUMAN-TASKS.md`. On a dark hero the primary CTA renders solid (`brand`) and the secondary `outline-light` automatically — never a dark ghost button on a dark image. See the cookbook's "Imagery & iconography" + wireframe test.
+- **Always pass a real `imageSrc` (or `videoSrc`).** Without one the hero falls back to the grey hatch placeholder — the prime wireframe signal. Use a reused atmospheric asset as a placeholder if bespoke photography isn't ready, and log it in `HUMAN-TASKS.md`. On a dark hero the primary CTA renders solid (`brand`) and the secondary is a `<TextLink>` (`tone="light"`) automatically — a primary button + secondary text link, never two equal-weight buttons and never a dark ghost button on a dark image. See the cookbook's "Imagery & iconography" + wireframe test.
 
 ### Section intro — `frontend/components/blocks/SectionHeader.tsx`
 - Eyebrow + title + optional body, left-aligned in most contexts
@@ -96,15 +96,24 @@ Token source: `frontend/app/globals.css` (`--color-*`, `--blur-*`)
 
 | Surface | Classes | When |
 |---|---|---|
-| Default light | `bg-surface` | Most sections |
-| Subtle tint | `bg-scrim-5` | Alternating sections (e.g. BEI reports, programme strips) — 5% black over white |
+| Page floor | `bg-page` (#F7F7F8) | Warm off-white floor on template `<main>` — cards lift off it |
+| Card / panel | `bg-surface` / `bg-card` (#FFFFFF) | Cards, inputs, panels — white lifts off the page floor |
+| Featured surface | `bg-surface-raised` (#FCFCFD) | Recommended tier, receipt panel — a hair brighter than the page |
 | Dark full-bleed | `bg-section-dark` (#060C26) | Used sparingly: VisionMission, KeyStrengths, CTABanner closing |
 | Glass overlay | `bg-glass-35 backdrop-blur-heavy rounded-card` | Affiliate hero panel, modal-style overlays (`--blur-heavy: 51px`) |
 | Brand blue section | `bg-brand` | StatsBar `variant="brand"`, CTABanner `variant="brand"` — campaign/closing only |
 
+> `bg-scrim-5` is retired as a card-lift band: on the off-white page floor a 5%-black tint reads as
+> grey, and white-cards-on-grey is the SaaS tell. Let cards lift via surface + shadow instead.
+
 **Never use `border-b` or `border-t` on `<section>` or wrapper `<div>` elements to separate sections.** Rhythm comes from spacing and background contrast, not lines. Internal component borders (accordion separators, tab underlines) are fine.
 
-**Elevation through borders, not shadows.** Cards use a 1px `border-divider` and background contrast. Shadows (`shadow-card`) are only for true overlays (popovers, dropdowns).
+**Elevation through surface + soft shadow, not hairline borders.** Cards lift via surface contrast
+(white/`bg-surface-raised` on the `bg-page` floor) + a soft token shadow (`shadow-card` resting,
+`shadow-card-hover` on hover/featured) — never a 1px card-edge hairline. Keep hairlines only on form
+inputs (editable affordance) and *internal* separators (row rules, `divide-y`, accordion dividers).
+An accent `border-brand` (recommended tier) is identity, not a hairline. `shadow-lg`/`xl` remain for
+true floating UI (popovers, dropdowns, drawers).
 
 ---
 

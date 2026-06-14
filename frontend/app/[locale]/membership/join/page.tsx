@@ -29,8 +29,8 @@ export default async function MembershipJoinPage({ params, searchParams }: Props
           title: t('apply.hero.title'),
           body: t('apply.hero.body'),
           imageLabel: t('apply.hero.imageLabel'),
-          // Placeholder — see HUMAN-TASKS for real membership photography
-          imageSrc: '/images/arbitrateAD/ab-role-bg.png',
+          // Placeholder — curated set; see HUMAN-TASKS for real membership photography
+          imageSrc: '/images/placeholders/membership-apply-hero.png',
         }}
         formSlot={<MembershipApplicationForm />}
         sidePanelSlot={<MembershipSummaryPanel />}
@@ -42,6 +42,11 @@ export default async function MembershipJoinPage({ params, searchParams }: Props
           body={t('cta.body')}
           primaryCta={{ label: t('cta.primaryCta'), href: `/${locale}/membership/join` }}
           secondaryCta={{ label: t('cta.secondaryCta'), href: `/${locale}/contact` }}
+          images={[
+            '/images/placeholders/membership-closing-1.png',
+            '/images/placeholders/membership-closing-2.png',
+            '/images/placeholders/membership-closing-3.png',
+          ]}
         />
       </FormPageTemplate>
     </MembershipFormProvider>

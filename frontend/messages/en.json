@@ -924,27 +924,19 @@
         "s2Value": "300+",
         "s2Label": "Annual Events"
       },
-      "benefits": {
+      "outcomes": {
         "eyebrow": "Membership Benefits",
         "title": "What Membership Gives You",
-        "b0Title": "Policy Advocacy",
-        "b0Body": "Your voice in shaping Abu Dhabi's business regulations, trade policies, and economic development agenda at the highest levels of government.",
-        "b1Title": "Market Access",
-        "b1Body": "Privileged access to Abu Dhabi's procurement ecosystem, government tender opportunities, trade delegations, and international market-entry programmes.",
-        "b2Title": "Networking & Events",
-        "b2Body": "300+ annual events including industry forums, business matchmaking sessions, gala dinners, and CEO roundtables with government officials.",
-        "b3Title": "Exclusive Services",
-        "b3Body": "Priority access to ADCCI's business services: certificates of origin, attestation, arbitration, business intelligence, and SME support programmes."
-      },
-      "outcomes": {
-        "eyebrow": "Outcomes",
-        "title": "What Members Gain",
-        "o0Title": "Credibility Boost",
-        "o0Body": "ADCCI membership signals legitimacy and trustworthiness. Display your membership badge, issue authenticated certificates of origin, and gain recognition across Abu Dhabi's business ecosystem.",
-        "o1Title": "Government Relations",
-        "o1Body": "Direct access to government briefings, policy consultations, and regulatory updates. ADCCI bridges the gap between business and government — ensuring your interests are heard.",
-        "o2Title": "Resource Access",
-        "o2Body": "Unlock a curated library of business tools, market reports, templates, and intelligence resources — plus priority assistance from ADCCI's specialist advisory teams."
+        "o0Title": "Policy Advocacy & Government Relations",
+        "o0Body": "Your voice in shaping Abu Dhabi's business regulations and trade policy — plus direct access to government briefings, policy consultations, and regulatory updates at the highest levels.",
+        "o1Title": "Market Access",
+        "o1Body": "Privileged access to Abu Dhabi's procurement ecosystem, government tender opportunities, trade delegations, and international market-entry programmes.",
+        "o2Title": "Networking & Events",
+        "o2Body": "300+ annual events including industry forums, business matchmaking sessions, gala dinners, and CEO roundtables with government officials.",
+        "o3Title": "Exclusive Services & Resources",
+        "o3Body": "Priority access to ADCCI's business services — certificates of origin, attestation, arbitration, and SME support — plus a curated library of market reports, tools, and specialist advisory teams.",
+        "o4Title": "Credibility Boost",
+        "o4Body": "ADCCI membership signals legitimacy and trustworthiness. Display your membership badge, issue authenticated certificates of origin, and gain recognition across Abu Dhabi's business ecosystem."
       },
       "tiersSection": {
         "eyebrow": "Membership Tiers",

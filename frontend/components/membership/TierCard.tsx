@@ -51,8 +51,10 @@ export default function TierCard({
 }: TierCardProps) {
   return (
     <div
-      className={`group relative flex flex-col h-full rounded-card border bg-surface p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card ${
-        recommended ? 'border-brand ring-1 ring-brand/20 shadow-card' : 'border-divider'
+      className={`group relative flex flex-col h-full rounded-card p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card-hover ${
+        recommended
+          ? 'bg-surface-raised border border-brand ring-1 ring-brand/20 shadow-card-hover'
+          : 'bg-surface shadow-card'
       }`}
     >
       {recommended && (

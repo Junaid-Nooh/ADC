@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import ImagePlaceholder from "../ImagePlaceholder";
 import Button from "../Button";
+import TextLink from "../TextLink";
 import Breadcrumb from "../Breadcrumb";
 import CrosshairMotif from "../primitives/CrosshairMotif";
 import { EASING, transitions } from '@/lib/motion';
@@ -225,14 +226,15 @@ export default function PageHero({
                 </Button>
               )}
               {secondaryCta && (
-                <Button
-                  variant={dark ? 'outline-light' : 'outline-dark'}
-                  size="lg"
+                <TextLink
                   href={secondaryCta.href}
+                  size="lg"
+                  direction="end"
+                  tone={dark ? 'light' : 'default'}
                   className="self-start"
                 >
                   {secondaryCta.label}
-                </Button>
+                </TextLink>
               )}
             </motion.div>
           )}

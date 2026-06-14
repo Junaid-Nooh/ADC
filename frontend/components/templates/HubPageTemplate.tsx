@@ -51,7 +51,8 @@ export default function HubPageTemplate({
       <Navbar />
       <PageHero {...hero} size={heroSize} />
       {anchors && anchors.length > 0 && <StickySubNav items={anchors} />}
-      <main>{children}</main>
+      {/* bg-page: warm off-white floor so white cards lift via surface + shadow */}
+      <main className="bg-page">{children}</main>
       {closingCta && <ClosingCTASection {...closingCta} />}
       <Footer />
     </>

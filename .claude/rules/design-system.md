@@ -112,9 +112,29 @@ Every `<SectionHeader>` must carry `className="mb-12"` (48px) as its bottom spac
 
 Exception: when `SectionHeader` sits beside its content in a grid column (e.g. `FAQSection`) the header-to-content gap is defined by the grid column gap, not `mb-*`.
 
-## Elevation through borders, not shadows
+## Elevation through surface + soft shadow, not hairline borders
 
-Cards use a 1px border and background contrast. Reserve shadows for true overlays (popovers, dropdowns, drawers).
+Cards lift through **surface contrast + a soft token shadow**, never a 1px hairline. Hairline
+borders on card edges are the prime wireframe tell (white box on white page). The surface hierarchy:
+
+| Token | Value | Use |
+|---|---|---|
+| `bg-page` | `#F7F7F8` | Warm off-white page floor (applied to template `<main>`) |
+| `bg-surface` / `bg-card` | `#FFFFFF` | Cards, inputs, panels — lift off the page |
+| `bg-surface-raised` | `#FCFCFD` | Featured surface (recommended tier, receipt panel) |
+| `shadow-card` | token | Resting card elevation |
+| `shadow-card-hover` | token | Hover / featured elevation |
+
+```
+✓ className="rounded-card bg-surface shadow-card hover:shadow-card-hover"
+✗ className="rounded-card border border-divider bg-surface"   // hairline card edge
+```
+
+**Hairlines are still correct for:** form inputs (an input needs a defined editable edge — keep its
+`border` + `focus:border-brand`), and *internal* separators (rules between rows, accordion dividers,
+`divide-y`, the review `<dl>`, dashed file-upload dropzones). Those are not card edges. An *accent*
+border (e.g. `border-brand` on the recommended tier) is identity, not a hairline — keep it.
+`shadow-lg`/`xl` overlays for true floating UI (popovers, dropdowns, drawers) are unchanged.
 
 ## Status uses semantic variants
 
@@ -200,6 +220,30 @@ A **button group** is any `flex` row containing two or more `<Button>` / `<TextL
 ```
 
 **Rule**: button groups always use `gap-4`. No exceptions.
+
+### Primary + secondary CTA — Button + TextLink, never two equal buttons
+
+A CTA pair (hero, closing CTA, banner) is **one proper primary `<Button>` + one secondary `<TextLink>`**. Two equal-weight buttons side by side (filled primary + outlined secondary) is the wireframe tell — it flattens the hierarchy. The secondary action is always the lighter text-link treatment with a trailing arrow.
+
+On dark or colored backgrounds (dark hero, `brand`/`dark` CTA band) the TextLink must use `tone="light"` so it stays legible; on light backgrounds omit `tone` (defaults to `default`).
+
+```tsx
+// ✓ primary button + secondary text link
+<div className="flex items-center gap-4 flex-wrap">
+  <Button variant="brand" size="lg" href={cta.href}>{cta.label}</Button>
+  <TextLink href={secondaryCta.href} size="lg" direction="end" tone="light">
+    {secondaryCta.label}
+  </TextLink>
+</div>
+
+// ✗ two equal-weight buttons — flattened hierarchy
+<div className="flex items-center gap-4 flex-wrap">
+  <Button variant="brand" size="lg" href={...}>{...}</Button>
+  <Button variant="outline-light" size="lg" href={...}>{...}</Button>
+</div>
+```
+
+`PageHero`, `ClosingCTASection`, and `CTABanner` all follow this — they render the secondary slot through `<TextLink>`, tone-aware by background. Match it for any new CTA group.
 
 ## Button icon children
 
@@ -350,5 +394,6 @@ Every carousel section on this site follows the same three-zone structure. Do no
 - No `style={{}}` overrides of properties that have token classes.
 - No raw shadows on cards.
 - No button groups with `gap-3` or any gap other than `gap-4`.
+- No CTA pair rendered as two equal-weight `<Button>` elements — the secondary action is a `<TextLink>` (tone-aware on dark/colored backgrounds).
 - No raw `<a>`/`<Link>` with inline className where `<TextLink>` applies.
 - No `border-b` or `border-t` on page-level `<section>` or wrapper `<div>` elements used as section dividers.

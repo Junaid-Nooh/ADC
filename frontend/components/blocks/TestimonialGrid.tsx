@@ -56,7 +56,7 @@ export default function TestimonialGrid({ header, items, note, className = '' }:
           <motion.figure
             key={i}
             variants={reduced ? {} : itemV}
-            className="flex flex-col rounded-card border border-divider bg-surface p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card"
+            className="flex flex-col rounded-card bg-surface shadow-card p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card-hover"
           >
             <span aria-hidden="true" className="text-display-0 leading-none text-brand/30 mb-4">
               &ldquo;

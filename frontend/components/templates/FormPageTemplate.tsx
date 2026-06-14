@@ -33,15 +33,20 @@ export default function FormPageTemplate({
     <>
       <Navbar />
       <PageHero {...hero} size={heroSize} />
-      <main className="page-x section-y-md">
-        <div
-          className={`grid gap-12 ${sidePanelSlot ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}
-        >
-          <div className={sidePanelSlot ? 'lg:col-span-7' : ''}>{formSlot}</div>
-          {sidePanelSlot && <aside className="lg:col-span-5">{sidePanelSlot}</aside>}
-        </div>
-      </main>
-      {children}
+      {/* bg-page wraps the form and the sections below it (FAQ, etc.) so white
+          cards lift off a warm off-white floor with no white seam between them.
+          Full-bleed children (e.g. ClosingCTASection) paint their own background. */}
+      <div className="bg-page">
+        <main className="page-x section-y-md">
+          <div
+            className={`grid gap-12 ${sidePanelSlot ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}
+          >
+            <div className={sidePanelSlot ? 'lg:col-span-7' : ''}>{formSlot}</div>
+            {sidePanelSlot && <aside className="lg:col-span-5">{sidePanelSlot}</aside>}
+          </div>
+        </main>
+        {children}
+      </div>
       <Footer />
     </>
   );

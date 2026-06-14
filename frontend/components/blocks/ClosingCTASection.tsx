@@ -1,4 +1,5 @@
 import Button from '../Button';
+import TextLink from '../TextLink';
 import SectionHeader from '../SectionHeader';
 import AsymmetricImageGrid from './AsymmetricImageGrid';
 
@@ -50,9 +51,9 @@ export default function ClosingCTASection({
                 </Button>
               )}
               {secondaryCta && (
-                <Button variant="outline-dark" size="lg" href={secondaryCta.href}>
+                <TextLink href={secondaryCta.href} size="lg" direction="end">
                   {secondaryCta.label}
-                </Button>
+                </TextLink>
               )}
             </div>
           )}

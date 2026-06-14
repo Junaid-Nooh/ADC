@@ -69,7 +69,7 @@ export default function Card({
 }: CardProps) {
   if (variant === 'person') {
     return (
-      <div className="border border-divider rounded-card overflow-hidden bg-card">
+      <div className="rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow">
         <div className="h-card-lg relative">
           <CardMedia src={imageSrc} label={name ?? 'Person'} />
         </div>
@@ -92,7 +92,7 @@ export default function Card({
     return (
       <Wrap
         href={href}
-        className="group block border border-divider rounded-card overflow-hidden bg-card hover:shadow-card transition-shadow"
+        className="group block rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow"
       >
         <div className="h-card-md relative">
           <CardMedia src={imageSrc} label={imageLabel} />
@@ -122,7 +122,7 @@ export default function Card({
     return (
       <Wrap
         href={href}
-        className="group block border border-divider rounded-card overflow-hidden bg-card hover:border-foreground/30 transition-colors"
+        className="group block rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow"
       >
         <div className="h-card-sm relative">
           <CardMedia src={imageSrc} label={imageLabel} />

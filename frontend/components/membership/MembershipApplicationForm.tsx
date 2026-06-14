@@ -281,7 +281,7 @@ export default function MembershipApplicationForm() {
         initial={reduced ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={enter}
-        className="rounded-card border border-divider bg-surface p-8"
+        className="rounded-card bg-surface shadow-card p-8"
       >
         <CheckCircle />
         <h2 className="text-display-2 text-foreground mt-6 mb-3">{t('success.title')}</h2>
@@ -305,7 +305,7 @@ export default function MembershipApplicationForm() {
   }
 
   return (
-    <div className="rounded-card border border-divider bg-surface p-8">
+    <div className="rounded-card bg-surface shadow-card p-8">
       <Stepper
         steps={steps}
         current={state.step}

@@ -1,18 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import HubPageTemplate from '@/components/templates/HubPageTemplate';
 import StatsBar from '@/components/blocks/StatsBar';
-import FeatureGrid from '@/components/blocks/FeatureGrid';
 import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import ProcessStepsSection from '@/components/blocks/ProcessStepsSection';
 import TestimonialGrid from '@/components/blocks/TestimonialGrid';
 import SectionHeader from '@/components/SectionHeader';
 import TierCard from '@/components/membership/TierCard';
-import {
-  PolicyAdvocacyIcon,
-  MarketAccessIcon,
-  NetworkingIcon,
-  ExclusiveServicesIcon,
-} from '@/components/icons/MembershipIcons';
 import { MEMBERSHIP_TIERS } from '@/lib/membership-tiers';
 
 interface Props {
@@ -30,27 +23,16 @@ export default async function MembershipOverviewPage({ params }: Props) {
     value: t(`overview.stats.s${i}Value`),
   }));
 
-  const benefitIcons = [
-    <PolicyAdvocacyIcon key="0" />,
-    <MarketAccessIcon key="1" />,
-    <NetworkingIcon key="2" />,
-    <ExclusiveServicesIcon key="3" />,
-  ];
-
-  const benefits = [0, 1, 2, 3].map((i) => ({
-    title: t(`overview.benefits.b${i}Title`),
-    body: t(`overview.benefits.b${i}Body`),
-    icon: benefitIcons[i],
-  }));
-
-  // Placeholder imagery — reused arbitrateAD assets; see HUMAN-TASKS for real photography
+  // Placeholder imagery — curated set in /images/placeholders; see HUMAN-TASKS for real photography
   const outcomeImages = [
-    '/images/arbitrateAD/arbitrate-about-1.png',
-    '/images/arbitratead-about-right.png',
-    '/images/arbitrateAD/arbitrate-about-2.png',
+    '/images/placeholders/membership-outcome-2.png',
+    '/images/placeholders/membership-step-2.png',
+    '/images/placeholders/membership-step-3.png',
+    '/images/placeholders/membership-outcome-3.png',
+    '/images/placeholders/membership-outcome-1.png',
   ];
 
-  const outcomes = [0, 1, 2].map((i) => ({
+  const outcomes = [0, 1, 2, 3, 4].map((i) => ({
     title: t(`overview.outcomes.o${i}Title`),
     body: t(`overview.outcomes.o${i}Body`),
     image: outcomeImages[i],
@@ -66,7 +48,7 @@ export default async function MembershipOverviewPage({ params }: Props) {
   const steps = [0, 1, 2, 3].map((i) => ({
     title: t(`overview.howItWorks.s${i}Title`),
     body: t(`overview.howItWorks.s${i}Body`),
-    image: `/images/arbitratead-process-0${i + 1}.png`,
+    image: `/images/placeholders/membership-step-${i + 1}.png`,
   }));
 
   return (
@@ -80,8 +62,8 @@ export default async function MembershipOverviewPage({ params }: Props) {
         cta: { label: t('overview.hero.joinCta'), href: joinHref },
         secondaryCta: { label: t('overview.hero.learnCta'), href: '#tiers' },
         imageLabel: t('overview.hero.imageLabel'),
-        // Placeholder — atmospheric Abu Dhabi bg; see HUMAN-TASKS for real membership photography
-        imageSrc: '/images/arbitratead-bg.png',
+        // Placeholder — curated set; see HUMAN-TASKS for real membership photography
+        imageSrc: '/images/placeholders/membership-hero.png',
       }}
       closingCta={{
         eyebrow: t('cta.eyebrow'),
@@ -89,15 +71,14 @@ export default async function MembershipOverviewPage({ params }: Props) {
         body: t('cta.body'),
         primaryCta: { label: t('cta.primaryCta'), href: joinHref },
         secondaryCta: { label: t('cta.secondaryCta'), href: `/${locale}/contact` },
+        images: [
+          '/images/placeholders/membership-closing-1.png',
+          '/images/placeholders/membership-closing-2.png',
+          '/images/placeholders/membership-closing-3.png',
+        ],
       }}
     >
       <StatsBar stats={stats} layout="centered" ariaLabel={t('overview.stats.ariaLabel')} />
-
-      <FeatureGrid
-        header={{ eyebrow: t('overview.benefits.eyebrow'), title: t('overview.benefits.title') }}
-        items={benefits}
-        columns={4}
-      />
 
       <KeyStrengthsSection
         eyebrow={t('overview.outcomes.eyebrow')}
@@ -105,8 +86,9 @@ export default async function MembershipOverviewPage({ params }: Props) {
         items={outcomes}
       />
 
-      {/* Membership tiers — signature section; tinted so the white cards lift */}
-      <section id="tiers" className="page-x section-y-md bg-scrim-5">
+      {/* Membership tiers — signature section. Cards lift via surface + shadow
+          against the off-white page floor; no scrim band (grey-on-grey reads SaaS). */}
+      <section id="tiers" className="page-x section-y-md">
         <SectionHeader
           eyebrow={t('overview.tiersSection.eyebrow')}
           title={t('overview.tiersSection.title')}
