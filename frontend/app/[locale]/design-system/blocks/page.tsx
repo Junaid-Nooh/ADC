@@ -3,6 +3,7 @@ import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
 import CTABanner from '@/components/blocks/CTABanner';
+import TextLink from '@/components/TextLink';
 import {
   NewsletterBlock,
   FAQSection,
@@ -15,6 +16,12 @@ import {
   TimelineSection,
   VisionMissionPanel,
   ProgrammeStrip,
+  FeatureGrid,
+  EditorialIndex,
+  TestimonialGrid,
+  TestimonialSpotlight,
+  ReceiptPanel,
+  ClosingCTASection,
 } from '@/components/blocks';
 
 export default function BlocksPage() {
@@ -251,6 +258,82 @@ export default function BlocksPage() {
               cta: { label: 'Learn more', href: '#' },
             },
           ]}
+        />
+      </Section>
+
+      <Section title="FeatureGrid" description="Restrained grid of titled cards (eyebrow/icon + title + body), columns 2–4. Cards lift via surface + shadow, never a hairline. Per the anti-SaaS rule, prefer EditorialIndex for benefit grids; set numbered for a no-image step flow.">
+        <FeatureGrid
+          header={{ eyebrow: 'Why join', title: 'Member benefits' }}
+          columns={3}
+          items={[
+            { eyebrow: 'Connect', title: 'Networking', body: 'Access to ADCCI events and a directory of fellow members.' },
+            { eyebrow: 'Grow', title: 'Market access', body: 'Trade missions and matchmaking with international partners.' },
+            { eyebrow: 'Influence', title: 'Advocacy', body: 'A seat at the table in shaping business policy.' },
+          ]}
+        />
+      </Section>
+
+      <Section title="EditorialIndex" description="The anti-SaaS alternative to a benefit-box grid: full-width numbered rows separated by internal hairline rules, big type, optional brand-tinted icon. Borderless by design.">
+        <EditorialIndex
+          header={{ eyebrow: 'Why join', title: 'Member benefits, in order of impact' }}
+          items={[
+            { title: 'Networking', body: 'Access to ADCCI events and a directory of fellow members.' },
+            { title: 'Market access', body: 'Trade missions and matchmaking with international partners.' },
+            { title: 'Advocacy & influence', body: 'A seat at the table in shaping business policy across the emirate.' },
+          ]}
+        />
+      </Section>
+
+      <Section title="TestimonialGrid" description="Quote grid with honest monogram avatars (derived initials, never a stock face). Optional note surfaces the placeholder disclosure in-UI.">
+        <TestimonialGrid
+          header={{ eyebrow: 'Member voices', title: 'What members say' }}
+          note="Placeholder quotes — real member testimonials are a HUMAN-TASK."
+          items={[
+            { quote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.', name: 'Lorem Ipsum', role: 'Founder, Demo Co.', sector: 'Manufacturing' },
+            { quote: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.', name: 'Dolor Sit', role: 'CEO, Example Group', sector: 'Logistics' },
+            { quote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse.', name: 'Amet Consectetur', role: 'Director, Sample LLC', sector: 'Technology' },
+          ]}
+        />
+      </Section>
+
+      <Section title="TestimonialSpotlight" description="The signature alternative to a row of quote cards: a framing CarouselRail beside an oversized, type-led featured quote that rotates through items. Attribution is an honest monogram.">
+        <TestimonialSpotlight
+          title="Member voices"
+          body="A rotating featured quote — the type is the visual."
+          prevAriaLabel="Previous quote"
+          nextAriaLabel="Next quote"
+          items={[
+            { quote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.', name: 'Lorem Ipsum', role: 'Founder, Demo Co.', sector: 'Manufacturing' },
+            { quote: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.', name: 'Dolor Sit', role: 'CEO, Example Group', sector: 'Logistics' },
+          ]}
+        />
+      </Section>
+
+      <Section title="ReceiptPanel" description="The anti-SaaS alternative to a card-in-a-card sidebar: one calm ticket surface — monogram chip + selection above a dashed tear-line, then a connected vertical sequence. Assumes a bg-page floor (for the notch effect).">
+        <div className="bg-page p-8 rounded-card max-w-md">
+          <ReceiptPanel
+            eyebrow="Your selection"
+            title="Advanced Membership"
+            badge="ADV"
+            caption={<>Annual fee: <span className="text-foreground-muted">to be confirmed</span></>}
+            stepsTitle="What to expect"
+            steps={[
+              { label: 'Submit your application' },
+              { label: 'Review by the membership team' },
+              { label: 'Confirmation & onboarding' },
+            ]}
+            footerSlot={<TextLink href="#" direction="end" size="sm">Change tier</TextLink>}
+          />
+        </div>
+      </Section>
+
+      <Section title="ClosingCTASection" description="The standard site-wide closing CTA: image collage + heading + one primary Button + one secondary TextLink (never two equal buttons). Replaces the retired flat-black CTABanner dark variant. Defaults to a reused image trio; override via images.">
+        <ClosingCTASection
+          eyebrow="Join ADCCI"
+          title="Become a member today"
+          body="Join a network of over 95,000 businesses shaping Abu Dhabi's economy."
+          primaryCta={{ label: 'Apply now', href: '#' }}
+          secondaryCta={{ label: 'Contact us', href: '#' }}
         />
       </Section>
     </>

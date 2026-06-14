@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import Button from '@/components/Button';
 
 export default async function ContactPage() {
@@ -16,7 +16,7 @@ export default async function ContactPage() {
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         body={t('hero.body')}
-        size="sm"
+        size="md"
         imageLabel="Contact ADCCI"
       />
 
@@ -100,7 +100,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <CTABanner
+      <ClosingCTASection
         title={t('cta.title')}
         primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.servicesCta'), href: '/services' }}

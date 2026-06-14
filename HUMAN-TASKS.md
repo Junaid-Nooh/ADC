@@ -18,11 +18,11 @@ Items that need a person (not Claude) to act on, with enough context that the ri
 - **Owner:** Procurement / brand.
 - **Once obtained:** Replace Inter with self-hosted Graphik Arabic via `next/font/local`; re-verify type ramp.
 
-### Standardise membership tier names
-- **What:** Sitemap (`docs/sitemap/ia-proposed-v1.md`) lists `Essential / Elite / Elite Plus`; `join.html` wireframe shows `Sole Proprietor / SME / Corporate`. They're not synonyms.
-- **Why it's blocking:** `join` and `join/apply` pages can't be built until the canonical tier names exist.
+### Standardise membership tier names — PARTIALLY RESOLVED (2026-06-14)
+- **What:** Sitemap (`docs/sitemap/ia-proposed-v1.md`) lists `Essential / Elite / Elite Plus`; the old `join.html` wireframe showed `Sole Proprietor / SME / Corporate`; the current v2.2 wireframe shows `Standard / Advanced / Corporate`.
+- **Resolution:** The membership-02 build adopted the **v2.2 wireframe set — Standard / Advanced / Corporate** (Advanced = recommended), defined once in `frontend/lib/membership-tiers.ts` and labelled under `messages/{en,ar}.json → membership.tiers.*`. The old `Sole Proprietor/SME/Corporate` names and their invented AED prices were removed.
+- **Still needed:** Membership team to **confirm these are the canonical names** and reconcile the sitemap's `Essential/Elite/Elite Plus` (update or retire `docs/sitemap/ia-proposed-v1.md`). See "Confirm real membership tier pricing" below.
 - **Owner:** Membership team / Ali Ahmad Mohssin.
-- **Once decided:** Add canonical labels to `messages/{en,ar}.json` under `membership.tiers.*`; remove the loser from the docs.
 
 ### Decide coming-soon strategy for Phase 2 pages
 - **What:** `coming-soon.html` template exists. Which of the 44 pages launch with it vs. real content?
@@ -243,3 +243,84 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** The three sector-report cards on the home page Economic Outlook carousel use `href="#"` as a placeholder. Each card should link to the published report PDF or detail page.
 - **Affects:** `frontend/app/[locale]/page.tsx` — `slides` array passed to `<EconomicOutlookSection>` (slide0, slide1, slide2 `href` props).
 - **Owner:** Content / Research team — needs the published PDF URLs or report detail page paths for the three BEI sector reports.
+
+---
+
+## Membership section (feat/membership-02, added 2026-06-14)
+
+### Confirm real membership tier pricing
+- **What:** All three tiers (Standard / Advanced / Corporate) currently render an honest "Pricing — to be confirmed" placeholder. No prices are stored anywhere (`frontend/lib/membership-tiers.ts` deliberately holds no numbers; the old invented AED 800/1,500/5,000 figures were removed).
+- **Why it's blocking:** Tier cards on `/membership` and the Join summary panel show TBC until real annual fees exist. Launch-blocking for the membership pages.
+- **Owner:** Membership team / finance.
+- **Once decided:** Add the fee strings to `messages/{en,ar}.json` and surface them in `TierCard` + `MembershipSummaryPanel` (replace the `membership.tiers.priceTbc` label with a real price field).
+
+### Wire the membership application submit endpoint
+- **What:** `MembershipApplicationForm` validates and shows an **in-page success state only** — it does not POST anywhere, and selected document files are held client-side (never uploaded).
+- **Why it's blocking:** No application is actually received. Launch-blocking.
+- **Owner:** Backend / integrations.
+- **Once available:** Add a server action / API route, wire it into `submit()` in `frontend/components/membership/MembershipApplicationForm.tsx`, and implement real document upload (size/type limits already hinted in the UI).
+
+### Arabic translations for the `membership` namespace
+- **What:** Every `membership.*` key in `messages/ar.json` is a `[TRANSLATE]` placeholder (203 keys).
+- **Why it's blocking:** `/ar/membership` and `/ar/membership/join` render English-with-prefix text.
+- **Owner:** Arabic content / translation.
+- **Once available:** Replace each `[TRANSLATE] …` value with the real Arabic; run `/i18n-check`.
+
+### Supply real membership tier preselect / shared-state backend (if needed)
+- **What:** Selecting a tier on `/membership` preselects it on `/membership/join` via `?tier=` (server-read, no backend needed today). If membership state must persist across sessions or tie to an account, that needs a backend.
+- **Owner:** Product / backend — only if cross-session persistence is required.
+
+### Atmospheric imagery for the membership pages — UPDATED (2026-06-14, curated set)
+- **What:** All membership atmospheric imagery now points at a **single curated placeholder folder** `frontend/public/images/placeholders/` (copies of existing arbitrateAD/about assets, consistently renamed so real photography is a one-folder swap). The 12-image set:
+  - Overview hero → `membership-hero.png`; Join hero → `membership-apply-hero.png`
+  - "What Membership Gives You" benefits accordion (5 merged items) → reuses `membership-outcome-{1..3}.png` + `membership-step-{2,3}.png` (two benefit rows borrow step imagery until bespoke shots exist)
+  - "How to Join" steps → `membership-step-{1..4}.png`
+  - Closing-CTA collage (both pages) → `membership-closing-{1..3}.png`
+- **Why:** Per the imagery doctrine these *atmospheric* surfaces want real, licensed, on-brand Gulf/Abu Dhabi photography in one consistent grade — the reused arbitrateAD copies are a stopgap, not final.
+- **Owner:** Brand / content.
+- **Once available:** Drop bespoke membership photography into `frontend/public/images/placeholders/` under the same filenames — no code change needed. (Paths are referenced in `membership/page.tsx` and `join/page.tsx`.)
+- **⚠ File weight (added 2026-06-14):** the curated set is **~20 MB committed** (e.g. `membership-apply-hero.png` 3.7 MB, `membership-step-{1,4}.png` ~2 MB each) — these are full-res source copies, heavier than they need to be for the repo. When real photography is dropped in, deliver each asset **compressed to < 300 KB** (and ideally as WebP/AVIF). Until then they're a stopgap; `next/image` optimises delivery at request time, but the raw weight lives in git permanently.
+
+### ~~Review the membership benefit-card icons~~ — RESOLVED (2026-06-14)
+- **What:** The light numbered "What Membership Gives You" list (`EditorialIndex` + `MembershipIcons`) was **merged into the dark "What Members Gain" accordion** (`KeyStrengthsSection`), deduped to 5 items, under the single heading "What Membership Gives You". The accordion shows imagery per item, not icons, so the placeholder line-icons are no longer rendered on the page.
+- **Note:** `MembershipIcons.tsx` and `EditorialIndex.tsx` remain in the codebase as unused reusable library assets — no brand review needed unless they're adopted elsewhere.
+
+### Real member testimonials for the Overview
+- **What:** The Overview testimonials block renders **honest monogram placeholders** + bracketed placeholder quotes (names/roles marked "TBC"). See also "Supply real member testimonials" above.
+- **Why:** Identity content must never be stock/AI faces or invented quotes.
+- **Owner:** Membership / marketing.
+- **Once available:** Replace `membership.overview.testimonials.*` quotes/names/roles; supply optional real portraits (else the monogram stays).
+
+### Confirm membership processing-time / SLA figures
+- **What:** Several copy points say "a few business days (timeframe to be confirmed)" and the wireframe flagged ack/activation/renewal windows as TBC (e.g. acknowledgement within 1 hour, activation 24h, renewal reminder 30 days).
+- **Owner:** Membership team.
+- **Once confirmed:** Update `membership.apply.*` / `membership.faqs.*` / `membership.overview.howItWorks.*` with the real SLAs.
+
+---
+
+## Project-wide — pages still shipping the grey hero placeholder (audit 2026-06-14)
+
+### Closing-CTA imagery is shared across pages (added 2026-06-14)
+- **What:** The new `ClosingCTASection` (now the standard end-of-page CTA site-wide) renders a 3-image collage. ~24 pages migrated from the flat-black `CTABanner` currently fall back to the **default reused arbitrateAD trio** (`arbitratead-about-left`, `arbitrateAD/arbitrate-about-2`, `arbitratead-process-01`), so every footer CTA looks identical.
+- **Why:** Repetition reads as unfinished. Each page wants its own on-brand trio.
+- **Owner:** Design / brand (imagery) + frontend (pass `images={[...]}` per page).
+- **Once available:** Pass a per-page `images` trio to each `<ClosingCTASection>` (or `closingCta.images` via the template).
+
+### Membership "How to Join" + "What Membership Gives You" real photography (added 2026-06-14)
+- **What:** Folded into the curated-set task above — the `ProcessStepsSection` steps and the merged `KeyStrengthsSection` benefits accordion (5 items) read from `frontend/public/images/placeholders/membership-step-{1..4}.png` and `membership-outcome-{1..3}.png` (two benefit rows also reuse `membership-step-{2,3}.png`).
+- **Owner:** Brand / content.
+- **Once available:** Swap the files in place (same filenames) — see "Atmospheric imagery for the membership pages" above.
+
+### Wire real hero imagery on the remaining grey-hero pages
+- **What:** Surfaced while fixing membership (the canary). These pages render `PageHero` / a template hero **without** an `imageSrc` or `videoSrc`, so they fall back to the grey diagonal-stripe placeholder — the prime wireframe signal (see the cookbook's wireframe test). Fix per page by passing a real `imageSrc` (reuse an existing atmospheric asset as a placeholder + log it here, exactly like membership):
+  - `affiliates/adfbc`, `affiliates/adsm`
+  - `contact`, `directory`, `faq`, `search`, `services`
+  - `grow/connect` + `connect/{global-tenders,international-opportunities,matchmaking,trade-missions}`
+  - `grow/ecosystem/business-councils`
+  - `grow/innovate` + `innovate/sustainability-label` (`innovate/member-privileges` already logged above)
+  - `grow/insights`
+  - `grow/shape-policy` + `shape-policy/{agenda,working-groups}`
+  - `whats-on/{events, events/past, events/upcoming, gallery, news, publications, reports, resources}`
+- **Why:** Same root cause as membership — a grey hero passes `tsc`/HTTP 200 and fails the eyes test. Each is a small change (the template `HeroProps` already accept `imageSrc`).
+- **Owner:** Frontend dev (wiring) + Design/brand (real photography). Dev-only `design-system/*` demo pages are exempt (404 in prod).
+- **Note:** Bespoke photography for each is a brand task; the immediate dev fix is to stop shipping the grey placeholder.

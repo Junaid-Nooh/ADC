@@ -5,14 +5,14 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import ImagePlaceholder from "../ImagePlaceholder";
 import Button from "../Button";
+import TextLink from "../TextLink";
 import Breadcrumb from "../Breadcrumb";
 import CrosshairMotif from "../primitives/CrosshairMotif";
 import { EASING, transitions } from '@/lib/motion';
 
-type HeroSize = "sm" | "md" | "full";
+type HeroSize = "md" | "full";
 
 const SIZE_CLASSES: Record<HeroSize, string> = {
-  sm: "min-h-[50vh]",
   md: "min-h-[60vh]",
   full: "min-h-screen",
 };
@@ -89,6 +89,13 @@ interface PageHeroProps {
   locale?: string;
   showCrosshair?: boolean;
   searchBar?: ReactNode;
+  /**
+   * Glass-panel variant (affiliate heroes): renders eyebrow + title + CTA inside
+   * a centered glassmorphic card topped by a logo, instead of the standard
+   * bottom-left content. Shares the same full-bleed image + Ken Burns + crosshair
+   * scaffolding. Pair with `size="full"`. Only a single primary `cta` is used.
+   */
+  panel?: { logoSrc: string; logoAlt: string; logoWidth?: number; logoHeight?: number };
 }
 
 export default function PageHero({
@@ -107,15 +114,19 @@ export default function PageHero({
   locale = "en",
   showCrosshair,
   searchBar,
+  panel,
 }: PageHeroProps) {
   const reduced = useReducedMotion();
+  const isPanel = !!panel;
   const hasCrosshair = showCrosshair ?? !!videoSrc;
 
   const noMotion = { hidden: {}, visible: {} };
 
   return (
     <section
-      className={`relative ${SIZE_CLASSES[size]} flex items-end pb-16 overflow-hidden`}
+      className={`relative ${SIZE_CLASSES[size]} flex overflow-hidden ${
+        isPanel ? 'flex-col justify-center' : 'items-end pb-16'
+      }`}
     >
       {/* ── Background media — Ken Burns zoom ─────────────── */}
       <motion.div
@@ -151,15 +162,50 @@ export default function PageHero({
         )}
       </motion.div>
 
-      {/* ── Gradient vignette ─────────────────────────────── */}
-      {dark && (
+      {/* ── Gradient vignette (standard only; the glass panel carries its own contrast) ── */}
+      {dark && !isPanel && (
         <div className="absolute inset-x-0 bottom-0 h-[60%] bg-linear-to-t from-scrim-40 to-transparent pointer-events-none z-10" />
       )}
 
-      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={false} />}
+      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={isPanel} />}
 
       {/* ── Content — 3-D perspective entrance ────────────── */}
       {/* Outer div supplies the perspective frustum; child rotates inside it */}
+      {panel ? (
+        /* Glass-panel variant — logo + eyebrow + title + CTA inside a glass card */
+        <div className="relative z-20 page-x" style={{ perspective: '1000px' }}>
+          <motion.div
+            variants={reduced ? noMotion : blockV}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT}
+            style={{ transformOrigin: '50% 100%' }}
+            className="flex flex-col justify-between backdrop-blur-heavy bg-glass-35 rounded-card p-8 w-full max-w-md min-h-[560px] shrink-0"
+          >
+            <div>
+              <Image
+                src={panel.logoSrc}
+                alt={panel.logoAlt}
+                width={panel.logoWidth ?? 160}
+                height={panel.logoHeight ?? 160}
+                loading="eager"
+                className="h-40 w-auto"
+              />
+            </div>
+            <div className="flex flex-col gap-6">
+              {eyebrow && (
+                <p className="text-body-lg font-light text-foreground-muted">{eyebrow}</p>
+              )}
+              <h1 className="text-display-0">{title}</h1>
+              {cta && (
+                <Button variant="outline-dark" size="lg" className="self-start" href={cta.href}>
+                  {cta.label}
+                </Button>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      ) : (
       <div className="relative z-30 page-x max-w-220" style={{ perspective: '1000px' }}>
         <motion.div
           variants={reduced ? noMotion : blockV}
@@ -215,14 +261,24 @@ export default function PageHero({
               className="flex items-center gap-4 flex-wrap"
             >
               {cta && (
-                <Button variant="outline-dark" size="lg" href={cta.href} className="self-start">
+                <Button
+                  variant={dark ? 'outline-light' : 'outline-dark'}
+                  size="lg"
+                  href={cta.href}
+                  className="self-start"
+                >
                   {cta.label}
                 </Button>
               )}
               {secondaryCta && (
-                <Button variant="outline-dark" size="lg" href={secondaryCta.href} className="self-start">
+                <TextLink
+                  href={secondaryCta.href}
+                  size="lg"
+                  direction="end"
+                  tone={dark ? 'light' : 'default'}
+                >
                   {secondaryCta.label}
-                </Button>
+                </TextLink>
               )}
             </motion.div>
           )}
@@ -237,6 +293,7 @@ export default function PageHero({
           )}
         </motion.div>
       </div>
+      )}
     </section>
   );
 }

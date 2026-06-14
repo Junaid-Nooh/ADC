@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import Card from '@/components/Card';
 
 export default async function PastEventsPage() {
@@ -15,7 +15,7 @@ export default async function PastEventsPage() {
       <PageHero
         eyebrow={t('past.eyebrow')}
         title={t('past.title')}
-        size="sm"
+        size="md"
         imageLabel="Past Events"
       />
 
@@ -36,7 +36,7 @@ export default async function PastEventsPage() {
         </div>
       </section>
 
-      <CTABanner
+      <ClosingCTASection
         title={t('cta.title')}
         primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('upcoming.cta'), href: '/whats-on/events/upcoming' }}

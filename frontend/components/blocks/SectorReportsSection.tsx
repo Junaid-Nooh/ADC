@@ -4,9 +4,8 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { transitions, spring, EASING } from "@/lib/motion";
-import CarouselNav from "@/components/primitives/CarouselNav";
-import SectionHeader from "@/components/SectionHeader";
+import { transitions, spring } from "@/lib/motion";
+import CarouselRail from "@/components/primitives/CarouselRail";
 
 // ── Card dimensions — CARD_W must stay in sync with w-110 (440px); CARD_GAP with gap-6 (24px)
 const CARD_W = 440;
@@ -85,8 +84,8 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
               reduced
                 ? { duration: 0 }
                 : {
-                    pathLength: { type: "tween", ease: EASING.smooth, duration: 1.6, delay: 0.35 },
-                    opacity: { duration: 0.3, delay: 0.2 },
+                    pathLength: { ...transitions.draw, delay: 0.35 },
+                    opacity: { ...transitions.modal, delay: 0.2 },
                   }
             }
           />
@@ -98,7 +97,7 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
-export interface EconomicSlide {
+export interface SectorReportSlide {
   id: string;
   title: string;
   body: string;
@@ -107,16 +106,17 @@ export interface EconomicSlide {
   href?: string;    // destination when active card is clicked
 }
 
-interface EconomicOutlookSectionProps {
-  slides: EconomicSlide[];
+interface SectorReportsSectionProps {
+  slides: SectorReportSlide[];
   locale?: string;
-  prevAriaLabel?: string;
-  nextAriaLabel?: string;
+  /** Required + translated — no English default, so a caller can't ship untranslated aria text. */
+  prevAriaLabel: string;
+  nextAriaLabel: string;
+  readCtaLabel: string;
   eyebrow?: string;
   sectionTitle?: string;
   sectionBody?: string;
   reportTag?: string;   // category badge rendered on every card ("Sectorial")
-  readCtaLabel?: string;
 }
 
 // ── View Report icon — circle with inner dot (matches AD Chamber One portal) ──
@@ -131,17 +131,17 @@ function ViewReportIcon() {
 
 // ── Component ──────────────────────────────────────────────────────────────
 
-export default function EconomicOutlookSection({
+export default function SectorReportsSection({
   slides,
   locale = "en",
-  prevAriaLabel = "Previous slide",
-  nextAriaLabel = "Next slide",
+  prevAriaLabel,
+  nextAriaLabel,
+  readCtaLabel,
   eyebrow = "",
   sectionTitle = "",
   sectionBody = "",
   reportTag = "",
-  readCtaLabel = "View Report",
-}: EconomicOutlookSectionProps) {
+}: SectorReportsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
   const router = useRouter();
@@ -162,7 +162,12 @@ export default function EconomicOutlookSection({
   const rawOffset = activeIndex * CARD_STEP;
   const cardsX = isRTL ? rawOffset - PEEK : -rawOffset + PEEK;
 
-  const regionLabel = eyebrow || sectionTitle || "Sector reports";
+  // Label the region from translated copy only — never a hardcoded English fallback.
+  const regionLabel = eyebrow || sectionTitle;
+
+  // Nothing to render with no slides — mirrors TestimonialSpotlight's guard and
+  // avoids the `slides[activeIndex]` dereference below throwing on an empty array.
+  if (total === 0) return null;
 
   return (
     <section className="relative z-[20] overflow-hidden section-y-md lg:min-h-screen flex flex-col justify-center bg-bei-gradient">
@@ -184,20 +189,17 @@ export default function EconomicOutlookSection({
           viewport={{ once: true }}
           transition={reduced ? { duration: 0 } : transitions.modal}
         >
-          <SectionHeader
-            light
+          <CarouselRail
+            tone="light"
             eyebrow={eyebrow}
             title={sectionTitle}
             body={sectionBody}
-            size="md"
-            className="mb-6"
-          />
-          <CarouselNav
+            titleSize="md"
+            counter={{ current: activeIndex + 1, total }}
             onPrev={prev}
             onNext={next}
             prevAriaLabel={prevAriaLabel}
             nextAriaLabel={nextAriaLabel}
-            variant="ghost-dark"
             prevDisabled={atStart}
             nextDisabled={atEnd}
           />
@@ -271,29 +273,25 @@ export default function EconomicOutlookSection({
 
       {/* ── DESKTOP layout (≥ lg): left column + SectionLine + spring carousel ── */}
       <div className="hidden lg:flex page-x-start items-start">
-        {/* Left column: static section header + nav arrows. No slide content or counter here. */}
+        {/* Left column: framing rail (eyebrow + title + body + nav). No slide content here. */}
         <motion.div
-          className="w-90 shrink-0 flex flex-col gap-10 z-20"
+          className="w-90 shrink-0 z-20"
           initial={{ opacity: 0, x: reduced ? 0 : -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={
-            reduced ? { duration: 0 } : { type: "tween", ease: EASING.smooth, duration: 0.9 }
-          }
+          transition={reduced ? { duration: 0 } : transitions.slideIn}
         >
-          <SectionHeader
-            light
+          <CarouselRail
+            tone="light"
             eyebrow={eyebrow}
             title={sectionTitle}
             body={sectionBody}
-            size="md"
-          />
-          <CarouselNav
+            titleSize="md"
+            counter={{ current: activeIndex + 1, total }}
             onPrev={prev}
             onNext={next}
             prevAriaLabel={prevAriaLabel}
             nextAriaLabel={nextAriaLabel}
-            variant="ghost-dark"
             prevDisabled={atStart}
             nextDisabled={atEnd}
           />
@@ -308,11 +306,7 @@ export default function EconomicOutlookSection({
           initial={{ opacity: 0, x: reduced ? 0 : 80 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={
-            reduced
-              ? { duration: 0 }
-              : { type: "tween", ease: EASING.smooth, duration: 0.9, delay: 0.2 }
-          }
+          transition={reduced ? { duration: 0 } : { ...transitions.slideIn, delay: 0.2 }}
           role="region"
           aria-label={regionLabel}
         >

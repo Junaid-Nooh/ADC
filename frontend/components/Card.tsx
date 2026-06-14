@@ -1,6 +1,7 @@
 import ImagePlaceholder from './ImagePlaceholder';
 import Badge from './Badge';
 import IconArrow from './IconArrow';
+import Image from 'next/image';
 import Link from 'next/link';
 
 type CardVariant = 'service' | 'event' | 'news' | 'person' | 'affiliate' | 'business';
@@ -8,6 +9,8 @@ type CardVariant = 'service' | 'event' | 'news' | 'person' | 'affiliate' | 'busi
 interface CardProps {
   variant?: CardVariant;
   imageLabel?: string;
+  /** Real image path. Falls back to a labelled placeholder when omitted. */
+  imageSrc?: string;
   badge?: string;
   eyebrow?: string;
   title: string;
@@ -33,9 +36,26 @@ function Wrap({
   return <div className={className}>{children}</div>;
 }
 
+/** Real image when `src` is set, otherwise the labelled hatch placeholder. */
+function CardMedia({ src, label }: { src?: string; label: string }) {
+  if (src) {
+    return (
+      <Image
+        src={src}
+        alt={label}
+        fill
+        className="object-cover"
+        sizes="(max-width: 768px) 100vw, 33vw"
+      />
+    );
+  }
+  return <ImagePlaceholder className="h-full" label={label} />;
+}
+
 export default function Card({
   variant = 'service',
   imageLabel = 'Image',
+  imageSrc,
   badge,
   eyebrow,
   title,
@@ -49,9 +69,9 @@ export default function Card({
 }: CardProps) {
   if (variant === 'person') {
     return (
-      <div className="border border-divider rounded-card overflow-hidden bg-card">
+      <div className="rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow">
         <div className="h-card-lg relative">
-          <ImagePlaceholder className="h-full" label={name ?? 'Person'} />
+          <CardMedia src={imageSrc} label={name ?? 'Person'} />
         </div>
         <div className="p-5">
           {role && <p className="text-ui-sm uppercase tracking-widest text-foreground-subtle mb-1">{role}</p>}
@@ -72,10 +92,10 @@ export default function Card({
     return (
       <Wrap
         href={href}
-        className="group block border border-divider rounded-card overflow-hidden bg-card hover:shadow-card transition-shadow"
+        className="group block rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow"
       >
         <div className="h-card-md relative">
-          <ImagePlaceholder className="h-full" label={imageLabel} />
+          <CardMedia src={imageSrc} label={imageLabel} />
           {badge && (
             <span className="absolute top-3 start-3">
               <Badge variant="category">{badge}</Badge>
@@ -102,10 +122,10 @@ export default function Card({
     return (
       <Wrap
         href={href}
-        className="group block border border-divider rounded-card overflow-hidden bg-card hover:border-foreground/30 transition-colors"
+        className="group block rounded-card overflow-hidden bg-card shadow-card hover:shadow-card-hover transition-shadow"
       >
         <div className="h-card-sm relative">
-          <ImagePlaceholder className="h-full" label={imageLabel} />
+          <CardMedia src={imageSrc} label={imageLabel} />
           {badge && (
             <span className="absolute top-3 end-3">
               <Badge variant="category">{badge}</Badge>
@@ -133,7 +153,7 @@ export default function Card({
   return (
     <Wrap href={href} className="group block">
       <div className="h-56 relative rounded-card overflow-hidden mb-4">
-        <ImagePlaceholder className="h-full" label={imageLabel} />
+        <CardMedia src={imageSrc} label={imageLabel} />
         {badge && (
           <span className="absolute bottom-3 start-3">
             <Badge variant="glass-dark">{badge}</Badge>

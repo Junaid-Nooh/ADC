@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import Button from '@/components/Button';
 
 export default async function BusinessMatchmakingPage() {
@@ -37,7 +37,7 @@ export default async function BusinessMatchmakingPage() {
         </div>
       </section>
 
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }} secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }} />
+      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }} secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }} />
       <Footer />
     </>
   );

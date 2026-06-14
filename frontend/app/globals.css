@@ -25,6 +25,11 @@
      -------------------------------------------------------------------------- */
   --color-surface: #FFFFFF;
   --color-card: #FFFFFF;
+  /* Surface hierarchy: cards (#FFF) lift off the warm off-white page floor via
+     surface contrast + soft shadow, not hairline borders. `surface-raised` is a
+     hair brighter than the page for featured surfaces (recommended tier, receipt). */
+  --color-page: #F7F7F8;
+  --color-surface-raised: #FCFCFD;
   --color-foreground: #000000;
   --color-foreground-muted: #545454;
   --color-foreground-subtle: #A0A0A0;
@@ -32,6 +37,9 @@
   --color-border-strong: #CDCDCD;
   --color-brand: #0082F0;
   --color-brand-deep: rgb(3, 8, 125);
+
+  /* Form / validation state — semantic, not an event category */
+  --color-error: #EF5350;
 
   /* Section dark background — full-bleed dark sections (economic outlook, etc.) */
   --color-section-dark: #060C26;

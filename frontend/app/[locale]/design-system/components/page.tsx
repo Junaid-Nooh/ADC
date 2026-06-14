@@ -8,7 +8,9 @@ import Accordion from '@/components/Accordion';
 import ImageAccordion from '@/components/blocks/ImageAccordion';
 import Tabs from '@/components/Tabs';
 import Carousel from '@/components/Carousel';
-import { Input, Textarea, Select, FieldLabel, FieldError } from '@/components/form';
+import { Input, Textarea, Select, FieldLabel, FieldError, FormField } from '@/components/form';
+import MembershipComparison from '@/components/blocks/MembershipComparison';
+import StepperDemo from './StepperDemo';
 
 export default function ComponentsPage() {
   return (
@@ -171,7 +173,8 @@ export default function ComponentsPage() {
             <FieldLabel htmlFor="ds-tier">Membership tier</FieldLabel>
             <Select id="ds-tier">
               <option value="">Choose…</option>
-              <option value="sme">SME</option>
+              <option value="standard">Standard</option>
+              <option value="advanced">Advanced</option>
               <option value="corporate">Corporate</option>
             </Select>
           </div>
@@ -180,6 +183,64 @@ export default function ComponentsPage() {
             <Textarea id="ds-msg" placeholder="How can we help?" />
           </div>
         </div>
+      </Section>
+
+      <Section title="FormField" description="Generic label + control + error/hint composite. Render-prop wires id, aria-invalid, and aria-describedby onto any control (Input, Select, Textarea, or a custom upload widget).">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
+          <FormField id="ff-name" label="Name" required hint="As registered on your trade licence.">
+            {(a) => <Input {...a} placeholder="Enter your name" />}
+          </FormField>
+          <FormField id="ff-email" label="Email" required error="Please enter a valid email address.">
+            {(a) => <Input {...a} type="email" placeholder="you@example.com" />}
+          </FormField>
+        </div>
+      </Section>
+
+      <Section title="Stepper" description="Generic multi-step progress indicator. Animated layoutId active fill (spring; instant under reduced-motion). Visited steps are clickable. RTL-safe. Reused by the membership application form.">
+        <StepperDemo />
+      </Section>
+
+      <Section title="MembershipComparison" description="Editorial tier comparison matrix (feature rows × tier columns) — the anti-SaaS replacement for a 3-up card grid. The recommended tier reads through a quiet brand-tinted column + badge; pricing is stated once in the header. Desktop renders a semantic table; mobile collapses to stacked per-tier panels. CTA hierarchy: one primary button (recommended) + text links.">
+        <MembershipComparison
+          eyebrow="Membership Tiers"
+          title="Choose Your Membership"
+          body="Pricing to be confirmed — contact the membership team for current rates."
+          recommendedLabel="Recommended"
+          includedAria="Included"
+          notIncludedAria="Not included"
+          caption="Membership tier comparison"
+          tiers={[
+            { id: 'standard', tagline: 'Standard', name: 'Standard Membership', description: 'Ideal for individual businesses, startups, and entrepreneurs.', recommended: false, ctaLabel: 'Apply — Standard', ctaHref: '#' },
+            { id: 'advanced', tagline: 'Advanced', name: 'Advanced Membership', description: 'For growing businesses seeking deeper engagement.', recommended: true, ctaLabel: 'Apply — Advanced', ctaHref: '#' },
+            { id: 'corporate', tagline: 'Corporate', name: 'Corporate Membership', description: 'For large enterprises seeking maximum engagement.', recommended: false, ctaLabel: 'Apply — Corporate', ctaHref: '#' },
+          ]}
+          groups={[
+            {
+              label: 'Core membership',
+              features: [
+                { label: 'Chamber membership certificate', included: { standard: true, advanced: true, corporate: true } },
+                { label: 'Access to ADCCI events and networking', included: { standard: true, advanced: true, corporate: true } },
+                { label: 'Publications and reports library', included: { standard: true, advanced: true, corporate: true } },
+              ],
+            },
+            {
+              label: 'Growth & engagement',
+              features: [
+                { label: 'Priority event registration', included: { standard: false, advanced: true, corporate: true } },
+                { label: 'Access to matchmaking programmes', included: { standard: false, advanced: true, corporate: true } },
+                { label: 'Dedicated account manager', included: { standard: false, advanced: true, corporate: true } },
+              ],
+            },
+            {
+              label: 'Enterprise & influence',
+              features: [
+                { label: 'Board-level engagement and roundtables', included: { standard: false, advanced: false, corporate: true } },
+                { label: 'Custom research and sector reports', included: { standard: false, advanced: false, corporate: true } },
+                { label: 'Dedicated advisory team', included: { standard: false, advanced: false, corporate: true } },
+              ],
+            },
+          ]}
+        />
       </Section>
     </>
   );

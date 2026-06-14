@@ -112,9 +112,29 @@ Every `<SectionHeader>` must carry `className="mb-12"` (48px) as its bottom spac
 
 Exception: when `SectionHeader` sits beside its content in a grid column (e.g. `FAQSection`) the header-to-content gap is defined by the grid column gap, not `mb-*`.
 
-## Elevation through borders, not shadows
+## Elevation through surface + soft shadow, not hairline borders
 
-Cards use a 1px border and background contrast. Reserve shadows for true overlays (popovers, dropdowns, drawers).
+Cards lift through **surface contrast + a soft token shadow**, never a 1px hairline. Hairline
+borders on card edges are the prime wireframe tell (white box on white page). The surface hierarchy:
+
+| Token | Value | Use |
+|---|---|---|
+| `bg-page` | `#F7F7F8` | Warm off-white page floor (applied to template `<main>`) |
+| `bg-surface` / `bg-card` | `#FFFFFF` | Cards, inputs, panels — lift off the page |
+| `bg-surface-raised` | `#FCFCFD` | Featured surface (recommended tier, receipt panel) |
+| `shadow-card` | token | Resting card elevation |
+| `shadow-card-hover` | token | Hover / featured elevation |
+
+```
+✓ className="rounded-card bg-surface shadow-card hover:shadow-card-hover"
+✗ className="rounded-card border border-divider bg-surface"   // hairline card edge
+```
+
+**Hairlines are still correct for:** form inputs (an input needs a defined editable edge — keep its
+`border` + `focus:border-brand`), and *internal* separators (rules between rows, accordion dividers,
+`divide-y`, the review `<dl>`, dashed file-upload dropzones). Those are not card edges. An *accent*
+border (e.g. `border-brand` on the recommended tier) is identity, not a hairline — keep it.
+`shadow-lg`/`xl` overlays for true floating UI (popovers, dropdowns, drawers) are unchanged.
 
 ## Status uses semantic variants
 
@@ -189,6 +209,29 @@ for a section, that's signal a block is missing — propose one rather than ship
 
 Pick one primary split point (`lg:` / 1024px). Touch targets: 44×44 px minimum on anything tappable.
 
+## Hero copy — title only, no eyebrow, no body
+
+A `<PageHero>` (every size — `sm`, `md`, `full`) carries **one descriptive title plus the CTA(s) — nothing else**. Do not pass `eyebrow` or `body`. Whatever you'd have put in the standfirst/description gets folded into the title so a single confident line does the work.
+
+```tsx
+// ✓ hero = title + CTA only
+hero={{
+  title: t('hero.title'),            // the descriptive line itself
+  cta: { label: t('hero.cta'), href },
+  imageSrc: '...',
+}}
+
+// ✗ eyebrow + short title + separate body paragraph
+hero={{
+  eyebrow: t('hero.eyebrow'),
+  title: t('hero.title'),
+  body: t('hero.body'),
+  ...
+}}
+```
+
+Eyebrow + body still belong on in-page `<SectionHeader>`s — just not on the page hero. **Exception — the glass-panel variant:** `PageHero` with a `panel` prop (used by `<AffiliateHeroSection>`, which is now a thin wrapper over it) renders a logo + eyebrow + title + CTA inside a glass card. The eyebrow is part of that card's canonical spec, so it's allowed there; the title-only rule applies to the standard (non-panel) hero.
+
 ## Button groups
 
 A **button group** is any `flex` row containing two or more `<Button>` / `<TextLink>` / `<BackLink>` elements.
@@ -200,6 +243,36 @@ A **button group** is any `flex` row containing two or more `<Button>` / `<TextL
 ```
 
 **Rule**: button groups always use `gap-4`. No exceptions.
+
+### Primary + secondary CTA — Button + TextLink, never two equal buttons
+
+A CTA pair (hero, closing CTA, banner) is **one proper primary `<Button>` + one secondary `<TextLink>`**. Two equal-weight buttons side by side (filled primary + outlined secondary) is the wireframe tell — it flattens the hierarchy. The secondary action is always the lighter text-link treatment with a trailing arrow.
+
+On dark or colored backgrounds (dark hero, `brand`/`dark` CTA band) the TextLink must use `tone="light"` so it stays legible; on light backgrounds omit `tone` (defaults to `default`).
+
+```tsx
+// ✓ primary button + secondary text link
+<div className="flex items-center gap-4 flex-wrap">
+  <Button variant="brand" size="lg" href={cta.href}>{cta.label}</Button>
+  <TextLink href={secondaryCta.href} size="lg" direction="end" tone="light">
+    {secondaryCta.label}
+  </TextLink>
+</div>
+
+// ✗ two equal-weight buttons — flattened hierarchy
+<div className="flex items-center gap-4 flex-wrap">
+  <Button variant="brand" size="lg" href={...}>{...}</Button>
+  <Button variant="outline-light" size="lg" href={...}>{...}</Button>
+</div>
+```
+
+`PageHero`, `ClosingCTASection`, and `CTABanner` all follow this — they render the secondary slot through `<TextLink>`, tone-aware by background. Match it for any new CTA group.
+
+### Closing-CTA sizing — `size="sm"`, not `lg`
+
+Closing CTAs (`ClosingCTASection`, used by every template's `closingCta`) use `size="sm"` on both the primary `<Button>` (`variant="outline-dark"`) and the secondary `<TextLink>`. This matches the canonical arbitrateAD treatment — a tight, elegant close, not a second hero.
+
+`size="lg"` on a closing-CTA text link is a **bug**: TextLink `lg` resolves to `text-heading-1` (20px bold), so the secondary link renders at heading weight and stops reading as a link. Hero CTAs (`PageHero`) keep `size="lg"`; the closing CTA does not.
 
 ## Button icon children
 
@@ -342,6 +415,30 @@ Every carousel section on this site follows the same three-zone structure. Do no
 </CrosshairSplitLayout>
 ```
 
+## Carousel rail — the framing column beside a carousel
+
+When a carousel/spotlight has a **dedicated side column** that frames the content (an asymmetric "rail beside the stage" layout — `TestimonialSpotlight`, `SectorReportsSection`), that rail is **`<CarouselRail>`** (`frontend/components/primitives/CarouselRail.tsx`). Never hand-roll the eyebrow/title/body + nav stack.
+
+The rail is always **one left-aligned vertical stack**: (eyebrow) → title → body → nav, in that order, with an optional `counter` (`01/03`) hanging in a start gutter beside the whole stack. `eyebrow` and `counter` may be used together (Sector Reports uses both) or independently (the testimonial rail uses only the counter). The nav sits **directly beneath the body on the same vertical line** (never indented, never in a separate gutter).
+
+```tsx
+// ✓ counter kicker, light surface (TestimonialSpotlight)
+<CarouselRail title={title} body={body} titleSize="lg"
+  counter={{ current: active + 1, total }}
+  onPrev={...} onNext={...} prevAriaLabel={...} nextAriaLabel={...} />
+
+// ✓ eyebrow kicker, dark surface (SectorReportsSection)
+<CarouselRail tone="light" eyebrow={eyebrow} title={title} body={body} titleSize="md"
+  onPrev={...} onNext={...} prevDisabled={atStart} nextDisabled={atEnd}
+  prevAriaLabel={...} nextAriaLabel={...} />
+```
+
+- `tone="light"` on dark surfaces (light text + `ghost-dark` nav); omit on light surfaces (dark text + `ghost` nav). The nav variant is derived from `tone` — never pass it separately.
+- `CarouselRail` is **pure layout, no entrance motion**. Wrap it in the caller's own reveal (`<FadeUp>` / a `motion.div`) — never nest it inside another animated wrapper that also animates its children.
+- Type classes mirror `SectionHeader` (eyebrow `text-body-md font-light`, body `text-body-lg font-light`), so a rail and a standalone `SectionHeader` read identically.
+
+This is distinct from the bottom-start `<CarouselNav>` row above: use that when the carousel spans full width with the nav *under* the content; use `<CarouselRail>` when the nav lives in a *framing side column*.
+
 ## What the `/ds-check` skill enforces
 
 - No hex codes, named Tailwind colors, or arbitrary pixel utilities outside the tokens file.
@@ -350,5 +447,7 @@ Every carousel section on this site follows the same three-zone structure. Do no
 - No `style={{}}` overrides of properties that have token classes.
 - No raw shadows on cards.
 - No button groups with `gap-3` or any gap other than `gap-4`.
+- No CTA pair rendered as two equal-weight `<Button>` elements — the secondary action is a `<TextLink>` (tone-aware on dark/colored backgrounds).
+- No `eyebrow` or `body` passed to `<PageHero>` — hero copy is the title alone (folds the description in). The glass-panel variant (`panel` prop / `<AffiliateHeroSection>`) is exempt — its card carries an eyebrow by spec.
 - No raw `<a>`/`<Link>` with inline className where `<TextLink>` applies.
 - No `border-b` or `border-t` on page-level `<section>` or wrapper `<div>` elements used as section dividers.

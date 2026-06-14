@@ -18,6 +18,7 @@ export const DURATION = {
   base:    0.2,   // default UI changes
   medium:  0.28,  // panels, sheets, popovers
   slow:    0.75,  // accordion/panel reveals — deliberate physical weight
+  count:   1.2,   // numeric count-up (StatsBar) — long enough to read the tally rising
 } as const;
 
 export const transitions = {
@@ -38,6 +39,10 @@ export const transitions = {
   drawer: { type: 'tween', ease: EASING.out, duration: 0.32 },
   // Mega nav panel enter — apple easing for premium feel; opacity/transform only (no height).
   panel:  { type: 'tween', ease: EASING.apple, duration: DURATION.medium },
+  // Cinematic SVG line-draw (pathLength) for signature section beams — slow, monotonic.
+  draw:    { type: 'tween', ease: EASING.smooth, duration: 1.6 },
+  // Cinematic column / panel slide-in for signature sections — heavier travel than modal.
+  slideIn: { type: 'tween', ease: EASING.smooth, duration: 0.9 },
 } as const;
 
 // Use only when a physical interaction genuinely warrants spring (drag, swipe).

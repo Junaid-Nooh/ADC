@@ -18,7 +18,6 @@ export default function DetailTemplateDemo() {
         ],
       }}
       closingCta={{
-        variant: 'brand',
         title: 'Need to file a case?',
         primaryCta: { label: 'Get started', href: '#' },
       }}

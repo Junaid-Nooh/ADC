@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import TagPill from '@/components/TagPill';
 import Button from '@/components/Button';
 import Link from 'next/link';
@@ -19,7 +19,7 @@ export default async function AdsmPage() {
         <span>/</span><Link href="/network" className="hover:text-black">{t('breadcrumb.network')}</Link>
         <span>/</span><span className="text-black">{t('breadcrumb.current')}</span>
       </div>
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.description')} size="sm" imageLabel="ADSM & UAE Academy" cta={{ label: t('hero.learnCta'), href: '/contact' }} />
+      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.description')} size="md" imageLabel="ADSM & UAE Academy" cta={{ label: t('hero.learnCta'), href: '/contact' }} />
       <section className="relative page-x py-24 border-b border-black/8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
           <div>
@@ -40,7 +40,7 @@ export default async function AdsmPage() {
         { label: t('stats.s2Label'), value: t('stats.s2Value') },
         { label: t('stats.s3Label'), value: t('stats.s3Value') },
       ]} />
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.exploreCta'), href: '/contact' }} secondaryCta={{ label: t('cta.backCta'), href: '/network' }} />
+      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.exploreCta'), href: '/contact' }} secondaryCta={{ label: t('cta.backCta'), href: '/network' }} />
       <Footer />
     </>
   );

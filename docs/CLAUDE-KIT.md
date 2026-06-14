@@ -107,7 +107,7 @@ Rules are markdown files in `.claude/rules/` loaded into every session via `CLAU
 | `code-quality.md` | Always | Complexity thresholds (cognitive ≤ 15, method ≤ 80 lines, params ≤ 7, nesting ≤ 4), reliability blockers, security violations, suppression policy. |
 | `error-handling.md` | Always | Structured error response shape, `DOMAIN-NNN` code format, logging discipline, no PII in logs, correlation IDs from middleware. |
 | `i18n.md` | `features.i18n.enabled = true` | No hardcoded strings, key parity EN↔AR, `t('key')` everywhere, no `isArabic ?` ternaries, Arabic has 6 plural forms. |
-| `design-system.md` | `features.designSystem.enabled = true` | Tokens not raw values, logical CSS properties, semantic status variants, typography utilities, elevation via borders not shadows. |
+| `design-system.md` | `features.designSystem.enabled = true` | Tokens not raw values, logical CSS properties, semantic status variants, typography utilities, elevation via surface + soft shadow not hairline borders. |
 | `migration-safety.md` | `features.migrations.enabled = true` | Migrations are append-only, Down() = true inverse of Up(), idempotent backfills, descriptive verb-prefixed names. |
 
 ---

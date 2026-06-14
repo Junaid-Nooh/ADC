@@ -2,6 +2,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
 import Button from '../Button';
+import TextLink from '../TextLink';
 
 interface CTABannerProps {
   eyebrow?: string;
@@ -95,13 +96,14 @@ export default function CTABanner({
               </Button>
             )}
             {secondaryCta && (
-              <Button
-                variant={isLight ? 'outline-dark' : 'outline-light'}
-                size="lg"
+              <TextLink
                 href={secondaryCta.href}
+                size="lg"
+                direction="end"
+                tone={isLight ? 'default' : 'light'}
               >
                 {secondaryCta.label}
-              </Button>
+              </TextLink>
             )}
           </motion.div>
         )}

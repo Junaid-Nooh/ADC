@@ -155,7 +155,7 @@ Affiliate pages never use `CTABanner`. The "Get Started" section is always built
 </section>
 ```
 
-`CTABanner` (`dark`/`light`/`brand`) is reserved for global and campaign landing pages — never affiliate pages.
+This inline pattern is now codified as the **`ClosingCTASection`** block (`frontend/components/blocks/ClosingCTASection.tsx`) — the **standard closing CTA for every page** (templates render `closingCta` through it). Prefer the block over hand-built JSX. The flat-black `CTABanner` `dark` variant is **retired** for closing CTAs; `CTABanner` `brand`/`light` survive only as deliberate colored accent bands.
 
 ## Button label strings — no arrows
 
@@ -192,3 +192,4 @@ _(This section grows after each PR review. Run `/reflect` after corrections to a
 - **Section order: Events before Leadership** — correct order is Stats → LeadershipGrid → GlobalLatestNewsEvents. Leadership always comes immediately after StatsBar, events carousel comes after leadership.
 - **Using `LatestNewsEventsSection` directly on affiliate pages** — always use `GlobalLatestNewsEvents` instead. It pulls 8 canonical ADCCI events from `common.latestEvents`; pages must never rebuild the items array from scratch. Remove `tCommon` from the page when you do.
 - **`AffiliateHeroSection` CTA button filling the glass card width** — the hero button uses `self-start` so it sizes to its label. Never pass `className="w-full"` or any width override to the hero CTA button.
+- **Closing CTA button/text-link rendered at `size="lg"`** — `ClosingCTASection` is fixed at `size="sm"` (outline-dark button + sm text link), matching arbitrateAD. The `lg` text-link token is `text-heading-1`, which reads as a heading, not a link. Only `PageHero` CTAs use `size="lg"`.

@@ -10,14 +10,14 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   ref,
 ) {
   const borderClass = invalid
-    ? 'border-event-open-day focus:border-event-open-day'
+    ? 'border-error focus:border-error'
     : 'border-divider focus:border-brand';
 
   return (
     <select
       ref={ref}
       aria-invalid={invalid || undefined}
-      className={`w-full appearance-none bg-surface text-foreground text-body-md px-4 py-3 rounded-btn border ${borderClass} outline-none transition-colors pe-10 ${className}`.trim()}
+      className={`w-full appearance-none bg-surface text-foreground text-body-md px-4 py-3 rounded-btn border ${borderClass} outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition-colors pe-10 ${className}`.trim()}
       {...rest}
     >
       {children}

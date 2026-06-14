@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import Button from '@/components/Button';
 
 interface Props {
@@ -44,7 +44,7 @@ export default async function ShapePolicyPage({ params }: Props) {
         </div>
       </section>
 
-      <CTABanner
+      <ClosingCTASection
         title={t('cta.title')}
         primaryCta={{ label: t('cta.applyCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}

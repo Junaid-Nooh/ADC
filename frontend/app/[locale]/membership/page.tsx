@@ -1,109 +1,133 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
-import Accordion from '@/components/Accordion';
-import Button from '@/components/Button';
+import HubPageTemplate from '@/components/templates/HubPageTemplate';
+import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
+import ProcessStepsSection from '@/components/blocks/ProcessStepsSection';
+import TestimonialSpotlight from '@/components/blocks/TestimonialSpotlight';
+import MembershipComparison from '@/components/blocks/MembershipComparison';
+import { MEMBERSHIP_TIERS, MEMBERSHIP_FEATURES, FEATURE_GROUPS, tierIncludesFeature } from '@/lib/membership-tiers';
 
-export default async function JoinPage() {
-  const t = await getTranslations('join');
+interface Props {
+  params: Promise<{ locale: string }>;
+}
 
-  const faqItems = [
-    { question: t('faqs.q0'), answer: t('faqs.a0') },
-    { question: t('faqs.q1'), answer: t('faqs.a1') },
-    { question: t('faqs.q2'), answer: t('faqs.a2') },
-    { question: t('faqs.q3'), answer: t('faqs.a3') },
+export default async function MembershipOverviewPage({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'membership' });
+
+  const joinHref = `/${locale}/membership/join`;
+
+  // Placeholder imagery — curated set in /images/placeholders; see HUMAN-TASKS for real photography
+  const outcomeImages = [
+    '/images/placeholders/membership-outcome-2.png',
+    '/images/placeholders/membership-step-2.png',
+    '/images/placeholders/membership-step-3.png',
+    '/images/placeholders/membership-outcome-3.png',
+    '/images/placeholders/membership-outcome-1.png',
   ];
 
+  const outcomes = [0, 1, 2, 3, 4].map((i) => ({
+    title: t(`overview.outcomes.o${i}Title`),
+    body: t(`overview.outcomes.o${i}Body`),
+    image: outcomeImages[i],
+  }));
+
+  const testimonials = [0, 1, 2].map((i) => ({
+    quote: t(`overview.testimonials.t${i}Quote`),
+    name: t(`overview.testimonials.t${i}Name`),
+    role: t(`overview.testimonials.t${i}Role`),
+    sector: t(`overview.testimonials.t${i}Sector`),
+  }));
+
+  const steps = [0, 1, 2, 3].map((i) => ({
+    title: t(`overview.howItWorks.s${i}Title`),
+    body: t(`overview.howItWorks.s${i}Body`),
+    image: `/images/placeholders/membership-step-${i + 1}.png`,
+  }));
+
+  // Comparison matrix: tier columns + capability rows grouped by theme.
+  const comparisonTiers = MEMBERSHIP_TIERS.map((tier) => ({
+    id: tier.id,
+    tagline: t(`tiers.${tier.id}.tagline`),
+    name: t(`tiers.${tier.id}.name`),
+    description: t(`tiers.${tier.id}.description`),
+    recommended: tier.recommended,
+    ctaLabel: t('tiers.applyCta', { tier: t(`tiers.${tier.id}.tagline`) }),
+    ctaHref: `${joinHref}?tier=${tier.id}`,
+  }));
+
+  const comparisonGroups = FEATURE_GROUPS.map((groupKey) => ({
+    label: t(`tiers.groups.${groupKey}`),
+    features: MEMBERSHIP_FEATURES.filter((f) => f.group === groupKey).map((feature) => ({
+      label: t(`tiers.features.${feature.key}`),
+      included: {
+        standard: tierIncludesFeature('standard', feature),
+        advanced: tierIncludesFeature('advanced', feature),
+        corporate: tierIncludesFeature('corporate', feature),
+      },
+    })),
+  }));
+
   return (
-    <>
-      <Navbar />
-
-      <PageHero
-        eyebrow={t('hero.eyebrow')}
-        title={t('hero.title')}
-        body={t('hero.body')}
-        size="md"
-        imageLabel="Join ADCCI"
+    <HubPageTemplate
+      heroSize="full"
+      hero={{
+        showCrosshair: true,
+        title: t('overview.hero.title'),
+        cta: { label: t('overview.hero.joinCta'), href: joinHref },
+        imageLabel: t('overview.hero.imageLabel'),
+        // Placeholder — curated set; see HUMAN-TASKS for real membership photography
+        imageSrc: '/images/placeholders/membership-hero.png',
+      }}
+      closingCta={{
+        eyebrow: t('cta.eyebrow'),
+        title: t('cta.title'),
+        body: t('cta.body'),
+        primaryCta: { label: t('cta.primaryCta'), href: joinHref },
+        secondaryCta: { label: t('cta.secondaryCta'), href: `/${locale}/contact` },
+        images: [
+          '/images/placeholders/membership-closing-1.png',
+          '/images/placeholders/membership-closing-2.png',
+          '/images/placeholders/membership-closing-3.png',
+        ],
+      }}
+    >
+      {/* Leads the page: member voices as a type-led editorial spotlight.
+          Replaces the old vanity stat strip (which duplicated the hero copy). */}
+      <TestimonialSpotlight
+        title={t('overview.testimonials.title')}
+        body={t('overview.testimonials.body')}
+        items={testimonials}
+        prevAriaLabel={t('overview.testimonials.prevAria')}
+        nextAriaLabel={t('overview.testimonials.nextAria')}
       />
 
-      {/* Benefits */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader eyebrow={t('benefits.eyebrow')} title={t('benefits.title')} className="mb-12" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {([0, 1, 2, 3, 4, 5] as const).map((i) => (
-            <div key={i} className="border-t border-black/10 pt-6">
-              <div className="w-8 h-8 rounded-full bg-brand-blue/10 flex items-center justify-center mb-4">
-                <span className="text-[13px] font-semibold text-brand-blue">{i + 1}</span>
-              </div>
-              <h3 className="text-[18px] font-medium mb-2">{t(`benefits.b${i}Title`)}</h3>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed">{t(`benefits.b${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Membership tiers */}
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
-        <SectionHeader eyebrow={t('tiers.eyebrow')} title={t('tiers.title')} className="mb-12" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {([0, 1, 2] as const).map((i) => (
-            <div key={i} className={`border rounded-lg p-8 bg-white relative ${i === 1 ? 'border-brand-blue shadow-sm' : 'border-black/8'}`}>
-              {i === 1 && (
-                <span className="absolute -top-3 start-8 bg-brand-blue text-white text-[11px] font-semibold px-3 py-1 rounded-full">
-                  {t('tiers.t1Badge')}
-                </span>
-              )}
-              <h3 className="text-[20px] font-medium mb-2">{t(`tiers.t${i}Name`)}</h3>
-              <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-[36px] font-medium">{t(`tiers.t${i}Price`)}</span>
-                <span className="text-[14px] text-black/40">{t(`tiers.t${i}Period`)}</span>
-              </div>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed mb-6">
-                {t(`tiers.t${i}Desc`)}
-              </p>
-              <Button variant="outline-dark" size="md" href="/membership/join" className="w-full justify-center">
-                {t('tiers.applyLabel')}
-              </Button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Application process */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader eyebrow={t('process.eyebrow')} title={t('process.title')} className="mb-12" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {([0, 1, 2] as const).map((i) => (
-            <div key={i}>
-              <div className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center text-[14px] text-black/40 mb-5">
-                {i + 1}
-              </div>
-              <h3 className="text-[22px] font-medium mb-3">{t(`process.s${i}Title`)}</h3>
-              <p className="text-[16px] font-light text-black/55 leading-relaxed">{t(`process.s${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQs */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-[360px_1fr] gap-20">
-          <SectionHeader eyebrow={t('faqs.eyebrow')} title={t('faqs.title')} />
-          <Accordion items={faqItems} />
-        </div>
-      </section>
-
-      <CTABanner
-        title={t('cta.title')}
-        body={t('cta.body')}
-        primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }}
-        secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}
+      <KeyStrengthsSection
+        eyebrow={t('overview.outcomes.eyebrow')}
+        title={t('overview.outcomes.title')}
+        items={outcomes}
       />
 
-      <Footer />
-    </>
+      {/* Membership tiers — signature section. An editorial comparison matrix
+          (feature rows × tier columns); the recommended tier reads through a
+          quiet brand-tinted column + badge, never a SaaS-style bordered box. */}
+      <MembershipComparison
+        id="tiers"
+        eyebrow={t('overview.tiersSection.eyebrow')}
+        title={t('overview.tiersSection.title')}
+        body={t('overview.tiersSection.body')}
+        recommendedLabel={t('tiers.recommendedBadge')}
+        includedAria={t('tiers.includedAria')}
+        notIncludedAria={t('tiers.notIncludedAria')}
+        caption={t('tiers.comparisonCaption')}
+        tiers={comparisonTiers}
+        groups={comparisonGroups}
+      />
+
+      <ProcessStepsSection
+        eyebrow={t('overview.howItWorks.eyebrow')}
+        title={t('overview.howItWorks.title')}
+        steps={steps}
+      />
+    </HubPageTemplate>
   );
 }

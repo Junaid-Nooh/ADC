@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PageHero from '../blocks/PageHero';
-import CTABanner from '../blocks/CTABanner';
+import ClosingCTASection from '../blocks/ClosingCTASection';
 
 interface HeroProps {
   eyebrow?: string;
@@ -22,7 +22,7 @@ interface DetailPageTemplateProps {
     body?: string;
     primaryCta?: { label: string; href?: string };
     secondaryCta?: { label: string; href?: string };
-    variant?: 'dark' | 'brand' | 'light';
+    images?: [string, string, string];
   };
 }
 
@@ -36,7 +36,7 @@ export default function DetailPageTemplate({
       <Navbar />
       <PageHero {...hero} size="md" />
       <main>{children}</main>
-      {closingCta && <CTABanner {...closingCta} />}
+      {closingCta && <ClosingCTASection {...closingCta} />}
       <Footer />
     </>
   );

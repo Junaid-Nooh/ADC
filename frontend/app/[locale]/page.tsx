@@ -5,7 +5,7 @@ import PageHero from "@/components/blocks/PageHero";
 import HomeTabSection from "./HomeTabSection";
 import HomeAboutSection from "@/components/blocks/HomeAboutSection";
 import HomeServicesSection from "@/components/blocks/HomeServicesSection";
-import EconomicOutlookSection from "@/components/blocks/EconomicOutlookSection";
+import SectorReportsSection from "@/components/blocks/SectorReportsSection";
 import HomeImpactStoriesSection from "@/components/blocks/HomeImpactStoriesSection";
 import GlobalLatestNewsEvents from "@/components/blocks/GlobalLatestNewsEvents";
 import AISearchBar from "@/components/blocks/AISearchBar";
@@ -161,7 +161,7 @@ export default async function HomePage({
 
       <GlobalLatestNewsEvents locale={locale} eyebrow={t("events.eyebrow")} />
 
-      <EconomicOutlookSection
+      <SectorReportsSection
         locale={locale}
         eyebrow={t("bei.eyebrow")}
         sectionTitle={t("bei.sectionTitle")}

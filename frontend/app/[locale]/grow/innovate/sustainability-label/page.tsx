@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 import Button from '@/components/Button';
 
 export default async function SustainabilityLabelPage() {
@@ -42,7 +42,7 @@ export default async function SustainabilityLabelPage() {
           ))}
         </div>
       </section>
-      <CTABanner title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/contact' }} secondaryCta={{ label: t('cta.learnCta'), href: '/whats-on/resources' }} />
+      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/contact' }} secondaryCta={{ label: t('cta.learnCta'), href: '/whats-on/resources' }} />
       <Footer />
     </>
   );
