@@ -9,6 +9,7 @@ export default async function GrowPage({ params }: { params: Promise<{ locale: s
 
   return (
     <HubPageTemplate
+      heroSize="full"
       hero={{
         title: t('hero.title'),
         cta: { label: t('cta.joinCta'), href: L('/membership/join') },

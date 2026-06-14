@@ -9,6 +9,7 @@ export default async function ConnectHubPage({ params }: { params: Promise<{ loc
 
   return (
     <HubPageTemplate
+      heroSize="full"
       hero={{
         title: t('hero.title'),
         cta: { label: t('cluster.lead.ctaLabel'), href: L('/grow/connect/matchmaking') },

@@ -9,6 +9,7 @@ export default async function InnovateHubPage({ params }: { params: Promise<{ lo
 
   return (
     <HubPageTemplate
+      heroSize="full"
       hero={{
         title: t('hero.title'),
         cta: { label: t('cta.applyCta'), href: L('/contact') },

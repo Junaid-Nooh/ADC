@@ -9,6 +9,7 @@ export default async function ShapePolicyHubPage({ params }: { params: Promise<{
 
   return (
     <HubPageTemplate
+      heroSize="full"
       hero={{
         title: t('hero.title'),
         cta: { label: t('cta.applyCta'), href: L('/membership/join') },
