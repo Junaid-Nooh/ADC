@@ -346,3 +346,26 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Affects:** `frontend/messages/{en,ar}.json` → `connect.stats.*`.
 - **Once available:** Replace the placeholder values with confirmed figures (members connected, supply chains, B2B meetings, countries reached / trade missions, introductions, priority markets).
 - **Owner:** ADCCI Business Connect & Services (data) + Frontend dev (wiring).
+
+---
+
+## Grow → Connect leaves — sub-run 3b (added 2026-06-14)
+
+### Connect listings — wire the real feeds (no live data exists)
+- **What:** `/grow/connect/global-tenders`, `/grow/connect/international-opportunities`, and `/grow/connect/trade-missions` render **illustrative sample items** (clearly labelled by an `IllustrativeNotice` banner). There is no real tender / opportunity / mission feed behind them.
+- **Why it's blocking:** The sample deadlines, authorities, markets, and mission dates are plausible-looking placeholders. They must be replaced by a real source before launch — a fake deadline can mislead a business into acting. Until then the notice must stay.
+- **Where:** Sample text lives in `frontend/messages/{en,ar}.json` → `globalTendersHub.samples.*`, `internationalOpportunities.samples.*`, `tradeMissions.samples.*`. The page builds `OpportunityItem[]` in `frontend/app/[locale]/grow/connect/**/page.tsx`.
+- **Once available:** Feed `OpportunityListing` from the real data source (CMS/API), drop the `IllustrativeNotice`, give each item a real `href` to a detail page, and translate the AR (`[TRANSLATE]` markers).
+- **Owner:** ADCCI Business Connect & Services (data/feed) + Frontend dev (wiring).
+
+### Connect leaves — hero + mission imagery (atmospheric placeholders)
+- **What:** The four leaves ship with **real, licensed atmospheric placeholders** (no grey heroes), pending bespoke Grow photography.
+  - Heroes: `global-tenders` → `/images/arbitratead-bg.png`; `international-opportunities` → `/images/placeholders/membership-apply-hero.png`; `trade-missions` → `/images/arbitrateAD/why-arbitrate-bg.png`; `matchmaking` → `/images/placeholders/membership-hero.png`.
+  - Mission cards (`trade-missions`): reuse `arbitratead-about-left.png`, `arbitratead-about-right.png`, `arbitrateAD/arbitrate-about-1.png`, `arbitrateAD/arbitrate-about-2.png` (`MISSION_IMAGES` in the page).
+- **Once available:** Swap in Gulf-register Grow photography — one hero per page + one image per mission card.
+- **Owner:** Design/brand (photography) + Frontend dev (swap).
+
+### Connect forms — backend wiring
+- **What:** The tender-alerts / register-interest / request-a-match forms (`RequestInterestForm`) are **UI + client validation only** with an in-page success state ("Demo only — no data is sent"). No submission is persisted or emailed.
+- **Once available:** Wire each form to the real endpoint (CRM / mailing list / matchmaking intake) and remove the "Demo only" note from the success copy (`*.successBody` keys).
+- **Owner:** Backend / integrations + Frontend dev.

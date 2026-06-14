@@ -33,7 +33,7 @@ function Wrap({ href, className, children }: { href?: string; className: string;
   return <div className={className}>{children}</div>;
 }
 
-interface OpportunityCardProps extends OpportunityItem {
+interface OpportunityCardProps extends Omit<OpportunityItem, 'id'> {
   ctaFallback: string;
 }
 

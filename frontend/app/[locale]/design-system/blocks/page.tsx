@@ -1,6 +1,7 @@
 import { Section } from '../_helpers';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
+import OpportunityCard from '@/components/OpportunityCard';
 import StatsBar from '@/components/blocks/StatsBar';
 import CTABanner from '@/components/blocks/CTABanner';
 import TextLink from '@/components/TextLink';
@@ -10,6 +11,11 @@ import {
   LogoMarquee,
   CardGrid,
   SearchAndFilters,
+  OpportunityListing,
+  EmptyState,
+  IllustrativeNotice,
+  ProcessFlow,
+  RequestInterestForm,
   CalendarGrid,
   LeadershipGrid,
   PeopleGrid,
@@ -137,6 +143,95 @@ export default function BlocksPage() {
             { value: 'az', label: 'A → Z' },
           ]}
           resultsSummary="173,241 results"
+        />
+      </Section>
+
+      <Section title="OpportunityCard" description="One listing card for tenders, opportunities, and missions: type/status badge + meta + region/sector chips + optional media. Surface + shadow elevation, no hairline edge. The image-less form (left) is a tender/opportunity row; add an image for a mission/calendar card.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl">
+          <OpportunityCard
+            ctaFallback="View details"
+            type="Government"
+            title="Infrastructure works framework agreement"
+            meta="Closing 30 Jun 2026"
+            tags={['Abu Dhabi', 'Construction']}
+            body="Illustrative listing — full tender details appear here once the feed is connected."
+            href="#"
+            ctaLabel="View tender"
+          />
+          <OpportunityCard
+            ctaFallback="Register interest"
+            type="Confirmed"
+            title="Germany — Hannover Messe"
+            meta="Apr 2026"
+            tags={['Manufacturing', 'Energy']}
+            body="Illustrative mission — confirmed dates appear here once finalised."
+            image="/images/arbitratead-about-left.png"
+            imageLabel="Trade mission"
+          />
+        </div>
+      </Section>
+
+      <Section title="IllustrativeNotice" description="Honest 'these are samples, not live' banner. Sits above any listing that renders illustrative items. Brand-accent start border is identity, not a divider.">
+        <IllustrativeNotice ariaLabel="Illustrative sample notice">
+          The items below are illustrative examples, not live opportunities. Real data appears once the feed is connected.
+        </IllustrativeNotice>
+      </Section>
+
+      <Section title="OpportunityListing" description="The shared Connect listing: quiet filter/search over a staggered OpportunityCard grid, with a composed EmptyState when nothing matches. Client-side filtering.">
+        <OpportunityListing
+          ctaFallback="View details"
+          columns={3}
+          allFilterId="all"
+          search={{ placeholder: 'Search opportunities…', ariaLabel: 'Search opportunities' }}
+          filters={[
+            { id: 'all', label: 'All' },
+            { id: 'jv', label: 'Joint venture' },
+            { id: 'partner', label: 'Partnership' },
+          ]}
+          filtersAriaLabel="Filter opportunities"
+          empty={{ title: 'No opportunities match your filters', body: 'Try a broader search.', cta: { label: 'Register interest', href: '#' } }}
+          items={[
+            { id: '0', type: 'Joint venture', title: 'Technology partnership opportunity', meta: 'Deadline 30 Jun 2026', tags: ['Southeast Asia', 'Technology'], body: 'Illustrative listing.', category: 'jv' },
+            { id: '1', type: 'Partnership', title: 'Manufacturing sector partnership', meta: 'Deadline 15 Jul 2026', tags: ['India', 'Manufacturing'], body: 'Illustrative listing.', category: 'partner' },
+            { id: '2', type: 'Joint venture', title: 'Renewable energy co-investment', meta: 'Deadline 20 Sep 2026', tags: ['GCC', 'Energy'], body: 'Illustrative listing.', category: 'jv' },
+          ]}
+        />
+      </Section>
+
+      <Section title="EmptyState" description="Composed editorial empty result with a productive CTA — not a bare 'no results' line.">
+        <EmptyState
+          title="No tenders match your filters"
+          body="Try a broader search, or set up alerts to hear when matching tenders open."
+          cta={{ label: 'Set up tender alerts', href: '#' }}
+        />
+      </Section>
+
+      <Section title="ProcessFlow" description="Editorial 'how it works' sequence — the system answer to the SaaS 01–04 step grid. Vertical narrative: a large light numeral anchors each step on a spacing rhythm, not a row of identical boxes.">
+        <ProcessFlow
+          eyebrow="Bidding with the Chamber"
+          title="How to bid"
+          steps={[
+            { title: 'Review the opportunity', body: 'Check eligibility, scope, and documents before you commit.' },
+            { title: 'Prepare your submission', body: 'Compile qualifications and pricing, with documentation support.' },
+            { title: 'Submit and track', body: 'Submit through the issuing authority and stay updated on outcomes.' },
+          ]}
+        />
+      </Section>
+
+      <Section title="RequestInterestForm" description="Flagship in-page request form (not form-plus-sidebar): a centred raised card with client validation and in-page success. Doubles as a varied page close.">
+        <RequestInterestForm
+          eyebrow="Get started"
+          title="Request a match"
+          body="Share a little about your business and what you're looking for."
+          submitLabel="Request a match"
+          success={{ title: 'Request received', body: 'Our team will be in touch. (Demo only — no data is sent.)' }}
+          requiredMsg="This field is required"
+          invalidEmailMsg="Enter a valid email address"
+          fields={[
+            { id: 'company', label: 'Company name', required: true },
+            { id: 'email', label: 'Work email', type: 'email', required: true },
+            { id: 'looking', label: 'What partner are you looking for?', type: 'textarea', placeholder: 'Describe your ideal partner…' },
+          ]}
         />
       </Section>
 
