@@ -49,7 +49,7 @@ export default function MembershipSummaryPanel() {
 
       {/* What you'll need — sets document expectations from step 1, not step 3 */}
       <div className="px-2">
-        <p className="text-ui-md text-foreground-subtle mb-3">{t('needTitle')}</p>
+        <p className="text-ui-md text-foreground-subtle mb-4">{t('needTitle')}</p>
         <ul className="flex flex-col gap-2">
           {[0, 1, 2].map((i) => (
             <li key={i} className="flex items-start gap-2 text-body-sm text-foreground-muted">

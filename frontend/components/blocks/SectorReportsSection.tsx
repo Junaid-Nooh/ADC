@@ -4,7 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { transitions, spring, EASING } from "@/lib/motion";
+import { transitions, spring } from "@/lib/motion";
 import CarouselRail from "@/components/primitives/CarouselRail";
 
 // ── Card dimensions — CARD_W must stay in sync with w-110 (440px); CARD_GAP with gap-6 (24px)
@@ -84,8 +84,8 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
               reduced
                 ? { duration: 0 }
                 : {
-                    pathLength: { type: "tween", ease: EASING.smooth, duration: 1.6, delay: 0.35 },
-                    opacity: { duration: 0.3, delay: 0.2 },
+                    pathLength: { ...transitions.draw, delay: 0.35 },
+                    opacity: { ...transitions.modal, delay: 0.2 },
                   }
             }
           />
@@ -273,9 +273,7 @@ export default function SectorReportsSection({
           initial={{ opacity: 0, x: reduced ? 0 : -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={
-            reduced ? { duration: 0 } : { type: "tween", ease: EASING.smooth, duration: 0.9 }
-          }
+          transition={reduced ? { duration: 0 } : transitions.slideIn}
         >
           <CarouselRail
             tone="light"
@@ -302,11 +300,7 @@ export default function SectorReportsSection({
           initial={{ opacity: 0, x: reduced ? 0 : 80 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={
-            reduced
-              ? { duration: 0 }
-              : { type: "tween", ease: EASING.smooth, duration: 0.9, delay: 0.2 }
-          }
+          transition={reduced ? { duration: 0 } : { ...transitions.slideIn, delay: 0.2 }}
           role="region"
           aria-label={regionLabel}
         >

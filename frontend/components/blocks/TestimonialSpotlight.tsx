@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
 import FadeUp from '../primitives/FadeUp';
 import CarouselRail from '../primitives/CarouselRail';
+import Monogram from '../primitives/Monogram';
 
 export interface SpotlightTestimonial {
   quote: string;
@@ -21,16 +22,6 @@ interface TestimonialSpotlightProps {
   prevAriaLabel: string;
   nextAriaLabel: string;
   className?: string;
-}
-
-/** First letters of the first two words — an honest monogram, never a face. */
-function initials(name: string): string {
-  const letters = name
-    .split(/\s+/)
-    .filter((w) => /[\p{L}\p{N}]/u.test(w[0] ?? ''))
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase());
-  return letters.join('') || '—';
 }
 
 /**
@@ -112,9 +103,7 @@ export default function TestimonialSpotlight({
                 {current.quote}
               </blockquote>
               <figcaption className="mt-10 flex items-center gap-4">
-                <span className="flex items-center justify-center w-12 h-12 rounded-full bg-scrim-5 ring-1 ring-divider text-body-sm font-medium text-foreground-muted shrink-0">
-                  {initials(current.name)}
-                </span>
+                <Monogram name={current.name} size="md" tone="neutral" />
                 <span className="flex flex-col">
                   <span className="text-body-md font-medium text-foreground">{current.name}</span>
                   <span className="text-body-sm text-foreground-subtle">{current.role}</span>

@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import { spring } from '@/lib/motion';
+import IconCheck from '@/components/IconCheck';
 
 export interface StepItem {
   id: string;
@@ -17,14 +18,6 @@ interface StepperProps {
   onStepClick?: (index: number) => void;
   className?: string;
   ariaLabel?: string;
-}
-
-function Check({ className = '' }: { className?: string }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 7.5L6 10.5L11 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
 }
 
 /**
@@ -62,7 +55,7 @@ export default function Stepper({ steps, current, onStepClick, className = '', a
                 />
               )}
               <span className="relative z-10 flex items-center justify-center text-body-sm font-medium">
-                {isComplete ? <Check /> : i + 1}
+                {isComplete ? <IconCheck /> : i + 1}
               </span>
             </>
           );

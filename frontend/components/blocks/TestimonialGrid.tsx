@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
 import SectionHeader from '../SectionHeader';
+import Monogram from '../primitives/Monogram';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
@@ -21,16 +22,6 @@ interface TestimonialGridProps {
   /** Optional disclosure shown under the header (e.g. placeholder notice). */
   note?: string;
   className?: string;
-}
-
-/** First letters of the first two words — an honest monogram, never a face. */
-function initials(name: string): string {
-  const letters = name
-    .split(/\s+/)
-    .filter((w) => /[\p{L}\p{N}]/u.test(w[0] ?? ''))
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase());
-  return letters.join('') || '—';
 }
 
 /**
@@ -56,16 +47,14 @@ export default function TestimonialGrid({ header, items, note, className = '' }:
           <motion.figure
             key={i}
             variants={reduced ? {} : itemV}
-            className="flex flex-col rounded-card bg-surface shadow-card p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card-hover"
+            className="flex flex-col rounded-card bg-surface shadow-card p-8 transition-shadow hover:shadow-card-hover"
           >
             <span aria-hidden="true" className="text-display-0 leading-none text-brand/30 mb-4">
               &ldquo;
             </span>
             <blockquote className="text-body-md text-foreground-muted flex-1">{item.quote}</blockquote>
             <figcaption className="mt-6 flex items-center gap-4">
-              <span className="flex items-center justify-center w-11 h-11 rounded-full bg-brand/10 ring-1 ring-brand/20 text-body-sm font-medium text-brand">
-                {initials(item.name)}
-              </span>
+              <Monogram name={item.name} size="sm" tone="brand" />
               <span className="flex flex-col">
                 <span className="text-body-sm font-medium text-foreground">{item.name}</span>
                 <span className="text-ui-md text-foreground-subtle">{item.role}</span>

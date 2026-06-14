@@ -5,6 +5,7 @@ import Badge from '@/components/Badge';
 import Button from '@/components/Button';
 import TextLink from '@/components/TextLink';
 import SectionHeader from '@/components/SectionHeader';
+import IconCheck from '@/components/IconCheck';
 import { transitions } from '@/lib/motion';
 import type { MembershipTierId } from '@/lib/membership-tiers';
 
@@ -51,14 +52,6 @@ interface MembershipComparisonProps {
   caption: string;
   tiers: ComparisonTier[];
   groups: ComparisonGroup[];
-}
-
-function Tick() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="inline-block text-brand">
-      <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
 }
 
 /** Muted rule for an excluded cell — quieter than a red ✗. */
@@ -148,7 +141,7 @@ export default function MembershipComparison({
                   </th>
                   {tiers.map((tier) => (
                     <td key={tier.id} className="border-b border-divider px-6 py-4 text-center align-middle">
-                      {feature.included[tier.id] ? <Tick /> : <Dash />}
+                      {feature.included[tier.id] ? <IconCheck size={16} className="inline-block text-brand" /> : <Dash />}
                       <span className="sr-only">{feature.included[tier.id] ? includedAria : notIncludedAria}</span>
                     </td>
                   ))}
@@ -200,7 +193,7 @@ export default function MembershipComparison({
               </span>
             )}
             <p className={`text-ui-md ${tier.recommended ? 'text-brand' : 'text-foreground-subtle'} mb-2`}>{tier.tagline}</p>
-            <h3 className="text-display-3 font-medium text-foreground mb-3">{tier.name}</h3>
+            <h3 className="text-display-3 font-medium text-foreground mb-4">{tier.name}</h3>
             <p className="text-body-sm text-foreground-muted mb-6">{tier.description}</p>
 
             <ul className="flex flex-col gap-3 mb-8">
@@ -208,8 +201,8 @@ export default function MembershipComparison({
                 .filter((feature) => feature.included[tier.id])
                 .map((feature) => (
                   <li key={feature.label} className="flex items-start gap-3 text-body-sm text-foreground-muted">
-                    <span className="mt-0.5 shrink-0">
-                      <Tick />
+                    <span className="mt-0.5 shrink-0 text-brand">
+                      <IconCheck size={16} />
                     </span>
                     <span>{feature.label}</span>
                   </li>

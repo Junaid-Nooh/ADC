@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
-import { EASING, transitions } from '@/lib/motion';
+import { DURATION, EASING, transitions } from '@/lib/motion';
 
 type Variant = 'dark' | 'brand' | 'light';
 
@@ -25,7 +25,7 @@ function CountUpValue({ value, className }: { value: string; className: string }
   useEffect(() => {
     if (target === null || reduced || !inView) return;
     const controls = animate(0, target, {
-      duration: 1.2,
+      duration: DURATION.count,
       ease: EASING.out,
       onUpdate: (v) => setDisplay(`${prefix}${Math.round(v).toLocaleString()}${suffix}`),
     });

@@ -61,7 +61,7 @@ export default function FeatureGrid({
             className="flex flex-col rounded-card bg-surface shadow-card p-8 transition-shadow hover:shadow-card-hover"
           >
             {numbered ? (
-              <p className="text-display-2 font-light text-brand leading-none mb-5">
+              <p className="text-display-2 font-light text-brand leading-none mb-6">
                 {String(i + 1).padStart(2, '0')}
               </p>
             ) : (
@@ -70,7 +70,7 @@ export default function FeatureGrid({
                 {item.eyebrow && <p className="text-ui-md text-foreground-subtle mb-2">{item.eyebrow}</p>}
               </>
             )}
-            <h3 className="text-heading-1 font-medium text-foreground mb-3">{item.title}</h3>
+            <h3 className="text-heading-1 font-medium text-foreground mb-4">{item.title}</h3>
             <p className="text-body-sm text-foreground-muted">{item.body}</p>
           </motion.div>
         ))}

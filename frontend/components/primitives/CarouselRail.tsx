@@ -64,7 +64,7 @@ export default function CarouselRail({
   const counterColor = isLight ? 'text-surface/60' : 'text-foreground-subtle';
 
   return (
-    <div className={`flex items-start gap-5 ${className}`.trim()}>
+    <div className={`flex items-start gap-6 ${className}`.trim()}>
       {counter && (
         <span
           aria-hidden="true"

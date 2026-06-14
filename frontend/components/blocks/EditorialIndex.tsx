@@ -56,7 +56,7 @@ export default function EditorialIndex({
             variants={reduced ? {} : rowV}
             className="grid grid-cols-1 gap-x-10 gap-y-4 border-b border-divider py-10 lg:grid-cols-[7rem_1fr_1.4fr] lg:items-start"
           >
-            <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-5">
+            <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-6">
               {numbered && (
                 <span className="text-display-0 font-light leading-none text-foreground/15">
                   {String(i + 1).padStart(2, '0')}
