@@ -9,7 +9,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
   ref,
 ) {
   const borderClass = invalid
-    ? 'border-event-open-day focus:border-event-open-day'
+    ? 'border-error focus:border-error'
     : 'border-divider focus:border-brand';
 
   return (
@@ -17,7 +17,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
       ref={ref}
       rows={rows}
       aria-invalid={invalid || undefined}
-      className={`w-full bg-surface text-foreground text-body-md px-4 py-3 rounded-btn border ${borderClass} placeholder:text-foreground-subtle outline-none transition-colors resize-y ${className}`.trim()}
+      className={`w-full bg-surface text-foreground text-body-md px-4 py-3 rounded-btn border ${borderClass} placeholder:text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition-colors resize-y ${className}`.trim()}
       {...rest}
     />
   );

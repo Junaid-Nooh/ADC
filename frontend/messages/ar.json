@@ -912,15 +912,6 @@
         "joinCta": "[TRANSLATE] Apply Now",
         "imageLabel": "[TRANSLATE] Abu Dhabi business community"
       },
-      "stats": {
-        "ariaLabel": "[TRANSLATE] Membership at a glance",
-        "s0Value": "[TRANSLATE] 150K+",
-        "s0Label": "[TRANSLATE] Active Members",
-        "s1Value": "[TRANSLATE] 55+",
-        "s1Label": "[TRANSLATE] Years of Advocacy",
-        "s2Value": "[TRANSLATE] 300+",
-        "s2Label": "[TRANSLATE] Annual Events"
-      },
       "outcomes": {
         "eyebrow": "[TRANSLATE] Membership Benefits",
         "title": "[TRANSLATE] What Membership Gives You",
@@ -941,9 +932,10 @@
         "body": "[TRANSLATE] Pricing to be confirmed — contact the membership team for current rates."
       },
       "testimonials": {
-        "eyebrow": "[TRANSLATE] Member Voices",
         "title": "[TRANSLATE] Trusted by Abu Dhabi's Business Community",
-        "note": "[TRANSLATE] Placeholder content — awaiting approved member testimonials.",
+        "body": "[TRANSLATE] Members across Abu Dhabi's key sectors — from family businesses to global headquarters — on what Chamber membership has meant for their growth.",
+        "prevAria": "[TRANSLATE] Previous testimonial",
+        "nextAria": "[TRANSLATE] Next testimonial",
         "t0Quote": "[TRANSLATE] [Placeholder testimonial — awaiting an approved member quote.]",
         "t0Name": "[TRANSLATE] Member name — TBC",
         "t0Role": "[TRANSLATE] Title, Company — TBC",
@@ -972,7 +964,7 @@
     },
     "tiers": {
       "priceTbc": "[TRANSLATE] Pricing — to be confirmed",
-      "priceTbcNote": "[TRANSLATE] Contact the membership team for current rates.",
+      "priceTbcNote": "[TRANSLATE] Your final rate is confirmed during review.",
       "recommendedBadge": "[TRANSLATE] Recommended",
       "annualFeeLabel": "[TRANSLATE] Annual Fee",
       "applyCta": "[TRANSLATE] Apply — {tier}",
@@ -1112,6 +1104,10 @@
         "e1": "[TRANSLATE] The membership team reviews your application and may request additional documents.",
         "e2": "[TRANSLATE] A decision is communicated within a few business days (timeframe to be confirmed).",
         "e3": "[TRANSLATE] Membership activated, certificate issued, and welcome pack sent.",
+        "needTitle": "[TRANSLATE] What you'll need",
+        "need0": "[TRANSLATE] Valid trade licence",
+        "need1": "[TRANSLATE] Authorised signatory's Emirates ID",
+        "need2": "[TRANSLATE] Company profile (optional)",
         "helpTitle": "[TRANSLATE] Need help with your application?",
         "helpBody": "[TRANSLATE] Our membership team is available Sunday–Thursday, 8 AM – 5 PM GST.",
         "helpCta": "[TRANSLATE] Contact the membership team"

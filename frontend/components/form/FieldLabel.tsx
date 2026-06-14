@@ -16,7 +16,7 @@ export default function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className={`block text-ui-sm uppercase tracking-[0.14em] text-foreground-muted mb-2 ${className}`.trim()}
+      className={`block text-ui-sm uppercase ltr:tracking-[0.14em] text-foreground-muted mb-2 ${className}`.trim()}
     >
       {children}
       {required && <span className="text-brand ms-1" aria-hidden="true">*</span>}

@@ -100,8 +100,8 @@ export default function MembershipApplicationForm() {
           <div>
             <label
               htmlFor={a.id}
-              className={`flex flex-col items-start gap-1 rounded-card border border-dashed px-5 py-6 cursor-pointer transition-colors hover:border-brand ${
-                a.invalid ? 'border-event-open-day' : 'border-divider'
+              className={`flex flex-col items-start gap-1 rounded-card border border-dashed px-5 py-6 cursor-pointer transition-colors hover:border-brand has-[:focus-visible]:border-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand has-[:focus-visible]:ring-offset-2 ${
+                a.invalid ? 'border-error' : 'border-divider'
               }`}
             >
               <input
@@ -111,6 +111,7 @@ export default function MembershipApplicationForm() {
                 accept=".pdf,.jpg,.jpeg,.png"
                 aria-invalid={a['aria-invalid']}
                 aria-describedby={a['aria-describedby']}
+                aria-required={a['aria-required']}
                 onClick={(e) => {
                   (e.target as HTMLInputElement).value = '';
                 }}
@@ -260,6 +261,7 @@ export default function MembershipApplicationForm() {
               type="checkbox"
               checked={Boolean(state.values.consent)}
               onChange={(e) => setValue('consent', e.target.checked)}
+              aria-required={true}
               aria-invalid={err('consent') ? true : undefined}
               aria-describedby={err('consent') ? 'mf-consent-error' : undefined}
               className="mt-1 w-4 h-4 accent-brand rounded-sm"

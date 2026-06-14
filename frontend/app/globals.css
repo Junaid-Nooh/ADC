@@ -38,6 +38,9 @@
   --color-brand: #0082F0;
   --color-brand-deep: rgb(3, 8, 125);
 
+  /* Form / validation state — semantic, not an event category */
+  --color-error: #EF5350;
+
   /* Section dark background — full-bleed dark sections (economic outlook, etc.) */
   --color-section-dark: #060C26;
 

@@ -1,9 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import HubPageTemplate from '@/components/templates/HubPageTemplate';
-import StatsBar from '@/components/blocks/StatsBar';
 import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import ProcessStepsSection from '@/components/blocks/ProcessStepsSection';
-import TestimonialGrid from '@/components/blocks/TestimonialGrid';
+import TestimonialSpotlight from '@/components/blocks/TestimonialSpotlight';
 import SectionHeader from '@/components/SectionHeader';
 import TierCard from '@/components/membership/TierCard';
 import { MEMBERSHIP_TIERS } from '@/lib/membership-tiers';
@@ -17,11 +16,6 @@ export default async function MembershipOverviewPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'membership' });
 
   const joinHref = `/${locale}/membership/join`;
-
-  const stats = [0, 1, 2].map((i) => ({
-    label: t(`overview.stats.s${i}Label`),
-    value: t(`overview.stats.s${i}Value`),
-  }));
 
   // Placeholder imagery — curated set in /images/placeholders; see HUMAN-TASKS for real photography
   const outcomeImages = [
@@ -75,7 +69,15 @@ export default async function MembershipOverviewPage({ params }: Props) {
         ],
       }}
     >
-      <StatsBar stats={stats} layout="centered" ariaLabel={t('overview.stats.ariaLabel')} />
+      {/* Leads the page: member voices as a type-led editorial spotlight.
+          Replaces the old vanity stat strip (which duplicated the hero copy). */}
+      <TestimonialSpotlight
+        title={t('overview.testimonials.title')}
+        body={t('overview.testimonials.body')}
+        items={testimonials}
+        prevAriaLabel={t('overview.testimonials.prevAria')}
+        nextAriaLabel={t('overview.testimonials.nextAria')}
+      />
 
       <KeyStrengthsSection
         eyebrow={t('overview.outcomes.eyebrow')}
@@ -112,12 +114,6 @@ export default async function MembershipOverviewPage({ params }: Props) {
           ))}
         </div>
       </section>
-
-      <TestimonialGrid
-        header={{ eyebrow: t('overview.testimonials.eyebrow'), title: t('overview.testimonials.title') }}
-        note={t('overview.testimonials.note')}
-        items={testimonials}
-      />
 
       <ProcessStepsSection
         eyebrow={t('overview.howItWorks.eyebrow')}

@@ -6,7 +6,7 @@ interface FieldErrorProps {
 export default function FieldError({ id, message }: FieldErrorProps) {
   if (!message) return null;
   return (
-    <p id={id} role="alert" className="mt-1.5 text-ui-sm text-event-open-day">
+    <p id={id} role="alert" className="mt-1.5 text-ui-sm text-error">
       {message}
     </p>
   );

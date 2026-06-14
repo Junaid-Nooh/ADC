@@ -70,7 +70,7 @@ export default function Stepper({ steps, current, onStepClick, className = '', a
           const label = (
             <span
               className={`absolute top-full mt-2 whitespace-nowrap text-ui-md ${
-                isActive ? 'text-foreground font-medium' : 'text-foreground-subtle'
+                isActive ? 'text-foreground font-medium' : 'hidden sm:block text-foreground-subtle'
               }`}
             >
               {step.label}

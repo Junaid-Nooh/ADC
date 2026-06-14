@@ -22,6 +22,8 @@ export interface MembershipTier {
   order: number;
   /** The highlighted middle tier. Exactly one tier should set this. */
   recommended: boolean;
+  /** Locale-neutral monogram for the summary badge (not derived from copy). */
+  abbr: string;
   /** Pricing is unknown by design. Never replace with a number. */
   priceTBC: true;
   /** i18n leaf keys → resolved as t(`tiers.${id}.features.${key}`). */
@@ -29,9 +31,9 @@ export interface MembershipTier {
 }
 
 export const MEMBERSHIP_TIERS: readonly MembershipTier[] = [
-  { id: 'standard', order: 0, recommended: false, priceTBC: true, featureKeys: ['f0', 'f1', 'f2', 'f3'] },
-  { id: 'advanced', order: 1, recommended: true, priceTBC: true, featureKeys: ['f0', 'f1', 'f2', 'f3', 'f4'] },
-  { id: 'corporate', order: 2, recommended: false, priceTBC: true, featureKeys: ['f0', 'f1', 'f2', 'f3', 'f4', 'f5'] },
+  { id: 'standard', order: 0, recommended: false, abbr: 'STD', priceTBC: true, featureKeys: ['f0', 'f1', 'f2', 'f3'] },
+  { id: 'advanced', order: 1, recommended: true, abbr: 'ADV', priceTBC: true, featureKeys: ['f0', 'f1', 'f2', 'f3', 'f4'] },
+  { id: 'corporate', order: 2, recommended: false, abbr: 'COR', priceTBC: true, featureKeys: ['f0', 'f1', 'f2', 'f3', 'f4', 'f5'] },
 ] as const;
 
 export const DEFAULT_TIER_ID: MembershipTierId = 'advanced';

@@ -46,12 +46,12 @@ export default function ClosingCTASection({
           {(primaryCta || secondaryCta) && (
             <div className="flex items-center gap-4 flex-wrap">
               {primaryCta && (
-                <Button variant="solid-dark" size="lg" href={primaryCta.href}>
+                <Button variant="outline-dark" size="sm" href={primaryCta.href}>
                   {primaryCta.label}
                 </Button>
               )}
               {secondaryCta && (
-                <TextLink href={secondaryCta.href} size="lg" direction="end">
+                <TextLink href={secondaryCta.href} size="sm" direction="end">
                   {secondaryCta.label}
                 </TextLink>
               )}

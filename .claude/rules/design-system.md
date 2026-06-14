@@ -268,6 +268,12 @@ On dark or colored backgrounds (dark hero, `brand`/`dark` CTA band) the TextLink
 
 `PageHero`, `ClosingCTASection`, and `CTABanner` all follow this — they render the secondary slot through `<TextLink>`, tone-aware by background. Match it for any new CTA group.
 
+### Closing-CTA sizing — `size="sm"`, not `lg`
+
+Closing CTAs (`ClosingCTASection`, used by every template's `closingCta`) use `size="sm"` on both the primary `<Button>` (`variant="outline-dark"`) and the secondary `<TextLink>`. This matches the canonical arbitrateAD treatment — a tight, elegant close, not a second hero.
+
+`size="lg"` on a closing-CTA text link is a **bug**: TextLink `lg` resolves to `text-heading-1` (20px bold), so the secondary link renders at heading weight and stops reading as a link. Hero CTAs (`PageHero`) keep `size="lg"`; the closing CTA does not.
+
 ## Button icon children
 
 `<Button>` applies `gap-2` (8px) between all flex children. Pass `<IconArrow>` as a child — no manual margin needed.
@@ -408,6 +414,30 @@ Every carousel section on this site follows the same three-zone structure. Do no
   <Carousel .../>
 </CrosshairSplitLayout>
 ```
+
+## Carousel rail — the framing column beside a carousel
+
+When a carousel/spotlight has a **dedicated side column** that frames the content (an asymmetric "rail beside the stage" layout — `TestimonialSpotlight`, `SectorReportsSection`), that rail is **`<CarouselRail>`** (`frontend/components/primitives/CarouselRail.tsx`). Never hand-roll the eyebrow/title/body + nav stack.
+
+The rail is always **one left-aligned vertical stack**: (eyebrow) → title → body → nav, in that order, with an optional `counter` (`01/03`) hanging in a start gutter beside the whole stack. `eyebrow` and `counter` may be used together (Sector Reports uses both) or independently (the testimonial rail uses only the counter). The nav sits **directly beneath the body on the same vertical line** (never indented, never in a separate gutter).
+
+```tsx
+// ✓ counter kicker, light surface (TestimonialSpotlight)
+<CarouselRail title={title} body={body} titleSize="lg"
+  counter={{ current: active + 1, total }}
+  onPrev={...} onNext={...} prevAriaLabel={...} nextAriaLabel={...} />
+
+// ✓ eyebrow kicker, dark surface (SectorReportsSection)
+<CarouselRail tone="light" eyebrow={eyebrow} title={title} body={body} titleSize="md"
+  onPrev={...} onNext={...} prevDisabled={atStart} nextDisabled={atEnd}
+  prevAriaLabel={...} nextAriaLabel={...} />
+```
+
+- `tone="light"` on dark surfaces (light text + `ghost-dark` nav); omit on light surfaces (dark text + `ghost` nav). The nav variant is derived from `tone` — never pass it separately.
+- `CarouselRail` is **pure layout, no entrance motion**. Wrap it in the caller's own reveal (`<FadeUp>` / a `motion.div`) — never nest it inside another animated wrapper that also animates its children.
+- Type classes mirror `SectionHeader` (eyebrow `text-body-md font-light`, body `text-body-lg font-light`), so a rail and a standalone `SectionHeader` read identically.
+
+This is distinct from the bottom-start `<CarouselNav>` row above: use that when the carousel spans full width with the nav *under* the content; use `<CarouselRail>` when the nav lives in a *framing side column*.
 
 ## What the `/ds-check` skill enforces
 

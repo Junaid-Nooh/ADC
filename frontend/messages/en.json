@@ -912,15 +912,6 @@
         "joinCta": "Apply Now",
         "imageLabel": "Abu Dhabi business community"
       },
-      "stats": {
-        "ariaLabel": "Membership at a glance",
-        "s0Value": "150K+",
-        "s0Label": "Active Members",
-        "s1Value": "55+",
-        "s1Label": "Years of Advocacy",
-        "s2Value": "300+",
-        "s2Label": "Annual Events"
-      },
       "outcomes": {
         "eyebrow": "Membership Benefits",
         "title": "What Membership Gives You",
@@ -941,9 +932,10 @@
         "body": "Pricing to be confirmed — contact the membership team for current rates."
       },
       "testimonials": {
-        "eyebrow": "Member Voices",
         "title": "Trusted by Abu Dhabi's Business Community",
-        "note": "Placeholder content — awaiting approved member testimonials.",
+        "body": "Members across Abu Dhabi's key sectors — from family businesses to global headquarters — on what Chamber membership has meant for their growth.",
+        "prevAria": "Previous testimonial",
+        "nextAria": "Next testimonial",
         "t0Quote": "[Placeholder testimonial — awaiting an approved member quote.]",
         "t0Name": "Member name — TBC",
         "t0Role": "Title, Company — TBC",
@@ -972,7 +964,7 @@
     },
     "tiers": {
       "priceTbc": "Pricing — to be confirmed",
-      "priceTbcNote": "Contact the membership team for current rates.",
+      "priceTbcNote": "Your final rate is confirmed during review.",
       "recommendedBadge": "Recommended",
       "annualFeeLabel": "Annual Fee",
       "applyCta": "Apply — {tier}",
@@ -1112,6 +1104,10 @@
         "e1": "The membership team reviews your application and may request additional documents.",
         "e2": "A decision is communicated within a few business days (timeframe to be confirmed).",
         "e3": "Membership activated, certificate issued, and welcome pack sent.",
+        "needTitle": "What you'll need",
+        "need0": "Valid trade licence",
+        "need1": "Authorised signatory's Emirates ID",
+        "need2": "Company profile (optional)",
         "helpTitle": "Need help with your application?",
         "helpBody": "Our membership team is available Sunday–Thursday, 8 AM – 5 PM GST.",
         "helpCta": "Contact the membership team"

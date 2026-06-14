@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { transitions, spring, EASING } from "@/lib/motion";
-import CarouselNav from "@/components/primitives/CarouselNav";
-import SectionHeader from "@/components/SectionHeader";
+import CarouselRail from "@/components/primitives/CarouselRail";
 
 // ── Card dimensions — CARD_W must stay in sync with w-110 (440px); CARD_GAP with gap-6 (24px)
 const CARD_W = 440;
@@ -98,7 +97,7 @@ function SectionLine({ reduced }: { reduced: boolean | null }) {
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
-export interface EconomicSlide {
+export interface SectorReportSlide {
   id: string;
   title: string;
   body: string;
@@ -107,8 +106,8 @@ export interface EconomicSlide {
   href?: string;    // destination when active card is clicked
 }
 
-interface EconomicOutlookSectionProps {
-  slides: EconomicSlide[];
+interface SectorReportsSectionProps {
+  slides: SectorReportSlide[];
   locale?: string;
   prevAriaLabel?: string;
   nextAriaLabel?: string;
@@ -131,7 +130,7 @@ function ViewReportIcon() {
 
 // ── Component ──────────────────────────────────────────────────────────────
 
-export default function EconomicOutlookSection({
+export default function SectorReportsSection({
   slides,
   locale = "en",
   prevAriaLabel = "Previous slide",
@@ -141,7 +140,7 @@ export default function EconomicOutlookSection({
   sectionBody = "",
   reportTag = "",
   readCtaLabel = "View Report",
-}: EconomicOutlookSectionProps) {
+}: SectorReportsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
   const router = useRouter();
@@ -184,20 +183,17 @@ export default function EconomicOutlookSection({
           viewport={{ once: true }}
           transition={reduced ? { duration: 0 } : transitions.modal}
         >
-          <SectionHeader
-            light
+          <CarouselRail
+            tone="light"
             eyebrow={eyebrow}
             title={sectionTitle}
             body={sectionBody}
-            size="md"
-            className="mb-6"
-          />
-          <CarouselNav
+            titleSize="md"
+            counter={{ current: activeIndex + 1, total }}
             onPrev={prev}
             onNext={next}
             prevAriaLabel={prevAriaLabel}
             nextAriaLabel={nextAriaLabel}
-            variant="ghost-dark"
             prevDisabled={atStart}
             nextDisabled={atEnd}
           />
@@ -271,9 +267,9 @@ export default function EconomicOutlookSection({
 
       {/* ── DESKTOP layout (≥ lg): left column + SectionLine + spring carousel ── */}
       <div className="hidden lg:flex page-x-start items-start">
-        {/* Left column: static section header + nav arrows. No slide content or counter here. */}
+        {/* Left column: framing rail (eyebrow + title + body + nav). No slide content here. */}
         <motion.div
-          className="w-90 shrink-0 flex flex-col gap-10 z-20"
+          className="w-90 shrink-0 z-20"
           initial={{ opacity: 0, x: reduced ? 0 : -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -281,19 +277,17 @@ export default function EconomicOutlookSection({
             reduced ? { duration: 0 } : { type: "tween", ease: EASING.smooth, duration: 0.9 }
           }
         >
-          <SectionHeader
-            light
+          <CarouselRail
+            tone="light"
             eyebrow={eyebrow}
             title={sectionTitle}
             body={sectionBody}
-            size="md"
-          />
-          <CarouselNav
+            titleSize="md"
+            counter={{ current: activeIndex + 1, total }}
             onPrev={prev}
             onNext={next}
             prevAriaLabel={prevAriaLabel}
             nextAriaLabel={nextAriaLabel}
-            variant="ghost-dark"
             prevDisabled={atStart}
             nextDisabled={atEnd}
           />

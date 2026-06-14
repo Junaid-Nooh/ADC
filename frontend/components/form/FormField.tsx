@@ -8,6 +8,8 @@ export interface FieldControlProps {
   invalid: boolean;
   'aria-invalid': true | undefined;
   'aria-describedby': string | undefined;
+  /** Conveys the required state to assistive tech (the visual `*` is aria-hidden). */
+  'aria-required': true | undefined;
 }
 
 interface FormFieldProps {
@@ -42,6 +44,7 @@ export default function FormField({ id, label, required, error, hint, className 
     invalid: Boolean(error),
     'aria-invalid': error ? true : undefined,
     'aria-describedby': describedBy,
+    'aria-required': required ? true : undefined,
   };
 
   return (
