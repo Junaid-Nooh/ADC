@@ -1,8 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import SectionHeader from '../SectionHeader';
-import ImageAccordion from './ImageAccordion';
+import HubOfferingsSection from './HubOfferingsSection';
 
 const IMAGES: Record<number, string> = {
   0: '/images/arbitratead-offerings.png',
@@ -11,6 +10,11 @@ const IMAGES: Record<number, string> = {
   3: '/images/arbitratead-about-right.png',
 };
 
+/**
+ * arbitrateAD's offerings section — a thin namespace wrapper over the generalised
+ * `HubOfferingsSection`. Maps the `arbitratead.offerings` keys; the layout lives in
+ * the shared block (see PATTERN-LEDGER: OfferingsTab → HubOfferingsSection).
+ */
 export default function OfferingsTab() {
   const t = useTranslations('arbitratead.offerings');
 
@@ -23,16 +27,5 @@ export default function OfferingsTab() {
     secondaryLabel: t('learnMore'),
   }));
 
-  return (
-    <section className="relative page-x section-y-md">
-      <SectionHeader
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        size="xl"
-        titleClassName=""
-        className="mb-12"
-      />
-      <ImageAccordion items={items} />
-    </section>
-  );
+  return <HubOfferingsSection header={{ eyebrow: t('eyebrow'), title: t('title') }} items={items} />;
 }

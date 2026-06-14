@@ -324,3 +324,25 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Why:** Same root cause as membership — a grey hero passes `tsc`/HTTP 200 and fails the eyes test. Each is a small change (the template `HeroProps` already accept `imageSrc`).
 - **Owner:** Frontend dev (wiring) + Design/brand (real photography). Dev-only `design-system/*` demo pages are exempt (404 in prod).
 - **Note:** Bespoke photography for each is a brand task; the immediate dev fix is to stop shipping the grey placeholder.
+
+### Grow hub imagery — placeholders wired in sub-run 3a (added 2026-06-14; revised 2026-06-14)
+- **What:** The Grow hubs ship with **real, licensed atmospheric placeholders** (no grey heroes) pending bespoke Grow photography. Pages: `/grow/connect` (merged Connect & Grow landing — `/grow` redirects here), `/grow/innovate`, `/grow/shape-policy`, `/grow/insights`.
+  - **Heroes:** `connect`/`innovate`/`shape-policy` use `/images/placeholders/membership-hero.png` (shared neutral interim hub hero); `insights` uses the grey `PageHero` fallback (logged under "Wire real hero imagery…" above).
+  - **`HubOfferingsSection` accordion images (one per service item):** the "ways we help" section now uses `ImageAccordion` (image-left / accordion-right, matching arbitrateAD) instead of `ProgrammeCluster`, so **each** item needs its own image. All four hubs currently reuse the arbitrateAD set: `arbitratead-offerings.png`, `arbitrateAD/arbitrate-about-1.png`, `arbitrateAD/arbitrate-about-2.png`, `arbitratead-about-right.png` (+ `arbitratead-process-01.png` on `innovate`).
+- **Why:** Atmospheric stand-ins assert no fact (cookbook imagery doctrine) and keep the pages reading as designed; the arbitrateAD/membership assets are a consistent interim set, not final Grow art.
+- **Once available:** Swap in bespoke Gulf-register Grow photography — one hero per hub + **one atmospheric image per accordion item** (4 for connect/innovate/insights, 3 for shape-policy). Replace the `image:` values in each `frontend/app/[locale]/grow/**/page.tsx`.
+- **Owner:** Design/brand (photography) + Frontend dev (swap).
+
+### Grow hub `KeyStrengthsSection` imagery — placeholders wired (added 2026-06-14)
+- **What:** The secondary section on `connect` ("Who it's for"), `innovate` ("Why innovation pays"), and `shape-policy` ("Our role") now uses the dark glass-accordion `KeyStrengthsSection` (replacing the light `EditorialIndex` numbered rows). Each requires a **background image** + **one image per accordion item** (3 items × 3 hubs).
+  - **Background (all three):** `arbitrateAD/why-arbitrate-bg.png` (component default).
+  - **Per-item images (all three reuse the same trio):** `arbitrateAD/arbitrate-about-1.png`, `arbitrateAD/arbitrate-about-2.png`, `arbitratead-offerings.png`.
+- **Why:** Interim arbitrateAD stand-ins, not final Grow art.
+- **Once available:** Replace the `image:` values (and pass a per-hub `bgImage`) in each `frontend/app/[locale]/grow/{connect,innovate,shape-policy}/page.tsx`.
+- **Owner:** Design/brand (photography) + Frontend dev (swap).
+
+### Grow hub stats — confirm or supply real figures (added 2026-06-14)
+- **What:** `/grow/connect` renders a `StatsBar` whose values are honest `000+` / `00+` placeholders (the wireframe marked these `[TBC]`; prior JSON values like `2,400+` were unconfirmed and removed per content-honesty rules).
+- **Affects:** `frontend/messages/{en,ar}.json` → `connect.stats.*`.
+- **Once available:** Replace the placeholder values with confirmed figures (members connected, supply chains, B2B meetings, countries reached / trade missions, introductions, priority markets).
+- **Owner:** ADCCI Business Connect & Services (data) + Frontend dev (wiring).

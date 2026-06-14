@@ -15,6 +15,7 @@ interface HeroProps {
   imageLabel?: string;
   imageSrc?: string;
   showCrosshair?: boolean;
+  crosshairVertical?: boolean;
 }
 
 interface AnchorItem {

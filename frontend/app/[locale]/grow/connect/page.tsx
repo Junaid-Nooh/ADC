@@ -1,42 +1,90 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import ClosingCTASection from '@/components/blocks/ClosingCTASection';
-import Button from '@/components/Button';
+import { HubPageTemplate } from '@/components/templates';
+import { HubOfferingsSection, KeyStrengthsSection, StatsBar } from '@/components/blocks';
 
-export default async function MarketExpansionPage() {
-  const t = await getTranslations('marketExpansion');
+export default async function ConnectHubPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'connect' });
+  const L = (p: string) => `/${locale}${p}`;
 
   return (
-    <>
-      <Navbar />
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Market Expansion" />
+    <HubPageTemplate
+      heroSize="full"
+      hero={{
+        title: t('hero.title'),
+        cta: { label: t('cluster.lead.ctaLabel'), href: L('/grow/connect/matchmaking') },
+        imageSrc: '/images/placeholders/membership-hero.png',
+        imageLabel: 'Connect and Grow',
+        showCrosshair: true,
+        crosshairVertical: true,
+      }}
+      closingCta={{
+        title: t('cta.title'),
+        primaryCta: { label: t('cta.joinCta'), href: L('/membership/join') },
+        secondaryCta: { label: t('cta.contactCta'), href: L('/contact') },
+      }}
+    >
+      <HubOfferingsSection
+        header={{ eyebrow: t('cluster.eyebrow'), title: t('cluster.title'), body: t('cluster.body') }}
+        items={[
+          {
+            title: t('cluster.lead.title'),
+            body: t('cluster.lead.body'),
+            features: [t('cluster.lead.f0'), t('cluster.lead.f1'), t('cluster.lead.f2')],
+            image: '/images/arbitratead-offerings.png',
+            ctaLabel: t('cluster.lead.ctaLabel'),
+            ctaHref: L('/grow/connect/matchmaking'),
+          },
+          {
+            title: t('cluster.item0.title'),
+            body: t('cluster.item0.body'),
+            features: [t('cluster.item0.f0'), t('cluster.item0.f1'), t('cluster.item0.f2')],
+            image: '/images/arbitrateAD/arbitrate-about-1.png',
+            ctaLabel: t('cluster.item0.ctaLabel'),
+            ctaHref: L('/grow/connect/international-opportunities'),
+          },
+          {
+            title: t('cluster.item1.title'),
+            body: t('cluster.item1.body'),
+            features: [t('cluster.item1.f0'), t('cluster.item1.f1'), t('cluster.item1.f2')],
+            image: '/images/arbitrateAD/arbitrate-about-2.png',
+            ctaLabel: t('cluster.item1.ctaLabel'),
+            ctaHref: L('/grow/connect/global-tenders'),
+          },
+          {
+            title: t('cluster.item2.title'),
+            body: t('cluster.item2.body'),
+            features: [t('cluster.item2.f0'), t('cluster.item2.f1'), t('cluster.item2.f2')],
+            image: '/images/arbitratead-about-right.png',
+            ctaLabel: t('cluster.item2.ctaLabel'),
+            ctaHref: L('/grow/connect/trade-missions'),
+          },
+        ]}
+      />
 
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-16 items-center">
-          <div>
-            <SectionHeader eyebrow={t('about.eyebrow')} title={t('about.title')} body={t('about.body')} />
-            <Button variant="outline-dark" size="md" href="/grow/connect/trade-missions" className="mt-8">{t('about.cta')}</Button>
-          </div>
-          <div className="h-[360px] img-ph rounded-lg" />
-        </div>
-      </section>
+      <KeyStrengthsSection
+        eyebrow={t('whoFor.eyebrow')}
+        title={t('whoFor.title')}
+        items={[
+          { title: t('whoFor.r0Title'), body: t('whoFor.r0Body'), image: '/images/arbitrateAD/arbitrate-about-1.png' },
+          { title: t('whoFor.r1Title'), body: t('whoFor.r1Body'), image: '/images/arbitrateAD/arbitrate-about-2.png' },
+          { title: t('whoFor.r2Title'), body: t('whoFor.r2Body'), image: '/images/arbitratead-offerings.png' },
+        ]}
+      />
 
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {([0, 1, 2, 3] as const).map((i) => (
-            <div key={i} className="border border-black/8 rounded-lg p-6 bg-white">
-              <h3 className="text-[18px] font-medium mb-2">{t(`offerings.o${i}Title`)}</h3>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed">{t(`offerings.o${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.applyCta'), href: '/membership/join' }} secondaryCta={{ label: t('cta.missionsCta'), href: '/grow/connect/trade-missions' }} />
-      <Footer />
-    </>
+      {/* scrim-5 tint: alternates the surface so StatsBar doesn't double up on white with the closing CTA below */}
+      <div className="bg-scrim-5">
+        <StatsBar
+          layout="editorial"
+          ariaLabel={t('stats.label')}
+          stats={[
+            { label: t('stats.s0Label'), value: t('stats.s0Value') },
+            { label: t('stats.s1Label'), value: t('stats.s1Value') },
+            { label: t('stats.s2Label'), value: t('stats.s2Value') },
+            { label: t('stats.s3Label'), value: t('stats.s3Value') },
+          ]}
+        />
+      </div>
+    </HubPageTemplate>
   );
 }

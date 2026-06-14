@@ -88,6 +88,13 @@ interface PageHeroProps {
   imageSrc?: string;
   locale?: string;
   showCrosshair?: boolean;
+  /**
+   * Render the crosshair's vertical track + animated beam as well as the
+   * horizontal one. Off by default for standard heroes (which sit above a page
+   * that may carry the global vertical line). Turn on for template heroes that
+   * own the full star-motif crosshair (e.g. the Grow hubs).
+   */
+  crosshairVertical?: boolean;
   searchBar?: ReactNode;
   /**
    * Glass-panel variant (affiliate heroes): renders eyebrow + title + CTA inside
@@ -113,6 +120,7 @@ export default function PageHero({
   imageSrc,
   locale = "en",
   showCrosshair,
+  crosshairVertical = false,
   searchBar,
   panel,
 }: PageHeroProps) {
@@ -167,7 +175,7 @@ export default function PageHero({
         <div className="absolute inset-x-0 bottom-0 h-[60%] bg-linear-to-t from-scrim-40 to-transparent pointer-events-none z-10" />
       )}
 
-      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={isPanel} />}
+      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={isPanel || crosshairVertical} />}
 
       {/* ── Content — 3-D perspective entrance ────────────── */}
       {/* Outer div supplies the perspective frustum; child rotates inside it */}
