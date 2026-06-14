@@ -1688,11 +1688,9 @@
     "hero": {
       "title": "Government, state-owned, and corporate tenders from Abu Dhabi and 170+ partner markets — in one place"
     },
-    "notice": {
-      "text": "The tenders below are illustrative examples, not live opportunities. Verified tenders will appear here once the procurement feed is connected.",
-      "aria": "Illustrative sample notice"
-    },
     "listing": {
+      "eyebrow": "Open tenders",
+      "title": "Tenders worth bidding for",
       "searchPlaceholder": "Search tenders…",
       "searchAria": "Search tenders",
       "filtersAria": "Filter tenders by issuer",
@@ -2000,55 +1998,51 @@
   },
   "tradeMissions": {
     "hero": {
-      "title": "Structured bilateral trade missions between Abu Dhabi and priority markets, with Chamber support at every stage"
+      "title": "Structured trade missions and dedicated market corridors connecting Abu Dhabi businesses to priority global markets"
     },
-    "notice": {
-      "text": "The missions below are illustrative examples, not confirmed dates. The confirmed 2026 calendar will appear here once it is finalised.",
-      "aria": "Illustrative sample notice"
+    "corridors": {
+      "eyebrow": "Chamber Corridors",
+      "title": "Dedicated channels into priority markets",
+      "body": "Chamber Corridors are structured partnerships with government and ecosystem partners, export-support entities, and international counterparts — dedicated channels that help Abu Dhabi businesses reach priority markets, connect with trusted counterparts, and pursue cross-border growth through institutional collaboration.",
+      "cta": "Register your interest",
+      "c0Title": "Facilitated introductions",
+      "c0Body": "Warm, qualified introductions to local companies, institutions, and partner chambers in your target markets — so engagement begins from a position of trust rather than a cold start.",
+      "c0Feature0": "Counterparts pre-qualified to your sector",
+      "c0Feature1": "Introductions brokered through partner chambers",
+      "c0Feature2": "Access to local institutions and government contacts",
+      "c1Title": "Priority event access",
+      "c1Body": "Priority access to the joint trade events, business forums, and delegations that move through each corridor — the rooms where real partnerships are formed.",
+      "c1Feature0": "Joint trade events and business forums",
+      "c1Feature1": "Inbound and outbound delegations",
+      "c1Feature2": "Sector roundtables with partner markets",
+      "c2Title": "Market intelligence",
+      "c2Body": "Ecosystem insights and market intelligence shared through partner chambers — the on-the-ground knowledge that de-risks entry into an unfamiliar market.",
+      "c2Feature0": "Sector and regulatory briefings",
+      "c2Feature1": "Partner-chamber ecosystem insights",
+      "c2Feature2": "Market entry-readiness guidance",
+      "c3Title": "On-the-ground support",
+      "c3Body": "Hands-on support navigating local market environments and engagement frameworks, so structured, lasting collaboration replaces one-off, transactional contact.",
+      "c3Feature0": "Guidance on local engagement frameworks",
+      "c3Feature1": "Coordinated through Business Connect & Services",
+      "c3Feature2": "Ongoing, structured relationship management"
     },
     "calendar": {
       "eyebrow": "2026 calendar",
-      "title": "Upcoming missions",
-      "body": "Outbound delegations and inbound trade visits across priority corridors.",
+      "title": "2026 trade mission calendar",
+      "body": "In 2026 the Chamber is organising trade missions to China, Korea, the United States, and the United Kingdom — helping local businesses explore opportunities, build partnerships, and expand their international presence. Participation details, schedules, and objectives are shared closer to the dates. For mission details, contact bd@adcci.gov.ae.",
       "ctaFallback": "Register interest",
-      "filtersAria": "Filter missions by status",
-      "filterAll": "All",
-      "filterConfirmed": "Confirmed",
-      "filterPlanned": "Planned",
-      "sampleBody": "Illustrative mission — confirmed dates and the delegation programme will appear here once finalised.",
-      "emptyTitle": "No missions match your filters",
-      "emptyBody": "Register your interest and we'll notify you as the 2026 calendar is confirmed.",
-      "emptyCta": "Register your interest"
+      "status": "2026 mission",
+      "datesTbc": "Dates TBC"
     },
-    "samples": {
-      "s0Type": "Confirmed",
-      "s0Title": "Germany — Hannover Messe",
-      "s0Meta": "Apr 2026",
-      "s0Tag0": "Manufacturing",
-      "s0Tag1": "Energy",
-      "s0Category": "confirmed",
-      "s1Type": "Planned",
-      "s1Title": "Singapore — FinTech Festival",
-      "s1Meta": "Nov 2026",
-      "s1Tag0": "Financial services",
-      "s1Tag1": "Technology",
-      "s1Category": "planned",
-      "s2Type": "Confirmed",
-      "s2Title": "India — Partnership Summit",
-      "s2Meta": "Oct 2026",
-      "s2Tag0": "Trade",
-      "s2Tag1": "Infrastructure",
-      "s2Category": "confirmed",
-      "s3Type": "Planned",
-      "s3Title": "China — Trade delegation",
-      "s3Meta": "Dates TBC",
-      "s3Tag0": "Logistics",
-      "s3Tag1": "Energy",
-      "s3Category": "planned"
+    "markets": {
+      "m0Title": "China",
+      "m1Title": "Korea",
+      "m2Title": "United States",
+      "m3Title": "United Kingdom"
     },
     "expect": {
       "eyebrow": "What to expect",
-      "title": "On every mission",
+      "title": "What a trade mission includes",
       "s0Title": "Pre-mission briefing",
       "s0Body": "Market intelligence and a curated agenda before you travel.",
       "s1Title": "Qualified B2B meetings",
@@ -2058,6 +2052,23 @@
       "s3Title": "Post-mission follow-up",
       "s3Body": "Support to turn conversations into agreements after you return."
     },
+    "highlights": {
+      "eyebrow": "Past missions",
+      "title": "Highlights from previous missions",
+      "body": "After each mission we publish summaries of the business engagements facilitated and feedback from participating members.",
+      "h0Title": "Curated B2B meetings",
+      "h0Body": "Delegates met pre-qualified buyers, distributors, and partners matched to their sector and objectives.",
+      "h0Date": "Post-mission summary",
+      "h1Title": "Roundtables and forums",
+      "h1Body": "Group sessions with local chambers, business councils, and industry associations built broader market connections.",
+      "h1Date": "Post-mission summary",
+      "h2Title": "Outcomes and follow-up",
+      "h2Body": "Structured follow-up tracked commitments, introductions, and next steps after each delegation returned.",
+      "h2Date": "Post-mission summary",
+      "readCta": "Read summary",
+      "prevAria": "Previous highlight",
+      "nextAria": "Next highlight"
+    },
     "register": {
       "eyebrow": "Join a mission",
       "title": "Register your interest",
@@ -2066,10 +2077,10 @@
       "email": "Work email",
       "mission": "Mission of interest",
       "missionPlaceholder": "Select a market",
-      "missionGermany": "Germany — Hannover Messe",
-      "missionSingapore": "Singapore — FinTech Festival",
-      "missionIndia": "India — Partnership Summit",
-      "missionChina": "China — Trade delegation",
+      "missionChina": "China",
+      "missionKorea": "Korea",
+      "missionUS": "United States",
+      "missionUK": "United Kingdom",
       "missionOther": "Other / multiple",
       "objectives": "Your objectives",
       "objectivesPlaceholder": "What do you hope to achieve…",

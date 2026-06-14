@@ -1,12 +1,15 @@
 import { getTranslations } from 'next-intl/server';
 import { ListingPageTemplate } from '@/components/templates';
+import { Handshake, Users, LineChart } from 'lucide-react';
 import {
-  IllustrativeNotice,
-  OpportunityListing,
+  ImageAccordion,
+  MasonryCardGrid,
   ProcessStepsSection,
   RequestInterestForm,
+  SectorReportsSection,
 } from '@/components/blocks';
-import type { OpportunityItem } from '@/components/OpportunityCard';
+import type { MasonryCard } from '@/components/blocks';
+import SectionHeader from '@/components/SectionHeader';
 
 // Placeholder mission imagery — real photography to be supplied (HUMAN-TASK).
 const MISSION_IMAGES = [
@@ -20,17 +23,23 @@ export default async function TradeMissionsPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'tradeMissions' });
 
-  // Illustrative sample missions — text from i18n, no confirmed calendar (HUMAN-TASK).
-  const items: OpportunityItem[] = [0, 1, 2, 3].map((i) => ({
+  // Interim Lucide icons per highlight — HUMAN-TASK: replace with bespoke set / real photography.
+  const highlightIcons = [
+    <Handshake key="i" strokeWidth={1.25} />,
+    <Users key="i" strokeWidth={1.25} />,
+    <LineChart key="i" strokeWidth={1.25} />,
+  ];
+
+  // 2026 destinations — China, Korea, US, UK (per Business Connect content brief).
+  // Minimal: "Dates TBC" chip + country + register CTA (no description, no location).
+  const missions: MasonryCard[] = [0, 1, 2, 3].map((i) => ({
     id: `m${i}`,
-    type: t(`samples.s${i}Type`),
-    title: t(`samples.s${i}Title`),
-    meta: t(`samples.s${i}Meta`),
-    tags: [t(`samples.s${i}Tag0`), t(`samples.s${i}Tag1`)],
-    body: t('calendar.sampleBody'),
-    category: t(`samples.s${i}Category`),
+    badge: t('calendar.datesTbc'),
+    title: t(`markets.m${i}Title`),
     image: MISSION_IMAGES[i],
-    imageLabel: t(`samples.s${i}Title`),
+    imageAlt: t(`markets.m${i}Title`),
+    ctaLabel: t('calendar.ctaFallback'),
+    href: '#register',
   }));
 
   return (
@@ -42,30 +51,55 @@ export default async function TradeMissionsPage({ params }: { params: Promise<{ 
         cta: { label: t('register.title'), href: '#register' },
       }}
     >
-      <IllustrativeNotice ariaLabel={t('notice.aria')}>{t('notice.text')}</IllustrativeNotice>
+      {/* Chamber Corridors — intro + "What You Get" (Business Connect content brief, page 5) */}
+      <section className="page-x section-y-md">
+        <SectionHeader
+          eyebrow={t('corridors.eyebrow')}
+          title={t('corridors.title')}
+          body={t('corridors.body')}
+          className="mb-12"
+        />
+        <ImageAccordion
+          items={[0, 1, 2, 3].map((i) => ({
+            title: t(`corridors.c${i}Title`),
+            body: t(`corridors.c${i}Body`),
+            features: [0, 1, 2].map((f) => t(`corridors.c${i}Feature${f}`)),
+            image: MISSION_IMAGES[i],
+            ctaLabel: t('corridors.cta'),
+            ctaHref: '#register',
+          }))}
+        />
+      </section>
 
-      <OpportunityListing
-        items={items}
-        ctaFallback={t('calendar.ctaFallback')}
-        columns={3}
-        allFilterId="all"
-        filters={[
-          { id: 'all', label: t('calendar.filterAll') },
-          { id: 'confirmed', label: t('calendar.filterConfirmed') },
-          { id: 'planned', label: t('calendar.filterPlanned') },
-        ]}
-        filtersAriaLabel={t('calendar.filtersAria')}
-        empty={{
-          title: t('calendar.emptyTitle'),
-          body: t('calendar.emptyBody'),
-          cta: { label: t('calendar.emptyCta'), href: '#register' },
-        }}
+      <MasonryCardGrid
+        header={{ eyebrow: t('calendar.eyebrow'), title: t('calendar.title'), body: t('calendar.body') }}
+        items={missions}
       />
 
       <ProcessStepsSection
         eyebrow={t('expect.eyebrow')}
         title={t('expect.title')}
         steps={[0, 1, 2, 3].map((i) => ({ title: t(`expect.s${i}Title`), body: t(`expect.s${i}Body`), image: `/images/arbitratead-process-0${i + 1}.png` }))}
+      />
+
+      {/* Past Mission Highlights (Business Connect content brief, page 8 §5) */}
+      <SectorReportsSection
+        locale={locale}
+        ctaArrow
+        hideCustomLine
+        eyebrow={t('highlights.eyebrow')}
+        sectionTitle={t('highlights.title')}
+        sectionBody={t('highlights.body')}
+        readCtaLabel={t('highlights.readCta')}
+        prevAriaLabel={t('highlights.prevAria')}
+        nextAriaLabel={t('highlights.nextAria')}
+        slides={[0, 1, 2].map((i) => ({
+          id: `h${i}`,
+          title: t(`highlights.h${i}Title`),
+          body: t(`highlights.h${i}Body`),
+          meta: t(`highlights.h${i}Date`),
+          icon: highlightIcons[i],
+        }))}
       />
 
       <RequestInterestForm
@@ -91,10 +125,10 @@ export default async function TradeMissionsPage({ params }: { params: Promise<{ 
             required: true,
             placeholder: t('register.missionPlaceholder'),
             options: [
-              { value: 'germany', label: t('register.missionGermany') },
-              { value: 'singapore', label: t('register.missionSingapore') },
-              { value: 'india', label: t('register.missionIndia') },
               { value: 'china', label: t('register.missionChina') },
+              { value: 'korea', label: t('register.missionKorea') },
+              { value: 'us', label: t('register.missionUS') },
+              { value: 'uk', label: t('register.missionUK') },
               { value: 'other', label: t('register.missionOther') },
             ],
           },

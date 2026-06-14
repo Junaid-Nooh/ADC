@@ -1,26 +1,36 @@
 import { getTranslations } from 'next-intl/server';
 import { ListingPageTemplate } from '@/components/templates';
 import {
-  IllustrativeNotice,
-  OpportunityListing,
+  MasonryCardGrid,
   ProcessStepsSection,
   RequestInterestForm,
 } from '@/components/blocks';
-import type { OpportunityItem } from '@/components/OpportunityCard';
+import type { MasonryCard } from '@/components/blocks';
+
+// Placeholder tender imagery — real photography to be supplied (HUMAN-TASK).
+const TENDER_IMAGES = [
+  '/images/arbitratead-about-left.png',
+  '/images/arbitratead-about-right.png',
+  '/images/arbitrateAD/arbitrate-about-1.png',
+  '/images/arbitrateAD/arbitrate-about-2.png',
+  '/images/arbitratead-offerings.png',
+  '/images/arbitrateAD/ab-role-bg.png',
+];
 
 export default async function GlobalTendersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'globalTendersHub' });
 
   // Illustrative sample tenders — text from i18n, no real feed (HUMAN-TASK).
-  const items: OpportunityItem[] = [0, 1, 2, 3, 4, 5].map((i) => ({
+  const items: MasonryCard[] = [0, 1, 2, 3, 4, 5].map((i) => ({
     id: `t${i}`,
-    type: t(`samples.s${i}Type`),
+    badge: t(`samples.s${i}Meta`),       // closing date → chip
     title: t(`samples.s${i}Title`),
-    meta: t(`samples.s${i}Meta`),
-    tags: [t(`samples.s${i}Tag0`), t(`samples.s${i}Tag1`)],
-    body: t('listing.sampleBody'),
-    category: t(`samples.s${i}Category`),
+    location: t(`samples.s${i}Tag0`),    // issuer region → pin
+    image: TENDER_IMAGES[i],
+    imageAlt: t(`samples.s${i}Title`),
+    ctaLabel: t('listing.ctaFallback'),
+    href: '#alerts',
   }));
 
   return (
@@ -32,26 +42,9 @@ export default async function GlobalTendersPage({ params }: { params: Promise<{ 
         cta: { label: t('alerts.title'), href: '#alerts' },
       }}
     >
-      <IllustrativeNotice ariaLabel={t('notice.aria')}>{t('notice.text')}</IllustrativeNotice>
-
-      <OpportunityListing
+      <MasonryCardGrid
+        header={{ eyebrow: t('listing.eyebrow'), title: t('listing.title') }}
         items={items}
-        ctaFallback={t('listing.ctaFallback')}
-        columns={3}
-        allFilterId="all"
-        search={{ placeholder: t('listing.searchPlaceholder'), ariaLabel: t('listing.searchAria') }}
-        filters={[
-          { id: 'all', label: t('listing.filterAll') },
-          { id: 'gov', label: t('listing.filterGov') },
-          { id: 'soe', label: t('listing.filterSoe') },
-          { id: 'corp', label: t('listing.filterCorp') },
-        ]}
-        filtersAriaLabel={t('listing.filtersAria')}
-        empty={{
-          title: t('listing.emptyTitle'),
-          body: t('listing.emptyBody'),
-          cta: { label: t('listing.emptyCta'), href: '#alerts' },
-        }}
       />
 
       <ProcessStepsSection

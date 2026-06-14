@@ -1688,11 +1688,9 @@
     "hero": {
       "title": "[TRANSLATE] Government, state-owned, and corporate tenders from Abu Dhabi and 170+ partner markets — in one place"
     },
-    "notice": {
-      "text": "[TRANSLATE] The tenders below are illustrative examples, not live opportunities. Verified tenders will appear here once the procurement feed is connected.",
-      "aria": "[TRANSLATE] Illustrative sample notice"
-    },
     "listing": {
+      "eyebrow": "[TRANSLATE] Open tenders",
+      "title": "[TRANSLATE] Tenders worth bidding for",
       "searchPlaceholder": "[TRANSLATE] Search tenders…",
       "searchAria": "[TRANSLATE] Search tenders",
       "filtersAria": "[TRANSLATE] Filter tenders by issuer",
@@ -2000,55 +1998,51 @@
   },
   "tradeMissions": {
     "hero": {
-      "title": "[TRANSLATE] Structured bilateral trade missions between Abu Dhabi and priority markets, with Chamber support at every stage"
+      "title": "[TRANSLATE] Structured trade missions and dedicated market corridors connecting Abu Dhabi businesses to priority global markets"
     },
-    "notice": {
-      "text": "[TRANSLATE] The missions below are illustrative examples, not confirmed dates. The confirmed 2026 calendar will appear here once it is finalised.",
-      "aria": "[TRANSLATE] Illustrative sample notice"
+    "corridors": {
+      "eyebrow": "[TRANSLATE] Chamber Corridors",
+      "title": "[TRANSLATE] Dedicated channels into priority markets",
+      "body": "[TRANSLATE] Chamber Corridors are structured partnerships with government and ecosystem partners, export-support entities, and international counterparts — dedicated channels that help Abu Dhabi businesses reach priority markets, connect with trusted counterparts, and pursue cross-border growth through institutional collaboration.",
+      "cta": "[TRANSLATE] Register your interest",
+      "c0Title": "[TRANSLATE] Facilitated introductions",
+      "c0Body": "[TRANSLATE] Warm, qualified introductions to local companies, institutions, and partner chambers in your target markets — so engagement begins from a position of trust rather than a cold start.",
+      "c0Feature0": "[TRANSLATE] Counterparts pre-qualified to your sector",
+      "c0Feature1": "[TRANSLATE] Introductions brokered through partner chambers",
+      "c0Feature2": "[TRANSLATE] Access to local institutions and government contacts",
+      "c1Title": "[TRANSLATE] Priority event access",
+      "c1Body": "[TRANSLATE] Priority access to the joint trade events, business forums, and delegations that move through each corridor — the rooms where real partnerships are formed.",
+      "c1Feature0": "[TRANSLATE] Joint trade events and business forums",
+      "c1Feature1": "[TRANSLATE] Inbound and outbound delegations",
+      "c1Feature2": "[TRANSLATE] Sector roundtables with partner markets",
+      "c2Title": "[TRANSLATE] Market intelligence",
+      "c2Body": "[TRANSLATE] Ecosystem insights and market intelligence shared through partner chambers — the on-the-ground knowledge that de-risks entry into an unfamiliar market.",
+      "c2Feature0": "[TRANSLATE] Sector and regulatory briefings",
+      "c2Feature1": "[TRANSLATE] Partner-chamber ecosystem insights",
+      "c2Feature2": "[TRANSLATE] Market entry-readiness guidance",
+      "c3Title": "[TRANSLATE] On-the-ground support",
+      "c3Body": "[TRANSLATE] Hands-on support navigating local market environments and engagement frameworks, so structured, lasting collaboration replaces one-off, transactional contact.",
+      "c3Feature0": "[TRANSLATE] Guidance on local engagement frameworks",
+      "c3Feature1": "[TRANSLATE] Coordinated through Business Connect & Services",
+      "c3Feature2": "[TRANSLATE] Ongoing, structured relationship management"
     },
     "calendar": {
       "eyebrow": "[TRANSLATE] 2026 calendar",
-      "title": "[TRANSLATE] Upcoming missions",
-      "body": "[TRANSLATE] Outbound delegations and inbound trade visits across priority corridors.",
+      "title": "[TRANSLATE] 2026 trade mission calendar",
+      "body": "[TRANSLATE] In 2026 the Chamber is organising trade missions to China, Korea, the United States, and the United Kingdom — helping local businesses explore opportunities, build partnerships, and expand their international presence. Participation details, schedules, and objectives are shared closer to the dates. For mission details, contact bd@adcci.gov.ae.",
       "ctaFallback": "[TRANSLATE] Register interest",
-      "filtersAria": "[TRANSLATE] Filter missions by status",
-      "filterAll": "[TRANSLATE] All",
-      "filterConfirmed": "[TRANSLATE] Confirmed",
-      "filterPlanned": "[TRANSLATE] Planned",
-      "sampleBody": "[TRANSLATE] Illustrative mission — confirmed dates and the delegation programme will appear here once finalised.",
-      "emptyTitle": "[TRANSLATE] No missions match your filters",
-      "emptyBody": "[TRANSLATE] Register your interest and we'll notify you as the 2026 calendar is confirmed.",
-      "emptyCta": "[TRANSLATE] Register your interest"
+      "status": "[TRANSLATE] 2026 mission",
+      "datesTbc": "[TRANSLATE] Dates TBC"
     },
-    "samples": {
-      "s0Type": "[TRANSLATE] Confirmed",
-      "s0Title": "[TRANSLATE] Germany — Hannover Messe",
-      "s0Meta": "[TRANSLATE] Apr 2026",
-      "s0Tag0": "[TRANSLATE] Manufacturing",
-      "s0Tag1": "[TRANSLATE] Energy",
-      "s0Category": "confirmed",
-      "s1Type": "[TRANSLATE] Planned",
-      "s1Title": "[TRANSLATE] Singapore — FinTech Festival",
-      "s1Meta": "[TRANSLATE] Nov 2026",
-      "s1Tag0": "[TRANSLATE] Financial services",
-      "s1Tag1": "[TRANSLATE] Technology",
-      "s1Category": "planned",
-      "s2Type": "[TRANSLATE] Confirmed",
-      "s2Title": "[TRANSLATE] India — Partnership Summit",
-      "s2Meta": "[TRANSLATE] Oct 2026",
-      "s2Tag0": "[TRANSLATE] Trade",
-      "s2Tag1": "[TRANSLATE] Infrastructure",
-      "s2Category": "confirmed",
-      "s3Type": "[TRANSLATE] Planned",
-      "s3Title": "[TRANSLATE] China — Trade delegation",
-      "s3Meta": "[TRANSLATE] Dates TBC",
-      "s3Tag0": "[TRANSLATE] Logistics",
-      "s3Tag1": "[TRANSLATE] Energy",
-      "s3Category": "planned"
+    "markets": {
+      "m0Title": "[TRANSLATE] China",
+      "m1Title": "[TRANSLATE] Korea",
+      "m2Title": "[TRANSLATE] United States",
+      "m3Title": "[TRANSLATE] United Kingdom"
     },
     "expect": {
       "eyebrow": "[TRANSLATE] What to expect",
-      "title": "[TRANSLATE] On every mission",
+      "title": "[TRANSLATE] What a trade mission includes",
       "s0Title": "[TRANSLATE] Pre-mission briefing",
       "s0Body": "[TRANSLATE] Market intelligence and a curated agenda before you travel.",
       "s1Title": "[TRANSLATE] Qualified B2B meetings",
@@ -2058,6 +2052,23 @@
       "s3Title": "[TRANSLATE] Post-mission follow-up",
       "s3Body": "[TRANSLATE] Support to turn conversations into agreements after you return."
     },
+    "highlights": {
+      "eyebrow": "[TRANSLATE] Past missions",
+      "title": "[TRANSLATE] Highlights from previous missions",
+      "body": "[TRANSLATE] After each mission we publish summaries of the business engagements facilitated and feedback from participating members.",
+      "h0Title": "[TRANSLATE] Curated B2B meetings",
+      "h0Body": "[TRANSLATE] Delegates met pre-qualified buyers, distributors, and partners matched to their sector and objectives.",
+      "h0Date": "[TRANSLATE] Post-mission summary",
+      "h1Title": "[TRANSLATE] Roundtables and forums",
+      "h1Body": "[TRANSLATE] Group sessions with local chambers, business councils, and industry associations built broader market connections.",
+      "h1Date": "[TRANSLATE] Post-mission summary",
+      "h2Title": "[TRANSLATE] Outcomes and follow-up",
+      "h2Body": "[TRANSLATE] Structured follow-up tracked commitments, introductions, and next steps after each delegation returned.",
+      "h2Date": "[TRANSLATE] Post-mission summary",
+      "readCta": "[TRANSLATE] Read summary",
+      "prevAria": "[TRANSLATE] Previous highlight",
+      "nextAria": "[TRANSLATE] Next highlight"
+    },
     "register": {
       "eyebrow": "[TRANSLATE] Join a mission",
       "title": "[TRANSLATE] Register your interest",
@@ -2066,10 +2077,10 @@
       "email": "[TRANSLATE] Work email",
       "mission": "[TRANSLATE] Mission of interest",
       "missionPlaceholder": "[TRANSLATE] Select a market",
-      "missionGermany": "[TRANSLATE] Germany — Hannover Messe",
-      "missionSingapore": "[TRANSLATE] Singapore — FinTech Festival",
-      "missionIndia": "[TRANSLATE] India — Partnership Summit",
-      "missionChina": "[TRANSLATE] China — Trade delegation",
+      "missionChina": "[TRANSLATE] China",
+      "missionKorea": "[TRANSLATE] Korea",
+      "missionUS": "[TRANSLATE] United States",
+      "missionUK": "[TRANSLATE] United Kingdom",
       "missionOther": "[TRANSLATE] Other / multiple",
       "objectives": "[TRANSLATE] Your objectives",
       "objectivesPlaceholder": "[TRANSLATE] What do you hope to achieve…",
