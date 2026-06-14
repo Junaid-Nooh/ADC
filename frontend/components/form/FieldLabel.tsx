@@ -35,7 +35,7 @@ export default function FieldLabel({
       {children}
       {required && <span className="text-brand ms-1" aria-hidden="true">*</span>}
       {optional && optionalLabel && (
-        <span className="text-foreground-subtle font-normal ms-2">{optionalLabel}</span>
+        <span className="text-foreground-placeholder font-normal ms-2">{optionalLabel}</span>
       )}
     </label>
   );

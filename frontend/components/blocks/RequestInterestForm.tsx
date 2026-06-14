@@ -238,7 +238,7 @@ export default function RequestInterestForm({
   );
 
   const renderSuccess = (
-    <div role="status" className="flex flex-col items-start gap-3 py-8">
+    <div role="status" className="flex flex-col items-start gap-4 py-8">
       <span className="flex items-center justify-center w-12 h-12 rounded-full bg-brand/10 text-brand mb-1">
         <IconCheck size={22} />
       </span>
