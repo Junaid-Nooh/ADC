@@ -1,7 +1,6 @@
 import { Section } from '../_helpers';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
-import OpportunityCard from '@/components/OpportunityCard';
 import StatsBar from '@/components/blocks/StatsBar';
 import CTABanner from '@/components/blocks/CTABanner';
 import TextLink from '@/components/TextLink';
@@ -10,11 +9,7 @@ import {
   FAQSection,
   LogoMarquee,
   CardGrid,
-  SearchAndFilters,
-  OpportunityListing,
   MasonryCardGrid,
-  EmptyState,
-  IllustrativeNotice,
   ProcessStepsSection,
   RequestInterestForm,
   CalendarGrid,
@@ -127,79 +122,7 @@ export default function BlocksPage() {
         />
       </Section>
 
-      <Section title="SearchAndFilters">
-        <SearchAndFilters
-          searchPlaceholder="Search businesses, events, articles…"
-          searchAriaLabel="Search"
-          filtersAriaLabel="Filter by category"
-          sortAriaLabel="Sort results"
-          filters={[
-            { id: 'all', label: 'All' },
-            { id: 'trade', label: 'Trade' },
-            { id: 'legal', label: 'Legal' },
-            { id: 'finance', label: 'Finance' },
-          ]}
-          sortOptions={[
-            { value: 'recent', label: 'Most recent' },
-            { value: 'az', label: 'A → Z' },
-          ]}
-          resultsSummary="173,241 results"
-        />
-      </Section>
-
-      <Section title="OpportunityCard" description="One listing card for tenders, opportunities, and missions: type/status badge + meta + region/sector chips + optional media. Surface + shadow elevation, no hairline edge. The image-less form (left) is a tender/opportunity row; add an image for a mission/calendar card.">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl">
-          <OpportunityCard
-            ctaFallback="View details"
-            type="Government"
-            title="Infrastructure works framework agreement"
-            meta="Closing 30 Jun 2026"
-            tags={['Abu Dhabi', 'Construction']}
-            body="Illustrative listing — full tender details appear here once the feed is connected."
-            href="#"
-            ctaLabel="View tender"
-          />
-          <OpportunityCard
-            ctaFallback="Register interest"
-            type="Confirmed"
-            title="Germany — Hannover Messe"
-            meta="Apr 2026"
-            tags={['Manufacturing', 'Energy']}
-            body="Illustrative mission — confirmed dates appear here once finalised."
-            image="/images/arbitratead-about-left.png"
-            imageLabel="Trade mission"
-          />
-        </div>
-      </Section>
-
-      <Section title="IllustrativeNotice" description="Honest 'these are samples, not live' banner. Sits above any listing that renders illustrative items. Brand-accent start border is identity, not a divider.">
-        <IllustrativeNotice ariaLabel="Illustrative sample notice">
-          The items below are illustrative examples, not live opportunities. Real data appears once the feed is connected.
-        </IllustrativeNotice>
-      </Section>
-
-      <Section title="OpportunityListing" description="The shared Connect listing: quiet filter/search over a staggered OpportunityCard grid, with a composed EmptyState when nothing matches. Client-side filtering.">
-        <OpportunityListing
-          ctaFallback="View details"
-          columns={3}
-          allFilterId="all"
-          search={{ placeholder: 'Search opportunities…', ariaLabel: 'Search opportunities' }}
-          filters={[
-            { id: 'all', label: 'All' },
-            { id: 'jv', label: 'Joint venture' },
-            { id: 'partner', label: 'Partnership' },
-          ]}
-          filtersAriaLabel="Filter opportunities"
-          empty={{ title: 'No opportunities match your filters', body: 'Try a broader search.', cta: { label: 'Register interest', href: '#' } }}
-          items={[
-            { id: '0', type: 'Joint venture', title: 'Technology partnership opportunity', meta: 'Deadline 30 Jun 2026', tags: ['Southeast Asia', 'Technology'], body: 'Illustrative listing.', category: 'jv' },
-            { id: '1', type: 'Partnership', title: 'Manufacturing sector partnership', meta: 'Deadline 15 Jul 2026', tags: ['India', 'Manufacturing'], body: 'Illustrative listing.', category: 'partner' },
-            { id: '2', type: 'Joint venture', title: 'Renewable energy co-investment', meta: 'Deadline 20 Sep 2026', tags: ['GCC', 'Energy'], body: 'Illustrative listing.', category: 'jv' },
-          ]}
-        />
-      </Section>
-
-      <Section title="MasonryCardGrid" description="Pinterest-style multi-column flow with an optional sticky left-rail header. Two card treatments — a borderless image card (image on top, content below) and a filled brand-accent card — mixed on an alternating rhythm (every 3rd → accent) unless an item sets `variant`. Image cards cycle varied aspect ratios for a true masonry stagger. Use for editorial opportunity/destination listings where OpportunityListing's filter bar isn't needed.">
+      <Section title="MasonryCardGrid" description="The Connect listing block: Pinterest-style multi-column flow with an optional sticky left-rail header. Two card treatments — a borderless image card (image on top, content below) and a filled brand-accent card — mixed on an alternating rhythm (every 3rd → accent) unless an item sets `variant`. Image cards cycle varied aspect ratios for a true masonry stagger. Used for opportunity / tender / destination listings (Global Tenders, Trade Missions).">
         <MasonryCardGrid
           header={{ eyebrow: 'Illustrative', title: 'Opportunities in focus' }}
           items={[
@@ -207,14 +130,6 @@ export default function BlocksPage() {
             { id: '1', badge: 'Dates TBC', title: 'China — trade mission', body: 'Illustrative destination card.', image: '/images/arbitratead-about-right.png', ctaLabel: 'Register interest', href: '#' },
             { id: '2', badge: 'Closes 15 Jul 2026', title: 'Renewable energy co-investment', location: 'GCC', image: '/images/arbitrateAD/arbitrate-about-1.png', ctaLabel: 'View details', href: '#' },
           ]}
-        />
-      </Section>
-
-      <Section title="EmptyState" description="Composed editorial empty result with a productive CTA — not a bare 'no results' line.">
-        <EmptyState
-          title="No tenders match your filters"
-          body="Try a broader search, or set up alerts to hear when matching tenders open."
-          cta={{ label: 'Set up tender alerts', href: '#' }}
         />
       </Section>
 

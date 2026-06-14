@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 
 /**
  * Renders a Next.js `<Link>` when `href` is set, otherwise a plain `<div>` —
- * the same className applies either way. Used by card/row blocks whose root is
- * clickable only when a destination exists (Card, OpportunityCard, OpportunityRow).
+ * the same className applies either way. Used by card blocks whose root is
+ * clickable only when a destination exists (e.g. Card).
  */
 export default function LinkOrDiv({
   href,
