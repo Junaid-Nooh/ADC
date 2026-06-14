@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback, useEffect, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
@@ -43,6 +44,33 @@ export default function MembershipApplicationForm() {
 
   const enter = reduced ? { duration: 0 } : transitions.modal;
   const exit = reduced ? { duration: 0 } : transitions.exit;
+
+  // Focus management: when the step changes, move focus to the new step's heading
+  // so keyboard / screen-reader users land in the new content and hear the change.
+  // A callback ref handles the focus the moment the heading mounts — AnimatePresence
+  // (mode="wait") delays mounting the new step until the old one's exit completes,
+  // so an effect alone would fire before the heading exists.
+  const pendingFocus = useRef(false);
+  const isMount = useRef(true);
+  useEffect(() => {
+    if (isMount.current) {
+      isMount.current = false;
+      return;
+    }
+    pendingFocus.current = true;
+  }, [state.step]);
+  const headingRef = useCallback((node: HTMLHeadingElement | null) => {
+    if (node && pendingFocus.current) {
+      pendingFocus.current = false;
+      node.focus();
+    }
+  }, []);
+
+  // The success state replaces the whole form (no step change fires the effect
+  // above), so focus its heading on mount to announce the change to keyboard / SR users.
+  const successHeadingRef = useCallback((node: HTMLHeadingElement | null) => {
+    node?.focus();
+  }, []);
 
   const stepId = STEP_IDS[state.step];
   const val = (name: string) => (typeof state.values[name] === 'string' ? (state.values[name] as string) : '');
@@ -119,7 +147,7 @@ export default function MembershipApplicationForm() {
               />
               {f ? (
                 <span className="text-body-sm text-foreground">
-                  {t('documents.selectedFile')}: {f.name}
+                  {t('documents.selectedFile')} {f.name}
                 </span>
               ) : (
                 <span className="text-body-sm text-foreground-muted">
@@ -245,8 +273,8 @@ export default function MembershipApplicationForm() {
               </TextLink>
             </div>
             <dl className="flex flex-col divide-y divide-divider border-t border-divider">
-              {group.rows.map(([label, value], i) => (
-                <div key={i} className="grid grid-cols-2 gap-4 py-3">
+              {group.rows.map(([label, value]) => (
+                <div key={label} className="grid grid-cols-2 gap-4 py-3">
                   <dt className="text-body-sm text-foreground-subtle">{label}</dt>
                   <dd className="text-body-sm text-foreground break-words">{value}</dd>
                 </div>
@@ -283,10 +311,18 @@ export default function MembershipApplicationForm() {
         initial={reduced ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={enter}
+        role="status"
+        aria-live="polite"
         className="rounded-card bg-surface shadow-card p-8"
       >
         <CheckCircle />
-        <h2 className="text-display-2 text-foreground mt-6 mb-4">{t('success.title')}</h2>
+        <h2
+          ref={successHeadingRef}
+          tabIndex={-1}
+          className="text-display-2 text-foreground mt-6 mb-4 focus:outline-none"
+        >
+          {t('success.title')}
+        </h2>
         <p className="text-body-md text-foreground-muted mb-8 max-w-[48ch]">{t('success.body')}</p>
         <p className="text-ui-md text-foreground-subtle mb-4">{t('success.nextTitle')}</p>
         <ol className="flex flex-col gap-4 mb-8">
@@ -325,7 +361,13 @@ export default function MembershipApplicationForm() {
           exit={{ opacity: 0, y: -8, transition: exit }}
           transition={enter}
         >
-          <h2 className="text-display-3 text-foreground mb-2">{t(`stepHeading.${stepId}Title`)}</h2>
+          <h2
+            ref={headingRef}
+            tabIndex={-1}
+            className="text-display-3 text-foreground mb-2 focus:outline-none"
+          >
+            {t(`stepHeading.${stepId}Title`)}
+          </h2>
           <p className="text-body-sm text-foreground-muted mb-8">{t(`stepHeading.${stepId}Body`)}</p>
           {renderStep()}
         </motion.div>

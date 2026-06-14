@@ -32,7 +32,7 @@ export default function Stepper({ steps, current, onStepClick, className = '', a
 
   return (
     <nav aria-label={ariaLabel} className={className}>
-      <ol className="flex items-center pb-7">
+      <ol className="flex items-center pb-8">
         {steps.map((step, i) => {
           const isActive = i === current;
           const isComplete = i < current;
@@ -77,6 +77,7 @@ export default function Stepper({ steps, current, onStepClick, className = '', a
                   <button
                     type="button"
                     onClick={() => onStepClick?.(i)}
+                    aria-label={step.label}
                     className="relative w-11 h-11 rounded-full border flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 border-brand/30 bg-brand/10 text-brand hover:border-brand"
                   >
                     {circleInner}
@@ -94,7 +95,7 @@ export default function Stepper({ steps, current, onStepClick, className = '', a
               {!isLast && (
                 <span
                   aria-hidden="true"
-                  className={`flex-1 h-px ms-3 me-3 transition-colors duration-300 ${
+                  className={`flex-1 h-px ms-2 me-2 transition-colors duration-300 ${
                     isComplete ? 'bg-brand/40' : 'bg-divider'
                   }`}
                 />

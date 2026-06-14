@@ -109,13 +109,14 @@ export interface SectorReportSlide {
 interface SectorReportsSectionProps {
   slides: SectorReportSlide[];
   locale?: string;
-  prevAriaLabel?: string;
-  nextAriaLabel?: string;
+  /** Required + translated — no English default, so a caller can't ship untranslated aria text. */
+  prevAriaLabel: string;
+  nextAriaLabel: string;
+  readCtaLabel: string;
   eyebrow?: string;
   sectionTitle?: string;
   sectionBody?: string;
   reportTag?: string;   // category badge rendered on every card ("Sectorial")
-  readCtaLabel?: string;
 }
 
 // ── View Report icon — circle with inner dot (matches AD Chamber One portal) ──
@@ -133,13 +134,13 @@ function ViewReportIcon() {
 export default function SectorReportsSection({
   slides,
   locale = "en",
-  prevAriaLabel = "Previous slide",
-  nextAriaLabel = "Next slide",
+  prevAriaLabel,
+  nextAriaLabel,
+  readCtaLabel,
   eyebrow = "",
   sectionTitle = "",
   sectionBody = "",
   reportTag = "",
-  readCtaLabel = "View Report",
 }: SectorReportsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
@@ -161,7 +162,12 @@ export default function SectorReportsSection({
   const rawOffset = activeIndex * CARD_STEP;
   const cardsX = isRTL ? rawOffset - PEEK : -rawOffset + PEEK;
 
-  const regionLabel = eyebrow || sectionTitle || "Sector reports";
+  // Label the region from translated copy only — never a hardcoded English fallback.
+  const regionLabel = eyebrow || sectionTitle;
+
+  // Nothing to render with no slides — mirrors TestimonialSpotlight's guard and
+  // avoids the `slides[activeIndex]` dereference below throwing on an empty array.
+  if (total === 0) return null;
 
   return (
     <section className="relative z-[20] overflow-hidden section-y-md lg:min-h-screen flex flex-col justify-center bg-bei-gradient">

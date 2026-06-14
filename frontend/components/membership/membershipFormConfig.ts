@@ -9,8 +9,8 @@ import type { MembershipTierId } from '@/lib/membership-tiers';
  * domain-specific, so a future Contact form reuses everything but its own config.
  */
 
-/** Checkbox that must be ticked. Explicitly typed to avoid never-overlap inference. */
-const mustAccept: Validator<boolean> = (v) => (v === true ? undefined : 'validation.consent');
+/** Checkbox that must be ticked. */
+const mustAccept: Validator = (v) => (v === true ? undefined : 'validation.consent');
 
 export const STEP_IDS = ['company', 'contact', 'documents', 'review'] as const;
 export type StepId = (typeof STEP_IDS)[number];

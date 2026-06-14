@@ -279,6 +279,7 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Why:** Per the imagery doctrine these *atmospheric* surfaces want real, licensed, on-brand Gulf/Abu Dhabi photography in one consistent grade — the reused arbitrateAD copies are a stopgap, not final.
 - **Owner:** Brand / content.
 - **Once available:** Drop bespoke membership photography into `frontend/public/images/placeholders/` under the same filenames — no code change needed. (Paths are referenced in `membership/page.tsx` and `join/page.tsx`.)
+- **⚠ File weight (added 2026-06-14):** the curated set is **~20 MB committed** (e.g. `membership-apply-hero.png` 3.7 MB, `membership-step-{1,4}.png` ~2 MB each) — these are full-res source copies, heavier than they need to be for the repo. When real photography is dropped in, deliver each asset **compressed to < 300 KB** (and ideally as WebP/AVIF). Until then they're a stopgap; `next/image` optimises delivery at request time, but the raw weight lives in git permanently.
 
 ### ~~Review the membership benefit-card icons~~ — RESOLVED (2026-06-14)
 - **What:** The light numbered "What Membership Gives You" list (`EditorialIndex` + `MembershipIcons`) was **merged into the dark "What Members Gain" accordion** (`KeyStrengthsSection`), deduped to 5 items, under the single heading "What Membership Gives You". The accordion shows imagery per item, not icons, so the placeholder line-icons are no longer rendered on the page.

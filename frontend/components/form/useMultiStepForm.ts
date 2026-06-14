@@ -17,7 +17,7 @@ export interface FieldConfig {
   /** Key into the values record. */
   name: string;
   /** Run in order; the first failing one's i18n key becomes the field error. */
-  validators?: Validator<never>[];
+  validators?: Validator[];
 }
 
 export interface StepConfig {
@@ -92,7 +92,7 @@ export function useMultiStepForm(steps: StepConfig[], initialValues: FormValues)
       const errors: FormErrors = {};
       for (const field of steps[stepIndex].fields) {
         if (field.validators?.length) {
-          const err = firstError(values[field.name] as never, field.validators);
+          const err = firstError(values[field.name], field.validators);
           if (err) errors[field.name] = err;
         }
       }
@@ -126,14 +126,21 @@ export function useMultiStepForm(steps: StepConfig[], initialValues: FormValues)
   );
 
   const submit = useCallback((): boolean => {
-    const errors = validateStep(state.step, state.values);
-    if (Object.keys(errors).length > 0) {
-      dispatch({ type: 'fail', errors, names: steps[state.step].fields.map((f) => f.name) });
-      return false;
+    // Re-validate every step, not just the review step. goTo() lets the user jump
+    // back to any visited step and edit it (which clears that field's error), so a
+    // required field could be blanked after it was first passed. Submitting must
+    // re-gate the whole form and bounce to the first step that now fails.
+    for (let i = 0; i < steps.length; i++) {
+      const errors = validateStep(i, state.values);
+      if (Object.keys(errors).length > 0) {
+        dispatch({ type: 'fail', errors, names: steps[i].fields.map((f) => f.name) });
+        dispatch({ type: 'goTo', step: i });
+        return false;
+      }
     }
     dispatch({ type: 'submitted' });
     return true;
-  }, [state.step, state.values, steps, validateStep]);
+  }, [state.values, steps, validateStep]);
 
   const isFirst = state.step === 0;
   const isLast = state.step === lastStep;

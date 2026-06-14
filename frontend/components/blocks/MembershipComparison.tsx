@@ -111,7 +111,7 @@ export default function MembershipComparison({
                   <span className="flex min-h-7 items-center justify-center">
                     {tier.recommended && <Badge variant="brand">{recommendedLabel}</Badge>}
                   </span>
-                  <span className={`mt-3 block text-ui-md ${tier.recommended ? 'text-brand' : 'text-foreground-subtle'}`}>
+                  <span className={`mt-4 block text-ui-md ${tier.recommended ? 'text-brand' : 'text-foreground-subtle'}`}>
                     {tier.tagline}
                   </span>
                   <span className="mt-1 block text-display-3 font-medium text-foreground">{tier.name}</span>
@@ -196,7 +196,7 @@ export default function MembershipComparison({
             <h3 className="text-display-3 font-medium text-foreground mb-4">{tier.name}</h3>
             <p className="text-body-sm text-foreground-muted mb-6">{tier.description}</p>
 
-            <ul className="flex flex-col gap-3 mb-8">
+            <ul className="flex flex-col gap-4 mb-8">
               {flatFeatures
                 .filter((feature) => feature.included[tier.id])
                 .map((feature) => (

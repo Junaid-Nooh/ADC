@@ -1077,7 +1077,7 @@
         "uploadCta": "Browse files",
         "uploadPrompt": "Drag and drop, or",
         "uploadHint": "PDF, JPG, or PNG — max 10 MB",
-        "selectedFile": "Selected",
+        "selectedFile": "Selected:",
         "remove": "Remove"
       },
       "consent": "I confirm the information provided is accurate, and I agree to ADCCI's Terms and Conditions and Privacy Policy.",
@@ -1096,7 +1096,9 @@
       "note": "Applications are reviewed within a few business days (timeframe to be confirmed). We'll email an acknowledgement once we receive your application.",
       "summary": {
         "title": "Your selection",
-        "annualFeeLabel": "Annual Fee",
+        "annualFeeLabel": "Annual Fee:",
+        "priceTbc": "TBC",
+        "priceTbcNote": "Final membership fees are being confirmed and will be shared before your application is processed.",
         "changeTier": "Change tier",
         "whatToExpectTitle": "What to expect",
         "e0": "Application submitted and an acknowledgement emailed (timeframe to be confirmed).",

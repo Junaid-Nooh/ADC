@@ -34,8 +34,8 @@ export default function MembershipSummaryPanel() {
         badge={tierAbbr}
         caption={
           <>
-            {t('annualFeeLabel')}: <span className="text-foreground-muted">{tTiers('priceTbc')}</span>
-            <span className="block text-ui-sm mt-1">{tTiers('priceTbcNote')}</span>
+            {t('annualFeeLabel')} <span className="text-foreground-muted">{t('priceTbc')}</span>
+            <span className="block text-ui-sm mt-1">{t('priceTbcNote')}</span>
           </>
         }
         stepsTitle={t('whatToExpectTitle')}
