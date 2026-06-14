@@ -65,7 +65,7 @@ export default function ImageAccordion({
       </div>
 
       {/* Accordion */}
-      <div className='flex justify-between flex-col h-full'  >
+      <div className="flex flex-col gap-6">
         {items.map((item, i) => {
           const isOpen = active === i;
           return (
@@ -75,7 +75,7 @@ export default function ImageAccordion({
                 onClick={() => setActive(i)}
                 aria-expanded={isOpen}
                 aria-controls={`ia-panel-${i}`}
-                className="w-full flex items-center justify-between pb-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                className="w-full flex items-center justify-between pb-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
               >
                 <span
                   className={`text-heading-1 transition-colors ${
