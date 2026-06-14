@@ -16,7 +16,7 @@ export default async function PublicationsPage() {
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         body={t('hero.body')}
-        size="sm"
+        size="md"
         imageLabel="Publications"
       />
 

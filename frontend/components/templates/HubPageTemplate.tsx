@@ -26,7 +26,7 @@ interface AnchorItem {
 interface HubPageTemplateProps {
   hero: HeroProps;
   /** Hero height. Defaults to `md`. Use `full` for an immersive landing hero. */
-  heroSize?: 'sm' | 'md' | 'full';
+  heroSize?: 'md' | 'full';
   anchors?: AnchorItem[];
   children: ReactNode;
   closingCta?: {

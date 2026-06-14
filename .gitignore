@@ -19,3 +19,6 @@ claude-kit/
 .claude/settings.local.json
 .claude/cache/
 .claude/.session
+
+# Agent worktrees (isolated agent checkouts — never commit)
+.claude/worktrees/

@@ -230,7 +230,7 @@ hero={{
 }}
 ```
 
-Eyebrow + body still belong on in-page `<SectionHeader>`s — just not on the page hero. **Exception:** `<AffiliateHeroSection>` is a different component with its own canonical glass-panel spec (eyebrow + body inside the panel) — this rule is about `PageHero` only.
+Eyebrow + body still belong on in-page `<SectionHeader>`s — just not on the page hero. **Exception — the glass-panel variant:** `PageHero` with a `panel` prop (used by `<AffiliateHeroSection>`, which is now a thin wrapper over it) renders a logo + eyebrow + title + CTA inside a glass card. The eyebrow is part of that card's canonical spec, so it's allowed there; the title-only rule applies to the standard (non-panel) hero.
 
 ## Button groups
 
@@ -418,6 +418,6 @@ Every carousel section on this site follows the same three-zone structure. Do no
 - No raw shadows on cards.
 - No button groups with `gap-3` or any gap other than `gap-4`.
 - No CTA pair rendered as two equal-weight `<Button>` elements — the secondary action is a `<TextLink>` (tone-aware on dark/colored backgrounds).
-- No `eyebrow` or `body` passed to `<PageHero>` — hero copy is the title alone (folds the description in). `<AffiliateHeroSection>` exempt.
+- No `eyebrow` or `body` passed to `<PageHero>` — hero copy is the title alone (folds the description in). The glass-panel variant (`panel` prop / `<AffiliateHeroSection>`) is exempt — its card carries an eyebrow by spec.
 - No raw `<a>`/`<Link>` with inline className where `<TextLink>` applies.
 - No `border-b` or `border-t` on page-level `<section>` or wrapper `<div>` elements used as section dividers.

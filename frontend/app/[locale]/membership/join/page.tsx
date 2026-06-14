@@ -23,7 +23,6 @@ export default async function MembershipJoinPage({ params, searchParams }: Props
   return (
     <MembershipFormProvider initialTier={initialTier}>
       <FormPageTemplate
-        heroSize="md"
         hero={{
           title: t('apply.hero.title'),
           imageLabel: t('apply.hero.imageLabel'),

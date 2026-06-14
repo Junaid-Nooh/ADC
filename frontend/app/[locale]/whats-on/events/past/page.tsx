@@ -15,7 +15,7 @@ export default async function PastEventsPage() {
       <PageHero
         eyebrow={t('past.eyebrow')}
         title={t('past.title')}
-        size="sm"
+        size="md"
         imageLabel="Past Events"
       />
 

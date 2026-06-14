@@ -15,7 +15,7 @@ export default async function UpcomingEventsPage() {
       <PageHero
         eyebrow={t('upcoming.eyebrow')}
         title={t('upcoming.title')}
-        size="sm"
+        size="md"
         imageLabel="Upcoming Events"
       />
 

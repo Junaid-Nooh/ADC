@@ -1,6 +1,4 @@
-import Image from 'next/image';
-import Button from '@/components/Button';
-import CrosshairMotif from '@/components/primitives/CrosshairMotif';
+import PageHero from './PageHero';
 
 export interface AffiliateHeroSectionProps {
   locale: string;
@@ -16,8 +14,11 @@ export interface AffiliateHeroSectionProps {
 }
 
 /**
- * Full-screen affiliate hero: background image + crosshair motif + glassmorphic card.
- * Crosshair is positioned at end-[15%], vertically centred.
+ * Affiliate hero — the full-screen `PageHero` (`size="full"`, Ken Burns image +
+ * crosshair) rendered in its glass-panel variant: a logo-topped glassmorphic
+ * card carrying the eyebrow + title + CTA. A thin wrapper over `PageHero` so the
+ * affiliate pages keep their existing API; the canonical glass-panel spec lives
+ * in `PageHero`'s `panel` branch.
  */
 export default function AffiliateHeroSection({
   locale,
@@ -32,47 +33,15 @@ export default function AffiliateHeroSection({
   ctaHref,
 }: AffiliateHeroSectionProps) {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
-      <Image
-        src={bgImage}
-        alt=""
-        fill
-        priority
-        className="object-cover object-center"
-        aria-hidden="true"
-      />
-
-      <CrosshairMotif locale={locale} />
-
-      {/* Glassmorphic info card — canonical spec from design-system.md */}
-      <div className="relative z-20 page-x py-24">
-        <div className="flex flex-col justify-between backdrop-blur-heavy bg-glass-35 rounded-card p-8 w-full max-w-md min-h-[560px] shrink-0">
-          <div>
-            <Image
-              src={logoSrc}
-              alt={logoAlt}
-              width={logoWidth}
-              height={logoHeight}
-              loading="eager"
-              className="h-40 w-auto"
-            />
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <p className="text-body-lg font-light text-foreground-muted">{eyebrow}</p>
-            <h1 className="text-display-0">{title}</h1>
-            {ctaHref ? (
-              <Button variant="outline-dark" size="lg" className="self-start" href={ctaHref}>
-                {ctaLabel}
-              </Button>
-            ) : (
-              <Button variant="outline-dark" size="lg" className="self-start">
-                {ctaLabel}
-              </Button>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      locale={locale}
+      size="full"
+      imageSrc={bgImage}
+      eyebrow={eyebrow}
+      title={title}
+      cta={{ label: ctaLabel, href: ctaHref }}
+      showCrosshair
+      panel={{ logoSrc, logoAlt, logoWidth, logoHeight }}
+    />
   );
 }

@@ -37,7 +37,7 @@ export default async function FaqsPage() {
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         body={t('hero.body')}
-        size="sm"
+        size="md"
         imageLabel="FAQs"
       />
 

@@ -27,7 +27,7 @@ export default function ListingPageTemplate({
   return (
     <>
       <Navbar />
-      <PageHero {...hero} size="sm" />
+      <PageHero {...hero} size="md" />
       {filtersSlot}
       <main>{children}</main>
       {paginationSlot && <div className="page-x section-y-sm">{paginationSlot}</div>}

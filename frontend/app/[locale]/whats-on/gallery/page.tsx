@@ -18,7 +18,7 @@ export default async function GalleryPage() {
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         body={t('hero.body')}
-        size="sm"
+        size="md"
         imageLabel="Gallery"
       />
 

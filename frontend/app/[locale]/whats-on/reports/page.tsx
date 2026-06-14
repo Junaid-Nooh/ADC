@@ -16,7 +16,7 @@ export default async function ReportsPage() {
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         body={t('hero.body')}
-        size="sm"
+        size="md"
         imageLabel="Reports"
       />
 

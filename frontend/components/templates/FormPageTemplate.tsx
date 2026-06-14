@@ -14,8 +14,8 @@ interface HeroProps {
 
 interface FormPageTemplateProps {
   hero: HeroProps;
-  /** Hero height. Defaults to `sm`. */
-  heroSize?: 'sm' | 'md' | 'full';
+  /** Hero height. Defaults to `md` (the single standard hero band). */
+  heroSize?: 'md' | 'full';
   formSlot: ReactNode;
   sidePanelSlot?: ReactNode;
   /** Optional sections rendered full-width below the form, before the footer (e.g. FAQ, CTA). */
@@ -24,7 +24,7 @@ interface FormPageTemplateProps {
 
 export default function FormPageTemplate({
   hero,
-  heroSize = 'sm',
+  heroSize = 'md',
   formSlot,
   sidePanelSlot,
   children,

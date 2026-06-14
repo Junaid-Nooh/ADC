@@ -17,7 +17,7 @@ export default async function WorkingGroupsPage() {
         eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
         body={t('hero.body')}
-        size="sm"
+        size="md"
         imageLabel="Working Groups"
       />
 
