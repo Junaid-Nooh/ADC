@@ -16,6 +16,8 @@ export { default as EditorialIndex } from './EditorialIndex';
 export type { EditorialIndexItem } from './EditorialIndex';
 export { default as MasonryCardGrid } from './MasonryCardGrid';
 export type { MasonryCard } from './MasonryCardGrid';
+export { default as DirectoryGrid } from './DirectoryGrid';
+export type { DirectoryItem, DirectoryGridProps } from './DirectoryGrid';
 export { default as ProcessStepsSection } from './ProcessStepsSection';
 export type { ProcessStep, ProcessStepsSectionProps } from './ProcessStepsSection';
 export { default as RequestInterestForm } from './RequestInterestForm';

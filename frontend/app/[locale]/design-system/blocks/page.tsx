@@ -10,6 +10,7 @@ import {
   LogoMarquee,
   CardGrid,
   MasonryCardGrid,
+  DirectoryGrid,
   ProcessStepsSection,
   RequestInterestForm,
   CalendarGrid,
@@ -129,6 +130,20 @@ export default function BlocksPage() {
             { id: '0', badge: 'Closes 30 Jun 2026', title: 'Infrastructure works framework agreement', location: 'Abu Dhabi', image: '/images/arbitratead-about-left.png', ctaLabel: 'View details', href: '#' },
             { id: '1', badge: 'Dates TBC', title: 'China — trade mission', body: 'Illustrative destination card.', image: '/images/arbitratead-about-right.png', ctaLabel: 'Register interest', href: '#' },
             { id: '2', badge: 'Closes 15 Jul 2026', title: 'Renewable energy co-investment', location: 'GCC', image: '/images/arbitrateAD/arbitrate-about-1.png', ctaLabel: 'View details', href: '#' },
+          ]}
+        />
+      </Section>
+
+      <Section title="DirectoryGrid" description="Identity directory — a responsive grid of named entities (councils, partners, member orgs). Tiles lift via surface + soft shadow (no hairline edge); each shows a real logo when supplied, otherwise an honest two-letter monogram (never a fabricated mark). Linked tiles wrap in next/link with a focus ring. The first reach for a names-only directory where no per-item body or image exists.">
+        <DirectoryGrid
+          header={{ eyebrow: 'Our network', title: 'International Business Councils' }}
+          items={[
+            { id: '0', name: 'British Business Council', href: '#' },
+            { id: '1', name: 'Canadian Business Council', href: '#' },
+            { id: '2', name: 'American Business Council', href: '#' },
+            { id: '3', name: 'French Business Council', href: '#' },
+            { id: '4', name: 'German Industry & Commerce', href: '#' },
+            { id: '5', name: 'Indian Business Council', href: '#' },
           ]}
         />
       </Section>

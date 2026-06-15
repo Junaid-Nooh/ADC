@@ -1,67 +1,86 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import ClosingCTASection from '@/components/blocks/ClosingCTASection';
-import Button from '@/components/Button';
+import DetailPageTemplate from '@/components/templates/DetailPageTemplate';
+import EditorialAboutSection from '@/components/blocks/EditorialAboutSection';
+import MasonryCardGrid from '@/components/blocks/MasonryCardGrid';
+import type { MasonryCard } from '@/components/blocks/MasonryCardGrid';
+import ProcessStepsSection from '@/components/blocks/ProcessStepsSection';
 
-export default async function WorkingGroupsPage() {
-  const t = await getTranslations('workingGroups');
+// Interim atmospheric stand-ins — see HUMAN-TASKS (Working Groups imagery).
+const GROUP_IMAGES = [
+  '/images/home/event-summit-01.png',
+  '/images/home/event-summit-02.png',
+  '/images/home/event-summit-03.png',
+  '/images/home/services-bg.png',
+  '/images/home/support-bg.png',
+  '/images/placeholders/membership-step-1.png',
+  '/images/placeholders/membership-step-2.png',
+  '/images/placeholders/membership-step-3.png',
+];
+
+export default async function WorkingGroupsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'workingGroups' });
 
   return (
-    <>
-      <Navbar />
-
-      <PageHero
-        eyebrow={t('hero.eyebrow')}
-        title={t('hero.title')}
-        body={t('hero.body')}
-        size="md"
-        imageLabel="Working Groups"
-      />
-
-      {/* Intro */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="max-w-[720px]">
-          <SectionHeader
-            eyebrow={t('intro.eyebrow')}
-            title={t('intro.title')}
-            body={t('intro.body')}
-          />
-          <Button variant="outline-dark" size="md" href="/contact" className="mt-8">
-            {t('intro.cta')}
-          </Button>
-        </div>
-      </section>
-
-      {/* Groups grid */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <SectionHeader
-          eyebrow={t('groups.eyebrow')}
-          title={t('groups.title')}
-          className="mb-12"
+    <DetailPageTemplate
+      hero={{
+        title: t('hero.title'),
+        // Interim atmospheric stand-in — see HUMAN-TASKS (Working Groups hero image).
+        imageSrc: '/images/home/support-bg.png',
+        cta: { label: t('cta.joinCta'), href: `/${locale}/membership` },
+      }}
+      closingCta={{
+        title: t('cta.title'),
+        body: t('cta.body'),
+        primaryCta: { label: t('cta.joinCta'), href: `/${locale}/membership` },
+        secondaryCta: { label: t('cta.contactCta'), href: `/${locale}/contact` },
+        images: [
+          '/images/placeholders/membership-closing-1.png',
+          '/images/placeholders/membership-closing-2.png',
+          '/images/placeholders/membership-closing-3.png',
+        ],
+      }}
+    >
+      {/* White content floor — editorial sections sit on white, matching sibling leaves */}
+      <div className="relative z-[20] bg-surface">
+        {/* What working groups are + how members engage (17 active groups) */}
+        <EditorialAboutSection
+          eyebrow={t('intro.eyebrow')}
+          title={t('intro.title')}
+          leftImage="/images/about/about-page-01.png"
+          leftBody={t('intro.lead')}
+          rightImage="/images/about/about-page-02.png"
+          rightBody={t('intro.body')}
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {([0, 1, 2, 3, 4, 5] as const).map((i) => (
-            <div key={i} className="border border-black/8 rounded-lg p-6">
-              <div className="w-8 h-8 rounded-full bg-brand-blue/10 flex items-center justify-center mb-4">
-                <span className="text-[12px] font-semibold text-brand-blue">{i + 1}</span>
-              </div>
-              <h3 className="text-[18px] font-medium mb-2">{t(`groups.g${i}Title`)}</h3>
-              <p className="text-[14px] font-light text-black/55 leading-relaxed">{t(`groups.g${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
-      <ClosingCTASection
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
-        secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}
-      />
+        {/* Sectors we represent — masonry card grid (same treatment as the
+            trade-missions calendar): sticky left rail + alternating image/accent
+            cards. Representative selection of the 17 active groups — full list a
+            HUMAN-TASK. */}
+        <MasonryCardGrid
+          header={{ eyebrow: t('groups.eyebrow'), title: t('groups.title'), body: t('groups.body') }}
+          items={([0, 1, 2, 3, 4, 5, 6, 7] as const).map((i): MasonryCard => ({
+            id: `g${i}`,
+            badge: t('groups.statusActive'),
+            title: t(`groups.g${i}Title`),
+            body: t(`groups.g${i}Body`),
+            image: GROUP_IMAGES[i],
+            imageAlt: t(`groups.g${i}Title`),
+            ctaLabel: t('groups.cta'),
+            href: `/${locale}/membership`,
+          }))}
+        />
 
-      <Footer />
-    </>
+        {/* How to join — sequenced steps, not a numbered card grid */}
+        <ProcessStepsSection
+          eyebrow={t('steps.eyebrow')}
+          title={t('steps.title')}
+          steps={([0, 1, 2] as const).map((i) => ({
+            title: t(`steps.s${i}Title`),
+            body: t(`steps.s${i}Body`),
+          }))}
+        />
+      </div>
+    </DetailPageTemplate>
   );
 }

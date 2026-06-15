@@ -1,65 +1,92 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
+import DetailPageTemplate from '@/components/templates/DetailPageTemplate';
+import EditorialAboutSection from '@/components/blocks/EditorialAboutSection';
+import KeyStrengthsSection from '@/components/blocks/KeyStrengthsSection';
 import StatsBar from '@/components/blocks/StatsBar';
-import ClosingCTASection from '@/components/blocks/ClosingCTASection';
-import Button from '@/components/Button';
+import DirectoryGrid from '@/components/blocks/DirectoryGrid';
 
-interface Props {
-  params: Promise<{ locale: string }>;
-}
+// Interim atmospheric stand-ins — see HUMAN-TASKS (Business Councils imagery).
+const REGION_IMAGES = [
+  '/images/home/event-summit-01.png',
+  '/images/home/event-summit-02.png',
+  '/images/home/event-summit-03.png',
+  '/images/home/services-bg.png',
+  '/images/home/support-bg.png',
+];
 
-const COUNCIL_KEYS = [
-  'c0','c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11',
-  'c12','c13','c14','c15','c16','c17','c18','c19','c20','c21','c22',
-] as const;
-
-export default async function BusinessCouncilsPage({ params }: Props) {
+export default async function BusinessCouncilsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'businessCouncils' });
 
   return (
-    <>
-      <Navbar />
-      <PageHero eyebrow={t('hero.eyebrow')} title={t('hero.title')} body={t('hero.body')} size="md" imageLabel="Business Councils" />
+    <DetailPageTemplate
+      hero={{
+        title: t('hero.title'),
+        // Interim atmospheric stand-in — see HUMAN-TASKS (Business Councils hero image).
+        imageSrc: '/images/about/about-page-bg.png',
+        cta: { label: t('cta.contactCta'), href: `/${locale}/contact` },
+      }}
+      closingCta={{
+        title: t('cta.title'),
+        body: t('cta.body'),
+        primaryCta: { label: t('cta.applyCta'), href: `/${locale}/membership` },
+        secondaryCta: { label: t('cta.contactCta'), href: `/${locale}/contact` },
+        images: [
+          '/images/placeholders/membership-closing-1.png',
+          '/images/placeholders/membership-closing-2.png',
+          '/images/placeholders/membership-closing-3.png',
+        ],
+      }}
+    >
+      {/* White content floor — editorial sections sit on white, matching sibling leaves */}
+      <div className="relative z-[20] bg-surface">
+        {/* What the international councils are — FDI bridges, spanning five regions */}
+        <EditorialAboutSection
+          eyebrow={t('about.eyebrow')}
+          title={t('about.title')}
+          leftImage="/images/about/about-page-01.png"
+          leftBody={t('about.lead')}
+          leftTags={[t('about.tag0'), t('about.tag1')]}
+          rightImage="/images/about/about-page-02.png"
+          rightBody={t('about.body')}
+        />
 
-      <section className="relative page-x section-y-md border-b border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-16 items-start">
-          <div>
-            <SectionHeader eyebrow={t('intro.eyebrow')} title={t('intro.title')} body={t('intro.body')} className="mb-8" />
-            <Button variant="outline-dark" size="md" href="/contact">{t('intro.cta')}</Button>
-          </div>
-          <StatsBar
-            layout="editorial"
-            ariaLabel={t('stats.sectionLabel')}
-            stats={[
-              { label: t('stats.s0Label'), value: t('stats.s0Value'), desc: t('stats.s0Desc') },
-              { label: t('stats.s1Label'), value: t('stats.s1Value'), desc: t('stats.s1Desc') },
-              { label: t('stats.s2Label'), value: t('stats.s2Value'), desc: t('stats.s2Desc') },
-            ]}
-          />
-        </div>
-      </section>
+        {/* Composed figure — editorial vertical rows (not a SaaS counter strip) */}
+        <StatsBar
+          layout="editorial"
+          ariaLabel={t('stats.sectionLabel')}
+          stats={([0, 1, 2] as const).map((i) => ({
+            label: t(`stats.s${i}Label`),
+            value: t(`stats.s${i}Value`),
+            desc: t(`stats.s${i}Desc`),
+          }))}
+        />
 
-      <section className="relative page-x section-y-md bg-black/[0.02]">
-        <SectionHeader eyebrow={t('councils.eyebrow')} title={t('councils.title')} className="mb-12" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {COUNCIL_KEYS.map((k) => (
-            <div key={k} className="border border-black/8 rounded-lg p-5 bg-surface">
-              <span className="text-body-md font-medium">{t(`councils.${k}`)}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* Global reach — five regions as a dark glass accordion */}
+        <KeyStrengthsSection
+          eyebrow={t('regions.eyebrow')}
+          title={t('regions.title')}
+          bgImage="/images/home/economic-outlook-bg.png"
+          items={([0, 1, 2, 3, 4] as const).map((i) => ({
+            title: t(`regions.r${i}Title`),
+            body: t(`regions.r${i}Body`),
+            image: REGION_IMAGES[i],
+          }))}
+        />
 
-      <ClosingCTASection
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.applyCta'), href: '/membership' }}
-        secondaryCta={{ label: t('cta.contactCta'), href: '/contact' }}
-      />
-      <Footer />
-    </>
+        {/* Find a council — identity directory with monogram placeholders.
+            Only the publicly-verified councils are listed; the full 23-name
+            list + real logos are a HUMAN-TASK (see directory.note). */}
+        <DirectoryGrid
+          header={{ eyebrow: t('directory.eyebrow'), title: t('directory.title') }}
+          note={t('directory.note')}
+          items={[
+            { id: 'british', name: t('councils.british') },
+            { id: 'canadian', name: t('councils.canadian') },
+            { id: 'american', name: t('councils.american') },
+          ]}
+        />
+      </div>
+    </DetailPageTemplate>
   );
 }

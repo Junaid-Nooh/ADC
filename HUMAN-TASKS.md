@@ -270,6 +270,35 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 
 ---
 
+## Grow → Shape Policy + Ecosystem + Insights (feat/grow-3de, added 2026-06-15)
+
+### [CONTENT] Business Councils — confirm the full list of 23 international councils
+- **What:** The current i18n previously listed 23 **sector** councils (Energy, Construction, Financial Services… + Women/Youth/Family). This was **fabricated** — ADCCI's actual content (source docs + live `abudhabichamber.ae/en/policy-advocacy/business-councils`) describes the 23 as **international/foreign** business councils (e.g. British, Canadian, American/AmCham) that give foreign companies in Abu Dhabi a space to collaborate and attract FDI, spanning Asia, Europe, the Americas, Africa, and the GCC. The page is now reframed accordingly, but **ADCCI does not publish the full named list** — only British / Canadian / American are publicly verifiable and seeded into the `DirectoryGrid`. Supply the authoritative list of all 23 councils (and, ideally, their logos) to complete the directory.
+- **Affects:** `frontend/messages/{en,ar}.json` (`businessCouncils.councils.*`), `frontend/app/[locale]/grow/ecosystem/business-councils/page.tsx` (`DirectoryGrid` items + `directory.note`).
+- **Owner:** ADCCI Policy / Advocacy (Business Councils).
+
+### [CONTENT] Working Groups — confirm exact count + full named list
+- **What:** The page frames "17 active advocacy working groups" (per the ADCCI source doc) and shows 8 **real sector groups** drawn from the live site (industry, real estate, automotive, education, healthcare, tourism, banking, trade & logistics) as a representative selection, rendered as a masonry card grid (matching the trade-missions calendar). The exact current count varies across sources (the live site lists ~13 sector areas; a 2024 release cited 54 created in the Advocacy Hub) and the complete named list isn't published. Confirm the authoritative current count and full list.
+- **Affects:** `frontend/messages/{en,ar}.json` (`workingGroups.groups.*`, `workingGroups.intro.body`), `frontend/app/[locale]/grow/shape-policy/working-groups/page.tsx`.
+- **Owner:** ADCCI Policy / Advocacy (Business Advocacy Sector).
+
+### [AR] Arabic translations for all four namespaces
+- **What:** `policyAgenda`, `workingGroups`, `businessCouncils`, and `insights` carry full EN copy; every AR value is the visible `[TRANSLATE] …` placeholder (parity maintained). Supply professional Arabic translations.
+- **Affects:** `frontend/messages/ar.json` (the four namespaces).
+- **Owner:** ADCCI content / translation.
+
+### [IMAGERY] Atmospheric stand-ins across the four pages
+- **What:** All four pages use **interim atmospheric stand-ins** (no grey heroes): heroes (`about-page-bg.png`, `home/support-bg.png`, `home/economic-outlook-bg.png`), `EditorialAboutSection` images (`about-page-01/02.png`), `KeyStrengthsSection` backgrounds + per-item images (`economic-outlook-bg` + `home/*`, `placeholders/membership-*`), and the closing collages. Swap in bespoke Gulf-register photography. Real council logos belong to the Business Councils content task above.
+- **Affects:** `frontend/app/[locale]/grow/shape-policy/agenda/page.tsx`, `…/working-groups/page.tsx`, `…/grow/ecosystem/business-councils/page.tsx`, `…/grow/insights/page.tsx` (image constants + hero/closing `images`).
+- **Owner:** Design / Brand team.
+
+### [CONTENT] Insights — confirm BEI figures & offering names
+- **What:** The about copy cites "364 economic reports" (from the ADCCI source doc) and the four offerings are named per the sitemap (sector briefings, economic outlooks, member reports, custom research). Confirm the current report count and the canonical offering names/scope with the Business & Economic Intelligence (BEI) Unit.
+- **Affects:** `frontend/messages/{en,ar}.json` (`insights.about`, `insights.offerings.*`).
+- **Owner:** ADCCI BEI Unit.
+
+---
+
 ## Membership section (feat/membership-02, added 2026-06-14)
 
 ### Confirm real membership tier pricing

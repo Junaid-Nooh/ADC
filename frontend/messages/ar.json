@@ -669,36 +669,52 @@
   },
   "workingGroups": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Shape Policy",
-      "title": "[TRANSLATE] Working Groups",
-      "body": "[TRANSLATE] ADCCI's Working Groups bring together private sector leaders to shape Abu Dhabi's economic policy from the inside."
+      "title": "[TRANSLATE] Working groups — your industry's voice in Abu Dhabi's economic policy."
     },
     "intro": {
-      "eyebrow": "[TRANSLATE] How It Works",
-      "title": "[TRANSLATE] Your Industry Voice in Policy",
-      "body": "[TRANSLATE] Working Groups are sector-specific committees of ADCCI members that develop policy positions, draft recommendations, and engage directly with government stakeholders on the issues that matter most to their industry.",
-      "cta": "[TRANSLATE] Join a Working Group →"
+      "eyebrow": "[TRANSLATE] How it works",
+      "title": "[TRANSLATE] Your industry voice in policy",
+      "lead": "[TRANSLATE] Working groups are sector-specific committees of ADCCI members that develop policy positions, draft recommendations, and engage government directly on the issues shaping their industry.",
+      "body": "[TRANSLATE] ADCCI runs 17 active advocacy working groups across the emirate's priority sectors — each a structured bridge between business expertise and the policymakers who set the rules."
     },
     "groups": {
-      "eyebrow": "[TRANSLATE] Active Working Groups",
-      "title": "[TRANSLATE] Sectors We Represent",
-      "g0Title": "[TRANSLATE] Manufacturing & Industry",
+      "eyebrow": "[TRANSLATE] Active groups",
+      "title": "[TRANSLATE] Sectors we represent",
+      "g0Title": "[TRANSLATE] Industry & Manufacturing",
       "g0Body": "[TRANSLATE] Advocacy for local manufacturing, industrial licensing, and supply chain localisation policies.",
-      "g1Title": "[TRANSLATE] Financial Services",
-      "g1Body": "[TRANSLATE] Policy positions on banking regulation, FinTech licensing, and capital market development.",
-      "g2Title": "[TRANSLATE] Real Estate & Construction",
-      "g2Body": "[TRANSLATE] Engagement on planning regulations, procurement standards, and sector licensing frameworks.",
-      "g3Title": "[TRANSLATE] Tourism & Hospitality",
-      "g3Body": "[TRANSLATE] Industry advocacy on licensing, talent, and market access in Abu Dhabi's tourism sector.",
-      "g4Title": "[TRANSLATE] Technology & Digital",
-      "g4Body": "[TRANSLATE] Positions on data governance, digital infrastructure, and technology procurement.",
-      "g5Title": "[TRANSLATE] Healthcare & Life Sciences",
-      "g5Body": "[TRANSLATE] Advocacy on healthcare regulation, medical device standards, and pharmaceutical supply chains."
+      "g1Title": "[TRANSLATE] Real Estate & Construction",
+      "g1Body": "[TRANSLATE] Engagement on planning regulations, procurement standards, and sector licensing frameworks.",
+      "g2Title": "[TRANSLATE] Automotive & Spare Parts",
+      "g2Body": "[TRANSLATE] Positions for automotive agencies and spare-parts importers on standards, trade, and compliance.",
+      "g3Title": "[TRANSLATE] Education & Training",
+      "g3Body": "[TRANSLATE] Advocacy on skills, accreditation, and workforce development aligned to private sector needs.",
+      "g4Title": "[TRANSLATE] Healthcare & Life Sciences",
+      "g4Body": "[TRANSLATE] Advocacy on healthcare regulation, medical device standards, and pharmaceutical supply chains.",
+      "g5Title": "[TRANSLATE] Tourism & Hospitality",
+      "g5Body": "[TRANSLATE] Industry advocacy on licensing, talent, and market access in Abu Dhabi’s tourism sector.",
+      "g6Title": "[TRANSLATE] Banking & Financial Services",
+      "g6Body": "[TRANSLATE] Policy positions on banking regulation, FinTech licensing, and capital market development.",
+      "g7Title": "[TRANSLATE] Trade & Logistics",
+      "g7Body": "[TRANSLATE] Engagement on customs, trade facilitation, and the regulations that move goods through Abu Dhabi.",
+      "statusActive": "[TRANSLATE] Active",
+      "body": "[TRANSLATE] Across Abu Dhabi's economy, member businesses come together in sector working groups to turn shared challenges into common positions — and carry them to government. These are some of the sectors we represent today.",
+      "cta": "[TRANSLATE] Get involved"
+    },
+    "steps": {
+      "eyebrow": "[TRANSLATE] Get involved",
+      "title": "[TRANSLATE] How to join a working group",
+      "s0Title": "[TRANSLATE] Find your sector",
+      "s0Body": "[TRANSLATE] Identify the working group aligned to your industry and the policy issues you want to influence.",
+      "s1Title": "[TRANSLATE] Register your interest",
+      "s1Body": "[TRANSLATE] Members apply through the Business Advocacy team; participation is open to ADCCI members in the relevant sector.",
+      "s2Title": "[TRANSLATE] Shape the agenda",
+      "s2Body": "[TRANSLATE] Contribute expertise, review draft positions, and help carry sector recommendations to government."
     },
     "cta": {
-      "title": "[TRANSLATE] Shape Abu Dhabi's Business Agenda",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "contactCta": "[TRANSLATE] Contact the Policy Team →"
+      "title": "[TRANSLATE] Shape Abu Dhabi's business agenda",
+      "body": "[TRANSLATE] Members don't just react to policy — they help write it. Join a working group to put your sector's priorities in front of government and help set the agenda for Abu Dhabi's economy.",
+      "joinCta": "[TRANSLATE] Become a member",
+      "contactCta": "[TRANSLATE] Contact the policy team"
     }
   },
   "gallery": {
@@ -1636,40 +1652,40 @@
   },
   "insights": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Market Intelligence",
-      "title": "[TRANSLATE] Intelligence That Drives Better Decisions",
-      "body": "[TRANSLATE] ADCCI's Business Environment Intelligence team delivers the data, analysis, and sector insights that Abu Dhabi's businesses need to grow with confidence."
+      "title": "[TRANSLATE] Market intelligence that drives better business decisions in Abu Dhabi."
     },
     "about": {
-      "eyebrow": "[TRANSLATE] The Service",
-      "title": "[TRANSLATE] Evidence-Based Business Growth",
-      "body": "[TRANSLATE] From quarterly economic bulletins to custom sector studies — ADCCI's market intelligence service gives you access to the same data used by Abu Dhabi's most strategic businesses.",
-      "cta": "[TRANSLATE] Access Reports →"
+      "eyebrow": "[TRANSLATE] The service",
+      "title": "[TRANSLATE] Evidence-based business growth",
+      "lead": "[TRANSLATE] ADCCI's Business & Economic Intelligence (BEI) Unit delivers the data, analysis, and sector insight that Abu Dhabi's businesses need to grow with confidence.",
+      "body": "[TRANSLATE] With more than 364 economic reports published, the BEI Unit gives members access to the same intelligence used by Abu Dhabi’s most strategic businesses — from quarterly outlooks to bespoke sector studies.",
+      "tag0": "[TRANSLATE] Sector research",
+      "tag1": "[TRANSLATE] Economic analysis"
     },
     "cluster": {
       "eyebrow": "[TRANSLATE] Our service",
       "title": "[TRANSLATE] Intelligence built for decision-makers",
-      "body": "[TRANSLATE] From quarterly economic bulletins to bespoke sector studies — the data and analysis Abu Dhabi businesses need to grow with confidence."
+      "body": "[TRANSLATE] From data-driven insights to bespoke sector studies — the analysis Abu Dhabi businesses need to grow with confidence."
     },
     "offerings": {
-      "o0Title": "[TRANSLATE] Quarterly Economic Bulletins",
-      "o0Body": "[TRANSLATE] Abu Dhabi's economic performance across all major sectors — published quarterly.",
-      "o0F0": "[TRANSLATE] Performance across all major Abu Dhabi sectors",
-      "o0F1": "[TRANSLATE] Published every quarter",
-      "o0F2": "[TRANSLATE] Clear indicators for planning and benchmarking",
-      "o0Cta": "[TRANSLATE] Browse bulletins",
-      "o1Title": "[TRANSLATE] Sector Reports",
-      "o1Body": "[TRANSLATE] Deep-dive analysis into specific industries, from manufacturing to financial services.",
-      "o1F0": "[TRANSLATE] Deep-dive analysis by industry",
-      "o1F1": "[TRANSLATE] From manufacturing to financial services",
-      "o1F2": "[TRANSLATE] Commissioned and curated by ADCCI analysts",
-      "o1Cta": "[TRANSLATE] View sector reports",
-      "o2Title": "[TRANSLATE] Investment Landscape Briefs",
-      "o2Body": "[TRANSLATE] Opportunity mapping for investors assessing Abu Dhabi's business environment.",
-      "o2F0": "[TRANSLATE] Opportunity mapping for investors",
-      "o2F1": "[TRANSLATE] Abu Dhabi's business environment, assessed",
-      "o2F2": "[TRANSLATE] Sector and regulatory context in one brief",
-      "o2Cta": "[TRANSLATE] Read the briefs",
+      "o0Title": "[TRANSLATE] Sector Briefings",
+      "o0Body": "[TRANSLATE] Deep-dive analysis into specific industries, from manufacturing to financial services.",
+      "o0F0": "[TRANSLATE] Deep-dive analysis by industry",
+      "o0F1": "[TRANSLATE] From manufacturing to financial services",
+      "o0F2": "[TRANSLATE] Commissioned and curated by BEI analysts",
+      "o0Cta": "[TRANSLATE] View sector briefings",
+      "o1Title": "[TRANSLATE] Economic Outlooks",
+      "o1Body": "[TRANSLATE] Abu Dhabi's economic performance and forward indicators across all major sectors.",
+      "o1F0": "[TRANSLATE] Performance across all major Abu Dhabi sectors",
+      "o1F1": "[TRANSLATE] Published on a regular cycle",
+      "o1F2": "[TRANSLATE] Clear indicators for planning and benchmarking",
+      "o1Cta": "[TRANSLATE] Read the outlooks",
+      "o2Title": "[TRANSLATE] Member Reports",
+      "o2Body": "[TRANSLATE] Research and market-intelligence reports curated for ADCCI members.",
+      "o2F0": "[TRANSLATE] Curated for ADCCI members",
+      "o2F1": "[TRANSLATE] Spanning priority sectors and markets",
+      "o2F2": "[TRANSLATE] Part of the 364+ report library",
+      "o2Cta": "[TRANSLATE] Browse member reports",
       "o3Title": "[TRANSLATE] Custom Research",
       "o3Body": "[TRANSLATE] Bespoke research commissioned for specific business questions — available to Corporate members.",
       "o3F0": "[TRANSLATE] Bespoke research for specific questions",
@@ -1677,10 +1693,21 @@
       "o3F2": "[TRANSLATE] Available to Corporate members",
       "o3Cta": "[TRANSLATE] Request research"
     },
+    "access": {
+      "eyebrow": "[TRANSLATE] Access",
+      "title": "[TRANSLATE] How members access intelligence",
+      "s0Title": "[TRANSLATE] Become a member",
+      "s0Body": "[TRANSLATE] Market intelligence is a core ADCCI member benefit, available across membership tiers.",
+      "s1Title": "[TRANSLATE] Browse the library",
+      "s1Body": "[TRANSLATE] Explore published briefings, economic outlooks, and member reports through the reports library.",
+      "s2Title": "[TRANSLATE] Request bespoke research",
+      "s2Body": "[TRANSLATE] Corporate members can commission custom research tailored to a specific business question."
+    },
     "cta": {
-      "title": "[TRANSLATE] Access the Intelligence",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "reportsCta": "[TRANSLATE] Browse Reports →"
+      "title": "[TRANSLATE] Make your next move the informed one",
+      "body": "[TRANSLATE] From economic outlooks and sector briefings to research commissioned around your exact question, ADCCI's market intelligence helps members see what's coming — and act before the rest of the market does. Membership unlocks the full library; or start with what's already published.",
+      "joinCta": "[TRANSLATE] Become a member",
+      "reportsCta": "[TRANSLATE] Browse reports"
     }
   },
   "globalTendersHub": {
@@ -2064,19 +2091,17 @@
   },
   "policyAgenda": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Policy Agenda",
-      "title": "[TRANSLATE] Shaping Abu Dhabi's Business Policy",
-      "body": "[TRANSLATE] ADCCI's Policy Agenda brings the private sector's priorities to government — through evidence-based advocacy, working groups, and formal policy submissions."
+      "title": "[TRANSLATE] Shaping Abu Dhabi's business policy — the private sector's voice in government."
     },
     "about": {
-      "eyebrow": "[TRANSLATE] Our Role",
-      "title": "[TRANSLATE] Your Voice in Policy",
-      "body": "[TRANSLATE] As Abu Dhabi's official chamber, ADCCI has a formal mandate to represent private sector interests to government. Our Policy team translates member priorities into structured advocacy positions.",
-      "cta": "[TRANSLATE] Join a Working Group →"
+      "eyebrow": "[TRANSLATE] Our role",
+      "title": "[TRANSLATE] Your voice in policy",
+      "lead": "[TRANSLATE] As Abu Dhabi's official chamber, ADCCI carries a formal mandate to represent the private sector to government — translating member priorities into evidence-based advocacy positions.",
+      "body": "[TRANSLATE] Working closely with government, we make sure private sector perspectives shape economic policy, regulation, and the national priorities set out in Abu Dhabi's Roadmap 2025–2028."
     },
     "priorities": {
-      "eyebrow": "[TRANSLATE] Priority Areas",
-      "title": "[TRANSLATE] What We're Advocating For",
+      "eyebrow": "[TRANSLATE] Priority areas",
+      "title": "[TRANSLATE] What we're advocating for",
       "p0Title": "[TRANSLATE] Economic Diversification",
       "p0Body": "[TRANSLATE] Policies that support private sector growth across priority sectors aligned to Abu Dhabi Vision 2030.",
       "p1Title": "[TRANSLATE] Business Environment Reform",
@@ -2086,10 +2111,21 @@
       "p3Title": "[TRANSLATE] Digital Transformation",
       "p3Body": "[TRANSLATE] Enabling policy for AI adoption, data governance, and digital infrastructure."
     },
+    "steps": {
+      "eyebrow": "[TRANSLATE] How advocacy works",
+      "title": "[TRANSLATE] From member priority to policy submission",
+      "s0Title": "[TRANSLATE] Surface the issue",
+      "s0Body": "[TRANSLATE] Members and sector working groups raise the regulatory barriers and opportunities that matter most to their industry.",
+      "s1Title": "[TRANSLATE] Build the evidence",
+      "s1Body": "[TRANSLATE] Our policy team researches the issue, gathers data and member input, and shapes a structured advocacy position.",
+      "s2Title": "[TRANSLATE] Engage government",
+      "s2Body": "[TRANSLATE] We present formal recommendations to government stakeholders and track their progress through the policy cycle."
+    },
     "cta": {
-      "title": "[TRANSLATE] Shape the Agenda",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "groupsCta": "[TRANSLATE] Working Groups →"
+      "title": "[TRANSLATE] Shape the agenda",
+      "body": "[TRANSLATE] Add your voice to the priorities that shape Abu Dhabi’s business environment.",
+      "joinCta": "[TRANSLATE] Become a member",
+      "groupsCta": "[TRANSLATE] Explore working groups"
     }
   },
   "sustainabilityLabel": {
@@ -3260,59 +3296,57 @@
   },
   "businessCouncils": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Business Councils",
-      "title": "[TRANSLATE] Abu Dhabi's 23 Sector Councils",
-      "body": "[TRANSLATE] ADCCI operates 23 business councils spanning every major sector of Abu Dhabi's economy. Each council is a structured forum for policy input, networking, and market access."
+      "title": "[TRANSLATE] 23 international business councils connecting Abu Dhabi to the world."
     },
-    "intro": {
-      "eyebrow": "[TRANSLATE] What We Do",
-      "title": "[TRANSLATE] Sector Voice, Chamber Scale",
-      "body": "[TRANSLATE] Each council meets quarterly, produces policy recommendations, and has direct access to government stakeholders through the Chamber's advocacy network.",
-      "cta": "[TRANSLATE] Find Your Council"
-    },
-    "councils": {
-      "eyebrow": "[TRANSLATE] All Councils",
-      "title": "[TRANSLATE] Explore the 23 Sector Councils",
-      "c0": "[TRANSLATE] Energy & Utilities",
-      "c1": "[TRANSLATE] Construction & Real Estate",
-      "c2": "[TRANSLATE] Financial Services & Insurance",
-      "c3": "[TRANSLATE] Tourism & Hospitality",
-      "c4": "[TRANSLATE] Healthcare & Life Sciences",
-      "c5": "[TRANSLATE] Logistics & Transport",
-      "c6": "[TRANSLATE] Technology & Innovation",
-      "c7": "[TRANSLATE] Retail & Consumer Goods",
-      "c8": "[TRANSLATE] Manufacturing & Industry",
-      "c9": "[TRANSLATE] Education & Training",
-      "c10": "[TRANSLATE] Agriculture & Food Security",
-      "c11": "[TRANSLATE] Professional Services",
-      "c12": "[TRANSLATE] Media & Communications",
-      "c13": "[TRANSLATE] Maritime & Ports",
-      "c14": "[TRANSLATE] Aerospace & Defence",
-      "c15": "[TRANSLATE] Franchise & Retail",
-      "c16": "[TRANSLATE] Women in Business",
-      "c17": "[TRANSLATE] Youth Entrepreneurship",
-      "c18": "[TRANSLATE] Family Business",
-      "c19": "[TRANSLATE] SME Development",
-      "c20": "[TRANSLATE] Sustainability & ESG",
-      "c21": "[TRANSLATE] Digital Economy",
-      "c22": "[TRANSLATE] Halal Industry"
+    "about": {
+      "eyebrow": "[TRANSLATE] Our network",
+      "title": "[TRANSLATE] Bridges to global business",
+      "lead": "[TRANSLATE] The Abu Dhabi Chamber's international business councils give foreign companies operating in the emirate an exclusive space to collaborate, share expertise, and grow together.",
+      "body": "[TRANSLATE] Spanning Asia, Europe, the Americas, Africa, and the GCC, our 23 councils extend bridges of cooperation — strengthening bilateral trade and attracting foreign direct investment into Abu Dhabi’s economy.",
+      "tag0": "[TRANSLATE] Foreign direct investment",
+      "tag1": "[TRANSLATE] Bilateral trade"
     },
     "stats": {
-      "sectionLabel": "[TRANSLATE] Impact at a glance",
+      "sectionLabel": "[TRANSLATE] At a glance",
       "s0Label": "[TRANSLATE] Councils",
-      "s0Value": "23",
-      "s0Desc": "[TRANSLATE] Sector-specific forums",
-      "s1Label": "[TRANSLATE] Members",
-      "s1Value": "12,000+",
-      "s1Desc": "[TRANSLATE] Active business members",
-      "s2Label": "[TRANSLATE] Sessions per year",
-      "s2Value": "90+",
-      "s2Desc": "[TRANSLATE] Quarterly council meetings"
+      "s0Value": "[TRANSLATE] 23",
+      "s0Desc": "[TRANSLATE] Active international business councils",
+      "s1Label": "[TRANSLATE] Regions",
+      "s1Value": "[TRANSLATE] 5",
+      "s1Desc": "[TRANSLATE] Asia, Europe, the Americas, Africa & the GCC",
+      "s2Label": "[TRANSLATE] Partnerships",
+      "s2Value": "[TRANSLATE] 100+",
+      "s2Desc": "[TRANSLATE] International chamber relationships worldwide"
+    },
+    "regions": {
+      "eyebrow": "[TRANSLATE] Global reach",
+      "title": "[TRANSLATE] Councils across five regions",
+      "r0Title": "[TRANSLATE] Asia",
+      "r0Body": "[TRANSLATE] Corridors into fast-growing Asian markets, connecting Abu Dhabi businesses with counterparts across the region.",
+      "r1Title": "[TRANSLATE] Europe",
+      "r1Body": "[TRANSLATE] Long-standing ties with European chambers and companies investing in Abu Dhabi’s economy.",
+      "r2Title": "[TRANSLATE] The Americas",
+      "r2Body": "[TRANSLATE] Bridges to North and South American markets for trade, investment, and joint ventures.",
+      "r3Title": "[TRANSLATE] Africa",
+      "r3Body": "[TRANSLATE] Emerging-market partnerships supporting two-way trade and cross-border growth across the continent.",
+      "r4Title": "[TRANSLATE] GCC & Middle East",
+      "r4Body": "[TRANSLATE] Regional councils deepening commercial ties across the Gulf and the wider Middle East."
+    },
+    "directory": {
+      "eyebrow": "[TRANSLATE] Find a council",
+      "title": "[TRANSLATE] Explore the councils",
+      "note": "[TRANSLATE] Founding councils shown. The full directory of 23 international business councils is being finalised."
+    },
+    "councils": {
+      "british": "[TRANSLATE] British Business Council",
+      "canadian": "[TRANSLATE] Canadian Business Council",
+      "american": "[TRANSLATE] American Business Council"
     },
     "cta": {
-      "title": "[TRANSLATE] Join a Council and Shape Policy",
-      "applyCta": "[TRANSLATE] Become a Member",
-      "contactCta": "[TRANSLATE] Contact Us"
+      "title": "[TRANSLATE] Connect with the right council",
+      "body": "[TRANSLATE] Find the international council aligned to your market and start building cross-border relationships.",
+      "applyCta": "[TRANSLATE] Become a member",
+      "contactCta": "[TRANSLATE] Contact Business Connect"
     }
   }
 }
