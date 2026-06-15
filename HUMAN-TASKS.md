@@ -627,3 +627,15 @@ Until the IA pass creates these, links resolve to 404. No redirects should be ad
 The overlay quick links include an "A–Z Index" entry (`nav.overlay.quickAZ`) currently pointing to `href="#"`.
 - **Once available:** Replace `href: "#"` in `frontend/components/nav/nav.config.ts` `quickLinks` array with the real route slug.
 - **Owner:** Frontend dev (IA pass) + content team (A–Z page content).
+
+## FAQ page rebuild (new-branch-faq-page-snappy-badger, 2026-06-16)
+
+### Verify FAQ service processing-time claims
+- **What:** `faqs.services.a0` states "Standard processing is 1–2 business days. Urgent processing (within 4 hours) is available for members at an additional fee." These are real promises to real businesses — confirm they match current portal SLAs before launch.
+- **Where:** `frontend/messages/en.json` → `faqs.services.a0`.
+- **Owner:** ADCCI Services / operations team.
+
+### Arabic translations — FAQ rebuild additions
+- **What:** New key `faqs.cats.filterLabel` added in this sprint. Currently marked `[TRANSLATE] Filter by topic` in `ar.json`.
+- **Where:** `frontend/messages/ar.json` → `faqs.cats.filterLabel`.
+- **Owner:** Translation team.

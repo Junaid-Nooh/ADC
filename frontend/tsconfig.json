@@ -40,7 +40,9 @@
     ".next-carousel/types/**/*.ts",
     ".next-carousel/dev/types/**/*.ts",
     ".next-nav/types/**/*.ts",
-    ".next-nav/dev/types/**/*.ts"
+    ".next-nav/dev/types/**/*.ts",
+    ".next-faq/types/**/*.ts",
+    ".next-faq/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -1,65 +1,35 @@
 'use client';
 
-import { useState } from 'react';
+import FilterBar, { deriveFacets, useFacetFilter } from '@/components/blocks/FilterBar';
 import Accordion from '@/components/Accordion';
 
 interface FaqItem {
   question: string;
   answer: string;
+  facets: { category: string[] };
 }
 
 interface Props {
-  cats: Record<string, string>;
-  allFaqs: Record<string, FaqItem[]>;
-  searchEyebrow: string;
-  searchPlaceholder: string;
-  searchHint: string;
+  allLabel: string;
+  filterLabel: string;
+  items: FaqItem[];
 }
 
-export default function FaqsSection({ cats, allFaqs, searchEyebrow, searchPlaceholder, searchHint }: Props) {
-  const [active, setActive] = useState<string>('all');
-
-  const displayed =
-    active === 'all'
-      ? Object.values(allFaqs).flat()
-      : allFaqs[active] ?? [];
-
-  const catKeys = Object.keys(cats);
+export default function FaqsSection({ allLabel, filterLabel, items }: Props) {
+  const facets = deriveFacets(items, [{ id: 'category', label: filterLabel }]);
+  const { active, toggle, clear, filtered } = useFacetFilter(items);
 
   return (
-    <>
-      {/* Search bar */}
-      <section className="relative page-x py-10 border-b border-black/8 bg-black/[0.02]">
-        <p className="text-[13px] uppercase tracking-[.14em] text-black/40 mb-3">{searchEyebrow}</p>
-        <input
-          type="search"
-          placeholder={searchPlaceholder}
-          className="w-full max-w-[600px] border border-black/15 rounded-lg px-5 py-3 text-[15px] focus:outline-none focus:border-black/40"
-        />
-        <p className="text-[12px] text-black/30 mt-3">{searchHint}</p>
-      </section>
-
-      {/* Category tabs + accordion */}
-      <section className="relative page-x py-16 border-b border-black/8">
-        {/* Tabs */}
-        <div className="flex border-b border-black/10 mb-10 overflow-x-auto">
-          {catKeys.map((key) => (
-            <button
-              key={key}
-              onClick={() => setActive(key)}
-              className={`px-6 py-3 text-[14px] border-b-2 -mb-px transition-colors whitespace-nowrap ${
-                active === key
-                  ? 'font-medium text-black border-black'
-                  : 'font-normal text-black/40 border-transparent hover:text-black/70'
-              }`}
-            >
-              {cats[key]}
-            </button>
-          ))}
-        </div>
-
-        <Accordion items={displayed} />
-      </section>
-    </>
+    <section className="page-x section-y-md">
+      <FilterBar
+        facets={facets}
+        active={active}
+        onToggle={toggle}
+        onClear={clear}
+        allLabel={allLabel}
+        className="mb-12"
+      />
+      <Accordion items={filtered} />
+    </section>
   );
 }

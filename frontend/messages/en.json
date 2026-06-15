@@ -1399,17 +1399,13 @@
       "title": "Frequently Asked Questions",
       "body": "Find answers to the most common questions about ADCCI membership, services, and programmes."
     },
-    "search": {
-      "eyebrow": "Search FAQs",
-      "placeholder": "Search for an answer...",
-      "hint": "Searches across Membership, Services, Events, and Programmes"
-    },
     "cats": {
       "all": "All",
       "membership": "Membership",
       "services": "Services",
       "events": "Events",
-      "general": "General"
+      "general": "General",
+      "filterLabel": "Filter by topic"
     },
     "membership": {
       "q0": "Who is eligible to join ADCCI?",
@@ -1443,8 +1439,8 @@
       "eyebrow": "Need More Help?",
       "title": "Still Have Questions? We're Happy to Help.",
       "body": "Our team is available Sunday to Thursday, 8 AM – 3:30 PM (GST).",
-      "contactCta": "Contact Us →",
-      "memberCta": "Become a Member →"
+      "contactCta": "Contact Us",
+      "memberCta": "Become a Member"
     }
   },
   "events": {

@@ -1399,17 +1399,13 @@
       "title": "[TRANSLATE] Frequently Asked Questions",
       "body": "[TRANSLATE] Find answers to the most common questions about ADCCI membership, services, and programmes."
     },
-    "search": {
-      "eyebrow": "[TRANSLATE] Search FAQs",
-      "placeholder": "[TRANSLATE] Search for an answer...",
-      "hint": "[TRANSLATE] Searches across Membership, Services, Events, and Programmes"
-    },
     "cats": {
       "all": "[TRANSLATE] All",
       "membership": "[TRANSLATE] Membership",
       "services": "[TRANSLATE] Services",
       "events": "[TRANSLATE] Events",
-      "general": "[TRANSLATE] General"
+      "general": "[TRANSLATE] General",
+      "filterLabel": "[TRANSLATE] Filter by topic"
     },
     "membership": {
       "q0": "[TRANSLATE] Who is eligible to join ADCCI?",
@@ -1443,8 +1439,8 @@
       "eyebrow": "[TRANSLATE] Need More Help?",
       "title": "[TRANSLATE] Still Have Questions? We're Happy to Help.",
       "body": "[TRANSLATE] Our team is available Sunday to Thursday, 8 AM – 3:30 PM (GST).",
-      "contactCta": "[TRANSLATE] Contact Us →",
-      "memberCta": "[TRANSLATE] Become a Member →"
+      "contactCta": "[TRANSLATE] Contact Us",
+      "memberCta": "[TRANSLATE] Become a Member"
     }
   },
   "events": {
