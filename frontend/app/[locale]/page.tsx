@@ -161,19 +161,20 @@ export default async function HomePage({
 
       <GlobalLatestNewsEvents locale={locale} eyebrow={t("events.eyebrow")} />
 
+      {/* Editorial card: title + 3D glass icon + one line of copy + View Report pill. No tag/meta —
+          the 3D glass renders cycle via the GLASS_ICONS fallback (sphere → atom → grid). */}
       <SectorReportsSection
         locale={locale}
         eyebrow={t("bei.eyebrow")}
         sectionTitle={t("bei.sectionTitle")}
         sectionBody={t("bei.sectionBody")}
-        reportTag={t("bei.reportTag")}
         readCtaLabel={t("bei.readCta")}
         prevAriaLabel={t("bei.prevAriaLabel")}
         nextAriaLabel={t("bei.nextAriaLabel")}
         slides={[
-          { id: "s0", title: t("bei.slide0Title"), body: t("bei.slide0Body"), meta: t("bei.slide0Meta"), iconSrc: "/images/home/glass-grid.png", href: "#" },
-          { id: "s1", title: t("bei.slide1Title"), body: t("bei.slide1Body"), meta: t("bei.slide1Meta"), href: "#" },
-          { id: "s2", title: t("bei.slide2Title"), body: t("bei.slide2Body"), meta: t("bei.slide2Meta"), iconSrc: "/images/home/glass-sphere.png", href: "#" },
+          { id: "s0", title: t("bei.slide0Title"), body: t("bei.slide0Body"), href: "#" },
+          { id: "s1", title: t("bei.slide1Title"), body: t("bei.slide1Body"), href: "#" },
+          { id: "s2", title: t("bei.slide2Title"), body: t("bei.slide2Body"), href: "#" },
         ]}
       />
 

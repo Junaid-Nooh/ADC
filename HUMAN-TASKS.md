@@ -436,3 +436,10 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Translation:** the whole `internationalOpportunities` namespace in `messages/ar.json` is `[TRANSLATE]` (124 keys) — needs Arabic.
 - **Once available:** Swap the two spotlight images, replace the success-story quote with a real one, translate AR.
 - **Owner:** Design/brand (imagery) + ADCCI Business Connect (testimonial) + translation vendor.
+
+## Home page (feat/carousel-report-card, added 2026-06-15)
+
+### Sector Reports carousel — Arabic body copy (now visible)
+- **What:** `home.bei.slide0Body` / `slide1Body` / `slide2Body` in `frontend/messages/ar.json` are still `[TRANSLATE]` placeholders. The `ReportCard` refactor now renders the report `body` on the desktop carousel card (it was dead/unrendered before), so the placeholder text is **visible on the Arabic home page** until translated.
+- **Once available:** Translate the three `slideNBody` strings; drop the `[TRANSLATE]` markers.
+- **Owner:** Translation vendor.

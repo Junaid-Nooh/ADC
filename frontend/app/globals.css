@@ -342,25 +342,6 @@
 /* Card left-edge depth fade — overlays the inline-start portion of dark icon-card carousels
    to blend cards into the section background. RTL-aware. z-[15] = global line track;
    full-bleed sections that replace the track with their own bg use z-[20] on the <section>. */
-@utility card-fade-inset {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  border-radius: inherit;
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--color-section-dark) 88%, transparent) 0%,
-    transparent 38%
-  );
-}
-[dir="rtl"] .card-fade-inset {
-  background: linear-gradient(
-    to left,
-    color-mix(in srgb, var(--color-section-dark) 88%, transparent) 0%,
-    transparent 38%
-  );
-}
 
 /* BEI sector-reports section background — five-radial mesh. Dark text-column side (start),
    lighter card-carousel side (end). The right-side blue halo + white highlight create the
@@ -368,23 +349,23 @@
    [dir="rtl"] mirrors every anchor so the dark zone follows the text column in Arabic. */
 @utility bg-bei-gradient {
   background:
-    /* Top-left: cyan */
-    radial-gradient(ellipse 65% 60% at 0%    0%,    #00b4d8,  transparent),
-    /* Bottom-left: near-black */
-    radial-gradient(ellipse 65% 60% at 0%    100%,  #030c18,  transparent),
-    /* Bottom-right: vivid blue */
-    radial-gradient(ellipse 65% 60% at 100%  100%,  #1a5fff,  transparent),
+    /* Top-left: cyan — wide wash, overlaps the lower zones */
+    radial-gradient(ellipse 120% 105% at 0%   0%,    #00b4d8,  transparent 72%),
+    /* Bottom-left: near-black — large anchor bleeding up + right */
+    radial-gradient(ellipse 125% 115% at 0%   100%,  #030c18,  transparent 78%),
+    /* Bottom-right: vivid blue — spills across the lower half */
+    radial-gradient(ellipse 130% 120% at 100% 100%,  #1a5fff,  transparent 80%),
     /* Base: white — top-right corner stays white naturally */
     #ffffff;
 }
 [dir="rtl"] .bg-bei-gradient {
   background:
     /* Top-right: cyan (mirrored) */
-    radial-gradient(ellipse 65% 60% at 100%  0%,    #00b4d8,  transparent),
+    radial-gradient(ellipse 120% 105% at 100% 0%,    #00b4d8,  transparent 72%),
     /* Bottom-right: near-black */
-    radial-gradient(ellipse 65% 60% at 100%  100%,  #030c18,  transparent),
+    radial-gradient(ellipse 125% 115% at 100% 100%,  #030c18,  transparent 78%),
     /* Bottom-left: vivid blue */
-    radial-gradient(ellipse 65% 60% at 0%    100%,  #1a5fff,  transparent),
+    radial-gradient(ellipse 130% 120% at 0%   100%,  #1a5fff,  transparent 80%),
     #ffffff;
 }
 
@@ -431,34 +412,46 @@
 }
 
 
-/* Half-section backdrop-blur + dark gradient — obscures carousel cards sliding under the text
-   column on dark full-bleed sections. Covers ~48% from the inline-start edge. RTL-aware. */
+/* Backdrop-blur + dark radial glow — obscures carousel cards sliding under the text
+   column on dark full-bleed sections. A large soft ellipse anchored at the bottom
+   inline-start corner (bottom-left in EN, bottom-right in AR), bleeding up and across
+   so it reads as a wash rather than a circle. The matching mask confines the blur to
+   the same region. RTL-aware. */
 @utility blur-panel-start {
   position: absolute;
   inset: 0;
   pointer-events: none;
   backdrop-filter: blur(var(--blur-panel));
   -webkit-backdrop-filter: blur(var(--blur-panel));
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--color-section-dark) 96%, transparent) 0%,
-    color-mix(in srgb, var(--color-section-dark) 90%, transparent) 24%,
-    color-mix(in srgb, var(--color-section-dark) 60%, transparent) 38%,
-    transparent 55%
+  background: radial-gradient(
+    ellipse 60% 158% at 0% 100%,
+    color-mix(in srgb, var(--color-section-dark) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-section-dark) 64%, transparent) 50%,
+    transparent 88%
   );
-  mask-image: linear-gradient(to right, black 0%, black 32%, transparent 55%);
-  -webkit-mask-image: linear-gradient(to right, black 0%, black 32%, transparent 55%);
+  mask-image: radial-gradient(ellipse 66% 162% at 0% 100%, black 0%, black 58%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 162% at 0% 100%, black 0%, black 58%, transparent 92%);
 }
 [dir="rtl"] .blur-panel-start {
-  background: linear-gradient(
-    to left,
-    color-mix(in srgb, var(--color-section-dark) 96%, transparent) 0%,
-    color-mix(in srgb, var(--color-section-dark) 90%, transparent) 24%,
-    color-mix(in srgb, var(--color-section-dark) 60%, transparent) 38%,
-    transparent 55%
+  background: radial-gradient(
+    ellipse 60% 158% at 100% 100%,
+    color-mix(in srgb, var(--color-section-dark) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-section-dark) 64%, transparent) 50%,
+    transparent 88%
   );
-  mask-image: linear-gradient(to left, black 0%, black 32%, transparent 55%);
-  -webkit-mask-image: linear-gradient(to left, black 0%, black 32%, transparent 55%);
+  mask-image: radial-gradient(ellipse 66% 162% at 100% 100%, black 0%, black 58%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 162% at 100% 100%, black 0%, black 58%, transparent 92%);
+}
+
+/* Frosted-glass grain — procedural fractal-noise speckle blended over a dark gradient
+   surface to break up colour banding and add the frosted texture. Ported from the
+   AD Chamber One auth hero (feTurbulence baseFrequency 1.2, 2 octaves; white speckle
+   at ~0.48 alpha). Apply to an absolutely-positioned aria-hidden overlay; mix-blend
+   overlay + opacity carry it. Tile is seamless via stitchTiles. */
+@utility bg-frost-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='fn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.48 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fn)'/%3E%3C/svg%3E");
+  opacity: 0.55;
+  mix-blend-mode: overlay;
 }
 
 /* =============================================================================

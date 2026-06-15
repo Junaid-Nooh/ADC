@@ -2,11 +2,10 @@
 
 import { useState, useCallback, useRef, useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { transitions, spring } from "@/lib/motion";
 import CarouselRail from "@/components/primitives/CarouselRail";
-import IconArrow from "@/components/IconArrow";
+import ReportCard from "@/components/ReportCard";
 
 // ── Card dimensions — CARD_W must stay in sync with w-110 (440px); CARD_GAP with gap-6 (24px)
 const CARD_W = 440;
@@ -121,18 +120,10 @@ interface SectorReportsSectionProps {
   reportTag?: string;   // category badge rendered on every card ("Sectorial"); omit to hide
   /** CTA presentation: false (default) → leading circle-dot "view" glyph; true → trailing arrow. */
   ctaArrow?: boolean;
+  /** Render the per-card "View Report" pill. Default true; set false for the editorial home card. */
+  showCardCta?: boolean;
   /** Hide the decorative curved-beam SectionLine (desktop). Default false. */
   hideCustomLine?: boolean;
-}
-
-// ── View Report icon — circle with inner dot (matches AD Chamber One portal) ──
-function ViewReportIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="8" cy="8" r="2.5" fill="currentColor" />
-    </svg>
-  );
 }
 
 // ── Component ──────────────────────────────────────────────────────────────
@@ -148,6 +139,7 @@ export default function SectorReportsSection({
   sectionBody = "",
   reportTag = "",
   ctaArrow = false,
+  showCardCta = true,
   hideCustomLine = false,
 }: SectorReportsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -179,7 +171,11 @@ export default function SectorReportsSection({
 
   return (
     <section className="relative z-[20] overflow-hidden section-y-md lg:min-h-screen flex flex-col justify-center bg-bei-gradient">
-      {/* Blur panel — desktop only; text column isolation */}
+      {/* Frosted-glass grain — procedural fractal-noise texture over the mesh gradient,
+          breaking up colour banding. Sits on the surface, beneath all content layers. */}
+      <div aria-hidden="true" className="bg-frost-noise pointer-events-none absolute inset-0 z-0" />
+
+      {/* Blur panel — desktop only; radial dark glow + blur isolates the text column */}
       <div aria-hidden="true" className="hidden lg:block blur-panel-start z-[15]" />
 
       {/* Screen reader live region — announces active slide on nav */}
@@ -231,60 +227,20 @@ export default function SectorReportsSection({
                   transition={reduced ? { duration: 0 } : transitions.modal}
                   aria-current={isActive ? "true" : undefined}
                   aria-label={slide.title}
-                  className="snap-center shrink-0 relative overflow-hidden rounded-feature w-64 h-80 flex flex-col p-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  className="snap-center shrink-0 relative overflow-hidden rounded-feature w-64 h-80 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                 >
-                  <Image
-                    src="/images/home/icon-bg.png"
-                    alt=""
-                    fill
-                    className="object-cover"
-                    aria-hidden="true"
+                  <ReportCard
+                    size="sm"
+                    showCta={showCardCta && isActive}
+                    title={slide.title}
+                    body={slide.body}
+                    meta={slide.meta}
+                    reportTag={reportTag}
+                    icon={slide.icon}
+                    iconSrc={iconSrc}
+                    readCtaLabel={readCtaLabel}
+                    ctaArrow={ctaArrow}
                   />
-                  <div aria-hidden="true" className="card-fade-inset" />
-                  {/* Category badge */}
-                  {reportTag && (
-                    <span className="relative z-10 text-badge text-surface/60 uppercase tracking-widest mb-2">
-                      {reportTag}
-                    </span>
-                  )}
-                  {/* Title */}
-                  <p className="relative z-10 text-ui-md font-bold text-surface leading-snug">
-                    {slide.title}
-                  </p>
-                  {/* Icon — component icon (Lucide) takes precedence over the image */}
-                  <div className="relative z-10 flex-1 flex items-center justify-center text-surface">
-                    {slide.icon ? (
-                      <span aria-hidden="true" className="[&>svg]:w-24 [&>svg]:h-24">{slide.icon}</span>
-                    ) : (
-                      <Image
-                        src={iconSrc}
-                        alt=""
-                        width={110}
-                        height={110}
-                        className="object-contain"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                  {/* Meta + CTA */}
-                  <div className="relative z-10 flex flex-col gap-3">
-                    {slide.meta && (
-                      <p className="text-badge text-surface/50">{slide.meta}</p>
-                    )}
-                    <span className="inline-flex items-center gap-2 self-start bg-foreground text-surface rounded-pill px-4 py-2.5 text-badge font-semibold">
-                      {ctaArrow ? (
-                        <>
-                          {readCtaLabel}
-                          <IconArrow direction="end" size={12} />
-                        </>
-                      ) : (
-                        <>
-                          <ViewReportIcon />
-                          {readCtaLabel}
-                        </>
-                      )}
-                    </span>
-                  </div>
                 </motion.button>
               );
             })}
@@ -346,7 +302,7 @@ export default function SectorReportsSection({
                 : offset === -1 ? 0.12
                 : offset > 2 ? 0.2
                 : 0;
-              const blur = offset < 0 ? 'blur(4px)' : 'blur(0px)';
+              const blur = offset < 0 ? 'blur(2.5px)' : 'blur(0px)';
               const iconSrc = slide.iconSrc ?? GLASS_ICONS[i % GLASS_ICONS.length];
 
               return (
@@ -358,67 +314,20 @@ export default function SectorReportsSection({
                   aria-current={isActive ? "true" : undefined}
                   aria-hidden={opacity === 0 ? "true" : undefined}
                   aria-label={isActive && slide.href ? `${readCtaLabel}: ${slide.title}` : slide.title}
-                  className={`group relative overflow-hidden rounded-feature w-110 h-110 shrink-0 flex flex-col p-6 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20 ${isActive && slide.href ? 'cursor-pointer' : 'cursor-default'}`}
+                  className={`group relative overflow-hidden rounded-feature w-110 h-110 shrink-0 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20 ${isActive && slide.href ? 'cursor-pointer' : 'cursor-default'}`}
                 >
-                  <Image
-                    src="/images/home/icon-bg.png"
-                    alt=""
-                    fill
-                    className="object-cover"
-                    aria-hidden="true"
+                  <ReportCard
+                    size="lg"
+                    showCta={showCardCta && isActive}
+                    title={slide.title}
+                    body={slide.body}
+                    meta={slide.meta}
+                    reportTag={reportTag}
+                    icon={slide.icon}
+                    iconSrc={iconSrc}
+                    readCtaLabel={readCtaLabel}
+                    ctaArrow={ctaArrow}
                   />
-                  <div aria-hidden="true" className="card-fade-inset" />
-
-                  {/* Category badge — "Sectorial" */}
-                  {reportTag && (
-                    <span className="relative z-10 text-badge text-surface/60 uppercase tracking-widest mb-2">
-                      {reportTag}
-                    </span>
-                  )}
-
-                  {/* Report title — bold, sentence case */}
-                  <p className="relative z-10 text-heading-1 font-bold text-surface leading-snug">
-                    {slide.title}
-                  </p>
-
-                  {/* Icon — component icon (Lucide) takes precedence over the image */}
-                  <div className="relative z-10 flex-1 flex items-center justify-center text-surface">
-                    {slide.icon ? (
-                      <span aria-hidden="true" className="[&>svg]:w-40 [&>svg]:h-40">{slide.icon}</span>
-                    ) : (
-                      <Image
-                        src={iconSrc}
-                        alt=""
-                        width={200}
-                        height={200}
-                        className="object-contain"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-
-                  {/* Bottom: metadata + View Report — CTA only shown for active card */}
-                  <div className="relative z-10 flex flex-col gap-3">
-                    {slide.meta && (
-                      <p className="text-badge text-surface/50">{slide.meta}</p>
-                    )}
-                    {isActive && (
-                      // Decorative pill — parent motion.button owns the interaction; <button> inside <button> is invalid HTML
-                      <span aria-hidden="true" className="inline-flex items-center gap-2 self-start rounded-pill bg-foreground text-surface px-5 py-2 text-body-sm font-medium">
-                        {ctaArrow ? (
-                          <>
-                            {readCtaLabel}
-                            <IconArrow direction="end" size={14} />
-                          </>
-                        ) : (
-                          <>
-                            <ViewReportIcon />
-                            {readCtaLabel}
-                          </>
-                        )}
-                      </span>
-                    )}
-                  </div>
                 </motion.button>
               );
             })}
