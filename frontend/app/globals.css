@@ -328,6 +328,13 @@
 @utility bg-fade-v {
   background-image: linear-gradient(180deg, transparent 0%, var(--color-surface) 10%, var(--color-surface) 90%, transparent 100%);
 }
+/* Marquee edge fade — masks both horizontal ends to transparent so looping
+   content dissolves at the edges. Background-agnostic (no painted colour), so
+   it sits cleanly on any surface. Symmetric, so it needs no RTL flip. */
+@utility marquee-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
 @utility bg-radial-brand {
   background-image: radial-gradient(circle at 50% 50%, rgba(3, 8, 125, 1) 0%, rgba(3, 8, 125, 0) 100%);
 }

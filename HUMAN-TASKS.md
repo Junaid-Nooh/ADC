@@ -225,13 +225,13 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Owner:** Marketing / Partnerships team — needs partner list, offers, logos, and activation URLs.
 
 ### [MEMBER PRIVILEGES] Hero background image
-- **What:** The page hero uses a generic image label only. A real hero background image for the Member Privileges page is needed.
-- **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — `<PageHero imageLabel="Member Privileges" />`.
+- **What:** The page hero now uses an **interim atmospheric stand-in** (`/images/placeholders/membership-hero.png`). A real, on-brand hero image for the Member Privileges page is needed.
+- **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — `DetailPageTemplate` hero `imageSrc`.
 - **Owner:** Design / Brand team.
 
-### [MEMBER PRIVILEGES] Intro section right-column image
-- **What:** The intro section has a placeholder `img-ph` div (h-440). A real image representing the Member Privileges programme is needed.
-- **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — intro section.
+### [MEMBER PRIVILEGES] About + catalogue imagery
+- **What:** **Interim atmospheric stand-ins** are wired throughout: the about section (`EditorialAboutSection`) uses two membership placeholders; the partner-catalogue glass accordion (`KeyStrengthsSection`) uses a background (`membership-apply-hero.png`) + five per-category placeholder images. Real programme + per-category imagery is needed.
+- **Affects:** `frontend/app/[locale]/grow/innovate/member-privileges/page.tsx` — `EditorialAboutSection` left/right images, `KeyStrengthsSection` `bgImage` + `CATALOGUE_IMAGES`.
 - **Owner:** Design / Brand team.
 
 ### [MEMBER PRIVILEGES] Member Portal link
@@ -243,6 +243,30 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **What:** The three sector-report cards on the home page Economic Outlook carousel use `href="#"` as a placeholder. Each card should link to the published report PDF or detail page.
 - **Affects:** `frontend/app/[locale]/page.tsx` — `slides` array passed to `<EconomicOutlookSection>` (slide0, slide1, slide2 `href` props).
 - **Owner:** Content / Research team — needs the published PDF URLs or report detail page paths for the three BEI sector reports.
+
+---
+
+## Grow → Innovate leaves (feat/grow-03c-innovate-leaves, added 2026-06-15)
+
+### [SUSTAINABILITY LABEL] Hero + about + benefit imagery
+- **What:** **Interim atmospheric stand-ins** are wired throughout: hero (`about-page-bg.png`), the about/eligibility editorial section (`EditorialAboutSection`, two `about-page` images), the "Why Get Certified" glass accordion (`KeyStrengthsSection`, `economic-outlook-bg` background + five `home/*` per-benefit images), and the closing collage. Real, sustainability/ESG-register imagery is needed.
+- **Affects:** `frontend/app/[locale]/grow/innovate/sustainability-label/page.tsx` — hero `imageSrc`, `EditorialAboutSection` images, `KeyStrengthsSection` `bgImage` + `BENEFIT_IMAGES`, `closingCta.images`.
+- **Owner:** Design / Brand team.
+
+### [SUSTAINABILITY LABEL] Certification seal asset (optional bold move)
+- **What:** No certification-seal/badge graphic exists. The wireframe shows a circular credential seal in the hero; if wanted, a designed seal mark (identity, not a fake logo) would strengthen the credential framing.
+- **Affects:** `frontend/app/[locale]/grow/innovate/sustainability-label/page.tsx`.
+- **Owner:** Design / Brand team.
+
+### [SUSTAINABILITY LABEL] Certified-business logos for the network strip
+- **What:** The "Certified Network" `LogoMarquee` now loops the **ADCCI affiliate logos as interim stand-ins** (`AFFILIATE_LOGOS` / `NETWORK_LOGOS` in the page) — these are NOT certified businesses. Replace with real certified-business wordmarks once a certified cohort exists — never fabricate logos.
+- **Affects:** `frontend/app/[locale]/grow/innovate/sustainability-label/page.tsx` — `AFFILIATE_LOGOS` / `NETWORK_LOGOS` arrays.
+- **Owner:** Sustainability / Partnerships team.
+
+### [SUSTAINABILITY LABEL] Application link
+- **What:** The hero CTA, "Apply for the Label", "Apply Now", and "Talk to our team" CTAs all link to `/contact` as a placeholder. Wire the real Sustainability Label application route once it exists. (The earlier "Download Guide" CTA was removed — no such asset exists in the source content; if a certification guide PDF is later produced, re-add it as a secondary CTA.)
+- **Affects:** `frontend/app/[locale]/grow/innovate/sustainability-label/page.tsx` — hero/about/closing CTAs.
+- **Owner:** Sustainability team.
 
 ---
 

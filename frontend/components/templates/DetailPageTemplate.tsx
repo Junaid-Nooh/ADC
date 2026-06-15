@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PageHero from '../blocks/PageHero';
-import ClosingCTASection from '../blocks/ClosingCTASection';
+import ClosingCTASection, { type ClosingCTASectionProps } from '../blocks/ClosingCTASection';
 
 interface HeroProps {
   eyebrow?: string;
@@ -19,14 +19,7 @@ interface HeroProps {
 interface DetailPageTemplateProps {
   hero: HeroProps;
   children: ReactNode;
-  closingCta?: {
-    eyebrow?: string;
-    title: string;
-    body?: string;
-    primaryCta?: { label: string; href?: string };
-    secondaryCta?: { label: string; href?: string };
-    images?: [string, string, string];
-  };
+  closingCta?: ClosingCTASectionProps;
 }
 
 export default function DetailPageTemplate({

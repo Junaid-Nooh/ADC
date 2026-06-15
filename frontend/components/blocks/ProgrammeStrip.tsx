@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
+import Image from 'next/image';
 import ImagePlaceholder from '../ImagePlaceholder';
 import Button from '../Button';
 import IconArrow from '../IconArrow';
@@ -14,6 +15,9 @@ interface Programme {
   eyebrow?: string;
   title: string;
   body: string;
+  /** Real atmospheric image — preferred. Falls back to a labelled placeholder. */
+  imageSrc?: string;
+  imageAlt?: string;
   imageLabel?: string;
   features?: string[];
   cta?: { label: string; href?: string };
@@ -32,13 +36,23 @@ export default function ProgrammeStrip({ items, alternate = true }: ProgrammeStr
         const imageFirst = alternate ? i % 2 === 0 : true;
         const imageBlock = (
           <div className="aspect-landscape rounded-card overflow-hidden">
-            <ImagePlaceholder className="h-full w-full" label={item.imageLabel ?? item.title} />
+            {item.imageSrc ? (
+              <Image
+                src={item.imageSrc}
+                alt={item.imageAlt ?? ''}
+                width={800}
+                height={450}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <ImagePlaceholder className="h-full w-full" label={item.imageLabel ?? item.title} />
+            )}
           </div>
         );
         const textBlock = (
           <div>
             {item.eyebrow && (
-              <p className="text-ui-md uppercase tracking-[.14em] text-foreground-subtle mb-3">
+              <p className="text-body-md font-light text-brand mb-3">
                 {item.eyebrow}
               </p>
             )}

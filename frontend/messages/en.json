@@ -1915,22 +1915,18 @@
   },
   "memberPrivileges": {
     "hero": {
-      "eyebrow": "Members First",
-      "title": "We negotiate. You benefit.",
-      "body": "Member Privileges is the Chamber’s curated ecosystem of exclusive partnerships — built on the collective purchasing power of 168,000+ businesses to unlock rates, access, and solutions no single company could secure alone."
+      "title": "We negotiate. You benefit."
     },
     "intro": {
-      "eyebrow": "The Programme",
-      "title": "Built on 168,000 Businesses",
+      "eyebrow": "Members First",
+      "title": "We negotiate. You benefit.",
+      "lead": "Member Privileges is the Chamber's curated ecosystem of exclusive partnerships — built on the collective purchasing power of 168,000+ businesses to unlock rates, access, and solutions no single company could secure alone.",
       "body": "Partnerships span technology, logistics, professional development, connectivity, and business protection. Every partnership has been selected for one reason: to deliver direct, tangible value to the businesses that make up the Chamber. This is what membership looks like in practice.",
       "browseCta": "Browse Partner Offers"
     },
     "catalogue": {
       "eyebrow": "Partner Offers",
       "title": "Explore the Full Catalogue",
-      "placeholder": "All five categories are launching. Check back for live offers.",
-      "badge": "Coming Soon",
-      "cta": "Explore Membership Benefits",
       "cat0Label": "Technology",
       "cat0Desc": "Software licences, cloud platforms, and digital infrastructure.",
       "cat1Label": "Logistics",
@@ -1953,16 +1949,15 @@
       "s2Body": "Select your chosen privilege and follow the partner activation steps. Direct access. No intermediaries. No delays."
     },
     "partner": {
-      "eyebrow": "For Organisations",
+      "eyebrow": "Partner With Us",
       "title": "Your Organisation. Our 168,000 Members.",
-      "body": "Member Privileges is built to grow. We are actively expanding the partner portfolio, always looking for organisations that share our commitment to delivering genuine, measurable value to Abu Dhabi’s private sector.",
-      "body2": "As a Member Privileges partner, you gain direct, credible access to one of the region’s largest and most commercially active business communities — not a mailing list, but a network of businesses that are actively investing, scaling, and looking for the right partners to work with.",
+      "body": "Member Privileges is built to grow — we’re expanding the partner portfolio with organisations committed to genuine, measurable value for Abu Dhabi’s private sector. Partners gain direct access to one of the region’s most active business communities, not a mailing list.",
       "deliversTitle": "What partnership delivers",
-      "d0": "Direct reach to 168,000+ verified businesses across Abu Dhabi’s economy",
-      "d1": "Co-branded presence across Abu Dhabi Chamber’s digital channels, events, and CRM communications",
-      "d2": "Institutional credibility through formal association with Abu Dhabi Chamber",
-      "d3": "Access to precisely targeted member segments: SMEs, corporates, sector communities",
-      "d4": "Joint programming opportunities: workshops, activations, events, and member sessions",
+      "d0": "Direct reach to 168,000+ verified businesses",
+      "d1": "Co-branded presence across the Chamber’s channels, events, and CRM",
+      "d2": "Institutional credibility through formal Chamber association",
+      "d3": "Access to targeted segments: SMEs, corporates, sector communities",
+      "d4": "Joint programming: workshops, activations, and member sessions",
       "cta": "Get in Touch"
     }
   },
@@ -2099,38 +2094,59 @@
   },
   "sustainabilityLabel": {
     "hero": {
-      "eyebrow": "Sustainability Label",
-      "title": "Certify Your ESG Commitment",
-      "body": "ADCCI's Sustainability Label certifies that your business meets defined environmental, social, and governance standards — unlocking procurement access and market credibility."
+      "title": "Strengthen your competitiveness with the Abu Dhabi Chamber Sustainability Label"
     },
     "about": {
-      "eyebrow": "The Label",
-      "title": "More Than a Certificate",
-      "body": "The ADCCI Sustainability Label is Abu Dhabi's business community's recognised ESG certification — increasingly required for government procurement, and a signal of credibility to partners and investors.",
-      "cta": "Apply for the Label →"
+      "eyebrow": "The Sustainability Label",
+      "title": "A business-driven programme",
+      "body": "The Abu Dhabi Chamber's Sustainability Label strengthens your competitiveness, resilience, and long-term growth — enabling your business to adopt practical sustainability and ESG practices that improve operational performance, strengthen your position within supply chains, and unlock new commercial and financing opportunities across local and global markets.",
+      "cta": "Apply for the Label",
+      "tag0": "All sectors & industries",
+      "tag1": "Abu Dhabi & UAE-wide"
     },
     "benefits": {
-      "b0Title": "Government Procurement Access",
-      "b0Body": "The Label is increasingly required for government and SOE procurement tenders.",
-      "b1Title": "Market Credibility",
-      "b1Body": "Signal your ESG commitment to investors, partners, and customers.",
-      "b2Title": "Regulatory Readiness",
-      "b2Body": "Stay ahead of ESG disclosure requirements as they evolve across the UAE.",
-      "b3Title": "Operational Improvement",
-      "b3Body": "The certification process identifies operational efficiencies and sustainability improvements."
+      "eyebrow": "Why Get Certified",
+      "title": "More competitive, more future-ready",
+      "b0Title": "Meet buyer requirements",
+      "b0Body": "Increasingly required by large organisations and supply chains — energy, government, and corporates.",
+      "b1Title": "Unlock commercial opportunities",
+      "b1Body": "Improve your eligibility for contracts and partnerships.",
+      "b2Title": "Enhance access to finance",
+      "b2Body": "Align with the ESG expectations used in risk and financing decisions.",
+      "b3Title": "Improve business performance",
+      "b3Body": "Identify inefficiencies and reduce operational costs.",
+      "b4Title": "Strengthen market credibility",
+      "b4Body": "Position your business as reliable, responsible, and future-ready."
+    },
+    "eligibility": {
+      "body": "Who can apply: the Sustainability Label is open to Abu Dhabi-based businesses and companies across the UAE, covering all sectors and industries. It is designed for organisations seeking to enhance their competitiveness, align with evolving market expectations, and improve their sustainability performance. Clear, practical criteria help you assess your current position, identify gaps, and take targeted steps toward improvement."
     },
     "process": {
       "eyebrow": "How to Apply",
       "title": "The Certification Journey",
-      "s0": "Submit your application and ESG disclosure",
-      "s1": "ADCCI's assessors review your submission",
-      "s2": "Site assessment (where applicable)",
-      "s3": "Label awarded and published in ADCCI's directory"
+      "s0Title": "Apply",
+      "s0Body": "Submit your application and company profile.",
+      "s1Title": "Assess",
+      "s1Body": "Conduct a structured sustainability assessment across key business areas.",
+      "s2Title": "Action plan",
+      "s2Body": "Receive a clear action plan with prioritised improvement areas.",
+      "s3Title": "Implement",
+      "s3Body": "Implement targeted improvements with guidance and support.",
+      "s4Title": "Recognition",
+      "s4Body": "Achieve recognition based on your performance level.",
+      "s5Title": "Reassess",
+      "s5Body": "Continue improving through periodic reassessment, progressing year on year."
+    },
+    "network": {
+      "eyebrow": "Certified Network",
+      "title": "A growing community of certified businesses",
+      "body": "Certified businesses are better positioned to engage with large buyers, access new opportunities, and adapt to evolving market requirements."
     },
     "cta": {
       "title": "Get Certified",
-      "applyCta": "Apply Now →",
-      "learnCta": "Download Guide →"
+      "body": "Turn your sustainability commitments into a recognised mark. Start your application for the Abu Dhabi Chamber Sustainability Label, or talk to our team to find the right path for your business.",
+      "applyCta": "Apply Now",
+      "learnCta": "Talk to our team"
     }
   },
   "skea": {

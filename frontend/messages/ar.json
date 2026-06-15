@@ -1915,22 +1915,18 @@
   },
   "memberPrivileges": {
     "hero": {
-      "eyebrow": "الأعضاء أولاً",
-      "title": "نحن نتفاوض. وأنتم تكسبون القيمة",
-      "body": "برنامج «امتيازات الأعضاء» هو منظومة متكاملة من الشراكات الحصرية التي اختارتها وطورتها غرفة أبوظبي خصيصاً لأعضائها — مستندةً إلى القوة الشرائية الجماعية لأكثر من 168,000 شركة لتُتيح أسعاراً وحلولاً وفرصاً لا يمكن لأي شركة الحصول عليها بشكل منفرد."
+      "title": "نحن نتفاوض. وأنتم تكسبون القيمة"
     },
     "intro": {
-      "eyebrow": "البرنامج",
-      "title": "مبني على قوة 168,000 شركة",
+      "eyebrow": "الأعضاء أولاً",
+      "title": "[TRANSLATE] We negotiate. You benefit.",
+      "lead": "برنامج «امتيازات الأعضاء» هو منظومة متكاملة من الشراكات الحصرية التي اختارتها وطورتها غرفة أبوظبي خصيصاً لأعضائها — مستندةً إلى القوة الشرائية الجماعية لأكثر من 168,000 شركة لتُتيح أسعاراً وحلولاً وفرصاً لا يمكن لأي شركة الحصول عليها بشكل منفرد.",
       "body": "تشمل الشراكات مجموعة واسعة من القطاعات منها؛ التكنولوجيا، والخدمات اللوجستية، والتطوير المهني، والترابط الاقتصادي، وحماية الأعمال. وقد تم اختيار كل شريك وفق معيار واحد واضح: تقديم قيمة حقيقية مباشرة وملموسة تسهم في دعم الشركات الأعضاء وتعزيز تنافسيتها ونموها. هذا هو الأثر العملي لعضوية غرفة أبوظبي.",
       "browseCta": "اطلع على عروض الشركاء"
     },
     "catalogue": {
       "eyebrow": "عروض الشركاء",
       "title": "استكشف القائمة الكاملة",
-      "placeholder": "جميع الفئات الخمس قيد الإطلاق. تابعنا للاطلاع على العروض الحية.",
-      "badge": "[TRANSLATE] Coming Soon",
-      "cta": "[TRANSLATE] Explore Membership Benefits",
       "cat0Label": "[TRANSLATE] Technology",
       "cat0Desc": "[TRANSLATE] Software licences, cloud platforms, and digital infrastructure.",
       "cat1Label": "[TRANSLATE] Logistics",
@@ -1953,10 +1949,9 @@
       "s2Body": "اختر الامتياز الذي يناسب احتياجات أعمالك واتبع خطوات التفعيل الخاصة بالشريك. وصول مباشر، دون وسطاء أو تأخير."
     },
     "partner": {
-      "eyebrow": "[TRANSLATE] For Organisations",
+      "eyebrow": "[TRANSLATE] Partner With Us",
       "title": "شركتكم. وأكثر من 168,000 شركة عضو.",
-      "body": "صُمم برنامج «امتيازات الأعضاء» لدعم النمو والتوسع، وتعمل غرفة أبوظبي بشكل مستمر على توسيع قاعدة الشركاء من خلال التعاون مع المؤسسات التي تشاركنا التزامنا بتقديم قيمة حقيقية وقابلة للقياس لمجتمع الأعمال في أبوظبي.",
-      "body2": "من خلال الانضمام إلى البرنامج كشريك، ستحصل على فرصة الوصول المباشر والموثوق إلى واحدة من أنشط وأكبر مجتمعات الأعمال في المنطقة — شبكة واسعة من الشركات التي تستثمر بنشاط وتبحث عن شركاء موثوقين لدعم نموها.",
+      "body": "صُمم برنامج «امتيازات الأعضاء» لدعم النمو والتوسع، وتعمل غرفة أبوظبي بشكل مستمر على توسيع قاعدة الشركاء من خلال التعاون مع المؤسسات التي تشاركنا التزامنا بتقديم قيمة حقيقية وقابلة للقياس لمجتمع الأعمال في أبوظبي. ويحصل الشركاء على وصول مباشر إلى واحدة من أنشط مجتمعات الأعمال في المنطقة، لا مجرد قائمة بريدية.",
       "deliversTitle": "ما تُقدمه الشراكة",
       "d0": "الوصول المباشر إلى أكثر من 168,000 شركة ومؤسسة معتمدة ضمن مختلف القطاعات الاقتصادية في أبوظبي",
       "d1": "حضور مشترك للعلامة التجارية عبر القنوات الرقمية لغرفة أبوظبي، وفعالياتها، ومنصاتها لإدارة علاقات الأعضاء",
@@ -2099,38 +2094,59 @@
   },
   "sustainabilityLabel": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Sustainability Label",
-      "title": "[TRANSLATE] Certify Your ESG Commitment",
-      "body": "[TRANSLATE] ADCCI's Sustainability Label certifies that your business meets defined environmental, social, and governance standards — unlocking procurement access and market credibility."
+      "title": "[TRANSLATE] Strengthen your competitiveness with the Abu Dhabi Chamber Sustainability Label"
     },
     "about": {
-      "eyebrow": "[TRANSLATE] The Label",
-      "title": "[TRANSLATE] More Than a Certificate",
-      "body": "[TRANSLATE] The ADCCI Sustainability Label is Abu Dhabi's business community's recognised ESG certification — increasingly required for government procurement, and a signal of credibility to partners and investors.",
-      "cta": "[TRANSLATE] Apply for the Label →"
+      "eyebrow": "[TRANSLATE] The Sustainability Label",
+      "title": "[TRANSLATE] A business-driven programme",
+      "body": "[TRANSLATE] The Abu Dhabi Chamber's Sustainability Label strengthens your competitiveness, resilience, and long-term growth — enabling your business to adopt practical sustainability and ESG practices that improve operational performance, strengthen your position within supply chains, and unlock new commercial and financing opportunities across local and global markets.",
+      "cta": "[TRANSLATE] Apply for the Label",
+      "tag0": "[TRANSLATE] All sectors & industries",
+      "tag1": "[TRANSLATE] Abu Dhabi & UAE-wide"
     },
     "benefits": {
-      "b0Title": "[TRANSLATE] Government Procurement Access",
-      "b0Body": "[TRANSLATE] The Label is increasingly required for government and SOE procurement tenders.",
-      "b1Title": "[TRANSLATE] Market Credibility",
-      "b1Body": "[TRANSLATE] Signal your ESG commitment to investors, partners, and customers.",
-      "b2Title": "[TRANSLATE] Regulatory Readiness",
-      "b2Body": "[TRANSLATE] Stay ahead of ESG disclosure requirements as they evolve across the UAE.",
-      "b3Title": "[TRANSLATE] Operational Improvement",
-      "b3Body": "[TRANSLATE] The certification process identifies operational efficiencies and sustainability improvements."
+      "eyebrow": "[TRANSLATE] Why Get Certified",
+      "title": "[TRANSLATE] More competitive, more future-ready",
+      "b0Title": "[TRANSLATE] Meet buyer requirements",
+      "b0Body": "[TRANSLATE] Increasingly required by large organisations and supply chains — energy, government, and corporates.",
+      "b1Title": "[TRANSLATE] Unlock commercial opportunities",
+      "b1Body": "[TRANSLATE] Improve your eligibility for contracts and partnerships.",
+      "b2Title": "[TRANSLATE] Enhance access to finance",
+      "b2Body": "[TRANSLATE] Align with the ESG expectations used in risk and financing decisions.",
+      "b3Title": "[TRANSLATE] Improve business performance",
+      "b3Body": "[TRANSLATE] Identify inefficiencies and reduce operational costs.",
+      "b4Title": "[TRANSLATE] Strengthen market credibility",
+      "b4Body": "[TRANSLATE] Position your business as reliable, responsible, and future-ready."
+    },
+    "eligibility": {
+      "body": "[TRANSLATE] Who can apply: the Sustainability Label is open to Abu Dhabi-based businesses and companies across the UAE, covering all sectors and industries. It is designed for organisations seeking to enhance their competitiveness, align with evolving market expectations, and improve their sustainability performance. Clear, practical criteria help you assess your current position, identify gaps, and take targeted steps toward improvement."
     },
     "process": {
       "eyebrow": "[TRANSLATE] How to Apply",
       "title": "[TRANSLATE] The Certification Journey",
-      "s0": "[TRANSLATE] Submit your application and ESG disclosure",
-      "s1": "[TRANSLATE] ADCCI's assessors review your submission",
-      "s2": "[TRANSLATE] Site assessment (where applicable)",
-      "s3": "[TRANSLATE] Label awarded and published in ADCCI's directory"
+      "s0Title": "[TRANSLATE] Apply",
+      "s0Body": "[TRANSLATE] Submit your application and company profile.",
+      "s1Title": "[TRANSLATE] Assess",
+      "s1Body": "[TRANSLATE] Conduct a structured sustainability assessment across key business areas.",
+      "s2Title": "[TRANSLATE] Action plan",
+      "s2Body": "[TRANSLATE] Receive a clear action plan with prioritised improvement areas.",
+      "s3Title": "[TRANSLATE] Implement",
+      "s3Body": "[TRANSLATE] Implement targeted improvements with guidance and support.",
+      "s4Title": "[TRANSLATE] Recognition",
+      "s4Body": "[TRANSLATE] Achieve recognition based on your performance level.",
+      "s5Title": "[TRANSLATE] Reassess",
+      "s5Body": "[TRANSLATE] Continue improving through periodic reassessment, progressing year on year."
+    },
+    "network": {
+      "eyebrow": "[TRANSLATE] Certified Network",
+      "title": "[TRANSLATE] A growing community of certified businesses",
+      "body": "[TRANSLATE] Certified businesses are better positioned to engage with large buyers, access new opportunities, and adapt to evolving market requirements."
     },
     "cta": {
       "title": "[TRANSLATE] Get Certified",
-      "applyCta": "[TRANSLATE] Apply Now →",
-      "learnCta": "[TRANSLATE] Download Guide →"
+      "body": "[TRANSLATE] Turn your sustainability commitments into a recognised mark. Start your application for the Abu Dhabi Chamber Sustainability Label, or talk to our team to find the right path for your business.",
+      "applyCta": "[TRANSLATE] Apply Now",
+      "learnCta": "[TRANSLATE] Talk to our team"
     }
   },
   "skea": {

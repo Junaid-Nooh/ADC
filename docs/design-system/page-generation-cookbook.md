@@ -141,6 +141,16 @@ Don't stack two of these back-to-back if both are heavy (e.g. `KeyStrengthsSecti
 
 **The root fix held.** The editorial alternatives above now exist as real, token-composed, previewable blocks (`EditorialIndex`, `HubOfferingsSection`, `MembershipComparison`, `ReceiptPanel`, `TestimonialSpotlight`, `ClosingCTASection`, `StatsBar` `centered`, the guided multi-step form) — exactly because, as predicted, every section reverts to the grid when the grid is all that exists. Keep this honest: when a new editorial composition is earned, build it as a block and register it the same PR, so the *next* page's first reach is editorial, not SaaS. The lesson is structural, not exhortative — adjectives don't fix the drift, blocks do.
 
+**The programme-detail composition (single-programme / accelerator / credential leaf).** When a leaf page presents *one* programme, accelerator, or credential (e.g. Grow → Innovate's Member Privileges, Sustainability Label), don't reach for a default template stamp — compose this named sequence on **`DetailPageTemplate`** (it's the PATTERN-LEDGER "Programme-detail composition" entry, born in sub-run 3c):
+
+1. **Hero** — title-only, real atmospheric `imageSrc`, one CTA.
+2. **Promise / who-it's-for** — **`EditorialAboutSection`** (the two-image editorial about): club "what it is" + "who can apply" into its two columns, with fact tags. A *single-item* `ProgrammeStrip` reads sparse here (big empty column) — don't use it for the opener.
+3. **What you get / why** — **`KeyStrengthsSection`** (the image-bearing glass accordion) for category or "why choose us" differentiator sets; honest empty states ride each item's `tag` (e.g. "Coming Soon"). A bare **`EditorialIndex`** numbered list reads as unfinished for image-worthy sets — reserve `EditorialIndex` for genuinely flat, image-less point lists.
+4. **How to apply** — **`ProcessStepsSection`** (horizontal sequence, text-only steps fine), never a numbered card grid.
+5. **A varied close** — a content-specific moment (an audience pivot, a **`LogoMarquee`** certified-network strip, …) then **`ClosingCTASection`**. Vary it; never a reflexive dark CTA band.
+
+This is a *composition*, not a new block — the library already covers every role, so codifying the sequence (not inventing a near-duplicate) is the fix. It supersedes the wireframe Innovate leaves; reuse it for the next single-programme page.
+
 **Process.** Run the steal-like-an-artist matrix per section, pick an editorial composition, reskin into the language, run the Purpose test, build it as a reusable block, codify it. The matrix supplies *what good looks like*; this section supplies *what to stop doing*.
 
 ---

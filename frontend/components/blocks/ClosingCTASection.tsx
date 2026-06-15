@@ -1,6 +1,7 @@
 import Button from '../Button';
 import TextLink from '../TextLink';
 import SectionHeader from '../SectionHeader';
+import IconStar from '../IconStar';
 import AsymmetricImageGrid from './AsymmetricImageGrid';
 
 /** Reused atmospheric trio — override per page; see HUMAN-TASKS for bespoke imagery. */
@@ -14,6 +15,12 @@ export interface ClosingCTASectionProps {
   eyebrow?: string;
   title: string;
   body?: string;
+  /** Optional second standfirst paragraph, rendered directly under `body`. */
+  body2?: string;
+  /** Small label above the checklist (e.g. "What partnership delivers"). */
+  checklistTitle?: string;
+  /** Star-bulleted supporting points, rendered between the copy and the CTAs. */
+  checklist?: string[];
   primaryCta?: { label: string; href?: string };
   secondaryCta?: { label: string; href?: string };
   /** Three-image collage. Defaults to a reused atmospheric trio. */
@@ -31,6 +38,9 @@ export default function ClosingCTASection({
   eyebrow,
   title,
   body,
+  body2,
+  checklistTitle,
+  checklist,
   primaryCta,
   secondaryCta,
   images = DEFAULT_IMAGES,
@@ -42,7 +52,29 @@ export default function ClosingCTASection({
         <AsymmetricImageGrid images={images} alts={imageAlts} />
 
         <div className="flex flex-col gap-8">
-          <SectionHeader eyebrow={eyebrow} title={title} body={body} size="xl" />
+          <div>
+            <SectionHeader eyebrow={eyebrow} title={title} body={body} size="xl" />
+            {body2 && (
+              <p className="text-body-lg font-light text-foreground-muted mt-4">{body2}</p>
+            )}
+          </div>
+
+          {checklist && checklist.length > 0 && (
+            <div>
+              {checklistTitle && (
+                <h3 className="text-body-md font-medium mb-4">{checklistTitle}</h3>
+              )}
+              <ul className="flex flex-col gap-4" aria-label={checklistTitle}>
+                {checklist.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <IconStar size={12} className="shrink-0 mt-1 text-brand" />
+                    <span className="text-body-md text-foreground-muted">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {(primaryCta || secondaryCta) && (
             <div className="flex items-center gap-4 flex-wrap">
               {primaryCta && (

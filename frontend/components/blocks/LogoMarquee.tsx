@@ -1,13 +1,15 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
 // continuous loop — linear easing exception per animation rules (@/lib/motion)
-import ImagePlaceholder from '../ImagePlaceholder';
+import Image from 'next/image';
 import Link from 'next/link';
 
 interface LogoItem {
   id: string;
   label: string;
   href?: string;
+  /** Real logo asset. When present the tile renders the mark; otherwise the label renders as a bare wordmark. */
+  imageSrc?: string;
   imageLabel?: string;
 }
 
@@ -18,20 +20,33 @@ interface LogoMarqueeProps {
   fade?: boolean;
 }
 
+// Bare editorial treatment — no cards, no shadows. Marks rest in muted ink and
+// lift to full strength when the rail is hovered (group-hover), so the strip
+// reads as a quiet directory rather than a boxed SaaS logo wall.
+const TILE =
+  'flex shrink-0 items-center opacity-60 grayscale transition-[opacity,filter] duration-300 group-hover:opacity-100 group-hover:grayscale-0';
+
 function LogoTile({ item }: { item: LogoItem }) {
-  const tile = (
-    <div className="h-20 w-40 shrink-0 bg-glass-gray-35 rounded-pill flex items-center justify-center">
-      <ImagePlaceholder className="h-full w-full rounded-pill" label={item.imageLabel ?? item.label} />
-    </div>
+  const mark = item.imageSrc ? (
+    <Image
+      src={item.imageSrc}
+      alt={item.label}
+      width={180}
+      height={40}
+      className="h-10 w-auto object-contain"
+    />
+  ) : (
+    <span className="text-heading-1 text-foreground whitespace-nowrap">{item.label}</span>
   );
+
   if (item.href) {
     return (
-      <Link href={item.href} aria-label={item.label}>
-        {tile}
+      <Link href={item.href} aria-label={item.label} className={TILE}>
+        {mark}
       </Link>
     );
   }
-  return tile;
+  return <div className={TILE}>{mark}</div>;
 }
 
 export default function LogoMarquee({
@@ -45,23 +60,22 @@ export default function LogoMarquee({
   const doubled = shouldAnimate ? [...items, ...items] : items;
 
   return (
-    <section
-      className={`relative page-x section-y-sm overflow-hidden ${fade ? 'bg-fade-h' : ''}`}
-      aria-label={ariaLabel}
-    >
+    <section className="group page-x section-y-sm" aria-label={ariaLabel}>
       {shouldAnimate ? (
-        <motion.div
-          className="flex gap-8 w-max"
-          initial={{ x: 0 }}
-          animate={{ x: '-50%' }}
-          transition={{ duration: 40, ease: 'linear', repeat: Infinity }}
-        >
-          {doubled.map((item, i) => (
-            <LogoTile key={`${item.id}-${i}`} item={item} />
-          ))}
-        </motion.div>
+        <div className={`relative overflow-hidden ${fade ? 'marquee-fade-x' : ''}`.trim()}>
+          <motion.div
+            className="flex w-max items-center gap-16"
+            initial={{ x: 0 }}
+            animate={{ x: '-50%' }}
+            transition={{ duration: 40, ease: 'linear', repeat: Infinity }}
+          >
+            {doubled.map((item, i) => (
+              <LogoTile key={`${item.id}-${i}`} item={item} />
+            ))}
+          </motion.div>
+        </div>
       ) : (
-        <div className="flex gap-8 flex-wrap">
+        <div className="flex flex-wrap items-center justify-center gap-16">
           {items.map((item) => (
             <LogoTile key={item.id} item={item} />
           ))}
