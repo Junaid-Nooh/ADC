@@ -20,6 +20,7 @@ export default async function PolicyAgendaPage({ params }: { params: Promise<{ l
     <DetailPageTemplate
       hero={{
         title: t('hero.title'),
+        body: t('hero.body'),
         // Interim atmospheric stand-in — see HUMAN-TASKS (Policy Agenda hero image).
         imageSrc: '/images/about/about-page-bg.png',
         cta: { label: t('cta.groupsCta'), href: `/${locale}/grow/shape-policy/working-groups` },

@@ -21,6 +21,7 @@ export default async function MemberPrivilegesPage({ params }: { params: Promise
     <DetailPageTemplate
       hero={{
         title: t('hero.title'),
+        body: t('hero.body'),
         // Interim atmospheric stand-in — see HUMAN-TASKS (Member Privileges hero image).
         imageSrc: '/images/placeholders/membership-hero.png',
         cta: { label: t('intro.browseCta'), href: '/membership' },

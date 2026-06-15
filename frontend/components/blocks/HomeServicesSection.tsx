@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { transitions, EASING } from "@/lib/motion";
 import {
+  CROSSHAIR_CONTENT_INSET,
   CROSSHAIR_END_OFFSET,
   CROSSHAIR_STAR_HALF,
   CROSSHAIR_TRACK_CLASS,
@@ -186,7 +187,7 @@ export default function HomeServicesSection({
         <div
           className="absolute inset-y-0 flex items-center"
           style={{
-            insetInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${CROSSHAIR_STAR_HALF}px)`,
+            insetInlineEnd: CROSSHAIR_CONTENT_INSET,
             width: `${DESC_ZONE_OFFSET - CROSSHAIR_STAR_HALF}px`,
           }}
           aria-hidden="true"
@@ -210,7 +211,7 @@ export default function HomeServicesSection({
       {/* ── Service info — title | description | arrows ──────────────────────── */}
       <div
         className="relative z-20 mt-10 page-x-start flex items-center gap-12 min-h-20"
-        style={{ paddingInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${CROSSHAIR_STAR_HALF}px)` }}
+        style={{ paddingInlineEnd: CROSSHAIR_CONTENT_INSET }}
       >
         {/* Title */}
         <AnimatePresence mode="wait" initial={false}>

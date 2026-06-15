@@ -1,12 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import { HubPageTemplate } from '@/components/templates';
 import { Cpu, Factory, Truck, Leaf, Ship, HeartPulse } from 'lucide-react';
-import AffiliateSpotlightSection from '@/components/blocks/AffiliateSpotlightSection';
 import {
   SectorReportsSection,
   ProcessStepsSection,
   TestimonialSpotlight,
   RequestInterestForm,
+  LeadStory,
 } from '@/components/blocks';
 
 export default async function InternationalOpportunitiesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -45,32 +45,28 @@ export default async function InternationalOpportunitiesPage({ params }: { param
     >
       <section id="explore" className="page-x section-y-lg bg-surface">
         <div className="flex flex-col gap-16 lg:gap-24">
-          <AffiliateSpotlightSection
+          <LeadStory
             embedded
-            variant="light-editorial"
-            bgImage="/images/arbitrateAD/arbitrate-about-2.png"
+            image="/images/arbitrateAD/arbitrate-about-2.png"
             eyebrow={t('spotlights.s0Eyebrow')}
             title={t('spotlights.s0Title')}
-            subtitle={t('spotlights.s0Subtitle')}
-            description={t('spotlights.s0Body')}
+            standfirst={t('spotlights.s0Body')}
             tags={[t('spotlights.s0Tag0'), t('spotlights.s0Tag1'), t('spotlights.s0Tag2')]}
-            learnMoreLabel={t('spotlights.s0Cta')}
-            learnMoreHref={L('/grow/connect/trade-missions')}
-            panelSide="end"
+            ctaLabel={t('spotlights.s0Cta')}
+            href={L('/grow/connect/trade-missions')}
+            imageSide="end"
           />
 
-          <AffiliateSpotlightSection
+          <LeadStory
             embedded
-            variant="light-editorial"
-            bgImage="/images/arbitratead-offerings.png"
+            image="/images/arbitratead-offerings.png"
             eyebrow={t('spotlights.s1Eyebrow')}
             title={t('spotlights.s1Title')}
-            subtitle={t('spotlights.s1Subtitle')}
-            description={t('spotlights.s1Body')}
+            standfirst={t('spotlights.s1Body')}
             tags={[t('spotlights.s1Tag0'), t('spotlights.s1Tag1'), t('spotlights.s1Tag2')]}
-            learnMoreLabel={t('spotlights.s1Cta')}
-            learnMoreHref={L('/grow/connect/global-tenders')}
-            panelSide="start"
+            ctaLabel={t('spotlights.s1Cta')}
+            href={L('/grow/connect/global-tenders')}
+            imageSide="start"
           />
         </div>
       </section>

@@ -18,6 +18,12 @@ interface CarouselProps {
   gap?: string;
   /** Hide the built-in nav buttons when you supply external controls via CarouselNav. */
   hideNav?: boolean;
+  /**
+   * Right-bleed pattern: items run past the parent's end padding to the true edge
+   * (default `true`). Pass `false` to keep the rail inside its container so the last
+   * card clips at the container's end edge — e.g. capped to the vertical line.
+   */
+  bleed?: boolean;
   className?: string;
 }
 
@@ -30,6 +36,7 @@ const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carousel(
     itemWidth = 280,
     gap = "gap-6",
     hideNav = false,
+    bleed = true,
     className = "",
   },
   ref,
@@ -58,10 +65,12 @@ const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carousel(
     >
       <div
         ref={scrollRef}
-        className={`flex ${gap} overflow-x-auto pb-2 carousel-bleed snap-x snap-mandatory scrollbar-none`}
+        className={`flex ${gap} overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-none ${
+          bleed ? "carousel-bleed" : ""
+        }`}
       >
         {children}
-        <div className="carousel-trail" aria-hidden="true" />
+        {bleed && <div className="carousel-trail" aria-hidden="true" />}
       </div>
 
       {!hideNav && (

@@ -9,14 +9,9 @@ export default function HubTemplateDemo() {
         title: 'Our affiliates',
         body: 'Seven specialised affiliates supporting every dimension of business growth.',
       }}
-      anchors={[
-        { id: 'arbitratead', label: 'arbitrateAD', href: '#arbitratead' },
-        { id: 'skea', label: 'SKEA', href: '#skea' },
-        { id: 'adybc', label: 'ADYBC', href: '#adybc' },
-        { id: 'efa', label: 'EFA', href: '#efa' },
-      ]}
       closingCta={{
         title: 'Want to learn more?',
+        body: 'Tell us about your business and we’ll point you to the right team.',
         primaryCta: { label: 'Contact us', href: '#' },
         secondaryCta: { label: 'Apply', href: '#' },
       }}

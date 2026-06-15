@@ -19,6 +19,7 @@ export default function DetailTemplateDemo() {
       }}
       closingCta={{
         title: 'Need to file a case?',
+        body: 'Our team will walk you through the process and connect you with the right tribunal.',
         primaryCta: { label: 'Get started', href: '#' },
       }}
     >

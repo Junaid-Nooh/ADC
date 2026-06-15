@@ -1,12 +1,4 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import Button from "@/components/Button";
-import IconArrow from "@/components/IconArrow";
-import { spring, transitions } from "@/lib/motion";
+import StoryRowIndex from "./StoryRowIndex";
 
 export interface ImpactStoryItem {
   id: string;
@@ -23,128 +15,29 @@ interface HomeImpactStoriesSectionProps {
   items: ImpactStoryItem[];
 }
 
-// ── Single story row ───────────────────────────────────────────────────────
-
-function StoryRow({
-  item,
-  index,
-  isLast,
-  reduced,
-}: {
-  item: ImpactStoryItem;
-  index: number;
-  isLast: boolean;
-  reduced: boolean | null;
-}) {
-  const [imageHovered, setImageHovered] = useState(false);
-
-  // Default and expanded image widths (px) — kept as JS constants because
-  // Framer Motion animates between numeric values; these are layout values,
-  // not design tokens.
-  const IMG_W_DEFAULT = 288;
-  const IMG_W_HOVER = 420;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: reduced ? 0 : 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={
-        reduced ? { duration: 0 } : { ...transitions.modal, delay: index * 0.1 }
-      }
-      className={`flex flex-col sm:flex-row  gap-6 py-6 ${!isLast ? "border-b border-divider" : ""}`}
-    >
-      {/* ── Category label ──────────────────────────────── */}
-      <div className="w-36 shrink-0">
-        <p className="text-body-sm text-foreground-muted leading-snug">
-          {item.category}
-        </p>
-      </div>
-
-      {/* ── Expandable image ────────────────────────────── */}
-      <motion.div
-        onMouseEnter={() => setImageHovered(true)}
-        onMouseLeave={() => setImageHovered(false)}
-        animate={{
-          width: !reduced && imageHovered ? IMG_W_HOVER : IMG_W_DEFAULT,
-        }}
-        transition={reduced ? { duration: 0 } : spring}
-        className="relative h-44 shrink-0 overflow-hidden rounded-media cursor-pointer"
-      >
-        <Image
-          src={item.imageSrc}
-          alt={item.headline}
-          fill
-          className="object-cover object-center"
-        />
-      </motion.div>
-
-      {/* ── Story headline ──────────────────────────────── */}
-      {/* max-w-[340px]: Figma-specified cap to prevent wide headlines from colliding with the arrow button */}
-      <div className="flex-1 max-w-[340px] flex flex-col justify-between">
-        <Link href={item.href} className="group focus-visible:outline-none">
-          <h3 className="text-[16px] sm:text-[20px] text-foreground group-hover:text-brand transition-colors duration-200">
-            {item.headline}
-          </h3>
-        </Link>
-        {/* ── Arrow button: opacity overlay for blue bg ──── */}
-        <Link
-          href={item.href}
-          aria-label={item.headline}
-          className="relative w-11 h-11 shrink-0 rounded-full border border-divider flex items-center justify-center group overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 min-h-[44px]"
-        >
-          {/* Blue overlay — opacity-based per animation rules (no bg-color animation) */}
-          <span
-            className="absolute inset-0 bg-brand opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-full"
-            aria-hidden="true"
-          />
-          <IconArrow direction="end" size={16} className="relative z-10 text-foreground group-hover:text-surface transition-colors" />
-        </Link>
-      </div>
-    </motion.div>
-  );
-}
-
-// ── Section ────────────────────────────────────────────────────────────────
-
+/**
+ * Homepage impact strip ("Real Business. Real Results.") — a thin adapter over the
+ * shared {@link StoryRowIndex}. Maps each story's `category` to the row's leading
+ * label and paints `bg-surface z-[20]` so the strip covers the global line track.
+ */
 export default function HomeImpactStoriesSection({
   title,
   cta,
-  ctaHref = "/whats-on/news",
+  ctaHref = "/whats-on/media/news",
   items,
 }: HomeImpactStoriesSectionProps) {
-  const reduced = useReducedMotion();
-
   return (
-    <section className="relative z-[20] bg-surface page-x section-y-md">
-      {/* Section header — title left, CTA right */}
-      <div className="flex items-center justify-between mb-12">
-        <motion.h2
-          initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={reduced ? { duration: 0 } : transitions.modal}
-          className="text-display-0 text-foreground"
-        >
-          {title}
-        </motion.h2>
-        <Button variant="outline-dark" size="sm" href={ctaHref}>
-          {cta}
-        </Button>
-      </div>
-
-      {/* Story rows */}
-      <div>
-        {items.map((item, i) => (
-          <StoryRow
-            key={item.id}
-            item={item}
-            index={i}
-            isLast={i === items.length - 1}
-            reduced={reduced}
-          />
-        ))}
-      </div>
-    </section>
+    <StoryRowIndex
+      className="relative z-[20] bg-surface"
+      header={{ title }}
+      cta={{ label: cta, href: ctaHref }}
+      items={items.map((i) => ({
+        id: i.id,
+        label: i.category,
+        headline: i.headline,
+        imageSrc: i.imageSrc,
+        href: i.href,
+      }))}
+    />
   );
 }

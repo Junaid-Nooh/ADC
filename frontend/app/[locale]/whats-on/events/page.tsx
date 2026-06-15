@@ -1,96 +1,109 @@
 import { getTranslations } from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import ClosingCTASection from '@/components/blocks/ClosingCTASection';
-import Card from '@/components/Card';
-import Button from '@/components/Button';
+import { HubPageTemplate } from '@/components/templates';
+import { LeadStory, StoryRowIndex, LatestNewsEventsSection } from '@/components/blocks';
+import type { StoryRowItem } from '@/components/blocks';
 
-const EVENTS = [0, 1, 2, 3] as const;
+// Atmospheric stand-ins — real ADCCI event photography to be supplied (HUMAN-TASK).
+// One image per slot; nothing repeats down the page.
+const HERO_IMAGE = '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png';
+const NEXT_UP_IMAGE = '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png';
+const UPCOMING_IMAGES = [
+  '/images/home/event-summit-01.png',
+  '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png',
+  '/images/arbitrateAD/events/event-business-connect-london-118928.png',
+  '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png',
+  '/images/home/event-summit-02.png',
+  '/images/home/event-summit-03.png',
+  '/images/about/about-page-01.png',
+  '/images/about/about-page-02.png',
+  '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png',
+  '/images/home/event-summit-01.png',
+];
+const ARCHIVE_IMAGES = [
+  '/images/home/event-summit-02.png',
+  '/images/home/event-summit-03.png',
+  '/images/about/about-page-01.png',
+  '/images/about/about-page-02.png',
+];
 
-export default async function EventsPage() {
-  const t = await getTranslations('events');
+export default async function EventsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'events' });
+
+  const L = (p: string) => `/${locale}${p}`;
+  const detailHref = L('/whats-on/events/abu-dhabi-business-week');
+
+  // Upcoming = the home "What's On" card carousel format (e1–e8; e0 is the lead).
+  const upcoming = Array.from({ length: 8 }, (_, idx) => {
+    const i = idx + 1;
+    return {
+      type: t(`e${i}Type`),
+      title: t(`e${i}Title`),
+      date: t(`e${i}Date`),
+      location: t(`e${i}Location`),
+      imageSrc: UPCOMING_IMAGES[idx % UPCOMING_IMAGES.length],
+      href: detailHref,
+    };
+  });
+
+  // From the archive = a row list (pe0–pe3 → the archive index).
+  const archive: StoryRowItem[] = [0, 1, 2, 3].map((i) => ({
+    id: `pe${i}`,
+    label: t(`pe${i}Date`),
+    headline: t(`pe${i}Title`),
+    meta: `${t(`pe${i}Type`)} · ${t(`pe${i}Location`)}`,
+    imageSrc: ARCHIVE_IMAGES[i % ARCHIVE_IMAGES.length],
+    imageAlt: t(`pe${i}Title`),
+    href: detailHref,
+  }));
 
   return (
-    <>
-      <Navbar />
-
-      <PageHero
-        eyebrow={t('hero.eyebrow')}
-        title={t('hero.title')}
-        body={t('hero.body')}
-        size="md"
-        imageLabel="ADCCI Events"
+    <HubPageTemplate
+      heroSize="full"
+      hero={{
+        // full hero = title only (the title carries the descriptive line); no eyebrow/body per design-system.md
+        title: t('hero.title'),
+        imageSrc: HERO_IMAGE,
+        showCrosshair: true,
+      }}
+      closingCta={{
+        title: t('cta.title'),
+        body: t('cta.body'),
+        primaryCta: { label: t('cta.joinCta'), href: L('/membership') },
+        secondaryCta: { label: t('cta.calendarCta'), href: L('/whats-on/events/upcoming') },
+      }}
+    >
+      {/* Next up — the headline event, given real weight */}
+      <LeadStory
+        eyebrow={t('e0Date')}
+        title={t('e0Title')}
+        standfirst={t('featured.standfirst')}
+        tags={[t('featured.label'), t('e0Type'), t('e0Location')]}
+        image={NEXT_UP_IMAGE}
+        imageAlt={t('e0Title')}
+        href={detailHref}
+        ctaLabel={t('featured.cta')}
       />
 
-      {/* Filter bar */}
-      <div className="sticky top-0 z-40 bg-white/90 backdrop-blur-sm border-b border-black/8 page-x flex gap-3 overflow-x-auto py-4">
-        {(['all', 'conferences', 'workshops', 'missions', 'networking', 'webinars'] as const).map((f) => (
-          <button
-            key={f}
-            className="text-[13px] px-4 py-1.5 rounded-full border border-black/15 text-black/60 hover:text-black whitespace-nowrap transition-colors"
-          >
-            {t(`filter.${f}`)}
-          </button>
-        ))}
-      </div>
-
-      {/* Upcoming events */}
-      <section className="relative page-x py-24 border-b border-black/8">
-        <div className="flex items-end justify-between mb-10">
-          <SectionHeader eyebrow={t('upcoming.eyebrow')} title={t('upcoming.title')} />
-          <Button variant="outline-dark" size="sm" href="/whats-on/events/upcoming">
-            {t('upcoming.cta')}
-          </Button>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {EVENTS.map((i) => (
-            <Card
-              key={i}
-              variant="event"
-              badge={t(`e${i}Type`)}
-              title={t(`e${i}Title`)}
-              date={t(`e${i}Date`)}
-              location={t(`e${i}Location`)}
-              imageLabel={t(`e${i}Type`)}
-              href="/whats-on/events"
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Past events */}
-      <section className="relative page-x py-24 border-b border-black/8 bg-black/[0.02]">
-        <div className="flex items-end justify-between mb-10">
-          <SectionHeader eyebrow={t('past.eyebrow')} title={t('past.title')} />
-          <Button variant="outline-dark" size="sm" href="/whats-on/events/past">
-            {t('past.cta')}
-          </Button>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {[0, 1, 2].map((i) => (
-            <Card
-              key={i}
-              variant="event"
-              badge="Past"
-              title={`Past Event ${i + 1}`}
-              date="2025"
-              location="Abu Dhabi"
-              imageLabel="Past Event"
-              href="/whats-on/events/past"
-            />
-          ))}
-        </div>
-      </section>
-
-      <ClosingCTASection
-        title={t('cta.title')}
-        primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
-        secondaryCta={{ label: t('cta.calendarCta'), href: '/events' }}
+      {/* Upcoming — home "What's On" card carousel (line-free variant) */}
+      <LatestNewsEventsSection
+        fullHeight={false}
+        showCrosshair={false}
+        eyebrow={t('upcoming.title')}
+        title={t('upcoming.title')}
+        viewAllHref={L('/whats-on/events/upcoming')}
+        viewAllLabel={t('upcoming.cta')}
+        prevAriaLabel={t('upcoming.prevAriaLabel')}
+        nextAriaLabel={t('upcoming.nextAriaLabel')}
+        items={upcoming}
       />
 
-      <Footer />
-    </>
+      {/* From the archive — row list (shape change again) */}
+      <StoryRowIndex
+        header={{ eyebrow: t('past.eyebrow'), title: t('past.title'), body: t('past.body') }}
+        cta={{ label: t('past.cta'), href: L('/whats-on/events/past') }}
+        items={archive}
+      />
+    </HubPageTemplate>
   );
 }

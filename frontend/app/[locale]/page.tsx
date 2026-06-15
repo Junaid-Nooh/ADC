@@ -159,7 +159,12 @@ export default async function HomePage({
         ]}
       />
 
-      <GlobalLatestNewsEvents locale={locale} eyebrow={t("events.eyebrow")} />
+      <GlobalLatestNewsEvents
+        locale={locale}
+        eyebrow={t("events.eyebrow")}
+        viewAllHref={`/${locale}/whats-on/events`}
+        viewAllLabel={t("events.cta")}
+      />
 
       {/* Editorial card: title + 3D glass icon + one line of copy + View Report pill. No tag/meta —
           the 3D glass renders cycle via the GLASS_ICONS fallback (sphere → atom → grid). */}
@@ -183,28 +188,28 @@ export default async function HomePage({
       <HomeImpactStoriesSection
         title={t("impact.title")}
         cta={t("impact.cta")}
-        ctaHref={`/${locale}/whats-on/news`}
+        ctaHref={`/${locale}/whats-on/media/news`}
         items={[
           {
             id: "s0",
             category: t("impact.s0Category"),
             headline: t("impact.s0Title"),
             imageSrc: "/images/home/event-summit-01.png",
-            href: `/${locale}/whats-on/news`,
+            href: `/${locale}/whats-on/media/news`,
           },
           {
             id: "s1",
             category: t("impact.s1Category"),
             headline: t("impact.s1Title"),
             imageSrc: "/images/home/event-summit-02.png",
-            href: `/${locale}/whats-on/news`,
+            href: `/${locale}/whats-on/media/news`,
           },
           {
             id: "s2",
             category: t("impact.s2Category"),
             headline: t("impact.s2Title"),
             imageSrc: "/images/home/event-summit-03.png",
-            href: `/${locale}/whats-on/news`,
+            href: `/${locale}/whats-on/media/news`,
           },
         ]}
       />

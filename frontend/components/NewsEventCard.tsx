@@ -57,7 +57,7 @@ export default function NewsEventCard({
       <div className="border-t border-divider pt-3 flex items-start justify-between">
         <div className="text-ui-md text-foreground-subtle leading-snug">
           <p>{date}</p>
-          <p>{location}</p>
+          {location && <p>{location}</p>}
         </div>
         <span className="text-foreground-subtle group-hover:text-foreground transition-colors ms-3 mt-0.5 shrink-0">
           <IconArrow direction="end" size={12} />

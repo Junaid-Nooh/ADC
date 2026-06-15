@@ -17,3 +17,10 @@ export const CROSSHAIR_STAR_INSET = `calc(${CROSSHAIR_END_OFFSET} - ${CROSSHAIR_
 
 // Width of the right-side track segment: from the star's tip to the logical end edge.
 export const CROSSHAIR_RIGHT_TRACK_W = `calc(${CROSSHAIR_END_OFFSET} - ${CROSSHAIR_STAR_HALF}px)`;
+
+// Content end inset — the canonical "stop at the line" value. A content column
+// (carousel rail, nav arrows, a service-info row) padded by this on the end side
+// stops at the star's left tip, just shy of the vertical line, leaving the star +
+// right track in a clean gutter. Apply as `paddingInlineEnd` / `insetInlineEnd` on
+// any block that should align to the crosshair line, paired with `page-x-start`.
+export const CROSSHAIR_CONTENT_INSET = `calc(${CROSSHAIR_END_OFFSET} + ${CROSSHAIR_STAR_HALF}px)`;

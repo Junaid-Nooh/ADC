@@ -4,12 +4,22 @@ import SectionHeader from '@/components/SectionHeader';
 import StatsBar from '@/components/blocks/StatsBar';
 import CTABanner from '@/components/blocks/CTABanner';
 import TextLink from '@/components/TextLink';
+import FilterTabs from '@/components/FilterTabs';
 import {
   NewsletterBlock,
   FAQSection,
   LogoMarquee,
   CardGrid,
   MasonryCardGrid,
+  EditorialCardGrid,
+  CoverCardGrid,
+  ResourceList,
+  FilteredListing,
+  ArchiveIndex,
+  MediaGallery,
+  LeadStory,
+  ArticleBody,
+  EventDetailMeta,
   DirectoryGrid,
   ProcessStepsSection,
   RequestInterestForm,
@@ -123,7 +133,7 @@ export default function BlocksPage() {
         />
       </Section>
 
-      <Section title="MasonryCardGrid" description="The Connect listing block: Pinterest-style multi-column flow with an optional sticky left-rail header. Two card treatments — a borderless image card (image on top, content below) and a filled brand-accent card — mixed on an alternating rhythm (every 3rd → accent) unless an item sets `variant`. Image cards cycle varied aspect ratios for a true masonry stagger. Used for opportunity / tender / destination listings (Global Tenders, Trade Missions).">
+      <Section title="MasonryCardGrid" description="The opportunity/tender listing block (sibling of EditorialCardGrid — that one for date-led editorial listings, this one for opportunity/tender). Pinterest-style multi-column flow with an optional sticky left-rail header. Two card treatments — a borderless image card and a filled brand-accent card — mixed on an alternating rhythm (every 3rd → accent) unless an item sets `variant`. Image cards cycle varied aspect ratios for a true masonry stagger. Used for opportunity / tender / destination listings (Global Tenders, Trade Missions).">
         <MasonryCardGrid
           header={{ eyebrow: 'Illustrative', title: 'Opportunities in focus' }}
           items={[
@@ -132,6 +142,160 @@ export default function BlocksPage() {
             { id: '2', badge: 'Closes 15 Jul 2026', title: 'Renewable energy co-investment', location: 'GCC', image: '/images/arbitrateAD/arbitrate-about-1.png', ctaLabel: 'View details', href: '#' },
           ]}
         />
+      </Section>
+
+      <Section title="EditorialCardGrid" description="The canonical editorial listing grid: a uniform two-up (or three-up) flow of large 'broadsheet' cards — date kicker, display-scale title, optional 'by {author}', excerpt, foot meta (reading time / location), and a read link. Which fields render is driven by the variant's `fields` map (lib/editorial-variants.ts). Uniform, not masonry — sibling of MasonryCardGrid (which keeps mixed-height + accent cards for opportunity/tender listings). Consumed by What's On → News, Events, Publications, Resources.">
+        <EditorialCardGrid
+          header={{ eyebrow: 'Newsroom', title: 'More stories' }}
+          fields={{ date: true, author: true, type: true, location: false, excerpt: true, readingTime: true }}
+          authorLabel="by"
+          readLinkLabel="Read article"
+          items={[
+            { id: '0', date: '15 May 2025', type: 'Insights', title: "Abu Dhabi's non-oil economy grows 8.2% in Q1", author: 'Business Environment Intelligence', excerpt: 'The quarterly bulletin highlights key growth sectors and investment trends across the emirate.', readingTime: '3 min read', image: '/images/arbitrateAD/world-map.png', href: '#' },
+            { id: '1', date: '10 May 2025', type: 'News', title: 'arbitrateAD joins International Arbitration Council', author: 'ADCCI Newsroom', excerpt: "Abu Dhabi's arbitration centre is accepted as a member of the global council.", readingTime: '2 min read', image: '/images/arbitrateAD/arbitrate-about-1.png', href: '#' },
+          ]}
+        />
+      </Section>
+
+      <Section title="CoverCardGrid" description="The cover listing variant for publications and reports: portrait aspect-[3/4] cover, type tag, title, and a 'date · {n} pages' meta line, in a 3-up grid. Sibling of EditorialCardGrid (broadsheet) and MasonryCardGrid (opportunity). Borderless — lift via cover + shadow. CoverCard is server-renderable; the grid owns motion.">
+        <CoverCardGrid
+          readLinkLabel="Read publication"
+          items={[
+            { id: '0', title: 'Abu Dhabi Economic Bulletin — Q1 2025', type: 'Economic Bulletin', date: 'May 2025', pageCount: '48 pages', image: '/images/about/about-page-01.png', href: '#' },
+            { id: '1', title: 'Private Sector Contribution to Non-Oil GDP', type: 'Research Paper', date: 'April 2025', pageCount: '32 pages', image: '/images/about/about-page-02.png', href: '#' },
+            { id: '2', title: 'Manufacturing Sector Policy Brief 2025', type: 'Policy Brief', date: 'March 2025', pageCount: '16 pages', image: '/images/arbitrateAD/world-map.png', href: '#' },
+          ]}
+        />
+      </Section>
+
+      <Section title="ResourceList" description="The link/document listing variant: light rows (title + meta · format chip · download/open) separated by internal hairline rules, no cover art. The whole row is the single click target; outbound links carry ↗ and open in a new tab, documents show a download glyph. Consumed by What's On → Resources.">
+        <ResourceList
+          downloadLabel="Download"
+          openLabel="Open"
+          items={[
+            { id: '0', title: 'ADCCI Annual Report 2024', meta: 'Report · 2025', format: 'PDF', href: '#' },
+            { id: '1', title: 'Business Environment Survey Dataset', meta: 'Report · 2025', format: 'XLSX', href: '#' },
+            { id: '2', title: 'UAE Federal Trade Portal', meta: 'External resource', format: 'Link', href: 'https://u.ae/en', external: true },
+          ]}
+        />
+      </Section>
+
+      <Section title="FilteredListing + FilterBar" description="The live, in-column listing orchestrator (try the pills — they filter on click, no Apply button). One section: header → FilterBar → index rendered by `layout` (cards / rows / cover / resources), filtered live via useFacetFilter with an honest empty state. A facet whose items resolve to a single value collapses. Consumed by News, Upcoming, Publications, Reports, Resources.">
+        <FilteredListing
+          layout="cards"
+          items={[
+            { id: '0', date: '15 Jun 2025', type: 'Conference', title: 'Abu Dhabi Business Summit 2025', location: 'ADNEC', image: '/images/arbitrateAD/events/event-abudhabi-business-week-5dd39b.png', href: '#', facets: { format: ['Conference'] } },
+            { id: '1', date: '28 May 2025', type: 'Workshop', title: 'Sustainability Label Certification Workshop', location: 'ADCCI HQ', image: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png', href: '#', facets: { format: ['Workshop'] } },
+            { id: '2', date: '10 Jun 2025', type: 'Trade Mission', title: 'Business Mission to India', location: 'Mumbai & Delhi', image: '/images/arbitrateAD/events/event-business-connect-london-118928.png', href: '#', facets: { format: ['Trade Mission'] } },
+          ]}
+          fields={{ date: true, author: false, type: true, location: true, excerpt: false, readingTime: false }}
+          authorLabel="by"
+          readLinkLabel="View event"
+          facetDefs={[{ id: 'format', label: 'Format' }]}
+          allLabel="All"
+          emptyText="Nothing matches these filters yet."
+        />
+      </Section>
+
+      <Section title="ArchiveIndex + YearSpine" description="The past-events archive shell: a narrow sticky year spine (real #year anchor links + scroll-spy highlight) beside type pills and a year-grouped editorial index. Live type filtering drops empty years from the spine; no lead feature (an archive is for browsing). The narrow rail does real work — the sanctioned exception to the no-dead-void rule.">
+        <ArchiveIndex
+          typeFacet={{ id: 'type', label: 'Type' }}
+          allLabel="All"
+          spineAriaLabel="Jump to year"
+          emptyText="Nothing matches these filters yet."
+          items={[
+            { id: '0', year: '2025', dateBlock: { primary: 'Nov' }, title: 'Abu Dhabi Economic Forum 2025', meta: 'Conference · ADNEC', image: '/images/home/event-summit-01.png', href: '#', facets: { type: ['Conference'] } },
+            { id: '1', year: '2025', dateBlock: { primary: 'Oct' }, title: 'SME Digital Transformation Workshop', meta: 'Workshop · ADCCI HQ', image: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png', href: '#', facets: { type: ['Workshop'] } },
+            { id: '2', year: '2024', dateBlock: { primary: 'Dec' }, title: 'Abu Dhabi Investment Forum 2024', meta: 'Conference · ADNEC', image: '/images/home/event-summit-02.png', href: '#', facets: { type: ['Conference'] } },
+            { id: '3', year: '2024', dateBlock: { primary: 'Jun' }, title: 'Business Delegation to Singapore', meta: 'Trade Mission · Singapore', image: '/images/arbitrateAD/world-map.png', href: '#', facets: { type: ['Trade Mission'] } },
+          ]}
+        />
+      </Section>
+
+      <Section title="MediaGallery" description="The editorial photo-archive block: a full-width masonry of real photography with hover captions that opens into an accessible lightbox (keyboard nav, focus return, body-scroll lock, RTL-flipped arrows, reduced-motion guarded). Varied aspect ratios + staggered column offsets give a true masonry stagger. The first reach for any image archive (event recaps, milestones) — consumed by What's On → Gallery.">
+        <MediaGallery
+          prevAriaLabel="Previous photo"
+          nextAriaLabel="Next photo"
+          closeAriaLabel="Close gallery viewer"
+          items={[
+            { src: '/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png', alt: 'Trade summit', caption: 'On the floor at a global trade summit', date: 'Conferences' },
+            { src: '/images/home/event-summit-01.png', alt: 'Chamber forum', caption: 'Delegates convene at a chamber forum', date: 'Events' },
+            { src: '/images/arbitrateAD/events/event-chamber-hq-workshop-2028e5.png', alt: 'Working session', caption: 'A working session at chamber headquarters', date: 'Workshops' },
+            { src: '/images/about/about-page-01.png', alt: 'Between sessions', caption: 'Members in conversation between sessions', date: 'Networking' },
+            { src: '/images/home/event-summit-02.png', alt: 'Main stage', caption: 'Panel discussion on the main stage', date: 'Events' },
+            { src: '/images/arbitrateAD/world-map.png', alt: 'Global markets', caption: 'Connecting Abu Dhabi to global markets', date: 'Trade missions' },
+          ]}
+        />
+      </Section>
+
+      <Section title="LeadStory" description="The single editorial spotlight block: an oversized image with scrim-backed category pills overlaid at its foot, a neutral date eyebrow, a display-scale headline, a standfirst, and a primary button (only the button is the click target) + an optional secondary external link. Asymmetric 7/5 at desktop, stacked on mobile. `embedded` drops the section wrapper so callers can stack several; the `spotlight` variant outsizes the headline. Serves What's On leads AND affiliate / opportunity spotlights — supersedes the retired AffiliateSpotlightSection.">
+        <LeadStory
+          eyebrow="20 May 2025"
+          title="ADCCI signs MoU with Singapore Business Federation"
+          standfirst="Abu Dhabi Chamber of Commerce and Industry has signed a Memorandum of Understanding with the Singapore Business Federation, opening new trade corridors between the UAE and Singapore."
+          tags={['Latest', 'Press Release', 'Abu Dhabi']}
+          image="/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png"
+          href="#"
+          ctaLabel="Read the full story"
+          secondaryCta={{ label: 'Visit website', href: '#' }}
+        />
+      </Section>
+
+      <Section title="FilterTabs" description="Quiet editorial filter — a single underline tab row, the restrained alternative to a heavy filter bar. One animated underline tracks the active control; a control that could only ever hold one value collapses (renders nothing). Presentational selector this slice — wiring to a live feed is a HUMAN-TASK.">
+        <FilterTabs
+          ariaLabel="Filter news by category"
+          options={[
+            { value: 'all', label: 'All' },
+            { value: 'news', label: 'News' },
+            { value: 'insights', label: 'Insights' },
+            { value: 'press', label: 'Press Releases' },
+            { value: 'stories', label: 'Member Stories' },
+          ]}
+        />
+      </Section>
+
+      <Section title="ArticleBody" description="The typographic long-form treatment for a news article or event recap. A wide lead image over a constrained reading measure (max-w-prose) with kicker, larger standfirst, byline, body paragraphs and an optional brand-edged pull-quote. The antidote to an unstyled content dump on detail pages.">
+        <ArticleBody
+          kicker="Press Release · 20 May 2025"
+          byline="ADCCI Newsroom · 4 min read"
+          standfirst="Abu Dhabi Chamber of Commerce and Industry has signed a Memorandum of Understanding with the Singapore Business Federation, opening new trade corridors between the UAE and Singapore."
+          image="/images/arbitrateAD/events/event-global-trade-summit-5dd39b.png"
+          paragraphs={[
+            'The agreement establishes a framework for joint trade missions, shared market intelligence, and a referral channel for members of both organisations.',
+            'Singapore is among Abu Dhabi’s fastest-growing non-oil trade partners, and the MoU formalises a relationship built through sector delegations over the past two years.',
+          ]}
+          pullQuote="Open corridors, not just memoranda — the test is the deals members close through them."
+        />
+      </Section>
+
+      <Section title="EventDetailMeta" description="The calm raised rail beside an event recap/registration. Same family, two emphases: upcoming leads with date + a primary register button (add-to-calendar as a secondary link); past reframes to a quiet 'concluded' status with a recap link. Surface lift via bg-surface-raised + shadow, no hairline edge.">
+        <div className="grid gap-8 md:grid-cols-2">
+          <EventDetailMeta
+            variant="upcoming"
+            title="Event Details"
+            dateLabel="Date"
+            timeLabel="Time"
+            venueLabel="Venue"
+            date="12–15 Oct 2026"
+            time="09:00 – 17:00 GST"
+            venue="ADNEC, Abu Dhabi"
+            registerLabel="Register to attend"
+            registerHref="#"
+            calendarLabel="Add to calendar"
+            calendarHref="#"
+          />
+          <EventDetailMeta
+            variant="past"
+            title="Event Details"
+            dateLabel="Date"
+            venueLabel="Venue"
+            date="Nov 2025"
+            venue="ADNEC, Abu Dhabi"
+            statusLabel="This event has concluded."
+            recapLabel="View the gallery"
+            recapHref="#"
+          />
+        </div>
       </Section>
 
       <Section title="DirectoryGrid" description="Identity directory — a responsive grid of named entities (councils, partners, member orgs). Tiles lift via surface + soft shadow (no hairline edge); each shows a real logo when supplied, otherwise an honest two-letter monogram (never a fabricated mark). Linked tiles wrap in next/link with a focus ring. The first reach for a names-only directory where no per-item body or image exists.">

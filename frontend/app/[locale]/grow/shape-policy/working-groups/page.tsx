@@ -25,6 +25,7 @@ export default async function WorkingGroupsPage({ params }: { params: Promise<{ 
     <DetailPageTemplate
       hero={{
         title: t('hero.title'),
+        body: t('hero.body'),
         // Interim atmospheric stand-in — see HUMAN-TASKS (Working Groups hero image).
         imageSrc: '/images/home/support-bg.png',
         cta: { label: t('cta.joinCta'), href: `/${locale}/membership` },

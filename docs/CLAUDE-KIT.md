@@ -14,9 +14,12 @@ Every Claude Code session on this repo starts with an automatic context briefing
 
 1. **Start work** — create a branch with a Conventional Commits name (`feat/...`, `chore/...`, `docs/...`)
 2. **Build with Claude** — describe what you want; Claude plans before touching 3+ files, respects the layered architecture, and never hardcodes strings or direction-specific CSS
-3. **Gate before PR** — run `/pr-gate`; it chains every applicable check automatically based on what changed
-4. **Open the PR** — Claude posts a structured review via `/pr-review`; CRITICAL-tier diffs get a second pass from the `deep-reviewer` Opus agent
-5. **Cleanup** — run `/git-cleanup` after merge; it deletes the branch locally and remotely and prunes stale refs
+3. **Ship** — run `/ship`; it commits everything, gates, opens the PR, runs the review fix-loop autonomously until clean, merges to main, and cleans up — pausing only when a decision is needed
+
+Or step-by-step if you prefer manual control:
+- **Gate before PR** — run `/pr-gate`; it chains every applicable check automatically based on what changed
+- **Open the PR** — Claude posts a structured review via `/pr-review`; CRITICAL-tier diffs get a second pass from the `deep-reviewer` Opus agent
+- **Cleanup** — run `/git-cleanup` after merge; it deletes the branch locally and remotely and prunes stale refs
 
 **Non-negotiables for this project (bilingual EN/AR):**
 - All user-visible strings go through `t('key')` — no hardcoded text ever
@@ -61,6 +64,7 @@ Invoke any skill by typing `/skill-name` in the Claude Code prompt. Skills are s
 
 | Skill | Invoke | What it does |
 |---|---|---|
+| `ship` | `/ship` | **End-to-end PR pipeline.** Commit + push → pr-gate (git-sync if stale) → fix issues autonomously → open PR → pr-review fix-loop until clean → merge to main → git-cleanup. Pauses and confers only when a fix requires a decision. |
 | `git-cleanup` | `/git-cleanup` | Post-merge cleanup: switches to base, pulls, deletes merged branch locally and remotely, prunes stale refs. Won't touch protected branches. |
 | `git-sync` | `/git-sync` | Rebases current branch on the base branch. Stashes uncommitted changes automatically. |
 | `git-pull` | `/git-pull` | Pulls latest from remote. Fast-forwards base; reports how far behind feature branches are. |

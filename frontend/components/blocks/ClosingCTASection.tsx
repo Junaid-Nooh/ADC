@@ -14,7 +14,8 @@ const DEFAULT_IMAGES: [string, string, string] = [
 export interface ClosingCTASectionProps {
   eyebrow?: string;
   title: string;
-  body?: string;
+  /** Required standfirst — a closing CTA always pairs its title with a line of copy. */
+  body: string;
   /** Optional second standfirst paragraph, rendered directly under `body`. */
   body2?: string;
   /** Small label above the checklist (e.g. "What partnership delivers"). */

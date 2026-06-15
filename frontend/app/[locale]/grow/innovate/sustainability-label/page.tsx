@@ -36,6 +36,7 @@ export default async function SustainabilityLabelPage({ params }: { params: Prom
     <DetailPageTemplate
       hero={{
         title: t('hero.title'),
+        body: t('hero.body'),
         // Interim atmospheric stand-in — see HUMAN-TASKS (Sustainability Label hero image).
         imageSrc: '/images/about/about-page-bg.png',
         cta: { label: t('about.cta'), href: '/contact' },

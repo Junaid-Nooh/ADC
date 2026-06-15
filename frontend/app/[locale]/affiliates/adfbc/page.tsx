@@ -40,7 +40,7 @@ export default async function AdfbcPage() {
         { label: t('stats.s2Label'), value: t('stats.s2Value') },
         { label: t('stats.s3Label'), value: t('stats.s3Value') },
       ]} />
-      <ClosingCTASection title={t('cta.title')} primaryCta={{ label: t('cta.joinCta'), href: '/contact' }} secondaryCta={{ label: t('cta.backCta'), href: '/network' }} />
+      <ClosingCTASection title={t('cta.title')} body={t('cta.body')} primaryCta={{ label: t('cta.joinCta'), href: '/contact' }} secondaryCta={{ label: t('cta.backCta'), href: '/network' }} />
       <Footer />
     </>
   );

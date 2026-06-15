@@ -15,10 +15,21 @@ interface HeroProps {
   secondaryCta?: { label: string; href?: string };
   showCrosshair?: boolean;
   crosshairVertical?: boolean;
+  /**
+   * Glass-panel hero (e.g. an editorial lead-as-hero): full-bleed image + a
+   * frosted glass content card. Omit `logoSrc` for editorial leads.
+   */
+  panel?: { logoSrc?: string; logoAlt?: string; logoWidth?: number; logoHeight?: number };
+  /** Side the glass panel sits on (logical — flips in RTL). Default `start`. */
+  panelSide?: 'start' | 'end';
+  /** Image-resilience treatment for panel heroes over unpredictable photos. */
+  panelScrim?: boolean;
 }
 
 interface ListingPageTemplateProps {
   hero: HeroProps;
+  /** Hero height. Defaults to `md`. `lg` (70vh) suits a glass-panel lead-hero. */
+  heroSize?: 'md' | 'lg' | 'full';
   filtersSlot?: ReactNode;
   children: ReactNode;
   paginationSlot?: ReactNode;
@@ -26,6 +37,7 @@ interface ListingPageTemplateProps {
 
 export default function ListingPageTemplate({
   hero,
+  heroSize = 'md',
   filtersSlot,
   children,
   paginationSlot,
@@ -33,7 +45,7 @@ export default function ListingPageTemplate({
   return (
     <>
       <Navbar />
-      <PageHero {...hero} size="md" />
+      <PageHero {...hero} size={heroSize} />
       {filtersSlot}
       {/* bg-page: warm off-white floor so white listing cards lift via surface + shadow */}
       <main className="bg-page">{children}</main>

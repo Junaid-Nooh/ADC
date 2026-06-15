@@ -234,11 +234,23 @@
       "item7Type": "[TRANSLATE] Workshop",
       "item7Title": "[TRANSLATE] Arbitration Training for In-House Counsel",
       "item7Date": "[TRANSLATE] 1 Dec 2026",
-      "item7Location": "[TRANSLATE] Abu Dhabi"
+      "item7Location": "[TRANSLATE] Abu Dhabi",
+      "item8Type": "[TRANSLATE] Forum",
+      "item8Title": "[TRANSLATE] Family Business Forum 2026",
+      "item8Date": "[TRANSLATE] 8 Dec 2026",
+      "item8Location": "[TRANSLATE] ADCCI HQ, Abu Dhabi",
+      "item9Type": "[TRANSLATE] Networking",
+      "item9Title": "[TRANSLATE] Year-End Members' Majlis",
+      "item9Date": "[TRANSLATE] 15 Dec 2026",
+      "item9Location": "[TRANSLATE] Abu Dhabi"
     },
     "form": {
       "optional": "[TRANSLATE] (optional)",
       "errorSummary": "[TRANSLATE] Please fix the following:"
+    },
+    "filters": {
+      "all": "[TRANSLATE] All",
+      "empty": "[TRANSLATE] Nothing matches these filters yet."
     }
   },
   "home": {
@@ -669,7 +681,8 @@
   },
   "workingGroups": {
     "hero": {
-      "title": "[TRANSLATE] Working groups — your industry's voice in Abu Dhabi's economic policy."
+      "title": "[TRANSLATE] Working groups — your industry's voice in Abu Dhabi's economic policy.",
+      "body": "[TRANSLATE] Join a sector working group to share frontline insight and help steer the policies that affect your industry."
     },
     "intro": {
       "eyebrow": "[TRANSLATE] How it works",
@@ -719,21 +732,72 @@
   },
   "gallery": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Media Gallery",
-      "title": "[TRANSLATE] Moments That Define the Chamber",
-      "body": "[TRANSLATE] A visual archive of ADCCI's events, milestones, and the people who make Abu Dhabi's business community exceptional."
+      "title": "[TRANSLATE] A visual archive of the moments that define the Chamber",
+      "body": "[TRANSLATE] Photo highlights from forums, signings, delegations, and member gatherings across the year."
     },
-    "filter": {
-      "all": "[TRANSLATE] All",
-      "events": "[TRANSLATE] Events",
-      "leadership": "[TRANSLATE] Leadership",
-      "milestones": "[TRANSLATE] Milestones",
-      "programmes": "[TRANSLATE] Programmes"
+    "filters": {
+      "eventLabel": "[TRANSLATE] Event"
+    },
+    "grid": {
+      "eyebrow": "[TRANSLATE] Media gallery",
+      "title": "[TRANSLATE] Moments from across the Chamber",
+      "body": "[TRANSLATE] Events, milestones, and the community behind Abu Dhabi's private sector. Select an image to view it full-screen."
+    },
+    "lightbox": {
+      "prevAria": "[TRANSLATE] Previous photo",
+      "nextAria": "[TRANSLATE] Next photo",
+      "closeAria": "[TRANSLATE] Close gallery viewer"
+    },
+    "items": {
+      "g0Caption": "[TRANSLATE] On the floor at a global trade summit",
+      "g0Context": "[TRANSLATE] Conferences",
+      "g1Caption": "[TRANSLATE] Delegates convene at a chamber forum",
+      "g1Context": "[TRANSLATE] Events",
+      "g2Caption": "[TRANSLATE] A working session at chamber headquarters",
+      "g2Context": "[TRANSLATE] Workshops",
+      "g3Caption": "[TRANSLATE] Members in conversation between sessions",
+      "g3Context": "[TRANSLATE] Networking",
+      "g4Caption": "[TRANSLATE] A keynote address to the business community",
+      "g4Context": "[TRANSLATE] Conferences",
+      "g5Caption": "[TRANSLATE] Panel discussion on the main stage",
+      "g5Context": "[TRANSLATE] Events",
+      "g6Caption": "[TRANSLATE] Connecting Abu Dhabi to global markets",
+      "g6Context": "[TRANSLATE] Trade missions",
+      "g7Caption": "[TRANSLATE] A business connect reception abroad",
+      "g7Context": "[TRANSLATE] Trade missions",
+      "g8Caption": "[TRANSLATE] Recognising the community's achievements",
+      "g8Context": "[TRANSLATE] Milestones",
+      "g9Caption": "[TRANSLATE] An evening summit reception",
+      "g9Context": "[TRANSLATE] Events",
+      "g10Caption": "[TRANSLATE] Exploring the Chamber's programmes",
+      "g10Context": "[TRANSLATE] Programmes",
+      "g11Caption": "[TRANSLATE] Behind the scenes at a member briefing",
+      "g11Context": "[TRANSLATE] Workshops"
+    },
+    "press": {
+      "eyebrow": "[TRANSLATE] Media & press",
+      "title": "[TRANSLATE] Working on a story?",
+      "body": "[TRANSLATE] Request photography, press releases, interviews, or accreditation — our media team will respond directly.",
+      "point0": "[TRANSLATE] High-resolution event photography",
+      "point1": "[TRANSLATE] Official press releases and statements",
+      "point2": "[TRANSLATE] Interview and spokesperson facilitation",
+      "point3": "[TRANSLATE] Press accreditation for chamber events",
+      "assurance": "[TRANSLATE] We typically respond to media enquiries within one business day.",
+      "nameLabel": "[TRANSLATE] Full name",
+      "orgLabel": "[TRANSLATE] Publication or organisation",
+      "emailLabel": "[TRANSLATE] Email address",
+      "messageLabel": "[TRANSLATE] How can we help?",
+      "submit": "[TRANSLATE] Send enquiry",
+      "successTitle": "[TRANSLATE] Enquiry received",
+      "successBody": "[TRANSLATE] Thank you — our media team will be in touch within one business day.",
+      "requiredMsg": "[TRANSLATE] This field is required",
+      "invalidEmailMsg": "[TRANSLATE] Enter a valid email address"
     },
     "cta": {
       "title": "[TRANSLATE] Join the Chamber",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "contactCta": "[TRANSLATE] Media Enquiries →"
+      "body": "[TRANSLATE] Be part of the moments that define Abu Dhabi's business calendar. Become a member to attend and exhibit, or contact our media team for event imagery.",
+      "joinCta": "[TRANSLATE] Become a Member",
+      "contactCta": "[TRANSLATE] Media Enquiries"
     }
   },
   "partners": {
@@ -1027,6 +1091,7 @@
     "apply": {
       "hero": {
         "title": "[TRANSLATE] Join over 150,000 businesses that have chosen Abu Dhabi Chamber as their gateway to the emirate's most powerful business network.",
+        "body": "[TRANSLATE] Complete your application in a few minutes — choose a tier, tell us about your business, and unlock member services right away.",
         "imageLabel": "[TRANSLATE] Apply for membership"
       },
       "stepperAriaLabel": "[TRANSLATE] Application progress",
@@ -1219,6 +1284,7 @@
     },
     "cta": {
       "title": "[TRANSLATE] Your Growth Starts Here",
+      "body": "[TRANSLATE] Whether you're ready to join or still weighing your options, we'll point you to the right place. Become a member, or explore the services built around your business.",
       "joinCta": "[TRANSLATE] Become a Member →",
       "servicesCta": "[TRANSLATE] Explore Services →"
     }
@@ -1280,29 +1346,38 @@
   "events": {
     "hero": {
       "eyebrow": "[TRANSLATE] What's On",
-      "title": "[TRANSLATE] Events That Move Business Forward",
-      "body": "[TRANSLATE] Conferences, workshops, trade missions, and networking events — curated for Abu Dhabi's business community."
-    },
-    "filter": {
-      "all": "[TRANSLATE] All Events",
-      "conferences": "[TRANSLATE] Conferences",
-      "workshops": "[TRANSLATE] Workshops",
-      "missions": "[TRANSLATE] Trade Missions",
-      "networking": "[TRANSLATE] Networking",
-      "webinars": "[TRANSLATE] Webinars"
+      "title": "[TRANSLATE] The Calendar Behind Abu Dhabi’s Economy",
+      "body": "[TRANSLATE] Conferences, trade missions, workshops, and the networking that turns a year of introductions into signed business.",
+      "cta": "[TRANSLATE] See what's on"
     },
     "featured": {
-      "eyebrow": "[TRANSLATE] Featured Event"
+      "eyebrow": "[TRANSLATE] Featured Event",
+      "badge": "[TRANSLATE] Featured",
+      "standfirst": "[TRANSLATE] Three days of keynotes, sector roundtables, and matchmaking that set Abu Dhabi's commercial agenda for the year ahead.",
+      "cta": "[TRANSLATE] View event details",
+      "label": "[TRANSLATE] Next Up"
+    },
+    "card": {
+      "byLabel": "[TRANSLATE] by",
+      "readLink": "[TRANSLATE] View event"
+    },
+    "filters": {
+      "statusLabel": "[TRANSLATE] Status",
+      "formatLabel": "[TRANSLATE] Format"
     },
     "upcoming": {
       "eyebrow": "[TRANSLATE] Upcoming",
       "title": "[TRANSLATE] What's Coming Up",
-      "cta": "[TRANSLATE] View All Upcoming →"
+      "body": "[TRANSLATE] Browse every confirmed forum, workshop, trade mission, and networking event on the Chamber calendar.",
+      "cta": "[TRANSLATE] View All Upcoming",
+      "prevAriaLabel": "[TRANSLATE] Previous upcoming events",
+      "nextAriaLabel": "[TRANSLATE] Next upcoming events"
     },
     "past": {
       "eyebrow": "[TRANSLATE] Past Events",
       "title": "[TRANSLATE] From the Archive",
-      "cta": "[TRANSLATE] View All Past Events →"
+      "body": "[TRANSLATE] Recaps, outcomes, and photography from recent ADCCI gatherings.",
+      "cta": "[TRANSLATE] View All Past Events"
     },
     "e0Type": "[TRANSLATE] Conference",
     "e0Date": "[TRANSLATE] 15 Jun 2025",
@@ -1320,11 +1395,162 @@
     "e3Date": "[TRANSLATE] 20 May 2025",
     "e3Title": "[TRANSLATE] Member Networking Evening — Q2",
     "e3Location": "[TRANSLATE] Abu Dhabi",
+    "pe0Type": "[TRANSLATE] Conference",
+    "pe0Date": "[TRANSLATE] Nov 2025",
+    "pe0Title": "[TRANSLATE] Abu Dhabi Economic Forum 2025",
+    "pe0Location": "[TRANSLATE] ADNEC, Abu Dhabi",
+    "pe1Type": "[TRANSLATE] Workshop",
+    "pe1Date": "[TRANSLATE] Oct 2025",
+    "pe1Title": "[TRANSLATE] SME Digital Transformation Workshop",
+    "pe1Location": "[TRANSLATE] ADCCI HQ, Abu Dhabi",
+    "pe2Type": "[TRANSLATE] Trade Mission",
+    "pe2Date": "[TRANSLATE] Sep 2025",
+    "pe2Title": "[TRANSLATE] Business Delegation to Riyadh",
+    "pe2Location": "[TRANSLATE] Riyadh, Saudi Arabia",
+    "pe3Type": "[TRANSLATE] Networking",
+    "pe3Date": "[TRANSLATE] Jul 2025",
+    "pe3Title": "[TRANSLATE] Summer Members' Majlis",
+    "pe3Location": "[TRANSLATE] Abu Dhabi",
+    "pe4Type": "[TRANSLATE] Conference",
+    "pe4Date": "[TRANSLATE] May 2025",
+    "pe4Title": "[TRANSLATE] Sustainability & Trade Summit",
+    "pe4Location": "[TRANSLATE] Yas Island, Abu Dhabi",
+    "pe5Type": "[TRANSLATE] Workshop",
+    "pe5Date": "[TRANSLATE] Mar 2025",
+    "pe5Title": "[TRANSLATE] Export Documentation Masterclass",
+    "pe5Location": "[TRANSLATE] ADCCI HQ, Abu Dhabi",
+    "detail": {
+      "title": "[TRANSLATE] Abu Dhabi Business Week 2026",
+      "kicker": "[TRANSLATE] Conference · 12–15 Oct 2026",
+      "metaTitle": "[TRANSLATE] Event Details",
+      "dateLabel": "[TRANSLATE] Date",
+      "timeLabel": "[TRANSLATE] Time",
+      "venueLabel": "[TRANSLATE] Venue",
+      "date": "[TRANSLATE] 12–15 Oct 2026",
+      "time": "[TRANSLATE] 09:00 – 17:00 GST",
+      "venue": "[TRANSLATE] ADNEC, Abu Dhabi",
+      "registerCta": "[TRANSLATE] Register to attend",
+      "calendarCta": "[TRANSLATE] Add to calendar",
+      "backCta": "[TRANSLATE] Back to Events",
+      "byline": "[TRANSLATE] ADCCI Events Team",
+      "standfirst": "[TRANSLATE] Abu Dhabi Business Week brings together founders, investors, and policymakers for four days of keynotes, sector roundtables, and curated matchmaking across the emirate's priority industries.",
+      "para0": "[TRANSLATE] Now in its flagship edition, Business Week anchors the chamber's autumn calendar with a programme spanning trade, sustainability, and the digital economy. Delegates move between main-stage sessions and smaller working tables built around specific sectors and markets.",
+      "para1": "[TRANSLATE] The matchmaking programme pairs visiting delegations with Abu Dhabi members ahead of the event, so meetings are booked before the doors open rather than left to chance on the floor.",
+      "para2": "[TRANSLATE] Members attend at no cost with priority access to roundtables; non-members can register for a day pass. Full agenda, speaker list, and registration close dates are published closer to the event.",
+      "pullQuote": "[TRANSLATE] Business Week is where a year of introductions turns into signed agreements.",
+      "share": {
+        "label": "[TRANSLATE] Share",
+        "linkedin": "[TRANSLATE] LinkedIn",
+        "x": "[TRANSLATE] X",
+        "email": "[TRANSLATE] Email"
+      }
+    },
+    "agenda": {
+      "eyebrow": "[TRANSLATE] Upcoming",
+      "title": "[TRANSLATE] The Calendar Ahead",
+      "registerCta": "[TRANSLATE] Register"
+    },
+    "archive": {
+      "eyebrow": "[TRANSLATE] Past Events",
+      "title": "[TRANSLATE] From the Archive",
+      "spineAria": "[TRANSLATE] Jump to year"
+    },
+    "recap": {
+      "cta": "[TRANSLATE] Read the recap"
+    },
+    "stats": {
+      "ariaLabel": "[TRANSLATE] ADCCI events by the numbers",
+      "s0Label": "[TRANSLATE] Delegates a year",
+      "s0Value": "12K+",
+      "s0Desc": "[TRANSLATE] Across conferences, missions, and majlis",
+      "s1Label": "[TRANSLATE] Sectors convened",
+      "s1Value": "40+",
+      "s1Desc": "[TRANSLATE] From trade to the digital economy",
+      "s2Label": "[TRANSLATE] Agreements signed",
+      "s2Value": "85",
+      "s2Desc": "[TRANSLATE] On the floor at chamber events in 2025",
+      "s3Label": "[TRANSLATE] Partner markets",
+      "s3Value": "30+",
+      "s3Desc": "[TRANSLATE] Reached through trade delegations"
+    },
+    "programme": {
+      "eyebrow": "[TRANSLATE] Programme",
+      "title": "[TRANSLATE] Four Days, One Agenda",
+      "d0Time": "[TRANSLATE] Day 1 · 12 Oct",
+      "d0Title": "[TRANSLATE] Opening & Keynotes",
+      "d0Body": "[TRANSLATE] Leadership addresses and the year's economic outlook set the tone on the main stage.",
+      "d1Time": "[TRANSLATE] Day 2 · 13 Oct",
+      "d1Title": "[TRANSLATE] Sector Roundtables",
+      "d1Body": "[TRANSLATE] Closed-door working tables across trade, sustainability, and the digital economy.",
+      "d2Time": "[TRANSLATE] Day 3 · 14 Oct",
+      "d2Title": "[TRANSLATE] Matchmaking Day",
+      "d2Body": "[TRANSLATE] Pre-booked introductions pair visiting delegations with Abu Dhabi members.",
+      "d3Time": "[TRANSLATE] Day 4 · 15 Oct",
+      "d3Title": "[TRANSLATE] Closing & Signings",
+      "d3Body": "[TRANSLATE] Agreements are formalised and the next cycle of collaborations is announced."
+    },
+    "related": {
+      "eyebrow": "[TRANSLATE] Keep Exploring",
+      "title": "[TRANSLATE] More Events"
+    },
     "cta": {
-      "title": "[TRANSLATE] Don't Miss What's Coming",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "calendarCta": "[TRANSLATE] Full Calendar →"
-    }
+      "title": "[TRANSLATE] Never Miss What's Next",
+      "body": "[TRANSLATE] From flagship forums to closed-door trade missions, ADCCI members get early access and a standing seat at the table. Join the Chamber, or browse the full calendar to plan your year.",
+      "joinCta": "[TRANSLATE] Become a Member",
+      "calendarCta": "[TRANSLATE] Full Calendar"
+    },
+    "e4Type": "[TRANSLATE] Conference",
+    "e4Date": "[TRANSLATE] 25 Jun 2025",
+    "e4Title": "[TRANSLATE] Digital Economy Forum",
+    "e4Location": "[TRANSLATE] ADGM, Abu Dhabi",
+    "e5Type": "[TRANSLATE] Workshop",
+    "e5Date": "[TRANSLATE] 02 Jul 2025",
+    "e5Title": "[TRANSLATE] Export Compliance Workshop",
+    "e5Location": "[TRANSLATE] ADCCI HQ, Abu Dhabi",
+    "e6Type": "[TRANSLATE] Networking",
+    "e6Date": "[TRANSLATE] 09 Jul 2025",
+    "e6Title": "[TRANSLATE] Founders & Investors Mixer",
+    "e6Location": "[TRANSLATE] Abu Dhabi",
+    "e7Type": "[TRANSLATE] Trade Mission",
+    "e7Date": "[TRANSLATE] 16 Jul 2025",
+    "e7Title": "[TRANSLATE] Business Mission to Japan — Tokyo",
+    "e7Location": "[TRANSLATE] Tokyo, Japan",
+    "e8Type": "[TRANSLATE] Forum",
+    "e8Date": "[TRANSLATE] 23 Jul 2025",
+    "e8Title": "[TRANSLATE] Family Business Forum 2025",
+    "e8Location": "[TRANSLATE] ADCCI HQ, Abu Dhabi",
+    "e9Type": "[TRANSLATE] Workshop",
+    "e9Date": "[TRANSLATE] 30 Jul 2025",
+    "e9Title": "[TRANSLATE] AI for Small Business Bootcamp",
+    "e9Location": "[TRANSLATE] Hub71, Abu Dhabi",
+    "e10Type": "[TRANSLATE] Networking",
+    "e10Date": "[TRANSLATE] 06 Aug 2025",
+    "e10Title": "[TRANSLATE] Women in Business Breakfast",
+    "e10Location": "[TRANSLATE] Abu Dhabi",
+    "pe6Type": "[TRANSLATE] Conference",
+    "pe6Date": "[TRANSLATE] Dec 2024",
+    "pe6Title": "[TRANSLATE] Abu Dhabi Investment Forum 2024",
+    "pe6Location": "[TRANSLATE] ADNEC, Abu Dhabi",
+    "pe7Type": "[TRANSLATE] Workshop",
+    "pe7Date": "[TRANSLATE] Sep 2024",
+    "pe7Title": "[TRANSLATE] Trade Finance Workshop",
+    "pe7Location": "[TRANSLATE] ADCCI HQ, Abu Dhabi",
+    "pe8Type": "[TRANSLATE] Trade Mission",
+    "pe8Date": "[TRANSLATE] Jun 2024",
+    "pe8Title": "[TRANSLATE] Business Delegation to Singapore",
+    "pe8Location": "[TRANSLATE] Singapore",
+    "pe9Type": "[TRANSLATE] Networking",
+    "pe9Date": "[TRANSLATE] Mar 2024",
+    "pe9Title": "[TRANSLATE] Spring Members' Majlis",
+    "pe9Location": "[TRANSLATE] Abu Dhabi",
+    "pe10Type": "[TRANSLATE] Conference",
+    "pe10Date": "[TRANSLATE] Nov 2023",
+    "pe10Title": "[TRANSLATE] Abu Dhabi Economic Forum 2023",
+    "pe10Location": "[TRANSLATE] ADNEC, Abu Dhabi",
+    "pe11Type": "[TRANSLATE] Workshop",
+    "pe11Date": "[TRANSLATE] May 2023",
+    "pe11Title": "[TRANSLATE] SME Growth Masterclass",
+    "pe11Location": "[TRANSLATE] ADCCI HQ, Abu Dhabi"
   },
   "news": {
     "hero": {
@@ -1332,15 +1558,10 @@
       "title": "[TRANSLATE] Insights from Abu Dhabi's Business Community",
       "body": "[TRANSLATE] Chamber news, member stories, market analysis, and policy updates — straight from ADCCI."
     },
-    "filter": {
-      "all": "[TRANSLATE] All",
-      "news": "[TRANSLATE] News",
-      "insights": "[TRANSLATE] Insights",
-      "pressReleases": "[TRANSLATE] Press Releases",
-      "memberStories": "[TRANSLATE] Member Stories"
-    },
     "featured": {
-      "eyebrow": "[TRANSLATE] Latest"
+      "eyebrow": "[TRANSLATE] Latest",
+      "badge": "[TRANSLATE] Latest",
+      "cta": "[TRANSLATE] Read the full story"
     },
     "n0Type": "[TRANSLATE] Press Release",
     "n0Date": "[TRANSLATE] 20 May 2025",
@@ -1350,19 +1571,97 @@
     "n1Date": "[TRANSLATE] 15 May 2025",
     "n1Title": "[TRANSLATE] Abu Dhabi's Non-Oil Economy Grows 8.2% in Q1 2025",
     "n1Body": "[TRANSLATE] ADCCI's Business Environment Intelligence team releases quarterly economic bulletin highlighting key growth sectors and investment trends.",
+    "n1Author": "[TRANSLATE] Business Environment Intelligence",
+    "n1ReadTime": "[TRANSLATE] 3 min read",
     "n2Type": "[TRANSLATE] News",
     "n2Date": "[TRANSLATE] 10 May 2025",
     "n2Title": "[TRANSLATE] arbitrateAD Joins International Arbitration Council",
     "n2Body": "[TRANSLATE] arbitrateAD, Abu Dhabi's International Arbitration Centre, has been accepted as a member of the International Arbitration Council.",
+    "n2Author": "[TRANSLATE] ADCCI Newsroom",
+    "n2ReadTime": "[TRANSLATE] 2 min read",
     "n3Type": "[TRANSLATE] Member Story",
     "n3Date": "[TRANSLATE] 05 May 2025",
     "n3Title": "[TRANSLATE] How Al Noor Trading Used ADCCI's Network to Enter Three New Markets",
     "n3Body": "[TRANSLATE] CEO Khalid Al Noor shares how the Chamber's trade missions and market intelligence reports helped their business expand beyond the UAE.",
+    "n3Author": "[TRANSLATE] Member Stories",
+    "n3ReadTime": "[TRANSLATE] 5 min read",
+    "card": {
+      "byLabel": "[TRANSLATE] by",
+      "readLink": "[TRANSLATE] Read article"
+    },
+    "filters": {
+      "typeLabel": "[TRANSLATE] Type",
+      "yearLabel": "[TRANSLATE] Year"
+    },
+    "article": {
+      "kicker": "[TRANSLATE] Press Release · 20 May 2025",
+      "byline": "[TRANSLATE] ADCCI Newsroom · 4 min read",
+      "standfirst": "[TRANSLATE] Abu Dhabi Chamber of Commerce and Industry has signed a Memorandum of Understanding with the Singapore Business Federation, opening new trade corridors between the UAE and Singapore.",
+      "para0": "[TRANSLATE] The agreement, signed at the chamber's headquarters, establishes a framework for joint trade missions, shared market intelligence, and a referral channel for members of both organisations seeking partners in the other market.",
+      "para1": "[TRANSLATE] Singapore is among Abu Dhabi's fastest-growing non-oil trade partners, and the MoU formalises a relationship that has built steadily through sector delegations over the past two years.",
+      "para2": "[TRANSLATE] Members will be able to request introductions to Singapore-based counterparts through the chamber's matchmaking programme, with the first joint delegation expected in the next quarter.",
+      "pullQuote": "[TRANSLATE] Open corridors, not just memoranda — the test is the deals members close through them.",
+      "backCta": "[TRANSLATE] Back to News",
+      "share": {
+        "label": "[TRANSLATE] Share",
+        "linkedin": "[TRANSLATE] LinkedIn",
+        "x": "[TRANSLATE] X",
+        "email": "[TRANSLATE] Email"
+      }
+    },
+    "more": {
+      "eyebrow": "[TRANSLATE] Newsroom",
+      "title": "[TRANSLATE] More Stories"
+    },
+    "stats": {
+      "ariaLabel": "[TRANSLATE] ADCCI newsroom by the numbers",
+      "s0Label": "[TRANSLATE] Stories a year",
+      "s0Value": "320+",
+      "s0Desc": "[TRANSLATE] News, insights, and member features",
+      "s1Label": "[TRANSLATE] Sectors covered",
+      "s1Value": "40+",
+      "s1Desc": "[TRANSLATE] From trade policy to the digital economy",
+      "s2Label": "[TRANSLATE] Member features",
+      "s2Value": "60",
+      "s2Desc": "[TRANSLATE] First-hand growth stories in 2025",
+      "s3Label": "[TRANSLATE] Markets analysed",
+      "s3Value": "30+",
+      "s3Desc": "[TRANSLATE] In quarterly intelligence bulletins"
+    },
+    "related": {
+      "eyebrow": "[TRANSLATE] Keep Reading",
+      "title": "[TRANSLATE] More from the Newsroom"
+    },
     "cta": {
       "title": "[TRANSLATE] Stay Informed",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "pressEmail": "[TRANSLATE] Press Enquiries →"
-    }
+      "body": "[TRANSLATE] Chamber announcements, partnership milestones, and sharp commentary on Abu Dhabi's economy. Join the Chamber to hear it first — or reach the press office directly.",
+      "joinCta": "[TRANSLATE] Become a Member",
+      "pressEmail": "[TRANSLATE] Press Enquiries"
+    },
+    "n4Type": "[TRANSLATE] Insights",
+    "n4Date": "[TRANSLATE] 28 Apr 2025",
+    "n4Title": "[TRANSLATE] Q1 Trade Corridors Report Shows Asia Surge",
+    "n4Body": "[TRANSLATE] New data from the Business Environment Intelligence team shows Abu Dhabi trade with Asian markets growing faster than any other corridor in Q1.",
+    "n4Author": "[TRANSLATE] Business Environment Intelligence",
+    "n4ReadTime": "[TRANSLATE] 4 min read",
+    "n5Type": "[TRANSLATE] News",
+    "n5Date": "[TRANSLATE] 22 Apr 2025",
+    "n5Title": "[TRANSLATE] ADCCI Opens New Member Services Centre",
+    "n5Body": "[TRANSLATE] A dedicated member services centre opens at the chamber headquarters, consolidating licensing, certification, and advisory support under one roof.",
+    "n5Author": "[TRANSLATE] ADCCI Newsroom",
+    "n5ReadTime": "[TRANSLATE] 2 min read",
+    "n6Type": "[TRANSLATE] Member Story",
+    "n6Date": "[TRANSLATE] 18 Apr 2025",
+    "n6Title": "[TRANSLATE] From Local Workshop to Regional Exporter",
+    "n6Body": "[TRANSLATE] A family manufacturing business shares how chamber trade missions and market intelligence turned a single workshop into exports across three markets.",
+    "n6Author": "[TRANSLATE] Member Stories",
+    "n6ReadTime": "[TRANSLATE] 6 min read",
+    "n7Type": "[TRANSLATE] Press Release",
+    "n7Date": "[TRANSLATE] 12 Apr 2025",
+    "n7Title": "[TRANSLATE] Chamber and ADGM Sign Fintech Cooperation Pact",
+    "n7Body": "[TRANSLATE] The agreement establishes a referral channel and joint programming between the chamber and Abu Dhabi Global Market for fintech founders.",
+    "n7Author": "[TRANSLATE] ADCCI Newsroom",
+    "n7ReadTime": "[TRANSLATE] 3 min read"
   },
   "directory": {
     "hero": {
@@ -1421,41 +1720,109 @@
   },
   "resources": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Resources",
-      "title": "[TRANSLATE] Knowledge for Abu Dhabi's Business Community",
-      "body": "[TRANSLATE] Reports, publications, research, and guides — curated to help you make better business decisions."
+      "title": "[TRANSLATE] Knowledge for Abu Dhabi's business community",
+      "body": "[TRANSLATE] Guides, templates, and tools to help you start, run, and grow your business in Abu Dhabi."
+    },
+    "card": {
+      "byLabel": "[TRANSLATE] by",
+      "readLink": "[TRANSLATE] Open resource"
+    },
+    "filters": {
+      "kindLabel": "[TRANSLATE] Kind"
     },
     "types": {
-      "eyebrow": "[TRANSLATE] Resource Types",
-      "title": "[TRANSLATE] What's Available",
+      "eyebrow": "[TRANSLATE] Resource types",
+      "title": "[TRANSLATE] What's available",
+      "body": "[TRANSLATE] Reports, publications, and guides — curated to help you make better business decisions.",
       "t0Title": "[TRANSLATE] Economic Reports",
       "t0Body": "[TRANSLATE] Quarterly and annual economic bulletins covering Abu Dhabi's key sectors, trade data, and investment trends.",
+      "t0Cta": "[TRANSLATE] Browse reports",
       "t1Title": "[TRANSLATE] Publications",
       "t1Body": "[TRANSLATE] Research papers, policy briefs, and sector studies from ADCCI's Business Environment Intelligence team.",
+      "t1Cta": "[TRANSLATE] Browse publications",
       "t2Title": "[TRANSLATE] Business Guides",
-      "t2Body": "[TRANSLATE] Practical guides covering membership, trade documentation, regulatory compliance, and market entry."
+      "t2Body": "[TRANSLATE] Practical guides covering membership, trade documentation, regulatory compliance, and market entry.",
+      "t2Cta": "[TRANSLATE] Explore membership"
     },
     "featured": {
-      "eyebrow": "[TRANSLATE] Featured"
+      "eyebrow": "[TRANSLATE] Featured",
+      "title": "[TRANSLATE] Start here",
+      "cta": "[TRANSLATE] Download",
+      "f0Type": "[TRANSLATE] Report",
+      "f0Title": "[TRANSLATE] ADCCI Annual Report 2024",
+      "f0Body": "[TRANSLATE] A comprehensive review of ADCCI's programmes and impact across Abu Dhabi's private sector in 2024.",
+      "f1Type": "[TRANSLATE] Publication",
+      "f1Title": "[TRANSLATE] Abu Dhabi Economic Bulletin Q1 2025",
+      "f1Body": "[TRANSLATE] Quarterly economic performance analysis across the emirate's key sectors.",
+      "f2Type": "[TRANSLATE] Guide",
+      "f2Title": "[TRANSLATE] Membership Guide 2025",
+      "f2Body": "[TRANSLATE] Everything you need to know about joining and making the most of ADCCI membership."
     },
     "cta": {
       "title": "[TRANSLATE] Access the Full Resource Library",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "browseCta": "[TRANSLATE] Browse All Resources →"
-    }
+      "body": "[TRANSLATE] Toolkits, templates, and practical guides built to help your business move faster. Membership opens the full library — start with what's already available.",
+      "joinCta": "[TRANSLATE] Become a Member",
+      "browseCta": "[TRANSLATE] Browse All Resources"
+    },
+    "downloadLabel": "[TRANSLATE] Download",
+    "openLabel": "[TRANSLATE] Open",
+    "list": {
+      "eyebrow": "[TRANSLATE] All resources",
+      "title": "[TRANSLATE] Documents & downloads"
+    },
+    "res0Title": "[TRANSLATE] ADCCI Annual Report 2024",
+    "res0Meta": "[TRANSLATE] Report · 2025",
+    "res0Kind": "[TRANSLATE] Report",
+    "res0Format": "[TRANSLATE] PDF",
+    "res1Title": "[TRANSLATE] Abu Dhabi Economic Bulletin Q1 2025",
+    "res1Meta": "[TRANSLATE] Publication · May 2025",
+    "res1Kind": "[TRANSLATE] Publication",
+    "res1Format": "[TRANSLATE] PDF",
+    "res2Title": "[TRANSLATE] Membership Guide 2025",
+    "res2Meta": "[TRANSLATE] Guide · 2025",
+    "res2Kind": "[TRANSLATE] Guide",
+    "res2Format": "[TRANSLATE] PDF",
+    "res3Title": "[TRANSLATE] Trade Documentation Checklist",
+    "res3Meta": "[TRANSLATE] Guide · 2025",
+    "res3Kind": "[TRANSLATE] Guide",
+    "res3Format": "[TRANSLATE] DOCX",
+    "res4Title": "[TRANSLATE] Business Environment Survey Dataset",
+    "res4Meta": "[TRANSLATE] Report · 2025",
+    "res4Kind": "[TRANSLATE] Report",
+    "res4Format": "[TRANSLATE] XLSX",
+    "res5Title": "[TRANSLATE] New Member Application Form",
+    "res5Meta": "[TRANSLATE] Form · 2025",
+    "res5Kind": "[TRANSLATE] Form",
+    "res5Format": "[TRANSLATE] PDF",
+    "res6Title": "[TRANSLATE] Sustainability Label Toolkit",
+    "res6Meta": "[TRANSLATE] Guide · 2025",
+    "res6Kind": "[TRANSLATE] Guide",
+    "res6Format": "[TRANSLATE] ZIP",
+    "res7Title": "[TRANSLATE] UAE Federal Trade Portal",
+    "res7Meta": "[TRANSLATE] External resource",
+    "res7Kind": "[TRANSLATE] Link",
+    "res7Format": "[TRANSLATE] Link"
   },
   "publications": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Publications",
-      "title": "[TRANSLATE] ADCCI Research & Publications",
-      "body": "[TRANSLATE] Research papers, policy briefs, and sector studies from Abu Dhabi Chamber's Business Environment Intelligence team."
+      "title": "[TRANSLATE] Research, policy, and sector studies from Abu Dhabi Chamber",
+      "body": "[TRANSLATE] Download economic bulletins, sector studies, and policy papers produced by the Chamber's research teams."
     },
-    "filter": {
-      "all": "[TRANSLATE] All Publications",
-      "research": "[TRANSLATE] Research Papers",
-      "policy": "[TRANSLATE] Policy Briefs",
-      "sector": "[TRANSLATE] Sector Studies",
-      "annual": "[TRANSLATE] Annual Reviews"
+    "featured": {
+      "badge": "[TRANSLATE] Latest"
+    },
+    "card": {
+      "byLabel": "[TRANSLATE] by",
+      "readLink": "[TRANSLATE] Read publication"
+    },
+    "filters": {
+      "typeLabel": "[TRANSLATE] Type",
+      "sectorLabel": "[TRANSLATE] Sector"
+    },
+    "more": {
+      "eyebrow": "[TRANSLATE] Recent releases",
+      "title": "[TRANSLATE] From the research desk",
+      "body": "[TRANSLATE] Policy briefs and sector studies from the Business Environment Intelligence team."
     },
     "p0Title": "[TRANSLATE] Abu Dhabi Economic Bulletin — Q1 2025",
     "p0Date": "[TRANSLATE] May 2025",
@@ -1469,32 +1836,144 @@
     "p2Date": "[TRANSLATE] March 2025",
     "p2Type": "[TRANSLATE] Policy Brief",
     "p2Body": "[TRANSLATE] ADCCI's position on industrial licensing reform and supply chain localisation in the manufacturing sector.",
-    "downloadLabel": "[TRANSLATE] Download PDF →",
+    "downloadLabel": "[TRANSLATE] Download PDF",
+    "newsletter": {
+      "eyebrow": "[TRANSLATE] Stay informed",
+      "title": "[TRANSLATE] New research, in your inbox",
+      "body": "[TRANSLATE] Get policy briefs and sector studies the day they publish.",
+      "placeholder": "[TRANSLATE] Your work email",
+      "ariaLabel": "[TRANSLATE] Email address",
+      "submitAria": "[TRANSLATE] Subscribe to publications updates"
+    },
     "cta": {
       "title": "[TRANSLATE] Access All Publications",
-      "joinCta": "[TRANSLATE] Become a Member →"
+      "body": "[TRANSLATE] Research papers, policy briefs, and sector studies shaping the conversation on Abu Dhabi's economy. Members unlock the full library; the report archive stays open to all.",
+      "joinCta": "[TRANSLATE] Become a Member",
+      "reportsCta": "[TRANSLATE] Browse Reports"
+    },
+    "list": {
+      "eyebrow": "[TRANSLATE] The library",
+      "title": "[TRANSLATE] Browse all publications"
+    },
+    "p0Sector": "[TRANSLATE] Economy",
+    "p0Pages": "[TRANSLATE] 48 pages",
+    "p1Sector": "[TRANSLATE] Economy",
+    "p1Pages": "[TRANSLATE] 32 pages",
+    "p2Sector": "[TRANSLATE] Policy",
+    "p2Pages": "[TRANSLATE] 16 pages",
+    "p3Title": "[TRANSLATE] SME Lending Landscape 2025",
+    "p3Date": "[TRANSLATE] February 2025",
+    "p3Type": "[TRANSLATE] Research Paper",
+    "p3Sector": "[TRANSLATE] Trade",
+    "p3Pages": "[TRANSLATE] 28 pages",
+    "p3Body": "[TRANSLATE] How access to finance is shaping small-business growth across the emirate, with recommendations for lenders and policymakers.",
+    "p4Title": "[TRANSLATE] Tourism & Hospitality Outlook",
+    "p4Date": "[TRANSLATE] January 2025",
+    "p4Type": "[TRANSLATE] Sector Study",
+    "p4Sector": "[TRANSLATE] Economy",
+    "p4Pages": "[TRANSLATE] 40 pages",
+    "p4Body": "[TRANSLATE] A forward look at visitor economy trends, investment pipelines, and the sectors poised to benefit across Abu Dhabi.",
+    "p5Title": "[TRANSLATE] Trade Policy Review H2 2024",
+    "p5Date": "[TRANSLATE] December 2024",
+    "p5Type": "[TRANSLATE] Policy Brief",
+    "p5Sector": "[TRANSLATE] Policy",
+    "p5Pages": "[TRANSLATE] 20 pages",
+    "p5Body": "[TRANSLATE] The chamber's position on the half-year's trade-policy developments and their implications for member businesses.",
+    "detail": {
+      "kicker": "[TRANSLATE] Economic Bulletin · May 2025",
+      "backCta": "[TRANSLATE] Back to Publications",
+      "typeLabel": "[TRANSLATE] Type",
+      "dateLabel": "[TRANSLATE] Published",
+      "pagesLabel": "[TRANSLATE] Length",
+      "type": "[TRANSLATE] Economic Bulletin",
+      "date": "[TRANSLATE] May 2025",
+      "pages": "[TRANSLATE] 48 pages",
+      "downloadCta": "[TRANSLATE] Download PDF",
+      "byline": "[TRANSLATE] Business Environment Intelligence",
+      "standfirst": "[TRANSLATE] A comprehensive analysis of Abu Dhabi's economic performance across key sectors in the first quarter of 2025.",
+      "para0": "[TRANSLATE] The bulletin tracks non-oil GDP, trade flows, and sector-level activity, drawing on the chamber’s member survey and federal statistics to give the private sector a single, current read on the emirate’s economy.",
+      "para1": "[TRANSLATE] This edition leads on the continued strength of the non-oil economy, with manufacturing, logistics, and the digital economy carrying growth, and a deep-dive on the trade corridors expanding fastest.",
+      "para2": "[TRANSLATE] Members receive each quarterly bulletin on the day it publishes; the full data appendix and an interactive dashboard are available to members through the resource library.",
+      "relatedEyebrow": "[TRANSLATE] Keep reading",
+      "relatedTitle": "[TRANSLATE] More from the research desk"
     }
   },
   "reports": {
     "hero": {
-      "eyebrow": "[TRANSLATE] Reports",
-      "title": "[TRANSLATE] Annual Reports & Economic Data",
-      "body": "[TRANSLATE] Abu Dhabi Chamber's annual institutional reports and economic data releases."
+      "title": "[TRANSLATE] Research and market intelligence for Abu Dhabi's economy",
+      "body": "[TRANSLATE] In-depth reports and data on Abu Dhabi's sectors, trade flows, and economic outlook — free to download."
+    },
+    "filters": {
+      "sectorLabel": "[TRANSLATE] Sector",
+      "yearLabel": "[TRANSLATE] Year",
+      "typeLabel": "[TRANSLATE] Type"
+    },
+    "library": {
+      "eyebrow": "[TRANSLATE] Report library",
+      "title": "[TRANSLATE] Key annual publications",
+      "body": "[TRANSLATE] The institutional reports that anchor each year — explore the latest releases.",
+      "tag": "[TRANSLATE] Report",
+      "readCta": "[TRANSLATE] Download report",
+      "prevAria": "[TRANSLATE] Previous report",
+      "nextAria": "[TRANSLATE] Next report"
     },
     "r0Title": "[TRANSLATE] ADCCI Annual Report 2024",
+    "r0Type": "[TRANSLATE] Annual Report",
     "r0Date": "[TRANSLATE] 2025",
     "r0Body": "[TRANSLATE] A comprehensive review of ADCCI's programmes, membership growth, and impact across Abu Dhabi's private sector in 2024.",
     "r1Title": "[TRANSLATE] Abu Dhabi Trade & Investment Report 2024",
+    "r1Type": "[TRANSLATE] Trade & Investment",
     "r1Date": "[TRANSLATE] 2025",
     "r1Body": "[TRANSLATE] Detailed analysis of Abu Dhabi's trade flows, foreign direct investment, and bilateral trade performance across key corridors.",
     "r2Title": "[TRANSLATE] Business Environment Survey 2024",
+    "r2Type": "[TRANSLATE] Survey",
     "r2Date": "[TRANSLATE] 2025",
     "r2Body": "[TRANSLATE] Results of ADCCI's annual survey of 2,000+ member businesses on Abu Dhabi's business environment, regulatory landscape, and growth outlook.",
-    "downloadLabel": "[TRANSLATE] Download Report →",
     "cta": {
       "title": "[TRANSLATE] Full Report Library",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "resourcesCta": "[TRANSLATE] All Resources →"
+      "body": "[TRANSLATE] In-depth annual reviews and sector outlooks written for decision-makers. Become a member for the complete archive, or explore our wider resources.",
+      "joinCta": "[TRANSLATE] Become a Member",
+      "resourcesCta": "[TRANSLATE] All Resources"
+    },
+    "featured": {
+      "eyebrow": "[TRANSLATE] Latest report",
+      "badge": "[TRANSLATE] Latest",
+      "cta": "[TRANSLATE] View report"
+    },
+    "grid": {
+      "eyebrow": "[TRANSLATE] Report library",
+      "title": "[TRANSLATE] Browse the reports"
+    },
+    "r0Pages": "[TRANSLATE] 120 pages",
+    "r1Pages": "[TRANSLATE] 96 pages",
+    "r2Pages": "[TRANSLATE] 64 pages",
+    "r3Title": "[TRANSLATE] Foreign Direct Investment Monitor 2024",
+    "r3Type": "[TRANSLATE] Trade & Investment",
+    "r3Date": "[TRANSLATE] 2024",
+    "r3Pages": "[TRANSLATE] 72 pages",
+    "r3Body": "[TRANSLATE] A detailed read on inbound investment by sector and source market, and the policy moves shaping the pipeline.",
+    "r4Title": "[TRANSLATE] Digital Economy Report 2024",
+    "r4Type": "[TRANSLATE] Annual Report",
+    "r4Date": "[TRANSLATE] 2024",
+    "r4Pages": "[TRANSLATE] 88 pages",
+    "r4Body": "[TRANSLATE] The state of Abu Dhabi's digital economy — adoption, talent, and the infrastructure underpinning the next phase of diversification.",
+    "detail": {
+      "kicker": "[TRANSLATE] Annual Report · 2025",
+      "backCta": "[TRANSLATE] Back to Reports",
+      "typeLabel": "[TRANSLATE] Type",
+      "dateLabel": "[TRANSLATE] Published",
+      "pagesLabel": "[TRANSLATE] Length",
+      "type": "[TRANSLATE] Annual Report",
+      "date": "[TRANSLATE] 2025",
+      "pages": "[TRANSLATE] 120 pages",
+      "downloadCta": "[TRANSLATE] Download report",
+      "byline": "[TRANSLATE] Abu Dhabi Chamber",
+      "standfirst": "[TRANSLATE] A comprehensive review of the chamber's programmes, membership growth, and impact across Abu Dhabi's private sector in 2024.",
+      "para0": "[TRANSLATE] The annual report sets out the year in full: the chamber’s services and their reach, the policy work undertaken on behalf of members, and the events and missions that connected Abu Dhabi businesses to new markets.",
+      "para1": "[TRANSLATE] It pairs the narrative with the numbers — membership growth, delegates convened, agreements signed, and the sectors where the chamber’s support landed hardest over the year.",
+      "para2": "[TRANSLATE] The report is the institutional record of the year and the evidence base for the year ahead; the full financial statements are available to members on request.",
+      "relatedEyebrow": "[TRANSLATE] Keep exploring",
+      "relatedTitle": "[TRANSLATE] More reports"
     }
   },
   "connect": {
@@ -1565,13 +2044,15 @@
     },
     "cta": {
       "title": "[TRANSLATE] Your growth starts here",
+      "body": "[TRANSLATE] Tap into matchmaking, business councils, and the networks that move Abu Dhabi’s private sector forward. Become a member, or reach the BC&S team.",
       "joinCta": "[TRANSLATE] Become a member",
       "contactCta": "[TRANSLATE] Contact the BC&S team"
     }
   },
   "businessMatchmaking": {
     "hero": {
-      "title": "[TRANSLATE] Curated B2B introductions — not cold contacts — connecting Abu Dhabi companies with qualified buyers, suppliers, and partners"
+      "title": "[TRANSLATE] Curated B2B introductions — not cold contacts — connecting Abu Dhabi companies with qualified buyers, suppliers, and partners",
+      "body": "[TRANSLATE] Tell us who you're looking for and our team arranges vetted meetings with the right counterparts — locally and across our global network."
     },
     "how": {
       "eyebrow": "[TRANSLATE] How matchmaking works",
@@ -1652,7 +2133,8 @@
   },
   "insights": {
     "hero": {
-      "title": "[TRANSLATE] Market intelligence that drives better business decisions in Abu Dhabi."
+      "title": "[TRANSLATE] Market intelligence that drives better business decisions in Abu Dhabi.",
+      "body": "[TRANSLATE] Sector dashboards, economic indicators, and the research behind Abu Dhabi's growth — refreshed for members."
     },
     "about": {
       "eyebrow": "[TRANSLATE] The service",
@@ -1783,7 +2265,6 @@
     "spotlights": {
       "s0Eyebrow": "[TRANSLATE] Trade Missions",
       "s0Title": "[TRANSLATE] Join a curated international trade mission",
-      "s0Subtitle": "[TRANSLATE] Structured delegations to priority markets",
       "s0Body": "[TRANSLATE] Structured outbound and inbound delegations to priority markets — China, Korea, the United States, and the United Kingdom in 2026 — built around sector objectives, with pre-qualified meetings and full logistical coordination.",
       "s0Tag0": "[TRANSLATE] 2026: China · Korea · US · UK",
       "s0Tag1": "[TRANSLATE] Pre-qualified meetings",
@@ -1791,7 +2272,6 @@
       "s0Cta": "[TRANSLATE] View trade missions",
       "s1Eyebrow": "[TRANSLATE] Global Tenders Hub",
       "s1Title": "[TRANSLATE] Compete for international procurement",
-      "s1Subtitle": "[TRANSLATE] Regional and international tenders, one gateway",
       "s1Body": "[TRANSLATE] Regional and international tenders aggregated from trade partners, government procurement portals, and multilateral development banks — then filtered for relevance to Abu Dhabi-based businesses.",
       "s1Tag0": "[TRANSLATE] Government portals",
       "s1Tag1": "[TRANSLATE] Multilateral banks",
@@ -1936,13 +2416,15 @@
     },
     "cta": {
       "title": "[TRANSLATE] Ready to innovate?",
+      "body": "[TRANSLATE] From sustainability labels to member privileges, the Chamber backs businesses building what’s next. Talk to our Innovate team or become a member.",
       "applyCta": "[TRANSLATE] Speak to the Innovate team",
       "contactCta": "[TRANSLATE] Become a member"
     }
   },
   "memberPrivileges": {
     "hero": {
-      "title": "نحن نتفاوض. وأنتم تكسبون القيمة"
+      "title": "نحن نتفاوض. وأنتم تكسبون القيمة",
+      "body": "[TRANSLATE] Exclusive rates and offers negotiated with partners across travel, technology, health, and professional services — included with membership."
     },
     "intro": {
       "eyebrow": "الأعضاء أولاً",
@@ -2091,7 +2573,8 @@
   },
   "policyAgenda": {
     "hero": {
-      "title": "[TRANSLATE] Shaping Abu Dhabi's business policy — the private sector's voice in government."
+      "title": "[TRANSLATE] Shaping Abu Dhabi's business policy — the private sector's voice in government.",
+      "body": "[TRANSLATE] See the priorities we're advancing this year, how positions are formed, and how your business can feed into them."
     },
     "about": {
       "eyebrow": "[TRANSLATE] Our role",
@@ -2130,7 +2613,8 @@
   },
   "sustainabilityLabel": {
     "hero": {
-      "title": "[TRANSLATE] Strengthen your competitiveness with the Abu Dhabi Chamber Sustainability Label"
+      "title": "[TRANSLATE] Strengthen your competitiveness with the Abu Dhabi Chamber Sustainability Label",
+      "body": "[TRANSLATE] An independent benchmark that verifies your sustainability practices and signals credibility to partners, investors, and regulators."
     },
     "about": {
       "eyebrow": "[TRANSLATE] The Sustainability Label",
@@ -2874,6 +3358,7 @@
     },
     "cta": {
       "title": "[TRANSLATE] Invest in Your Capability",
+      "body": "[TRANSLATE] Sharpen your team's edge with accredited programmes from the academy — built for Abu Dhabi's businesses and the people who run them.",
       "exploreCta": "[TRANSLATE] Explore Programmes →",
       "backCta": "[TRANSLATE] ← Back to Our Network"
     }
@@ -2913,6 +3398,7 @@
     },
     "cta": {
       "title": "[TRANSLATE] Join the Council",
+      "body": "[TRANSLATE] Connect with the family businesses shaping Abu Dhabi's private sector and tap into the council's programmes, networks, and advocacy.",
       "joinCta": "[TRANSLATE] Apply Now →",
       "backCta": "[TRANSLATE] ← Back to Our Network"
     }
@@ -2940,7 +3426,6 @@
     },
     "intro": "[TRANSLATE] Promoting common goals that will bring progress and solidarity in Abu Dhabi's business sector",
     "anchorNav": {
-      "label": "[TRANSLATE] Network",
       "arbitratead": "[TRANSLATE] arbitrateAD",
       "skea": "[TRANSLATE] SKEA",
       "adybc": "[TRANSLATE] ADYBC",
@@ -2959,7 +3444,6 @@
     "arbitratead": {
       "eyebrow": "[TRANSLATE] Dispute Resolution",
       "title": "[TRANSLATE] arbitrateAD",
-      "subtitle": "[TRANSLATE] Abu Dhabi's International Arbitration Centre · Est. February 2024",
       "description": "[TRANSLATE] Abu Dhabi's premier dispute resolution institution, offering internationally-recognised arbitration, mediation and hybrid services for commercial disputes of all scales — local and cross-border.",
       "tag0": "[TRANSLATE] Institutional Arbitration",
       "tag1": "[TRANSLATE] Ad-hoc Arbitration",
@@ -2971,7 +3455,6 @@
     "skea": {
       "eyebrow": "[TRANSLATE] Business Excellence",
       "title": "[TRANSLATE] SKEA",
-      "subtitle": "[TRANSLATE] Sheikh Khalifa Excellence Award · Est. 1999",
       "description": "[TRANSLATE] Abu Dhabi's premier business recognition programme, celebrating organisations that demonstrate exceptional performance, innovation, and impact across private and public sectors.",
       "tag0": "[TRANSLATE] Impact-Based Assessment",
       "tag1": "[TRANSLATE] Annual Recognition Ceremony",
@@ -2982,7 +3465,6 @@
     "adybc": {
       "eyebrow": "[TRANSLATE] Youth Entrepreneurship",
       "title": "[TRANSLATE] ADYBC",
-      "subtitle": "[TRANSLATE] Abu Dhabi Youth Business Council",
       "description": "[TRANSLATE] Empowering young Emirati entrepreneurs at every stage of their journey — from first-time starters to growth-stage businesses targeting global markets, through mentorship, funding access, and structured programmes.",
       "stage1Label": "[TRANSLATE] Stage 1",
       "stage1Title": "[TRANSLATE] Starters",
@@ -2996,7 +3478,6 @@
     "adbwc": {
       "eyebrow": "[TRANSLATE] Women in Business",
       "title": "[TRANSLATE] ADBWC",
-      "subtitle": "[TRANSLATE] Abu Dhabi Business Women Council · Est. 2001",
       "description": "[TRANSLATE] Champions the role of women in Abu Dhabi's economy — providing a platform for capability development, market access, strategic partnerships, and networking since 2001.",
       "tag0": "[TRANSLATE] Capability Development",
       "tag1": "[TRANSLATE] Market Access",
@@ -3007,7 +3488,6 @@
     "efa": {
       "eyebrow": "[TRANSLATE] Franchise",
       "title": "[TRANSLATE] Emirates Franchise Association",
-      "subtitle": "[TRANSLATE] UAE's National Franchise Platform · Launched 2014",
       "description": "[TRANSLATE] The UAE's official franchise sector body — providing standards, legal frameworks, matchmaking, and events that support franchisors expanding their brands and franchisees seeking proven business models.",
       "forLabel": "[TRANSLATE] For",
       "franchisors": "[TRANSLATE] Franchisors",
@@ -3017,7 +3497,6 @@
     "adsm": {
       "eyebrow": "[TRANSLATE] Education & Training",
       "title": "[TRANSLATE] ADSM & UAE Academy",
-      "subtitle": "[TRANSLATE] Abu Dhabi School of Management + UAE Academy Vocational Training",
       "description": "[TRANSLATE] Executive education, professional development, and vocational training aligned to Abu Dhabi's economic priorities — from MBA programmes to hands-on trade skills.",
       "tag0": "[TRANSLATE] Executive Education",
       "tag1": "[TRANSLATE] MBA Programmes",
@@ -3028,7 +3507,6 @@
     "adfbc": {
       "eyebrow": "[TRANSLATE] Family Enterprise",
       "title": "[TRANSLATE] Abu Dhabi Family Business Council",
-      "subtitle": "[TRANSLATE] ADFBC · Launched December 2024",
       "description": "[TRANSLATE] Supports the continuity, governance and strategic development of family-owned enterprises — addressing succession planning, legal continuity, governance frameworks, and cross-generational leadership transition.",
       "tag0": "[TRANSLATE] Family Governance",
       "tag1": "[TRANSLATE] Legal Continuity",
@@ -3290,13 +3768,15 @@
     },
     "cta": {
       "title": "[TRANSLATE] Shape the future of business in Abu Dhabi",
+      "body": "[TRANSLATE] Bring your sector’s perspective to the policies shaping Abu Dhabi’s economy. Join the Chamber, or speak directly with our policy team.",
       "applyCta": "[TRANSLATE] Join the Chamber",
       "contactCta": "[TRANSLATE] Contact the policy team"
     }
   },
   "businessCouncils": {
     "hero": {
-      "title": "[TRANSLATE] 23 international business councils connecting Abu Dhabi to the world."
+      "title": "[TRANSLATE] 23 international business councils connecting Abu Dhabi to the world.",
+      "body": "[TRANSLATE] Bilateral councils that open doors to trade, investment, and partnerships in markets across every region."
     },
     "about": {
       "eyebrow": "[TRANSLATE] Our network",
@@ -3347,6 +3827,40 @@
       "body": "[TRANSLATE] Find the international council aligned to your market and start building cross-border relationships.",
       "applyCta": "[TRANSLATE] Become a member",
       "contactCta": "[TRANSLATE] Contact Business Connect"
+    }
+  },
+  "media": {
+    "hero": {
+      "eyebrow": "[TRANSLATE] Media Room",
+      "title": "[TRANSLATE] News, Insight & Imagery from the Chamber",
+      "body": "[TRANSLATE] Announcements, member features, event photography, and the published research that shapes Abu Dhabi’s business conversation.",
+      "cta": "[TRANSLATE] Read the latest"
+    },
+    "latest": {
+      "eyebrow": "[TRANSLATE] Latest",
+      "cta": "[TRANSLATE] Read the full story"
+    },
+    "news": {
+      "eyebrow": "[TRANSLATE] News & Insights",
+      "title": "[TRANSLATE] From the Newsroom",
+      "cta": "[TRANSLATE] All News & Insights"
+    },
+    "gallery": {
+      "eyebrow": "[TRANSLATE] Gallery",
+      "title": "[TRANSLATE] In Pictures",
+      "cta": "[TRANSLATE] Open the Gallery"
+    },
+    "library": {
+      "eyebrow": "[TRANSLATE] Publications & Reports",
+      "title": "[TRANSLATE] The Research Shelf",
+      "body": "[TRANSLATE] Economic bulletins, sector studies, and the ADCCI annual report — the data and analysis behind Abu Dhabi's business decisions, free to download.",
+      "cta": "[TRANSLATE] Browse the Library"
+    },
+    "press": {
+      "eyebrow": "[TRANSLATE] Media & press",
+      "title": "[TRANSLATE] On Deadline? Talk to the Newsroom",
+      "body": "[TRANSLATE] Request photography, press releases, interviews, or accreditation — our media team responds within one business day.",
+      "cta": "[TRANSLATE] Contact the media team"
     }
   }
 }

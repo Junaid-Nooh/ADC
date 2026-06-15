@@ -185,6 +185,17 @@ function MasonryCardItem({ card, aspect }: { card: MasonryCard; aspect: string }
 // ── Section ──────────────────────────────────────────────────────────────────
 
 /**
+ * EDITORIAL FAMILY — sibling of `EditorialCardGrid`. Use `EditorialCardGrid`
+ * (uniform two/three-up large editorial cards) for DATE-LED editorial listings
+ * (news, events, publications, resources). Use THIS block for OPPORTUNITY /
+ * TENDER listings (mixed-height + brand-accent cards): Grow → Connect
+ * (global-tenders, trade-missions), shape-policy (working-groups). The two
+ * share the structural envelope (page-x/section-y, optional sticky col-span-4
+ * rail, borderless image cards, stagger motion, RTL logic) — do NOT introduce a
+ * third grid. A future shared seam (`useColumnCount` + rail + motion variants)
+ * may be extracted behind a real second consumer; for now this is a flag, not a
+ * code move. See PATTERN-LEDGER.md ("Editorial template family").
+ *
  * Pinterest-style masonry of cards with an optional sticky left-rail header.
  * Two card treatments: a borderless image card (image on top, content below) and
  * a filled brand-blue accent card (white text, thumbnail) — mixed on an alternating

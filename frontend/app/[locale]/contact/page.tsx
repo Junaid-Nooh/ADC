@@ -102,6 +102,7 @@ export default async function ContactPage() {
 
       <ClosingCTASection
         title={t('cta.title')}
+        body={t('cta.body')}
         primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
         secondaryCta={{ label: t('cta.servicesCta'), href: '/services' }}
       />

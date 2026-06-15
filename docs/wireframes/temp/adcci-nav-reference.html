@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADCCI Nav Reference — for Claude Code</title>
+
+<!--
+  REFERENCE MOCKUP for the ADCCI nav refactor (prompt 2).
+  This is a VISUAL + BEHAVIORAL spec, not production code. Match the layout,
+  hierarchy, affordances, motion and responsive behavior; rebuild it properly
+  in the real stack driven by nav.config.ts.
+
+  Zones (these map to the "Menu Zone" column in ADCCI-sitemap-nav.csv):
+    - Top bar              : logo, utility cluster, Become a Member, Menu trigger
+    - Utility cluster      : AR/EN toggle, Search, Find a Business, Login (quiet, uniform)
+    - Overlay col 1        : the L1 sections (serif)
+    - Overlay col 2 (panel): selected section's hub (described, arrow) + its children
+    - Overlay col 3 (deep) : selected hub's children, shown flat
+    - Quick links          : Find Businesses, Contact, FAQ, A-Z, Login
+
+  Affordance rule (the whole point): a HUB renders as title + arrow + one-line
+  blurb. A PAGE renders as a plain link. The visual difference is the only
+  signal a user gets about what is clickable-into vs a leaf. Do not style them
+  the same.
+
+  hrefs are "#" placeholders here; in the build they come from the Slug column.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --font-serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --font-sans:'Inter',-apple-system,system-ui,sans-serif;
+
+    /* light surfaces */
+    --page:#F7F7F8;
+    --hero:#FCFCFC;
+    --ink:#1A1A1A;
+    --muted:#6B6B6B;
+    --hairline:rgba(0,0,0,.08);
+    --accent:#185FA5;
+
+    /* dark overlay (brand surface) */
+    --ov-bg:#161616;
+    --ov-ink:#F4F3EF;
+    --ov-muted:#9A9A94;
+    --ov-line:rgba(255,255,255,.13);
+    --ov-accent:#5AA0E6;
+
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{font-family:var(--font-sans);color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+
+  /* ---------- AT-REST HEADER (top bar) ---------- */
+  .hero{background:var(--hero);min-height:62vh;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(115deg,#e9edf1 0%,#f4f4f3 45%,#e7eb0f 100%);
+    background:linear-gradient(115deg,#e6ebef,#f3f3f1 55%,#dfe6ec);opacity:.9;z-index:0;}
+  .bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    padding:22px 40px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;font-size:14px;}
+  .logo .glyph{width:26px;height:26px;border-radius:6px;background:var(--accent);
+    display:grid;place-items:center;color:#fff;font-size:13px;}
+
+  .bar-right{display:flex;align-items:center;gap:18px;}
+  /* utility cluster: one quiet, uniform group */
+  .cluster{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);}
+  .cluster .sep{width:1px;height:13px;background:var(--hairline);}
+  .cluster a:hover{color:var(--ink);}
+  .cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;
+    padding:9px 16px;border-radius:8px;transition:opacity .2s var(--ease);}
+  .cta:hover{opacity:.9;}
+  .menu-trigger{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink);}
+
+  .hero-copy{position:relative;z-index:2;padding:90px 40px 60px;}
+  .hero-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .hero-copy h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(40px,6vw,76px);
+    letter-spacing:-.025em;line-height:1.02;margin:14px 0 0;max-width:14ch;}
+
+  /* ---------- FULL-SCREEN OVERLAY ---------- */
+  .overlay{position:fixed;inset:0;z-index:50;background:var(--ov-bg);color:var(--ov-ink);
+    display:flex;flex-direction:column;padding:22px 40px 0;
+    opacity:0;visibility:hidden;transform:translateY(8px);
+    transition:opacity .26s var(--ease),transform .26s var(--ease),visibility 0s linear .26s;}
+  .overlay.open{opacity:1;visibility:visible;transform:none;transition-delay:0s;}
+
+  .ov-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px;}
+  .ov-top .logo{color:var(--ov-ink);}
+  .ov-close{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ov-ink);}
+
+  .ov-body{flex:1;display:grid;grid-template-columns:1.15fr 1.45fr 1.1fr;gap:30px;
+    padding-top:34px;min-height:0;}
+  .ov-col{min-width:0;}
+  .ov-col-label{font-size:11px;letter-spacing:.06em;color:#5f5f5a;margin-bottom:18px;}
+
+  /* col 1 — sections */
+  .sections{display:flex;flex-direction:column;gap:14px;}
+  .section-btn{font-family:var(--font-serif);font-size:26px;line-height:1.1;letter-spacing:-.02em;
+    color:#7e7d77;text-align:left;width:fit-content;transition:color .2s var(--ease);}
+  .section-btn:hover{color:var(--ov-ink);}
+  .section-btn.active{color:var(--ov-ink);}
+  .section-btn.active::after{content:"";display:block;height:2px;width:100%;background:var(--ov-accent);margin-top:4px;}
+
+  /* col 2 — panel (hub described + children) */
+  .panel-hub{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;}
+  .panel-hub .arr{color:var(--ov-accent);}
+  .panel-hub-blurb{font-size:13px;color:#b6b5ae;line-height:1.55;margin:7px 0 22px;max-width:34ch;}
+  .panel-list{display:flex;flex-direction:column;}
+  .panel-item{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:11px 0;font-size:14px;color:#d8d7d0;border-bottom:.5px solid var(--ov-line);
+    text-align:left;transition:color .2s var(--ease);}
+  .panel-item:last-child{border-bottom:none;}
+  .panel-item:hover{color:var(--ov-ink);}
+  .panel-item.is-hub{font-weight:500;color:var(--ov-ink);}
+  .panel-item .chev{color:#5f5f5a;font-size:13px;}
+  .panel-item.active .chev{color:var(--ov-accent);}
+
+  /* col 3 — deep */
+  .deep-hub{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;margin-bottom:16px;}
+  .deep-hub .arr{color:var(--ov-accent);}
+  .deep-list{display:flex;flex-direction:column;}
+  .deep-item{padding:11px 0;font-size:14px;color:#d8d7d0;border-bottom:.5px solid var(--ov-line);
+    transition:color .2s var(--ease);}
+  .deep-item:last-child{border-bottom:none;}
+  .deep-item:hover{color:var(--ov-ink);}
+  .deep-empty{font-size:13px;color:#5f5f5a;font-style:italic;}
+
+  /* quick links */
+  .ov-quick{display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+    border-top:.5px solid var(--ov-line);padding:16px 0 24px;font-size:13px;color:#b6b5ae;}
+  .ov-quick .ql-label{font-size:11px;color:#5f5f5a;}
+  .ov-quick a:hover{color:var(--ov-ink);}
+
+  .mobile-back{display:none;align-items:center;gap:8px;font-size:13px;color:var(--ov-muted);margin-bottom:18px;}
+
+  /* ---------- RESPONSIVE: mobile drill-down ---------- */
+  @media (max-width:820px){
+    .bar{padding:16px 20px;}
+    .cluster{display:none;}            /* cluster folds into overlay on mobile */
+    .hero-copy{padding:60px 20px 40px;}
+    .overlay{padding:18px 20px 0;}
+    .ov-body{grid-template-columns:1fr;gap:0;}
+    .ov-col-label{display:none;}
+    /* show one level at a time, controlled by data-level on .ov-body */
+    .ov-body[data-level="0"] .col-panel,.ov-body[data-level="0"] .col-deep{display:none;}
+    .ov-body[data-level="1"] .col-sections,.ov-body[data-level="1"] .col-deep{display:none;}
+    .ov-body[data-level="2"] .col-sections,.ov-body[data-level="2"] .col-panel{display:none;}
+    .ov-body[data-level="1"] .mobile-back,.ov-body[data-level="2"] .mobile-back{display:flex;}
+    .section-btn{font-size:30px;}
+  }
+  @media (min-width:821px){ .mobile-back{display:none!important;} }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.001ms!important;}
+  }
+
+  /* ---------- header-states reference strip (static, below hero) ---------- */
+  .ref{padding:60px 40px 90px;max-width:1100px;}
+  .ref h2{font-family:var(--font-serif);font-weight:400;font-size:26px;letter-spacing:-.02em;margin:0 0 6px;}
+  .ref p{color:var(--muted);font-size:14px;margin:0 0 26px;max-width:60ch;}
+  .state{margin-bottom:26px;}
+  .state .cap{font-size:11px;letter-spacing:.04em;color:var(--muted);margin-bottom:8px;}
+  .statebar{background:#fff;border-radius:12px;box-shadow:0 0 0 .5px var(--hairline),0 1px 2px rgba(0,0,0,.04);
+    padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .statebar.mobile{max-width:340px;padding:12px 14px;}
+  .statebar .bar-right{gap:14px;}
+</style>
+</head>
+<body>
+
+  <!-- ===================== AT-REST HEADER + HERO ===================== -->
+  <header class="hero">
+    <div class="bar">
+      <a class="logo" href="#"><span class="glyph">◆</span> Abu Dhabi Chamber</a>
+      <div class="bar-right">
+        <!-- ZONE: utility cluster (quiet, uniform). Folds into overlay on scroll/mobile. -->
+        <nav class="cluster" aria-label="Utility">
+          <a href="#">عربي / EN</a><span class="sep"></span>
+          <a href="#" aria-label="Search">⌕ Search</a><span class="sep"></span>
+          <a href="#">Find a Business</a><span class="sep"></span>
+          <a href="#">Login</a>
+        </nav>
+        <!-- ZONE: primary CTA (the only loud element). Persists in every state. -->
+        <a class="cta" href="#">Become a Member</a>
+        <!-- ZONE: menu trigger. Persists in every state. -->
+        <button class="menu-trigger" id="openMenu" aria-haspopup="dialog" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="hero-eyebrow">Our Network</div>
+      <h1>ADCCI's network of affiliated institutions</h1>
+    </div>
+  </header>
+
+  <!-- ===================== FULL-SCREEN OVERLAY ===================== -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Main menu">
+    <div class="ov-top">
+      <a class="logo" href="#"><span class="glyph">◆</span> Abu Dhabi Chamber</a>
+      <button class="ov-close" id="closeMenu">Close ✕</button>
+    </div>
+
+    <div class="ov-body" id="ovBody" data-level="0">
+      <!-- COL 1: sections -->
+      <div class="ov-col col-sections">
+        <div class="ov-col-label">Sections</div>
+        <nav class="sections" id="sections" aria-label="Sections"></nav>
+      </div>
+
+      <!-- COL 2: panel (hub + children) -->
+      <div class="ov-col col-panel">
+        <div class="ov-col-label">Section panel</div>
+        <button class="mobile-back" data-to="0">‹ Sections</button>
+        <div id="panel"></div>
+      </div>
+
+      <!-- COL 3: deep -->
+      <div class="ov-col col-deep">
+        <div class="ov-col-label">Deep links</div>
+        <button class="mobile-back" data-to="1">‹ Back</button>
+        <div id="deep"></div>
+      </div>
+    </div>
+
+    <!-- ZONE: quick links -->
+    <nav class="ov-quick" aria-label="Quick links">
+      <span class="ql-label">Quick links</span>
+      <a href="#">Find Businesses</a>
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="#">A–Z index</a>
+      <a href="#">Login</a>
+    </nav>
+  </div>
+
+  <!-- ===================== HEADER STATES REFERENCE (static) ===================== -->
+  <section class="ref">
+    <h2>Header states</h2>
+    <p>Three responsive tiers. At rest the utility cluster is visible; on scroll and on mobile it
+       collapses into the overlay, leaving one filled CTA and the Menu trigger. The AR/EN toggle
+       is the one utility pinned in every state and flips the layout to RTL.</p>
+
+    <div class="state">
+      <div class="cap">desktop · at rest</div>
+      <div class="statebar">
+        <a class="logo" href="#"><span class="glyph">◆</span> Abu Dhabi Chamber</a>
+        <div class="bar-right">
+          <nav class="cluster"><a>عربي / EN</a><span class="sep"></span><a>⌕ Search</a><span class="sep"></span><a>Find a Business</a><span class="sep"></span><a>Login</a></nav>
+          <a class="cta" href="#">Become a Member</a>
+          <span class="menu-trigger">☰ Menu</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="state">
+      <div class="cap">desktop · on scroll (condensed — cluster folds into the menu)</div>
+      <div class="statebar">
+        <a class="logo" href="#"><span class="glyph">◆</span> Abu Dhabi Chamber</a>
+        <div class="bar-right">
+          <a class="cta" href="#">Become a Member</a>
+          <span class="menu-trigger">☰ Menu</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="state">
+      <div class="cap">mobile (everything else lives inside the overlay)</div>
+      <div class="statebar mobile">
+        <a class="logo" href="#" style="font-size:12px;"><span class="glyph">◆</span> ADCCI</a>
+        <div class="bar-right" style="gap:10px;">
+          <a class="cta" href="#" style="padding:6px 12px;">Join</a>
+          <span class="menu-trigger">☰</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+/* Nav data mirrors ADCCI-sitemap-nav.csv. type 'hub' renders described (arrow + blurb);
+   anything else is a plain page. `deep` is the col-3 list revealed on selecting a hub. */
+const NAV = [
+  {label:'Explore', items:[
+    {type:'hub', label:'About the Chamber', blurb:'Who we are and what we do.'},
+    {type:'page', label:'Our History'},
+    {type:'page', label:'Leadership'},
+    {type:'page', label:'Our Partners'},
+  ]},
+  {label:'Grow Your Business', items:[
+    {type:'hub', label:'Connect & Grow', blurb:'Export readiness, priority markets, support services.',
+      deep:['Business Matchmaking','International Opportunities','Global Tenders','Trade Missions']},
+    {type:'hub', label:'Shape Policy', blurb:'Advocacy and how the chamber represents business.',
+      deep:['Working Groups','Policy Agenda']},
+    {type:'hub', label:'Innovate & Accelerate', blurb:'Digital, ESG and AI adoption, programmes.',
+      deep:['Sustainability Label','Member Privileges']},
+    {type:'hub', label:'Ecosystem Building', blurb:'Building the ecosystem and connecting the right people.',
+      deep:['Business Councils']},
+    {type:'hub', label:'Access Market Insights', blurb:'Data-driven insights, sector briefings, reports.',
+      deep:[]},
+  ]},
+  {label:'What We Offer', items:[
+    {type:'hub', label:'Services Overview', blurb:'Everything the chamber offers.'},
+    {type:'page', label:'Browse All Services'},
+  ]},
+  {label:"What's On", items:[
+    {type:'hub', label:'Events', blurb:'Calendar, search and filter.',
+      deep:['Upcoming Events','Past Events']},
+    {type:'hub', label:'Media Room', blurb:'News, reports, resources, publications and gallery.',
+      deep:['News & Insights','Reports','Resources','Publications','Gallery']},
+  ]},
+  {label:'Join the Chamber', items:[
+    {type:'hub', label:'Membership Overview', blurb:'Benefits and tiers.'},
+    {type:'page', label:'Join or Apply'},
+  ]},
+  {label:'Meet Our Network', items:[
+    {type:'hub', label:'Affiliates Hub', blurb:'Directory of affiliated institutions.',
+      deep:['arbitrateAD','SKEA','ADYBC','ADBWC','EFA','ADSM & UAE Academy','ADFBC']},
+  ]},
+];
+
+const overlay=document.getElementById('overlay');
+const ovBody=document.getElementById('ovBody');
+const sectionsEl=document.getElementById('sections');
+const panelEl=document.getElementById('panel');
+const deepEl=document.getElementById('deep');
+let activeSection=0, activeItem=null;
+
+function renderSections(){
+  sectionsEl.innerHTML='';
+  NAV.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='section-btn'+(i===activeSection?' active':'');
+    b.textContent=s.label;
+    b.onclick=()=>{activeSection=i;activeItem=null;renderSections();renderPanel();renderDeep();ovBody.dataset.level='1';};
+    sectionsEl.appendChild(b);
+  });
+}
+
+function renderPanel(){
+  const s=NAV[activeSection];
+  panelEl.innerHTML='';
+  s.items.forEach((it,j)=>{
+    if(it.type==='hub'){
+      const head=document.createElement('div');
+      // first hub in a single-hub section reads as the section's described entry
+      if(j===0 && !s.items.some((x,k)=>k>0 && x.type==='hub')){
+        head.innerHTML='<div class="panel-hub">'+it.label+' <span class="arr">→</span></div>'+
+                       '<div class="panel-hub-blurb">'+it.blurb+'</div>';
+        panelEl.appendChild(head);
+      }
+    }
+  });
+  const list=document.createElement('div'); list.className='panel-list';
+  s.items.forEach((it,j)=>{
+    // skip the already-rendered described hub in single-hub sections
+    const singleHub = !s.items.some((x,k)=>k>0 && x.type==='hub');
+    if(singleHub && j===0 && it.type==='hub') return;
+    const b=document.createElement('button');
+    const hasDeep=it.deep && it.deep.length>=0 && it.type==='hub';
+    b.className='panel-item'+(it.type==='hub'?' is-hub':'')+(activeItem===j?' active':'');
+    b.innerHTML='<span>'+it.label+'</span>'+(it.type==='hub'?'<span class="chev">→</span>':'');
+    b.onclick=()=>{ if(it.type==='hub'){activeItem=j;renderPanel();renderDeep();ovBody.dataset.level='2';} };
+    list.appendChild(b);
+  });
+  panelEl.appendChild(list);
+}
+
+function renderDeep(){
+  deepEl.innerHTML='';
+  const s=NAV[activeSection];
+  const it=activeItem!=null?s.items[activeItem]:null;
+  if(!it || it.type!=='hub'){ deepEl.innerHTML='<div class="deep-empty">Select a hub to see its pages.</div>'; return; }
+  const head=document.createElement('div');
+  head.className='deep-hub'; head.innerHTML=it.label+' <span class="arr">→</span>';
+  deepEl.appendChild(head);
+  if(!it.deep || it.deep.length===0){ deepEl.insertAdjacentHTML('beforeend','<div class="deep-empty">Slim hub — landing content only, no child pages yet.</div>'); return; }
+  const list=document.createElement('div'); list.className='deep-list';
+  it.deep.forEach(d=>{ const a=document.createElement('a'); a.className='deep-item'; a.href='#'; a.textContent=d; list.appendChild(a); });
+  deepEl.appendChild(list);
+}
+
+function openMenu(){ overlay.classList.add('open'); document.getElementById('openMenu').setAttribute('aria-expanded','true');
+  ovBody.dataset.level='0'; renderSections(); renderPanel(); renderDeep();
+  document.getElementById('closeMenu').focus(); }
+function closeMenu(){ overlay.classList.remove('open'); document.getElementById('openMenu').setAttribute('aria-expanded','false');
+  document.getElementById('openMenu').focus(); }
+
+document.getElementById('openMenu').onclick=openMenu;
+document.getElementById('closeMenu').onclick=closeMenu;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&overlay.classList.contains('open')) closeMenu(); });
+document.querySelectorAll('.mobile-back').forEach(b=>b.onclick=()=>{ ovBody.dataset.level=b.dataset.to; });
+
+renderSections(); renderPanel(); renderDeep();
+</script>
+</body>
+</html>

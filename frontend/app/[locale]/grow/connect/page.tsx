@@ -20,6 +20,7 @@ export default async function ConnectHubPage({ params }: { params: Promise<{ loc
       }}
       closingCta={{
         title: t('cta.title'),
+        body: t('cta.body'),
         primaryCta: { label: t('cta.joinCta'), href: L('/membership/join') },
         secondaryCta: { label: t('cta.contactCta'), href: L('/contact') },
       }}

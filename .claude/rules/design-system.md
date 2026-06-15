@@ -209,28 +209,32 @@ for a section, that's signal a block is missing — propose one rather than ship
 
 Pick one primary split point (`lg:` / 1024px). Touch targets: 44×44 px minimum on anything tappable.
 
-## Hero copy — title only, no eyebrow, no body
+## Hero copy — by size
 
-A `<PageHero>` (every size — `sm`, `md`, `full`) carries **one descriptive title plus the CTA(s) — nothing else**. Do not pass `eyebrow` or `body`. Whatever you'd have put in the standfirst/description gets folded into the title so a single confident line does the work.
+Never pass `eyebrow` to a standard (non-panel) `<PageHero>`. The body rule splits by size:
+
+- **`md` (standard, non-panel) → title + description.** An md hero carries a `title` **and** a `body` (description) — both required, both real copy. No eyebrow. The primitive enforces the rest: md heroes render at 70vh and never draw the crosshair, star, or vertical/horizontal lines (forced off regardless of `showCrosshair`/`videoSrc`).
+- **`lg` / `full` → title only.** One descriptive title plus the CTA(s) — nothing else. Whatever you'd have put in the standfirst gets folded into the title so a single confident line does the work. Do not pass `eyebrow` or `body`.
 
 ```tsx
-// ✓ hero = title + CTA only
+// ✓ md hero = title + description (no eyebrow)
+hero={{
+  title: t('hero.title'),
+  body: t('hero.body'),
+  imageSrc: '...',
+}}
+
+// ✓ full/lg hero = title + CTA only
 hero={{
   title: t('hero.title'),            // the descriptive line itself
   cta: { label: t('hero.cta'), href },
   imageSrc: '...',
 }}
 
-// ✗ eyebrow + short title + separate body paragraph
-hero={{
-  eyebrow: t('hero.eyebrow'),
-  title: t('hero.title'),
-  body: t('hero.body'),
-  ...
-}}
+// ✗ eyebrow anywhere on a standard hero; ✗ body on full/lg
 ```
 
-Eyebrow + body still belong on in-page `<SectionHeader>`s — just not on the page hero. **Exception — the glass-panel variant:** `PageHero` with a `panel` prop (used by `<AffiliateHeroSection>`, which is now a thin wrapper over it) renders a logo + eyebrow + title + CTA inside a glass card. The eyebrow is part of that card's canonical spec, so it's allowed there; the title-only rule applies to the standard (non-panel) hero.
+Eyebrow still belongs on in-page `<SectionHeader>`s — just not on the page hero. **Exception — the glass-panel variant:** `PageHero` with a `panel` prop (used by `<AffiliateHeroSection>`, which is now a thin wrapper over it) renders a logo + eyebrow + title + body + CTA inside a glass card. The eyebrow is part of that card's canonical spec, so it's allowed there.
 
 ## Button groups
 

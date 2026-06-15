@@ -20,6 +20,7 @@ export default async function InnovateHubPage({ params }: { params: Promise<{ lo
       }}
       closingCta={{
         title: t('cta.title'),
+        body: t('cta.body'),
         primaryCta: { label: t('cta.applyCta'), href: L('/contact') },
         secondaryCta: { label: t('cta.contactCta'), href: L('/membership/join') },
       }}

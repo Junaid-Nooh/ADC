@@ -165,6 +165,7 @@ export function buildNavItems(locale: string): NavItemConfig[] {
       groups: [
         {
           headingKey: "panels.whatsOn.eventsHeading",
+          headingHref: p("/whats-on/events"),
           links: [
             { labelKey: "panels.whatsOn.eventsCalendar", href: p("/whats-on/events") },
             { labelKey: "panels.whatsOn.upcomingEvents", href: p("/whats-on/events/upcoming") },
@@ -173,12 +174,13 @@ export function buildNavItems(locale: string): NavItemConfig[] {
         },
         {
           headingKey: "panels.whatsOn.mediaHeading",
+          headingHref: p("/whats-on/media"),
           links: [
-            { labelKey: "panels.whatsOn.newsInsights", href: p("/whats-on/news") },
-            { labelKey: "panels.whatsOn.gallery", href: p("/whats-on/gallery") },
-            { labelKey: "panels.whatsOn.publications", href: p("/whats-on/publications") },
-            { labelKey: "panels.whatsOn.resources", href: p("/whats-on/resources") },
-            { labelKey: "panels.whatsOn.reports", href: p("/whats-on/reports") },
+            { labelKey: "panels.whatsOn.newsInsights", href: p("/whats-on/media/news") },
+            { labelKey: "panels.whatsOn.gallery", href: p("/whats-on/media/gallery") },
+            { labelKey: "panels.whatsOn.publications", href: p("/whats-on/media/publications") },
+            { labelKey: "panels.whatsOn.reports", href: p("/whats-on/media/reports") },
+            { labelKey: "panels.whatsOn.resources", href: p("/whats-on/media/resources") },
           ],
         },
       ],

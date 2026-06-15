@@ -30,6 +30,10 @@
      hair brighter than the page for featured surfaces (recommended tier, receipt). */
   --color-page: #F7F7F8;
   --color-surface-raised: #FCFCFD;
+  /* Barely-tinted band — one section per hub sits on this for rhythm (e.g. the
+     events archive strip, the media gallery mosaic). Cooler/darker than the page
+     floor so a full-bleed section reads as a deliberate band, not a seam. */
+  --color-surface-muted: #F0F1F3;
   --color-foreground: #000000;
   --color-foreground-muted: #545454;
   --color-foreground-subtle: #A0A0A0;
@@ -51,7 +55,11 @@
   --color-scrim-5: rgba(0, 0, 0, 0.05);
   --color-scrim-10: rgba(0, 0, 0, 0.10);
   --color-scrim-20: rgba(0, 0, 0, 0.20);
+  --color-scrim-30: rgba(0, 0, 0, 0.30);
   --color-scrim-40: rgba(0, 0, 0, 0.40);
+  --color-scrim-70: rgba(0, 0, 0, 0.70);
+  --color-scrim-80: rgba(0, 0, 0, 0.80);
+  --color-scrim-90: rgba(0, 0, 0, 0.90);
   --color-glass-22: rgba(255, 255, 255, 0.22);
   --color-glass-24: rgba(255, 255, 255, 0.24);
   --color-glass-30: rgba(255, 255, 255, 0.30);

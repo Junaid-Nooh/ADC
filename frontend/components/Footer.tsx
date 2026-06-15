@@ -57,9 +57,9 @@ export default async function Footer() {
 
           <FooterColumn heading={t("sections.whatsOn")}>
             <FooterLink href={p("/whats-on/events")}>{t("whatsOn.events")}</FooterLink>
-            <FooterLink href={p("/whats-on/news")}>{t("whatsOn.news")}</FooterLink>
-            <FooterLink href={p("/whats-on/publications")}>{t("whatsOn.publications")}</FooterLink>
-            <FooterLink href={p("/whats-on/gallery")}>{t("whatsOn.gallery")}</FooterLink>
+            <FooterLink href={p("/whats-on/media/news")}>{t("whatsOn.news")}</FooterLink>
+            <FooterLink href={p("/whats-on/media/publications")}>{t("whatsOn.publications")}</FooterLink>
+            <FooterLink href={p("/whats-on/media/gallery")}>{t("whatsOn.gallery")}</FooterLink>
           </FooterColumn>
 
           <FooterColumn heading={t("sections.join")}>

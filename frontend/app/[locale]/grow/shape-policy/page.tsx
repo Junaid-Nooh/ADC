@@ -20,6 +20,7 @@ export default async function ShapePolicyHubPage({ params }: { params: Promise<{
       }}
       closingCta={{
         title: t('cta.title'),
+        body: t('cta.body'),
         primaryCta: { label: t('cta.applyCta'), href: L('/membership/join') },
         secondaryCta: { label: t('cta.contactCta'), href: L('/contact') },
       }}

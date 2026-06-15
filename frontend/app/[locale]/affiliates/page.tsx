@@ -7,8 +7,7 @@ import TextLink from '@/components/TextLink';
 import IconArrow from '@/components/IconArrow';
 import SectionHeader from '@/components/SectionHeader';
 import LogoMarquee from '@/components/blocks/LogoMarquee';
-import AffiliateSpotlightSection from '@/components/blocks/AffiliateSpotlightSection';
-import AffiliateAnchorNav from '@/components/blocks/AffiliateAnchorNav';
+import LeadStory from '@/components/blocks/LeadStory';
 import AsymmetricImageGrid from '@/components/blocks/AsymmetricImageGrid';
 
 export default async function AffiliatesHubPage({
@@ -103,168 +102,145 @@ export default async function AffiliatesHubPage({
           fade
         />
 
-        {/* ── 03 STICKY ANCHOR NAV — scroll-spy active state ── */}
-        <AffiliateAnchorNav
-          anchors={anchors}
-          label={t('anchorNav.label')}
-        />
-
-        {/* ── 04 AFFILIATE SPOTLIGHTS — one container, tight stack (mirrors international-opportunities).
+        {/* ── 03 AFFILIATE SPOTLIGHTS — one container, tight stack (mirrors international-opportunities).
              Each affiliate keeps its anchor id on a wrapper div (embedded spotlights have no section). ── */}
         <section className="page-x section-y-lg bg-surface">
           <div className="flex flex-col gap-16 lg:gap-24">
             <div id="arbitratead" className="scroll-mt-32">
-              <AffiliateSpotlightSection
+              <LeadStory
                 embedded
-                variant="light-editorial"
-                bgImage="/images/arbitratead-bg.png"
+                image="/images/arbitratead-bg.png"
                 eyebrow={t('arbitratead.eyebrow')}
                 title={t('arbitratead.title')}
-                subtitle={t('arbitratead.subtitle')}
-                description={t('arbitratead.description')}
+                standfirst={t('arbitratead.description')}
                 tags={[
                   t('arbitratead.tag0'),
                   t('arbitratead.tag1'),
                   t('arbitratead.tag2'),
                   t('arbitratead.tag3'),
                 ]}
-                learnMoreLabel={t('arbitratead.learnMore')}
-                learnMoreHref={`/${locale}/affiliates/arbitratead`}
-                websiteLabel={t('arbitratead.website')}
-                websiteHref="https://arbitratead.ae"
-                panelSide="start"
+                ctaLabel={t('arbitratead.learnMore')}
+                href={`/${locale}/affiliates/arbitratead`}
+                secondaryCta={{ label: t('arbitratead.website'), href: "https://arbitratead.ae" }}
+                imageSide="start"
               />
             </div>
 
             <div id="skea" className="scroll-mt-32">
-              <AffiliateSpotlightSection
+              <LeadStory
                 embedded
-                variant="light-editorial"
-                bgImage="/images/arbitratead-about-right.png"
+                image="/images/arbitratead-about-right.png"
                 eyebrow={t('skea.eyebrow')}
                 title={t('skea.title')}
-                subtitle={t('skea.subtitle')}
-                description={t('skea.description')}
+                standfirst={t('skea.description')}
                 tags={[
                   t('skea.tag0'),
                   t('skea.tag1'),
                   t('skea.tag2'),
                 ]}
-                learnMoreLabel={t('skea.learnMore')}
-                learnMoreHref={`/${locale}/affiliates/skea`}
-                websiteLabel={t('skea.website')}
-                websiteHref="https://skea.ae"
-                panelSide="end"
+                ctaLabel={t('skea.learnMore')}
+                href={`/${locale}/affiliates/skea`}
+                secondaryCta={{ label: t('skea.website'), href: "https://skea.ae" }}
+                imageSide="end"
               />
             </div>
 
             <div id="adybc" className="scroll-mt-32">
-              <AffiliateSpotlightSection
+              <LeadStory
                 embedded
-                variant="light-editorial"
-                bgImage="/images/arbitratead-about-left.png"
+                image="/images/arbitratead-about-left.png"
                 eyebrow={t('adybc.eyebrow')}
                 title={t('adybc.title')}
-                subtitle={t('adybc.subtitle')}
-                description={t('adybc.description')}
+                standfirst={t('adybc.description')}
                 tags={[
                   t('adybc.stage1Title'),
                   t('adybc.stage2Title'),
                   t('adybc.stage3Title'),
                 ]}
-                learnMoreLabel={t('adybc.learnMore')}
-                learnMoreHref={`/${locale}/affiliates/adybc`}
-                websiteLabel={t('adybc.website')}
-                websiteHref="https://adybc.ae"
-                panelSide="start"
+                ctaLabel={t('adybc.learnMore')}
+                href={`/${locale}/affiliates/adybc`}
+                secondaryCta={{ label: t('adybc.website'), href: "https://adybc.ae" }}
+                imageSide="start"
               />
             </div>
 
             <div id="adbwc" className="scroll-mt-32">
-              <AffiliateSpotlightSection
+              <LeadStory
                 embedded
-                variant="light-editorial"
-                bgImage="/images/arbitratead-process-02.png"
+                image="/images/arbitratead-process-02.png"
                 eyebrow={t('adbwc.eyebrow')}
                 title={t('adbwc.title')}
-                subtitle={t('adbwc.subtitle')}
-                description={t('adbwc.description')}
+                standfirst={t('adbwc.description')}
                 tags={[
                   t('adbwc.tag0'),
                   t('adbwc.tag1'),
                   t('adbwc.tag2'),
                   t('adbwc.tag3'),
                 ]}
-                learnMoreLabel={t('adbwc.learnMore')}
-                learnMoreHref={`/${locale}/affiliates/adbwc`}
-                panelSide="end"
+                ctaLabel={t('adbwc.learnMore')}
+                href={`/${locale}/affiliates/adbwc`}
+                imageSide="end"
               />
             </div>
 
             <div id="efa" className="scroll-mt-32">
-              <AffiliateSpotlightSection
+              <LeadStory
                 embedded
-                variant="light-editorial"
-                bgImage="/images/arbitratead-process-03.png"
+                image="/images/arbitratead-process-03.png"
                 eyebrow={t('efa.eyebrow')}
                 title={t('efa.title')}
-                subtitle={t('efa.subtitle')}
-                description={t('efa.description')}
+                standfirst={t('efa.description')}
                 tags={[
                   t('efa.franchisors'),
                   t('efa.franchisees'),
                 ]}
-                learnMoreLabel={t('efa.learnMore')}
-                learnMoreHref={`/${locale}/affiliates/efa`}
-                panelSide="start"
+                ctaLabel={t('efa.learnMore')}
+                href={`/${locale}/affiliates/efa`}
+                imageSide="start"
               />
             </div>
 
             <div id="adsm" className="scroll-mt-32">
-              <AffiliateSpotlightSection
+              <LeadStory
                 embedded
-                variant="light-editorial"
-                bgImage="/images/arbitratead-offerings.png"
+                image="/images/arbitratead-offerings.png"
                 eyebrow={t('adsm.eyebrow')}
                 title={t('adsm.title')}
-                subtitle={t('adsm.subtitle')}
-                description={t('adsm.description')}
+                standfirst={t('adsm.description')}
                 tags={[
                   t('adsm.tag0'),
                   t('adsm.tag1'),
                   t('adsm.tag2'),
                   t('adsm.tag3'),
                 ]}
-                learnMoreLabel={t('adsm.learnMore')}
-                learnMoreHref={`/${locale}/affiliates/adsm`}
-                panelSide="end"
+                ctaLabel={t('adsm.learnMore')}
+                href={`/${locale}/affiliates/adsm`}
+                imageSide="end"
               />
             </div>
 
             <div id="adfbc" className="scroll-mt-32">
-              <AffiliateSpotlightSection
+              <LeadStory
                 embedded
-                variant="light-editorial"
-                bgImage="/images/arbitratead-process-04.png"
+                image="/images/arbitratead-process-04.png"
                 eyebrow={t('adfbc.eyebrow')}
                 title={t('adfbc.title')}
-                subtitle={t('adfbc.subtitle')}
-                description={t('adfbc.description')}
+                standfirst={t('adfbc.description')}
                 tags={[
                   t('adfbc.tag0'),
                   t('adfbc.tag1'),
                   t('adfbc.tag2'),
                   t('adfbc.tag3'),
                 ]}
-                learnMoreLabel={t('adfbc.learnMore')}
-                learnMoreHref={`/${locale}/affiliates/adfbc`}
-                panelSide="start"
+                ctaLabel={t('adfbc.learnMore')}
+                href={`/${locale}/affiliates/adfbc`}
+                imageSide="start"
               />
             </div>
           </div>
         </section>
 
-        {/* ── 05 CTA SECTION ── */}
+        {/* ── 04 CTA SECTION ── */}
         <section className="page-x section-y-lg">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <AsymmetricImageGrid

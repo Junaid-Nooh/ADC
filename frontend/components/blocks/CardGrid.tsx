@@ -3,6 +3,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { transitions } from '@/lib/motion';
 import Card from '../Card';
+import Button from '../Button';
+import IconArrow from '../IconArrow';
 import SectionHeader from '../SectionHeader';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
@@ -29,10 +31,12 @@ interface CardData {
 }
 
 interface CardGridProps {
-  header?: { eyebrow?: string; title: string; body?: string };
+  header?: { eyebrow?: string; title: string; body?: string; cta?: { label: string; href: string } };
   items: CardData[];
   variant?: CardVariant;
   columns?: 2 | 3 | 4;
+  /** Sit on the barely-tinted band (hub preview rhythm). Default false. */
+  tinted?: boolean;
 }
 
 export default function CardGrid({
@@ -40,13 +44,23 @@ export default function CardGrid({
   items,
   variant = 'service',
   columns = 3,
+  tinted = false,
 }: CardGridProps) {
   const reduced = useReducedMotion();
   return (
-    <section className="page-x section-y-md">
-      {header && (
-        <SectionHeader {...header} className="mb-12" />
-      )}
+    <section className={`page-x section-y-md ${tinted ? 'bg-surface-muted' : ''}`.trim()}>
+      {header &&
+        (header.cta ? (
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <SectionHeader eyebrow={header.eyebrow} title={header.title} body={header.body} />
+            <Button variant="outline-dark" size="sm" href={header.cta.href} className="shrink-0">
+              {header.cta.label}
+              <IconArrow direction="end" size={12} />
+            </Button>
+          </div>
+        ) : (
+          <SectionHeader {...header} className="mb-12" />
+        ))}
       <motion.div
         className={`grid grid-cols-1 md:grid-cols-2 ${LG_COLS[columns]} gap-8`}
         variants={listV}

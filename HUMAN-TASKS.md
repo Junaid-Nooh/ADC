@@ -442,4 +442,111 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 ### Sector Reports carousel — Arabic body copy (now visible)
 - **What:** `home.bei.slide0Body` / `slide1Body` / `slide2Body` in `frontend/messages/ar.json` are still `[TRANSLATE]` placeholders. The `ReportCard` refactor now renders the report `body` on the desktop carousel card (it was dead/unrendered before), so the placeholder text is **visible on the Arabic home page** until translated.
 - **Once available:** Translate the three `slideNBody` strings; drop the `[TRANSLATE]` markers.
+
+## What's On — Slice 04 (events + news editorial elevation) (added 2026-06-15)
+
+### What's On filtering — wire `FilterTabs` to a live feed
+- **What:** Events and News ship a quiet `FilterTabs` row (the editorial replacement for the old `text-[13px]`/`bg-white/90` pill bars). It is **presentational only** — selecting a category moves the underline but does not filter content, because no content feed exists yet.
+- **Once available:** Wire the active filter to the real CMS/API query (server search params or client filter over the feed) and add an empty state for zero results. A single-value category collapses automatically (the component renders nothing for ≤1 option).
+- **Owner:** ADCCI content/CMS (feed) + Frontend dev (wiring).
+
+### Events & News content — real CMS data (dates, venues, registration, articles)
+- **What:** All event and news content is **visibly-sample placeholder** drawn from i18n (`events.e0–e3`, `events.pe0–pe5`, `events.detail.*`, `news.n0–n3`, `news.article.*`). Event dates, times, venues, and registration are **not real** — a plausible-fake event date can send a member to the wrong venue on the wrong day.
+- **Specifically:** the event-detail register **and** add-to-calendar CTAs both link to `/contact` as an **interim** — there is no real registration URL or ICS feed yet. The two detail pages (`abu-dhabi-business-week`, `adcci-singapore-mou`) are **single representative static pages**, not one-per-item.
+- **Once available:** Replace placeholder copy with real CMS-fed events/articles, wire real registration links, and generate per-item detail routes from the feed.
+- **Owner:** ADCCI content/CMS + Marketing/Events.
+
+### What's On imagery — real event & newsroom photography
+- **What:** Events, event detail, and news pages use **real, licensed atmospheric stand-ins** (no grey tiles) reused from the arbitrateAD set — `/images/arbitrateAD/events/event-*.png`, `world-map.png`, `arbitrate-about-1/2.png`, `ab-role-bg.png`. These are atmospheric only; none depict the specific events or stories named.
+- **Once available:** Swap in real ADCCI event photography (per event) and newsroom imagery (per article). Where an image would depict a **specific named event or person**, supply a real photo or keep an honest captioned placeholder — never fabricate.
+- **Owner:** Design/brand (photography) + Frontend dev (swap).
+
+### Arabic translations — What's On Slice 04 additions
+- **What:** New/changed keys in `messages/ar.json` are `[TRANSLATE]`: `events.featured.*`, `events.past.body`, `events.pe0–pe5*`, `events.detail.*`, `events.filter.aria`, `news.featured.*`, `news.article.*`, `news.filter.aria`.
+- **Owner:** Translation vendor.
+
+## What's On — Slice 04b (editorial elevation pass) (added 2026-06-15)
+
+### Programme, stats, and related rails — fabricated placeholder content
+- **What:** The editorial elevation added three content areas backed by **plausible-fake placeholder copy**, all via i18n:
+  - **Event-detail programme** (`events.programme.d0–d3*`) — a four-day Business Week agenda. The day titles, times, and descriptions are invented.
+  - **Dark "by the numbers" stat bands** on the Events and News landings (`events.stats.s0–s3*`, `news.stats.s0–s3*`) — delegate counts, sectors, agreements, story totals etc. are **invented metrics**, not measured.
+  - **"Related" / "More" carousels** on both detail pages reuse the other sample events/articles (`e1–e3`, `n1–n3`) — they are **not** an editorially curated related set.
+- **Once available:** Replace with real programme schedules, real published figures (verified by ADCCI), and a real related-content query from the CMS.
+- **Owner:** ADCCI content/CMS + Marketing/Events.
+
+### Article/event share links — placeholder canonical URL + share metadata
+- **What:** The share row on both detail pages (`*.share.linkedin/x/email`) builds LinkedIn/X/email share-intent URLs from a hardcoded placeholder canonical `https://www.adcci.gov.ae` (`SHARE_URL` const in each detail page). There is no per-page canonical URL or OG/share metadata yet.
+- **Once available:** Wire the real per-article/per-event canonical URL and add Open Graph / Twitter-card metadata so shared links render rich previews.
+- **Owner:** Frontend dev + Marketing.
+
+### Arabic translations — editorial elevation additions
+- **What:** Further `[TRANSLATE]` keys in `messages/ar.json`: `events.agenda.*`, `events.archive.*`, `events.recap.*`, `events.stats.*`, `events.programme.*`, `events.related.*`, `events.detail.share.*`, `news.more.*`, `news.stats.*`, `news.related.*`, `news.article.share.*`.
+- **Owner:** Translation vendor.
+
+## What's On — Slice 05 (media pages: gallery, publications, reports, resources) (added 2026-06-15)
+
+### Media-page imagery — real gallery photos, publication/report covers
+- **What:** Gallery, Publications, Reports, and Resources use **real, licensed atmospheric stand-ins** (no grey tiles) reused from the arbitrateAD / home / about sets. The Gallery's 12 images are atmospheric only — captions (`gallery.items.g0–g11`) describe generic scenes and do **not** assert the photo is from a specific named event. Publication/report/resource cards use stand-in cover art.
+- **Once available:** Swap in real captioned ADCCI event photography for the gallery and real publication/report cover art. Where a caption would name a specific event, supply the matching real photo or keep an honest generic caption — never fabricate the tie.
+- **Owner:** Design/brand (photography) + Frontend dev (swap).
+
+### Reports "by the numbers" — placeholder figures
+- **What:** The Reports intro `StatsBar` uses **visibly-fake** figures (`reports.stats.s0–s3Value` = `00+` / `000+`) because no measured numbers exist yet.
+- **Once available:** Replace with real, ADCCI-verified figures (reports published, businesses surveyed, sectors tracked, years of data).
+- **Owner:** ADCCI content/BEI.
+
+### Media pages content — real CMS data + live feed/filtering
+- **What:** Publications (`p0–p2`), Reports (`r0–r2`), Resources featured (`featured.f0–f2`), and the Gallery items are **representative sample content** via i18n, not a live feed. Download CTAs link to in-site pages as an interim — there are no real PDF/asset URLs yet. The old wireframe filter strips and pagination were intentionally dropped (the in-page-nav-style tab rows); restore real filtering/pagination when the feed lands.
+- **Specifically:** the Gallery media-enquiry form (`RequestInterestForm`) has **no backend** — submit flips to an in-page success state only.
+- **Once available:** Wire real CMS-fed listings + asset download URLs, reinstate filtering/pagination/empty states over the live feed, and connect the media-enquiry form to a real endpoint/inbox.
+- **Owner:** ADCCI content/CMS + Frontend dev.
+
+### Arabic translations — What's On Slice 05 additions
+- **What:** New/rewritten keys in `messages/ar.json` are `[TRANSLATE]`: the full `gallery.*` (grid, lightbox, items g0–g11, press, cta), `publications.*` (hero, featured, more, newsletter, cta), `reports.*` (hero, intro, stats, library, r0–r2 Type, cta), and `resources.*` (hero, types incl. CTAs, featured f0–f2, cta).
+- **Owner:** Translation vendor.
+
+## Editorial template-family refactor (2026-06-15)
+
+### Arabic translations — editorial card-family additions
+- **What:** New `[TRANSLATE]` keys in `messages/ar.json`: `card.byLabel` / `card.readLink` (news, events, publications, resources), `filters.*` facet labels (all 6 What's On namespaces), `news.nXAuthor` / `news.nXReadTime` (n1–n3), and `events.anchors.*` (Upcoming / Past / By the Numbers).
+- **Owner:** Translation vendor.
+
+### Editorial filter UI — ✅ DONE (live, in-column) — superseded by What's On Slice 06
+- **What:** The filter bar is now **built and live** — `FilterBar` + `useFacetFilter` (`frontend/components/blocks/FilterBar.tsx`) filter the in-page item set client-side (no Apply button), driven by each variant's `taxonomy[]`. Pills derive from the localized values present, so single-value facets collapse. Live on news, upcoming, publications, reports, resources, gallery, and the past-events archive (type pills + year spine).
+- **Remaining (live CMS feed):** swap the static i18n-keyed item sets for real CMS-fed listings + sort + pagination; the filter UI drops in unchanged over the feed.
+- **Owner:** ADCCI content/CMS (feed) — UI done.
+
+### Net-new editorial use cases — scoped OUT of the template family
+These are **separate builds** (different interaction, not just different fields) — do NOT cram into the listing/detail/hub family:
+- **Event registration flow** — transactional; reuse the membership `FormPageTemplate` form family.
+- **Gallery lightbox** — already built as the `MediaGallery` block (distinct overlay interaction); no further family work.
+- **Interactive report / data viewer** — embedded data viz for reports.
+- **Search results** — distinct results surface (a `search` namespace already exists in messages).
+- **Owner:** Frontend dev + ADCCI (scope/priority).
+
+## What's On & Media surface — full build (Slice 06, 2026-06-15)
+
+### Route move — media children now live under `/whats-on/media/*`
+- **What:** News, Gallery, Publications, Reports, Resources moved from `/whats-on/<x>` to `/whats-on/media/<x>` under the new **Media Room hub** (`/whats-on/media`). All internal links (nav, footer, home, grow/insights, cross-page CTAs) were updated.
+- **Action:** Add 301 redirects from the old `/whats-on/{news,gallery,publications,reports,resources}` paths to the new `/whats-on/media/...` paths (and update any external/printed links, sitemaps, analytics).
+- **Owner:** Infra / SEO.
+
+### Real imagery — events, covers, gallery, hero atmospherics
+- **What:** Every image on the surface is a curated **placeholder** reused from existing assets (events, about, home). No image repeats within any single list, but assets are shared across pages.
+- **Action:** Supply real Gulf-register photography for event recaps + hub heroes, and **bespoke cover art** for each publication and report (portrait `3:4`). Replace per page.
+- **Owner:** ADCCI brand / content + design.
+
+### Real content honesty — dates, venues, page counts, stats
+- **What:** Event dates/venues (`eN`, `peN`), publication/report dates + **page counts** (`pNPages`, `rNPages`), resource formats, and the Reports "by the numbers" stats (still placeholder `00+` / `000+`) are **representative/visibly-fake sample content** in i18n.
+- **Action:** Replace with real, verified figures before launch — a plausible-but-wrong event date or report stat misleads members.
+- **Owner:** ADCCI content / BEI / events team.
+
+### Download assets + per-item detail pages
+- **What:** Publication + Report detail pages exist as **single representative pages** (`abu-dhabi-economic-bulletin-q1-2025`, `adcci-annual-report-2024`); all listing covers + resource rows link to them or to in-site pages. Download CTAs point to `adcci.gov.ae` as a placeholder — there are **no real PDF/asset URLs**, and **no per-item detail page per publication/report**.
+- **Action:** Wire real PDF/asset download URLs and generate a detail page per item (CMS-fed). The `DetailPageTemplate` + `ArticleBody` + sticky meta/download panel pattern is ready.
+- **Owner:** ADCCI content/CMS + Frontend dev.
+
+### Arabic translations — Slice 06 additions
+- **What:** New `[TRANSLATE]` keys in `messages/ar.json`: the whole `media.*` hub namespace; `common.filters.*` (all / empty); `events.*` (hero.cta, featured.label, archive.spineAria, upcoming events e4–e7, past events pe6–pe11); `news.*` (n4–n7); `publications.*` (list, sectors/pages pN, p3–p5, detail); `reports.*` (featured, grid, filters.typeLabel, rN pages, r3–r4, detail); `resources.*` (download/open labels, list, res0–res7).
 - **Owner:** Translation vendor.

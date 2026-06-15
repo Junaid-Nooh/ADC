@@ -10,10 +10,11 @@ import Breadcrumb from "../Breadcrumb";
 import CrosshairMotif from "../primitives/CrosshairMotif";
 import { EASING, transitions } from '@/lib/motion';
 
-type HeroSize = "md" | "full";
+type HeroSize = "md" | "lg" | "full";
 
 const SIZE_CLASSES: Record<HeroSize, string> = {
-  md: "min-h-[60vh]",
+  md: "min-h-[70vh]",
+  lg: "min-h-[80vh]",
   full: "min-h-screen",
 };
 
@@ -97,12 +98,30 @@ interface PageHeroProps {
   crosshairVertical?: boolean;
   searchBar?: ReactNode;
   /**
-   * Glass-panel variant (affiliate heroes): renders eyebrow + title + CTA inside
-   * a centered glassmorphic card topped by a logo, instead of the standard
+   * Glass-panel variant: renders a frosted glass card holding (optional logo →)
+   * eyebrow → title → (divider + `body`) → CTA(s), instead of the standard
    * bottom-left content. Shares the same full-bleed image + Ken Burns + crosshair
-   * scaffolding. Pair with `size="full"`. Only a single primary `cta` is used.
+   * scaffolding.
+   *
+   * - Affiliate heroes pass `logoSrc`/`logoAlt` + `size="full"` (centered 560px card).
+   * - Editorial lead-heroes omit the logo and pass `size="md"` + `body` (the card
+   *   is content-height and offset to clear the fixed navbar).
+   *
+   * The logo is optional; when absent the card opens at the eyebrow. `body` and
+   * `secondaryCta` render inside the card when provided.
    */
-  panel?: { logoSrc: string; logoAlt: string; logoWidth?: number; logoHeight?: number };
+  panel?: { logoSrc?: string; logoAlt?: string; logoWidth?: number; logoHeight?: number };
+  /** Side the glass panel sits on (logical — flips in RTL). Default `start`. */
+  panelSide?: 'start' | 'end';
+  /**
+   * Resilience treatment for panel heroes that sit over an UNPREDICTABLE photo
+   * (e.g. an editorial lead whose image may be low-res, busy, or missing):
+   * a subtle dark scrim mutes the image, the glass card uses a stronger frost
+   * (`bg-glass-72`) so dark panel text stays legible over any background, and a
+   * branded gradient stands in when no image is supplied. Off for affiliate
+   * heroes (curated bright imagery → keep the lighter `bg-glass-35`).
+   */
+  panelScrim?: boolean;
 }
 
 export default function PageHero({
@@ -123,17 +142,33 @@ export default function PageHero({
   crosshairVertical = false,
   searchBar,
   panel,
+  panelSide = 'start',
+  panelScrim = false,
 }: PageHeroProps) {
   const reduced = useReducedMotion();
   const isPanel = !!panel;
-  const hasCrosshair = showCrosshair ?? !!videoSrc;
+  const isFull = size === 'full';
+  // A standard (non-panel) md hero is deliberately quiet: title + description only —
+  // no eyebrow, no crosshair, no star, no vertical/horizontal lines. This is enforced
+  // at the primitive so every md hero across the site stays consistent.
+  const isStandardMd = !isPanel && size === 'md';
+  // Full heroes always carry the complete star-motif crosshair — vertical +
+  // horizontal tracks, animated beams and the star — so the pattern reads
+  // consistently wherever a full hero is used. Standard heroes keep the opt-in.
+  const hasCrosshair = isStandardMd ? false : (showCrosshair ?? (isFull || !!videoSrc));
+  const showVerticalLine = isPanel || crosshairVertical || isFull;
+  const showEyebrow = !!eyebrow && !isStandardMd;
 
   const noMotion = { hidden: {}, visible: {} };
 
   return (
     <section
       className={`relative ${SIZE_CLASSES[size]} flex overflow-hidden ${
-        isPanel ? 'flex-col justify-center' : 'items-end pb-16'
+        isPanel
+          ? size === 'full'
+            ? 'flex-col justify-center'
+            : 'flex-col justify-end pb-16' // editorial lead: anchor panel to the bottom so it sits just above the next section (no tall dead-space gap)
+          : 'items-end pb-16'
       }`}
     >
       {/* ── Background media — Ken Burns zoom ─────────────── */}
@@ -165,50 +200,86 @@ export default function PageHero({
             aria-hidden="true"
             sizes="100vw"
           />
+        ) : isPanel ? (
+          /* Branded fallback — image-less panel heroes still read as intentional */
+          <div className="h-full w-full bg-linear-to-br from-brand to-brand-deep" aria-hidden="true" />
         ) : (
           <ImagePlaceholder className="h-full w-full" label={imageLabel} />
         )}
       </motion.div>
 
-      {/* ── Gradient vignette (standard only; the glass panel carries its own contrast) ── */}
-      {dark && !isPanel && (
-        <div className="absolute inset-x-0 bottom-0 h-[60%] bg-linear-to-t from-scrim-40 to-transparent pointer-events-none z-10" />
+      {/* Resilience scrim — mutes a busy/low-res featured photo behind the panel */}
+      {isPanel && panelScrim && (
+        <div className="absolute inset-0 bg-scrim-20 pointer-events-none z-10" aria-hidden="true" />
       )}
 
-      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={isPanel || crosshairVertical} />}
+      {/* ── Diagonal scrim (standard only; the glass panel carries its own contrast) ──
+          Anchored to the bottom-start corner where the hero copy sits (bottom-left in
+          EN, bottom-right in AR), fading diagonally up toward the opposite corner so the
+          title/body stay legible over any image. rtl: flips the gradient direction. */}
+      {dark && !isPanel && (
+        <div
+          className="absolute inset-0 bg-linear-to-tr from-scrim-80 via-scrim-30 via-50% to-transparent rtl:bg-linear-to-tl pointer-events-none z-10"
+          aria-hidden="true"
+        />
+      )}
+
+      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={showVerticalLine} />}
 
       {/* ── Content — 3-D perspective entrance ────────────── */}
       {/* Outer div supplies the perspective frustum; child rotates inside it */}
       {panel ? (
-        /* Glass-panel variant — logo + eyebrow + title + CTA inside a glass card */
-        <div className="relative z-20 page-x" style={{ perspective: '1000px' }}>
+        /* Glass-panel variant — (logo →) eyebrow → title → (divider + body) → CTA(s) */
+        <div
+          className={`relative z-20 page-x ${panelSide === 'end' ? 'flex justify-end' : ''}`}
+          style={{ perspective: '1000px' }}
+        >
           <motion.div
             variants={reduced ? noMotion : blockV}
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
             style={{ transformOrigin: '50% 100%' }}
-            className="flex flex-col justify-between backdrop-blur-heavy bg-glass-35 rounded-card p-8 w-full max-w-md min-h-[560px] shrink-0"
+            className={`flex flex-col backdrop-blur-heavy rounded-card p-8 w-full max-w-md shrink-0 ${
+              panelScrim ? 'bg-glass-72' : 'bg-glass-35'
+            } ${size === 'full' ? 'min-h-[560px] justify-between' : 'gap-8'}`}
           >
-            <div>
-              <Image
-                src={panel.logoSrc}
-                alt={panel.logoAlt}
-                width={panel.logoWidth ?? 160}
-                height={panel.logoHeight ?? 160}
-                loading="eager"
-                className="h-40 w-auto"
-              />
-            </div>
+            {panel.logoSrc && (
+              <div>
+                <Image
+                  src={panel.logoSrc}
+                  alt={panel.logoAlt ?? ''}
+                  width={panel.logoWidth ?? 160}
+                  height={panel.logoHeight ?? 160}
+                  loading="eager"
+                  className="h-40 w-auto"
+                />
+              </div>
+            )}
             <div className="flex flex-col gap-6">
               {eyebrow && (
                 <p className="text-body-lg font-light text-foreground-muted">{eyebrow}</p>
               )}
               <h1 className="text-display-0">{title}</h1>
-              {cta && (
-                <Button variant="outline-dark" size="lg" className="self-start" href={cta.href}>
-                  {cta.label}
-                </Button>
+              {body && (
+                <div className="flex flex-col gap-6">
+                  <span className="block h-px w-full bg-foreground/15" aria-hidden="true" />
+                  <p className="text-body-md font-light text-foreground-muted">{body}</p>
+                </div>
+              )}
+              {(cta || secondaryCta) && (
+                <div className="flex items-center gap-4 flex-wrap">
+                  {cta && (
+                    <Button variant="outline-dark" size="lg" className="self-start" href={cta.href}>
+                      {cta.label}
+                    </Button>
+                  )}
+                  {secondaryCta && (
+                    <TextLink href={secondaryCta.href} size="lg" direction="end">
+                      {secondaryCta.label}
+                    </TextLink>
+                  )}
+                </div>
               )}
             </div>
           </motion.div>
@@ -232,7 +303,7 @@ export default function PageHero({
             </div>
           )}
 
-          {eyebrow && (
+          {showEyebrow && (
             <p className="text-body-md font-light text-surface/60 mb-4">{eyebrow}</p>
           )}
 

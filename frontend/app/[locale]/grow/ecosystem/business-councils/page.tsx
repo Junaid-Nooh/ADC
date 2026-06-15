@@ -22,6 +22,7 @@ export default async function BusinessCouncilsPage({ params }: { params: Promise
     <DetailPageTemplate
       hero={{
         title: t('hero.title'),
+        body: t('hero.body'),
         // Interim atmospheric stand-in — see HUMAN-TASKS (Business Councils hero image).
         imageSrc: '/images/about/about-page-bg.png',
         cta: { label: t('cta.contactCta'), href: `/${locale}/contact` },

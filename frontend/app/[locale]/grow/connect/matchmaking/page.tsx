@@ -11,6 +11,7 @@ export default async function BusinessMatchmakingPage({ params }: { params: Prom
     <DetailPageTemplate
       hero={{
         title: t('hero.title'),
+        body: t('hero.body'),
         imageSrc: '/images/placeholders/membership-hero.png',
         imageLabel: 'Business matchmaking',
         cta: { label: t('request.title'), href: '#request' },
