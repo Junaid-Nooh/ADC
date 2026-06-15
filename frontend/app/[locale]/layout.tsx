@@ -1,12 +1,17 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Sora, Alexandria } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import '../globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const sora = Sora({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const alexandria = Alexandria({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-arabic',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'ADCCI — Abu Dhabi Chamber of Commerce & Industry',
@@ -37,7 +42,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={inter.variable}
+      className={`${sora.variable} ${alexandria.variable}`}
     >
       <body className="bg-white text-black antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
