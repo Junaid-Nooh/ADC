@@ -1331,56 +1331,66 @@
     }
   },
   "contact": {
-    "hero": {
-      "eyebrow": "Get In Touch",
-      "title": "We're Here to Help",
-      "body": "Our team is available Sunday to Thursday, 8:00 AM – 3:30 PM (GST)."
+    "header": {
+      "title": "Contact Abu Dhabi Chamber",
+      "intro": "We're here to help. Our team is available Monday to Thursday, 7:30 AM – 3:30 PM, and Friday, 7:30 AM – 12:00 PM (GST)."
     },
     "form": {
-      "eyebrow": "Send a Message",
-      "title": "Contact ADCCI",
-      "namePlaceholder": "Your full name",
-      "emailPlaceholder": "Your email address",
-      "companyPlaceholder": "Company name",
-      "subjectPlaceholder": "Subject",
-      "messagePlaceholder": "Your message",
-      "submit": "Send Message →"
+      "title": "Send us a message",
+      "intro": "Tell us a little about your enquiry and the right team will get back to you.",
+      "fullNameLabel": "Full name",
+      "emailLabel": "Email address",
+      "companyLabel": "Company",
+      "subjectLabel": "Subject",
+      "messageLabel": "Message",
+      "optionalLabel": "(optional)",
+      "submit": "Send message",
+      "responseTime": "We typically reply within two business days.",
+      "validation": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address."
+      },
+      "success": {
+        "title": "Thank you — your message is on its way",
+        "body": "We've received your enquiry and will be in touch soon. For urgent matters, call us on +971 800555."
+      }
     },
     "info": {
-      "officeLabel": "Main Office",
-      "officeAddress": "Abu Dhabi Chamber Building\nCorniche Road, Abu Dhabi\nP.O. Box 662, UAE",
+      "title": "Reach us directly",
+      "intro": "Prefer to talk? Use the details below, or visit a regional office.",
+      "officeLabel": "Head office",
+      "officeAddress": "Abu Dhabi Chamber Tower\nCorniche Road, Abu Dhabi\nP.O. Box 662, UAE",
       "phoneLabel": "Phone",
-      "phone": "+971 2 621 4000",
+      "phone": "+971 800555",
       "emailLabel": "Email",
-      "email": "info@abudhabi-chamber.ae",
-      "hoursLabel": "Working Hours",
-      "hours": "Sunday – Thursday\n8:00 AM – 3:30 PM (GST)",
-      "socialLabel": "Social Media"
+      "email": "contact.us@adcci.gov.ae",
+      "hoursLabel": "Working hours",
+      "hours": "Monday – Thursday: 7:30 AM – 3:30 PM\nFriday: 7:30 AM – 12:00 PM (GST)"
     },
     "locations": {
-      "eyebrow": "Our Locations",
-      "title": "Find Your Nearest Office",
-      "hqLabel": "Headquarters",
-      "hqName": "Abu Dhabi — Corniche",
-      "hqAddress": "Corniche Road, Abu Dhabi\nP.O. Box 662",
-      "hqPhone": "+971 2 621 4000",
-      "hqHours": "Sun–Thu: 8:00 AM – 3:30 PM",
-      "ainLabel": "Eastern Region",
-      "ainName": "Al Ain Office",
-      "ainAddress": "Al Ain City Centre District\nP.O. Box 1833, Al Ain",
-      "ainPhone": "+971 3 763 5900",
-      "ainHours": "Sun–Thu: 8:00 AM – 3:30 PM",
-      "gharLabel": "Western Region",
-      "gharName": "Al Gharbia Office",
-      "gharAddress": "Al Bateen Area, Madinat Zayed\nP.O. Box 12, Al Gharbia",
-      "gharPhone": "+971 2 888 6400",
-      "gharHours": "Sun–Thu: 8:00 AM – 3:30 PM"
-    },
-    "cta": {
-      "title": "Your Growth Starts Here",
-      "body": "Whether you're ready to join or still weighing your options, we'll point you to the right place. Become a member, or explore the services built around your business.",
-      "joinCta": "Become a Member →",
-      "servicesCta": "Explore Services →"
+      "eyebrow": "Our offices",
+      "title": "Find your nearest office",
+      "intro": "Abu Dhabi Chamber serves members across the emirate's three regions.",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "subLabel": "Also serving",
+      "phone": "+971 800555",
+      "openInMaps": "Open in Maps",
+      "mapAriaLabel": "Map showing Abu Dhabi Chamber office locations across the emirate",
+      "hqRegion": "Headquarters",
+      "hqCity": "Abu Dhabi",
+      "hqAddress": "Abu Dhabi Chamber Tower, Corniche Road\nP.O. Box 662, Abu Dhabi",
+      "hqEmail": "contact.us@adcci.gov.ae",
+      "easternRegion": "Eastern Region",
+      "easternCity": "Al Ain",
+      "easternAddress": "Hamdan Bin Mohammad Street, near Al Ain Court\nJimi Area, Al Ain",
+      "easternEmail": "alain@adcci.gov.ae",
+      "easternSub": "Al Ain Main Office · Al Qoua",
+      "westernRegion": "Western Region",
+      "westernCity": "Al Dhafra",
+      "westernAddress": "DED Building, Zayed City\nAl Dhafra Region",
+      "westernEmail": "contact.us@adcci.gov.ae",
+      "westernSub": "Zayed City · Al Marfa · Al Sila · Ghayathi · Liwa"
     }
   },
   "faqs": {

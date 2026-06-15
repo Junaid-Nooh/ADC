@@ -113,6 +113,26 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Affects:** `contact.html`.
 - **Owner:** ADCCI admin / facilities.
 
+### Verify contact-page office coordinates
+- **What:** Map marker coordinates in `OFFICE_COORDS` (`app/[locale]/contact/page.tsx`) are approximate (HQ Corniche, Al Ain Jimi area, Al Dhafra/Zayed City). Confirm exact pin locations for each regional office.
+- **Affects:** `app/[locale]/contact/page.tsx`.
+- **Owner:** ADCCI admin / facilities.
+
+### Confirm corrected contact details + response-time copy
+- **What:** The contact i18n (`messages/en.json → contact`) was corrected against the live site `abudhabichamber.ae/en/contacts`: phone **+971 800555**, email **contact.us@adcci.gov.ae**, hours **Mon–Thu 7:30 AM–3:30 PM · Fri 7:30 AM–12:00 PM**, HQ **Abu Dhabi Chamber Tower, Corniche Rd, P.O. Box 662**, Eastern Region (Al Ain) `alain@adcci.gov.ae`. The prior values (`+971 2 621 4000`, `info@abudhabi-chamber.ae`, Sun–Thu) were wrong. Also confirm the soft response-time line ("We typically reply within two business days").
+- **Affects:** `messages/en.json`, `messages/ar.json` (`contact` namespace).
+- **Owner:** ADCCI content lead.
+
+### Wire contact-form submission endpoint
+- **What:** The contact form (`frontend/components/contact/ContactForm.tsx`) currently shows an in-page success state with no backend (same pattern as the membership form). Connect it to a real handler / inbox / CRM.
+- **Affects:** `frontend/components/contact/ContactForm.tsx`.
+- **Owner:** Web / BC&S.
+
+### Translate the contact namespace into Arabic
+- **What:** Every key under `contact` in `messages/ar.json` is `[TRANSLATE]`-prefixed (header, form labels, validation, success, info, locations). Supply Arabic copy.
+- **Affects:** `messages/ar.json` (`contact` namespace).
+- **Owner:** ADCCI content / translation.
+
 ### Confirm Working Groups count + names
 - **What:** Wireframe claims "17 Active Working Groups" (flagged TBC); live site lists only 9; wireframe itself flagged 7 of 17 as TBC. Confirm actual number and final names.
 - **Affects:** `working-groups.html`.

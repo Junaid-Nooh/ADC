@@ -1331,56 +1331,66 @@
     }
   },
   "contact": {
-    "hero": {
-      "eyebrow": "[TRANSLATE] Get In Touch",
-      "title": "[TRANSLATE] We're Here to Help",
-      "body": "[TRANSLATE] Our team is available Sunday to Thursday, 8:00 AM – 3:30 PM (GST)."
+    "header": {
+      "title": "[TRANSLATE] Contact Abu Dhabi Chamber",
+      "intro": "[TRANSLATE] We're here to help. Our team is available Monday to Thursday, 7:30 AM – 3:30 PM, and Friday, 7:30 AM – 12:00 PM (GST)."
     },
     "form": {
-      "eyebrow": "[TRANSLATE] Send a Message",
-      "title": "[TRANSLATE] Contact ADCCI",
-      "namePlaceholder": "[TRANSLATE] Your full name",
-      "emailPlaceholder": "[TRANSLATE] Your email address",
-      "companyPlaceholder": "[TRANSLATE] Company name",
-      "subjectPlaceholder": "[TRANSLATE] Subject",
-      "messagePlaceholder": "[TRANSLATE] Your message",
-      "submit": "[TRANSLATE] Send Message →"
+      "title": "[TRANSLATE] Send us a message",
+      "intro": "[TRANSLATE] Tell us a little about your enquiry and the right team will get back to you.",
+      "fullNameLabel": "[TRANSLATE] Full name",
+      "emailLabel": "[TRANSLATE] Email address",
+      "companyLabel": "[TRANSLATE] Company",
+      "subjectLabel": "[TRANSLATE] Subject",
+      "messageLabel": "[TRANSLATE] Message",
+      "optionalLabel": "[TRANSLATE] (optional)",
+      "submit": "[TRANSLATE] Send message",
+      "responseTime": "[TRANSLATE] We typically reply within two business days.",
+      "validation": {
+        "required": "[TRANSLATE] This field is required.",
+        "email": "[TRANSLATE] Enter a valid email address."
+      },
+      "success": {
+        "title": "[TRANSLATE] Thank you — your message is on its way",
+        "body": "[TRANSLATE] We've received your enquiry and will be in touch soon. For urgent matters, call us on +971 800555."
+      }
     },
     "info": {
-      "officeLabel": "[TRANSLATE] Main Office",
-      "officeAddress": "[TRANSLATE] Abu Dhabi Chamber Building\nCorniche Road, Abu Dhabi\nP.O. Box 662, UAE",
+      "title": "[TRANSLATE] Reach us directly",
+      "intro": "[TRANSLATE] Prefer to talk? Use the details below, or visit a regional office.",
+      "officeLabel": "[TRANSLATE] Head office",
+      "officeAddress": "[TRANSLATE] Abu Dhabi Chamber Tower\nCorniche Road, Abu Dhabi\nP.O. Box 662, UAE",
       "phoneLabel": "[TRANSLATE] Phone",
-      "phone": "[TRANSLATE] +971 2 621 4000",
+      "phone": "[TRANSLATE] +971 800555",
       "emailLabel": "[TRANSLATE] Email",
-      "email": "[TRANSLATE] info@abudhabi-chamber.ae",
-      "hoursLabel": "[TRANSLATE] Working Hours",
-      "hours": "[TRANSLATE] Sunday – Thursday\n8:00 AM – 3:30 PM (GST)",
-      "socialLabel": "[TRANSLATE] Social Media"
+      "email": "[TRANSLATE] contact.us@adcci.gov.ae",
+      "hoursLabel": "[TRANSLATE] Working hours",
+      "hours": "[TRANSLATE] Monday – Thursday: 7:30 AM – 3:30 PM\nFriday: 7:30 AM – 12:00 PM (GST)"
     },
     "locations": {
-      "eyebrow": "[TRANSLATE] Our Locations",
-      "title": "[TRANSLATE] Find Your Nearest Office",
-      "hqLabel": "[TRANSLATE] Headquarters",
-      "hqName": "[TRANSLATE] Abu Dhabi — Corniche",
-      "hqAddress": "[TRANSLATE] Corniche Road, Abu Dhabi\nP.O. Box 662",
-      "hqPhone": "[TRANSLATE] +971 2 621 4000",
-      "hqHours": "[TRANSLATE] Sun–Thu: 8:00 AM – 3:30 PM",
-      "ainLabel": "[TRANSLATE] Eastern Region",
-      "ainName": "[TRANSLATE] Al Ain Office",
-      "ainAddress": "[TRANSLATE] Al Ain City Centre District\nP.O. Box 1833, Al Ain",
-      "ainPhone": "[TRANSLATE] +971 3 763 5900",
-      "ainHours": "[TRANSLATE] Sun–Thu: 8:00 AM – 3:30 PM",
-      "gharLabel": "[TRANSLATE] Western Region",
-      "gharName": "[TRANSLATE] Al Gharbia Office",
-      "gharAddress": "[TRANSLATE] Al Bateen Area, Madinat Zayed\nP.O. Box 12, Al Gharbia",
-      "gharPhone": "[TRANSLATE] +971 2 888 6400",
-      "gharHours": "[TRANSLATE] Sun–Thu: 8:00 AM – 3:30 PM"
-    },
-    "cta": {
-      "title": "[TRANSLATE] Your Growth Starts Here",
-      "body": "[TRANSLATE] Whether you're ready to join or still weighing your options, we'll point you to the right place. Become a member, or explore the services built around your business.",
-      "joinCta": "[TRANSLATE] Become a Member →",
-      "servicesCta": "[TRANSLATE] Explore Services →"
+      "eyebrow": "[TRANSLATE] Our offices",
+      "title": "[TRANSLATE] Find your nearest office",
+      "intro": "[TRANSLATE] Abu Dhabi Chamber serves members across the emirate's three regions.",
+      "phoneLabel": "[TRANSLATE] Phone",
+      "emailLabel": "[TRANSLATE] Email",
+      "subLabel": "[TRANSLATE] Also serving",
+      "phone": "[TRANSLATE] +971 800555",
+      "openInMaps": "[TRANSLATE] Open in Maps",
+      "mapAriaLabel": "[TRANSLATE] Map showing Abu Dhabi Chamber office locations across the emirate",
+      "hqRegion": "[TRANSLATE] Headquarters",
+      "hqCity": "[TRANSLATE] Abu Dhabi",
+      "hqAddress": "[TRANSLATE] Abu Dhabi Chamber Tower, Corniche Road\nP.O. Box 662, Abu Dhabi",
+      "hqEmail": "[TRANSLATE] contact.us@adcci.gov.ae",
+      "easternRegion": "[TRANSLATE] Eastern Region",
+      "easternCity": "[TRANSLATE] Al Ain",
+      "easternAddress": "[TRANSLATE] Hamdan Bin Mohammad Street, near Al Ain Court\nJimi Area, Al Ain",
+      "easternEmail": "[TRANSLATE] alain@adcci.gov.ae",
+      "easternSub": "[TRANSLATE] Al Ain Main Office · Al Qoua",
+      "westernRegion": "[TRANSLATE] Western Region",
+      "westernCity": "[TRANSLATE] Al Dhafra",
+      "westernAddress": "[TRANSLATE] DED Building, Zayed City\nAl Dhafra Region",
+      "westernEmail": "[TRANSLATE] contact.us@adcci.gov.ae",
+      "westernSub": "[TRANSLATE] Zayed City · Al Marfa · Al Sila · Ghayathi · Liwa"
     }
   },
   "faqs": {

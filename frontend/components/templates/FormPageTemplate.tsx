@@ -33,10 +33,9 @@ export default function FormPageTemplate({
     <>
       <Navbar />
       <PageHero {...hero} size={heroSize} />
-      {/* bg-page wraps the form and the sections below it (FAQ, etc.) so white
-          cards lift off a warm off-white floor with no white seam between them.
-          Full-bleed children (e.g. ClosingCTASection) paint their own background. */}
-      <div className="bg-page">
+      {/* relative z-[20] covers the global line track (z-[15]); bg-page gives cards
+          a warm off-white floor to lift off. Full-bleed children paint their own bg. */}
+      <div className="relative z-[20] bg-page">
         <main className="page-x section-y-md">
           <div
             className={`grid gap-12 ${sidePanelSlot ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}
@@ -46,8 +45,8 @@ export default function FormPageTemplate({
           </div>
         </main>
         {children}
+        <Footer />
       </div>
-      <Footer />
     </>
   );
 }
