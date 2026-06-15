@@ -1,3 +1,7 @@
+/**
+ * @deprecated Superseded by FullScreenNav.tsx (nav refactor).
+ * Dead code — no longer imported. Remove in cleanup pass.
+ */
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";

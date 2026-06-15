@@ -51,6 +51,9 @@
   /* Section dark background — full-bleed dark sections (economic outlook, etc.) */
   --color-section-dark: #060C26;
 
+  /* Full-screen nav overlay background — editorial near-black. Distinct from section-dark (#060C26). */
+  --color-nav-overlay: #161616;
+
   /* Glass / scrim / overlay tokens */
   --color-scrim-5: rgba(0, 0, 0, 0.05);
   --color-scrim-10: rgba(0, 0, 0, 0.10);
@@ -206,6 +209,14 @@
    --breakpoint-* in @theme is sufficient for PostCSS but Turbopack requires this. */
 @variant nav-split {
   @media (min-width: 1240px) {
+    @slot;
+  }
+}
+
+/* nav-cluster: the 820px threshold at which the utility cluster collapses into the overlay.
+   Below this breakpoint the header shows only logo + CTA + Menu trigger. */
+@variant nav-cluster {
+  @media (min-width: 820px) {
     @slot;
   }
 }

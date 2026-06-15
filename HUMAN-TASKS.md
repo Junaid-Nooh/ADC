@@ -370,6 +370,7 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Owner:** Design/brand (photography) + Frontend dev (swap).
 - **Once available:** Replace the `processImages` paths in `frontend/app/[locale]/services/page.tsx`.
 
+
 ### Wire real hero imagery on the remaining grey-hero pages
 - **What:** Surfaced while fixing membership (the canary). These pages render `PageHero` / a template hero **without** an `imageSrc` or `videoSrc`, so they fall back to the grey diagonal-stripe placeholder — the prime wireframe signal (see the cookbook's wireframe test). Fix per page by passing a real `imageSrc` (reuse an existing atmospheric asset as a placeholder + log it here, exactly like membership):
   - `affiliates/adfbc`, `affiliates/adsm`
@@ -584,3 +585,25 @@ These are **separate builds** (different interaction, not just different fields)
 ### Arabic translations — Services additions
 - **What:** New `[TRANSLATE]` keys in `messages/ar.json`: `services.catalogue.categoryLabel`, `services.catalogue.featuredTag`, `services.catalogue.applyCta`, `services.catalogue.s0Cat–s8Cat`, `services.testimonials.title`, and `common.opensNewTab`. Note: each `s{i}Cat` value must stay **identical** to its matching category label (`catTrade`/`catMembership`/`catLegal`/`catBusiness`) in Arabic, or the live category filter won't match.
 - **Owner:** Translation vendor.
+
+## Nav refactor — outstanding routes (added 2026-06-15)
+
+### Wire up missing routes referenced by the nav overlay
+
+The nav overlay links to the following routes that do not yet exist (IA pass will create them):
+
+- `/find-businesses` — "Find Businesses" in the top-bar cluster and overlay quick links
+- `/login` — Login action in cluster and quick links
+- `/explore/about` — About the Chamber hub landing page
+- `/grow/insights` — Access Market Insights hub landing page (slim for now)
+- `/services/directory` — Browse All Services full directory
+- `/whats-on/media` — Media Room hub landing page
+
+Until the IA pass creates these, links resolve to 404. No redirects should be added here; the IA pass handles route creation.
+- **Owner:** Frontend dev (IA pass).
+
+### Supply A–Z Index route
+
+The overlay quick links include an "A–Z Index" entry (`nav.overlay.quickAZ`) currently pointing to `href="#"`.
+- **Once available:** Replace `href: "#"` in `frontend/components/nav/nav.config.ts` `quickLinks` array with the real route slug.
+- **Owner:** Frontend dev (IA pass) + content team (A–Z page content).

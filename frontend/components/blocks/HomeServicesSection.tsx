@@ -211,7 +211,7 @@ export default function HomeServicesSection({
       {/* ── Service info — title | description | arrows ──────────────────────── */}
       <div
         className="relative z-20 mt-10 page-x-start flex items-center gap-12 min-h-20"
-        style={{ paddingInlineEnd: CROSSHAIR_CONTENT_INSET }}
+        style={{ paddingInlineEnd: `calc(${CROSSHAIR_END_OFFSET} + ${CROSSHAIR_STAR_HALF}px)` }}
       >
         {/* Title */}
         <AnimatePresence mode="wait" initial={false}>

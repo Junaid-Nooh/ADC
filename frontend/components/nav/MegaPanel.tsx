@@ -1,3 +1,7 @@
+/**
+ * @deprecated Superseded by FullScreenNav.tsx (nav refactor).
+ * Dead code — no longer imported. Remove in cleanup pass.
+ */
 "use client";
 
 import Link from "next/link";
@@ -11,6 +15,7 @@ interface MegaPanelProps {
   groups: NavGroupTranslated[];
   rail?: NavRailTranslated;
   switching?: boolean;
+  wide?: boolean;
   onLinkClick: () => void;
 }
 

@@ -38,7 +38,9 @@
     ".next-footer/types/**/*.ts",
     ".next-footer/dev/types/**/*.ts",
     ".next-carousel/types/**/*.ts",
-    ".next-carousel/dev/types/**/*.ts"
+    ".next-carousel/dev/types/**/*.ts",
+    ".next-nav/types/**/*.ts",
+    ".next-nav/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -1,3 +1,7 @@
+/**
+ * @deprecated Superseded by nav.config.ts (nav refactor).
+ * Dead code — no longer imported. Remove in cleanup pass.
+ */
 export type PanelType = "mega";
 
 export interface NavLink {
@@ -26,6 +30,7 @@ export interface NavItemConfig {
   panelType: PanelType;
   groups: NavGroup[];
   rail?: NavRail;
+  wide?: boolean;
 }
 
 export interface NavLinkTranslated {
@@ -54,6 +59,7 @@ export interface NavItemTranslated {
   panelType: PanelType;
   groups: NavGroupTranslated[];
   rail?: NavRailTranslated;
+  wide?: boolean;
 }
 
 export function buildNavItems(locale: string): NavItemConfig[] {

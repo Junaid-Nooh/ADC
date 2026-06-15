@@ -115,6 +115,88 @@
     "mobile": {
       "getInTouch": "Get in Touch",
       "faq": "FAQ"
+    },
+    "menuTrigger": "Menu",
+    "overlayAriaLabel": "Site navigation",
+    "colSectionsLabel": "Sections",
+    "colDeepLabel": "Deep links",
+    "quickLinksLabel": "Quick links",
+    "backSections": "Sections",
+    "backPrev": "Back",
+    "deepEmpty": "Select a hub to see more links.",
+    "overlay": {
+      "explore": {
+        "sectionLabel": "Explore",
+        "aboutChamber": "About the Chamber",
+        "ourHistory": "Our History",
+        "leadership": "Leadership",
+        "ourPartners": "Our Partners"
+      },
+      "grow": {
+        "sectionLabel": "Grow Your Business",
+        "connectGrow": "Connect & Grow",
+        "connectGrowBlurb": "Export readiness, priority markets, support services.",
+        "connectGrowDeep_matchmaking": "Business Matchmaking",
+        "connectGrowDeep_international": "International Opportunities",
+        "connectGrowDeep_tradeMissions": "Trade Missions",
+        "connectGrowDeep_tenders": "Global Tenders",
+        "shapePolicy": "Shape Policy",
+        "shapePolicyBlurb": "Advocacy and how the chamber represents business.",
+        "shapePolicyDeep_workingGroups": "Working Groups",
+        "shapePolicyDeep_agenda": "Policy Agenda",
+        "innovateAccelerate": "Innovate & Accelerate",
+        "innovateAccelerateBlurb": "Digital, ESG and AI adoption, programmes.",
+        "innovateAccelerateDeep_sustainability": "Sustainability Label",
+        "innovateAccelerateDeep_privileges": "Member Privileges",
+        "ecosystemBuilding": "Ecosystem Building",
+        "ecosystemBuildingBlurb": "Building the ecosystem and connecting the right people.",
+        "ecosystemBuildingDeep_councils": "Business Councils",
+        "accessMarketInsights": "Access Market Insights",
+        "accessMarketInsightsBlurb": "Data-driven insights, sector briefings, reports."
+      },
+      "services": {
+        "sectionLabel": "What We Offer",
+        "servicesOverview": "Services Overview",
+        "servicesOverviewBlurb": "Everything the chamber offers.",
+        "browseAllServices": "Browse All Services"
+      },
+      "whatsOn": {
+        "sectionLabel": "What's On",
+        "events": "Events",
+        "eventsBlurb": "Calendar, search and filter.",
+        "eventsDeep_upcoming": "Upcoming Events",
+        "eventsDeep_past": "Past Events",
+        "mediaRoom": "Media Room",
+        "mediaRoomBlurb": "News, reports, resources, publications and gallery.",
+        "mediaRoomDeep_news": "News & Insights",
+        "mediaRoomDeep_reports": "Reports",
+        "mediaRoomDeep_resources": "Resources",
+        "mediaRoomDeep_publications": "Publications",
+        "mediaRoomDeep_gallery": "Gallery"
+      },
+      "join": {
+        "sectionLabel": "Join the Chamber",
+        "membershipOverview": "Membership Overview",
+        "membershipOverviewBlurb": "Benefits and tiers.",
+        "joinOrApply": "Join or Apply"
+      },
+      "network": {
+        "sectionLabel": "Meet Our Network",
+        "affiliatesHub": "Affiliates Hub",
+        "affiliatesHubBlurb": "Directory of affiliated institutions.",
+        "affiliatesHubDeep_arbitratead": "arbitrateAD",
+        "affiliatesHubDeep_skea": "SKEA",
+        "affiliatesHubDeep_adybc": "ADYBC",
+        "affiliatesHubDeep_adbwc": "ADBWC",
+        "affiliatesHubDeep_efa": "Emirates Franchise Association",
+        "affiliatesHubDeep_adsm": "ADSM & UAE Academy",
+        "affiliatesHubDeep_adfbc": "Abu Dhabi Family Business Council"
+      },
+      "quickFindBiz": "Find Businesses",
+      "quickContact": "Contact",
+      "quickFAQ": "FAQ",
+      "quickAZ": "A–Z Index",
+      "quickLogin": "Login"
     }
   },
   "footer": {

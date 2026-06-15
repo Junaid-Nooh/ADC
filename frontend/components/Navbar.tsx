@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EASING, DURATION } from "@/lib/motion";
-import DesktopNav from "./nav/DesktopNav";
+import HeaderBar from "./nav/HeaderBar";
+import FullScreenNav from "./nav/FullScreenNav";
 
 const HIDE_THRESHOLD  = 120; // px — full-nav hide/reveal kicks in past this point
-const STRIP_THRESHOLD = 40;  // px — utility strip collapses past this point
+const STRIP_THRESHOLD = 40;  // px — utility cluster collapses (isCondensed) past this point
 const DELTA = 5;             // directional dead-zone to suppress micro-scroll jitter
 
 export default function Navbar() {
@@ -16,31 +17,31 @@ export default function Navbar() {
   const pathname = usePathname();
   const reduced = useReducedMotion();
 
-  const [scrolled, setScrolled] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [stripHidden, setStripHidden] = useState(false);
+  const [scrolled, setScrolled]           = useState(false);
+  const [navOverlayOpen, setNavOverlayOpen] = useState(false);
+  const [searchOpen, setSearchOpen]       = useState(false);
+  const [hidden, setHidden]               = useState(false);
+  const [isCondensed, setIsCondensed]     = useState(false);
+  const [isPill, setIsPill]               = useState(true);
 
   const isHomepage = pathname === `/${locale}`;
-  const isTransparent = isHomepage && !scrolled && !panelOpen && !searchOpen;
+  const isTransparent = isHomepage && !scrolled && !searchOpen;
 
   const altLocale = locale === "en" ? "ar" : "en";
   const base = pathname ?? `/${locale}`;
   const altHref = base.startsWith(`/${locale}`) ? `/${altLocale}${base.slice(locale.length + 1)}` : base;
 
-  // Refs so the scroll handler reads current values without recreating on every state change
-  const lastScrollYRef   = useRef(0);
-  const panelOpenRef     = useRef(false);
-  const searchOpenRef    = useRef(false);
-  const mobileOpenRef    = useRef(false);
-  const focusInsideRef   = useRef(false);
-  const headerRef        = useRef<HTMLElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => { panelOpenRef.current  = panelOpen;      }, [panelOpen]);
-  useEffect(() => { searchOpenRef.current = searchOpen;     }, [searchOpen]);
-  useEffect(() => { mobileOpenRef.current = mobileMenuOpen; }, [mobileMenuOpen]);
+  // Refs so the scroll handler reads current values without recreating on every state change
+  const lastScrollYRef      = useRef(0);
+  const navOverlayOpenRef   = useRef(false);
+  const searchOpenRef       = useRef(false);
+  const focusInsideRef      = useRef(false);
+  const headerRef           = useRef<HTMLElement>(null);
+
+  useEffect(() => { navOverlayOpenRef.current = navOverlayOpen; }, [navOverlayOpen]);
+  useEffect(() => { searchOpenRef.current = searchOpen; },       [searchOpen]);
 
   // Scroll handler — runs once; refs supply dynamic blocking conditions
   useEffect(() => {
@@ -51,17 +52,18 @@ export default function Navbar() {
       if (isHomepage) setScrolled(y > 80);
 
       const blocked =
-        panelOpenRef.current  ||
-        searchOpenRef.current ||
-        mobileOpenRef.current ||
+        navOverlayOpenRef.current ||
+        searchOpenRef.current     ||
         focusInsideRef.current;
 
       if (!blocked) {
         if (y <= HIDE_THRESHOLD)       setHidden(false);
         else if (Math.abs(dy) > DELTA) setHidden(dy > 0);
 
-        if (y <= STRIP_THRESHOLD)      setStripHidden(false);
-        else if (Math.abs(dy) > DELTA) setStripHidden(dy > 0);
+        if (y <= STRIP_THRESHOLD)      setIsCondensed(false);
+        else if (Math.abs(dy) > DELTA) setIsCondensed(dy > 0);
+
+        setIsPill(y < STRIP_THRESHOLD);
       }
 
       lastScrollYRef.current = y;
@@ -80,55 +82,75 @@ export default function Navbar() {
     }
   };
 
-  const handlePanelChange = useCallback((open: boolean) => {
-    setPanelOpen(open);
-    if (open) { setHidden(false); setStripHidden(false); }
+  const handleOverlayClose = useCallback(() => {
+    setNavOverlayOpen(false);
   }, []);
+
+  const handleMenuToggle = useCallback(() => {
+    setNavOverlayOpen(prev => {
+      if (!prev) setHidden(false);
+      return !prev;
+    });
+  }, []);
+
   const handleSearchChange = useCallback((open: boolean) => {
     setSearchOpen(open);
     if (open) setHidden(false);
   }, []);
-  const handleMobileMenuChange = useCallback((open: boolean) => {
-    setMobileMenuOpen(open);
-    if (open) setHidden(false);
-  }, []);
 
   return (
-    <motion.header
-      ref={headerRef}
-      onFocusCapture={handleFocusIn}
-      onBlurCapture={handleFocusOut}
-      animate={{ y: hidden ? "-100%" : 0 }}
-      transition={
-        reduced
-          ? { duration: 0 }
-          : {
-              type: "tween",
-              ease: hidden ? EASING.in : EASING.out,
-              duration: hidden ? DURATION.base : DURATION.medium,
-            }
-      }
-      className={`fixed top-0 inset-x-0 z-50 border-b transition-colors duration-200 ${
-        isTransparent ? "bg-transparent border-transparent" : "bg-surface border-foreground/8"
-      }`}
-    >
-      {/* Hero scrim — extends 10rem below viewport top so white nav text is legible on any hero
-          frame. Only visible in the transparent/over-hero state. */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-40 pointer-events-none -z-10 nav-hero-scrim transition-opacity duration-200 ${
-          isTransparent ? "opacity-100" : "opacity-0"
+    <>
+      <motion.header
+        ref={headerRef}
+        onFocusCapture={handleFocusIn}
+        onBlurCapture={handleFocusOut}
+        animate={{ y: hidden ? "-100%" : 0 }}
+        transition={
+          reduced
+            ? { duration: 0 }
+            : {
+                type: "tween",
+                ease: hidden ? EASING.in : EASING.out,
+                duration: hidden ? DURATION.base : DURATION.medium,
+              }
+        }
+        style={{ paddingInlineEnd: 'var(--nav-scrollbar-w, 0px)' }}
+        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ease-out ${
+          isTransparent || isPill || navOverlayOpen ? "bg-transparent border-transparent" : "bg-surface border-b border-foreground/8"
         }`}
-      />
-      <DesktopNav
-        isTransparent={isTransparent}
-        locale={locale}
-        altHref={altHref}
-        stripHidden={stripHidden}
-        onPanelChange={handlePanelChange}
-        onSearchChange={handleSearchChange}
-        onMobileMenuChange={handleMobileMenuChange}
-      />
-    </motion.header>
+      >
+        {/* Hero scrim — extends 10rem below viewport top so white nav text is legible on hero frames. */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-x-0 top-0 h-40 pointer-events-none -z-10 nav-hero-scrim transition-opacity duration-200 ${
+            isTransparent ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <HeaderBar
+          locale={locale}
+          altHref={altHref}
+          isTransparent={isTransparent}
+          isCondensed={isCondensed}
+          isPill={isPill}
+          navOpen={navOverlayOpen}
+          onMenuOpen={handleMenuToggle}
+          onSearchChange={handleSearchChange}
+          menuTriggerRef={menuTriggerRef}
+        />
+      </motion.header>
+
+      <AnimatePresence>
+        {navOverlayOpen && (
+          <FullScreenNav
+            open={navOverlayOpen}
+            onClose={handleOverlayClose}
+            locale={locale}
+            altHref={altHref}
+            isCondensed={isCondensed}
+            menuTriggerRef={menuTriggerRef}
+          />
+        )}
+      </AnimatePresence>
+    </>
   );
 }

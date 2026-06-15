@@ -115,6 +115,88 @@
     "mobile": {
       "getInTouch": "تواصل معنا",
       "faq": "الأسئلة الشائعة"
+    },
+    "menuTrigger": "[TRANSLATE] Menu",
+    "overlayAriaLabel": "[TRANSLATE] Site navigation",
+    "colSectionsLabel": "[TRANSLATE] Sections",
+    "colDeepLabel": "[TRANSLATE] Deep links",
+    "quickLinksLabel": "[TRANSLATE] Quick links",
+    "backSections": "[TRANSLATE] Sections",
+    "backPrev": "[TRANSLATE] Back",
+    "deepEmpty": "[TRANSLATE] Select a hub to see more links.",
+    "overlay": {
+      "explore": {
+        "sectionLabel": "[TRANSLATE] Explore",
+        "aboutChamber": "[TRANSLATE] About the Chamber",
+        "ourHistory": "[TRANSLATE] Our History",
+        "leadership": "[TRANSLATE] Leadership",
+        "ourPartners": "[TRANSLATE] Our Partners"
+      },
+      "grow": {
+        "sectionLabel": "[TRANSLATE] Grow Your Business",
+        "connectGrow": "[TRANSLATE] Connect & Grow",
+        "connectGrowBlurb": "[TRANSLATE] Export readiness, priority markets, support services.",
+        "connectGrowDeep_matchmaking": "[TRANSLATE] Business Matchmaking",
+        "connectGrowDeep_international": "[TRANSLATE] International Opportunities",
+        "connectGrowDeep_tradeMissions": "[TRANSLATE] Trade Missions",
+        "connectGrowDeep_tenders": "[TRANSLATE] Global Tenders",
+        "shapePolicy": "[TRANSLATE] Shape Policy",
+        "shapePolicyBlurb": "[TRANSLATE] Advocacy and how the chamber represents business.",
+        "shapePolicyDeep_workingGroups": "[TRANSLATE] Working Groups",
+        "shapePolicyDeep_agenda": "[TRANSLATE] Policy Agenda",
+        "innovateAccelerate": "[TRANSLATE] Innovate & Accelerate",
+        "innovateAccelerateBlurb": "[TRANSLATE] Digital, ESG and AI adoption, programmes.",
+        "innovateAccelerateDeep_sustainability": "[TRANSLATE] Sustainability Label",
+        "innovateAccelerateDeep_privileges": "[TRANSLATE] Member Privileges",
+        "ecosystemBuilding": "[TRANSLATE] Ecosystem Building",
+        "ecosystemBuildingBlurb": "[TRANSLATE] Building the ecosystem and connecting the right people.",
+        "ecosystemBuildingDeep_councils": "[TRANSLATE] Business Councils",
+        "accessMarketInsights": "[TRANSLATE] Access Market Insights",
+        "accessMarketInsightsBlurb": "[TRANSLATE] Data-driven insights, sector briefings, reports."
+      },
+      "services": {
+        "sectionLabel": "[TRANSLATE] What We Offer",
+        "servicesOverview": "[TRANSLATE] Services Overview",
+        "servicesOverviewBlurb": "[TRANSLATE] Everything the chamber offers.",
+        "browseAllServices": "[TRANSLATE] Browse All Services"
+      },
+      "whatsOn": {
+        "sectionLabel": "[TRANSLATE] What's On",
+        "events": "[TRANSLATE] Events",
+        "eventsBlurb": "[TRANSLATE] Calendar, search and filter.",
+        "eventsDeep_upcoming": "[TRANSLATE] Upcoming Events",
+        "eventsDeep_past": "[TRANSLATE] Past Events",
+        "mediaRoom": "[TRANSLATE] Media Room",
+        "mediaRoomBlurb": "[TRANSLATE] News, reports, resources, publications and gallery.",
+        "mediaRoomDeep_news": "[TRANSLATE] News & Insights",
+        "mediaRoomDeep_reports": "[TRANSLATE] Reports",
+        "mediaRoomDeep_resources": "[TRANSLATE] Resources",
+        "mediaRoomDeep_publications": "[TRANSLATE] Publications",
+        "mediaRoomDeep_gallery": "[TRANSLATE] Gallery"
+      },
+      "join": {
+        "sectionLabel": "[TRANSLATE] Join the Chamber",
+        "membershipOverview": "[TRANSLATE] Membership Overview",
+        "membershipOverviewBlurb": "[TRANSLATE] Benefits and tiers.",
+        "joinOrApply": "[TRANSLATE] Join or Apply"
+      },
+      "network": {
+        "sectionLabel": "[TRANSLATE] Meet Our Network",
+        "affiliatesHub": "[TRANSLATE] Affiliates Hub",
+        "affiliatesHubBlurb": "[TRANSLATE] Directory of affiliated institutions.",
+        "affiliatesHubDeep_arbitratead": "[TRANSLATE] arbitrateAD",
+        "affiliatesHubDeep_skea": "[TRANSLATE] SKEA",
+        "affiliatesHubDeep_adybc": "[TRANSLATE] ADYBC",
+        "affiliatesHubDeep_adbwc": "[TRANSLATE] ADBWC",
+        "affiliatesHubDeep_efa": "[TRANSLATE] Emirates Franchise Association",
+        "affiliatesHubDeep_adsm": "[TRANSLATE] ADSM & UAE Academy",
+        "affiliatesHubDeep_adfbc": "[TRANSLATE] Abu Dhabi Family Business Council"
+      },
+      "quickFindBiz": "[TRANSLATE] Find Businesses",
+      "quickContact": "[TRANSLATE] Contact",
+      "quickFAQ": "[TRANSLATE] FAQ",
+      "quickAZ": "[TRANSLATE] A–Z Index",
+      "quickLogin": "[TRANSLATE] Login"
     }
   },
   "footer": {

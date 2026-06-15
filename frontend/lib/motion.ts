@@ -39,6 +39,12 @@ export const transitions = {
   drawer: { type: 'tween', ease: EASING.out, duration: 0.32 },
   // Mega nav panel enter — apple easing for premium feel; opacity/transform only (no height).
   panel:  { type: 'tween', ease: EASING.apple, duration: DURATION.medium },
+  // Full-screen nav overlay — fade + soft 20px drop; apple easing; conveys presence, not theatrical travel.
+  navSlide: { type: 'tween', ease: EASING.apple, duration: 0.36 },
+  // Full-screen nav overlay exit — rockets up through full viewport; inverse of navSlide.
+  navSlideExit: { type: 'tween', ease: EASING.in, duration: 0.38 },
+  // Per-item stagger exit for nav section list — quick snap dismiss.
+  navItemExit: { type: 'tween', ease: EASING.in, duration: DURATION.quick },
   // Cinematic SVG line-draw (pathLength) for signature section beams — slow, monotonic.
   draw:    { type: 'tween', ease: EASING.smooth, duration: 1.6 },
   // Cinematic column / panel slide-in for signature sections — heavier travel than modal.
