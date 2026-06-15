@@ -22,3 +22,4 @@ claude-kit/
 
 # Agent worktrees (isolated agent checkouts — never commit)
 .claude/worktrees/
+.claire/

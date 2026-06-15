@@ -88,7 +88,7 @@
       },
       "join": {
         "membershipOverview": "نظرة عامة على العضوية",
-        "joinOrApply": "انضم أو قدّم طلباً",
+        "joinOrApply": "كن عضواً",
         "membershipOverviewDesc": "المزايا والمستويات",
         "railKicker": "العضوية",
         "railTitle": "كن عضواً",
@@ -156,9 +156,8 @@
       },
       "services": {
         "sectionLabel": "[TRANSLATE] What We Offer",
-        "servicesOverview": "[TRANSLATE] Services Overview",
-        "servicesOverviewBlurb": "[TRANSLATE] Everything the chamber offers.",
-        "browseAllServices": "[TRANSLATE] Browse All Services"
+        "servicesOverview": "[TRANSLATE] View Services",
+        "servicesOverviewBlurb": "[TRANSLATE] Everything the chamber offers."
       },
       "whatsOn": {
         "sectionLabel": "[TRANSLATE] What's On",
@@ -178,7 +177,7 @@
         "sectionLabel": "[TRANSLATE] Join the Chamber",
         "membershipOverview": "[TRANSLATE] Membership Overview",
         "membershipOverviewBlurb": "[TRANSLATE] Benefits and tiers.",
-        "joinOrApply": "[TRANSLATE] Join or Apply"
+        "joinOrApply": "[TRANSLATE] Become a Member"
       },
       "network": {
         "sectionLabel": "[TRANSLATE] Meet Our Network",
@@ -238,7 +237,7 @@
     },
     "join": {
       "overview": "[TRANSLATE] Membership Overview",
-      "apply": "[TRANSLATE] Join or Apply"
+      "apply": "[TRANSLATE] Become a Member"
     },
     "network": {
       "hub": "[TRANSLATE] Affiliates Hub",
@@ -512,6 +511,7 @@
   "about": {
     "hero": {
       "eyebrow": "[TRANSLATE] About Us",
+      "imageLabel": "[TRANSLATE] Abu Dhabi Chamber — About",
       "title": "[TRANSLATE] The Abu Dhabi Chamber serves as an advocate, delivering the private sector's present and future aspirations to the concerned authorities",
       "body": "[TRANSLATE] Since 1969, Abu Dhabi Chamber has been the institutional voice of the emirate's private sector — connecting businesses to policy, markets, and capability."
     },
@@ -815,6 +815,7 @@
   },
   "gallery": {
     "hero": {
+      "imageLabel": "[TRANSLATE] ADCCI Gallery",
       "title": "[TRANSLATE] A visual archive of the moments that define the Chamber",
       "body": "[TRANSLATE] Photo highlights from forums, signings, delegations, and member gatherings across the year."
     },
@@ -1326,7 +1327,7 @@
       "eyebrow": "[TRANSLATE] Get Started",
       "title": "[TRANSLATE] Ready to Join?",
       "body": "[TRANSLATE] Become part of Abu Dhabi's most influential business community. Applications take around 10 minutes.",
-      "primaryCta": "[TRANSLATE] Join or Apply",
+      "primaryCta": "[TRANSLATE] Become a Member",
       "secondaryCta": "[TRANSLATE] Have questions? Contact us"
     }
   },
@@ -1655,6 +1656,7 @@
   "news": {
     "hero": {
       "eyebrow": "[TRANSLATE] News & Insights",
+      "imageLabel": "[TRANSLATE] News & Insights",
       "title": "[TRANSLATE] Insights from Abu Dhabi's Business Community",
       "body": "[TRANSLATE] Chamber news, member stories, market analysis, and policy updates — straight from ADCCI."
     },
@@ -1694,6 +1696,7 @@
       "yearLabel": "[TRANSLATE] Year"
     },
     "article": {
+      "imageLabel": "[TRANSLATE] Press Release",
       "kicker": "[TRANSLATE] Press Release · 20 May 2025",
       "byline": "[TRANSLATE] ADCCI Newsroom · 4 min read",
       "standfirst": "[TRANSLATE] Abu Dhabi Chamber of Commerce and Industry has signed a Memorandum of Understanding with the Singapore Business Federation, opening new trade corridors between the UAE and Singapore.",
@@ -1767,24 +1770,25 @@
     "hero": {
       "eyebrow": "[TRANSLATE] Business Directory",
       "title": "[TRANSLATE] Abu Dhabi's Commercial Directory",
-      "body": "[TRANSLATE] Search, discover, and connect with thousands of businesses across Abu Dhabi's private sector."
+      "body": "[TRANSLATE] Search, discover, and connect with thousands of businesses across Abu Dhabi's private sector.",
+      "imageLabel": "[TRANSLATE] Business Directory"
     },
     "search": {
       "placeholder": "[TRANSLATE] Search by company name, industry, or sector...",
       "filterSector": "[TRANSLATE] All Sectors",
       "filterSize": "[TRANSLATE] All Sizes",
       "filterArea": "[TRANSLATE] All Areas",
-      "submit": "[TRANSLATE] Search →"
+      "submit": "[TRANSLATE] Search"
     },
     "results": {
       "showing": "[TRANSLATE] Showing {count} results",
       "noResults": "[TRANSLATE] No companies found. Try adjusting your search.",
-      "viewProfile": "[TRANSLATE] View Profile →"
+      "viewProfile": "[TRANSLATE] View Profile"
     },
     "cta": {
       "title": "[TRANSLATE] List Your Business",
       "body": "[TRANSLATE] ADCCI members are automatically listed in the Commercial Directory. Join to be discovered.",
-      "joinCta": "[TRANSLATE] Become a Member →"
+      "joinCta": "[TRANSLATE] Become a Member"
     }
   },
   "search": {
@@ -1820,6 +1824,7 @@
   },
   "resources": {
     "hero": {
+      "imageLabel": "[TRANSLATE] ADCCI Resources",
       "title": "[TRANSLATE] Knowledge for Abu Dhabi's business community",
       "body": "[TRANSLATE] Guides, templates, and tools to help you start, run, and grow your business in Abu Dhabi."
     },
@@ -1905,6 +1910,7 @@
   },
   "publications": {
     "hero": {
+      "imageLabel": "[TRANSLATE] Publications",
       "title": "[TRANSLATE] Research, policy, and sector studies from Abu Dhabi Chamber",
       "body": "[TRANSLATE] Download economic bulletins, sector studies, and policy papers produced by the Chamber's research teams."
     },
@@ -1980,6 +1986,7 @@
     "p5Pages": "[TRANSLATE] 20 pages",
     "p5Body": "[TRANSLATE] The chamber's position on the half-year's trade-policy developments and their implications for member businesses.",
     "detail": {
+      "imageLabel": "[TRANSLATE] Publication",
       "kicker": "[TRANSLATE] Economic Bulletin · May 2025",
       "backCta": "[TRANSLATE] Back to Publications",
       "typeLabel": "[TRANSLATE] Type",
@@ -2000,6 +2007,7 @@
   },
   "reports": {
     "hero": {
+      "imageLabel": "[TRANSLATE] ADCCI Reports",
       "title": "[TRANSLATE] Research and market intelligence for Abu Dhabi's economy",
       "body": "[TRANSLATE] In-depth reports and data on Abu Dhabi's sectors, trade flows, and economic outlook — free to download."
     },
@@ -2058,6 +2066,7 @@
     "r4Pages": "[TRANSLATE] 88 pages",
     "r4Body": "[TRANSLATE] The state of Abu Dhabi's digital economy — adoption, talent, and the infrastructure underpinning the next phase of diversification.",
     "detail": {
+      "imageLabel": "[TRANSLATE] Report",
       "kicker": "[TRANSLATE] Annual Report · 2025",
       "backCta": "[TRANSLATE] Back to Reports",
       "typeLabel": "[TRANSLATE] Type",
@@ -3961,6 +3970,23 @@
       "title": "[TRANSLATE] On Deadline? Talk to the Newsroom",
       "body": "[TRANSLATE] Request photography, press releases, interviews, or accreditation — our media team responds within one business day.",
       "cta": "[TRANSLATE] Contact the media team"
+    }
+  },
+  "findBusinesses": {
+    "hero": {
+      "title": "[TRANSLATE] Find Businesses",
+      "body": "[TRANSLATE] Search and discover member businesses across Abu Dhabi's private sector.",
+      "imageLabel": "[TRANSLATE] Find Businesses"
+    },
+    "placeholder": {
+      "body": "[TRANSLATE] Member business directory coming soon."
+    }
+  },
+  "ecosystem": {
+    "hero": {
+      "title": "[TRANSLATE] Ecosystem Building",
+      "body": "[TRANSLATE] Connecting the right people and building the business ecosystem of Abu Dhabi.",
+      "imageLabel": "[TRANSLATE] Ecosystem Building"
     }
   }
 }

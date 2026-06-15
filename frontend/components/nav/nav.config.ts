@@ -119,7 +119,6 @@ export function buildNavConfig(locale: string): NavConfig {
             href: p("/services"),
             blurbKey: "overlay.services.servicesOverviewBlurb",
           },
-          { id: "browseAllServices", nodeType: "Page", labelKey: "overlay.services.browseAllServices", href: p("/services/directory") },
         ],
       },
       {

@@ -35,7 +35,7 @@ export default async function MediaRoomPage({ params }: { params: Promise<{ loca
   const tReports = await getTranslations({ locale, namespace: 'reports' });
 
   const L = (p: string) => `/${locale}${p}`;
-  const articleHref = L('/whats-on/media/news/adcci-singapore-mou');
+  const articleHref = L('/whats-on/news/adcci-singapore-mou');
 
   // News & Insights row preview (n1–n3 → the newsroom listing).
   const newsRows: StoryRowItem[] = [1, 2, 3].map((i) => ({
@@ -60,15 +60,15 @@ export default async function MediaRoomPage({ params }: { params: Promise<{ loca
   const covers: CoverCardItem[] = [
     {
       id: 'p0', title: tPub('p0Title'), type: tPub('p0Type'), date: tPub('p0Date'), pageCount: tPub('p0Pages'),
-      image: COVER_IMAGES[0], imageAlt: tPub('p0Title'), href: L('/whats-on/media/publications'),
+      image: COVER_IMAGES[0], imageAlt: tPub('p0Title'), href: L('/whats-on/publications'),
     },
     {
       id: 'p1', title: tPub('p1Title'), type: tPub('p1Type'), date: tPub('p1Date'), pageCount: tPub('p1Pages'),
-      image: COVER_IMAGES[1], imageAlt: tPub('p1Title'), href: L('/whats-on/media/publications'),
+      image: COVER_IMAGES[1], imageAlt: tPub('p1Title'), href: L('/whats-on/publications'),
     },
     {
       id: 'r0', title: tReports('r0Title'), type: tReports('r0Type'), date: tReports('r0Date'), pageCount: tReports('r0Pages'),
-      image: COVER_IMAGES[2], imageAlt: tReports('r0Title'), href: L('/whats-on/media/reports'),
+      image: COVER_IMAGES[2], imageAlt: tReports('r0Title'), href: L('/whats-on/reports'),
     },
   ];
 
@@ -84,7 +84,7 @@ export default async function MediaRoomPage({ params }: { params: Promise<{ loca
       closingCta={{
         title: t('press.title'),
         body: t('press.body'),
-        primaryCta: { label: t('press.cta'), href: L('/whats-on/media/gallery') + '#media-enquiries' },
+        primaryCta: { label: t('press.cta'), href: L('/whats-on/gallery') + '#media-enquiries' },
         secondaryCta: { label: tNews('cta.pressEmail'), href: L('/contact') },
       }}
     >
@@ -103,14 +103,14 @@ export default async function MediaRoomPage({ params }: { params: Promise<{ loca
       {/* News & Insights — row list (shape change: rows after the lead) */}
       <StoryRowIndex
         header={{ eyebrow: t('news.eyebrow'), title: t('news.title') }}
-        cta={{ label: t('news.cta'), href: L('/whats-on/media/news') }}
+        cta={{ label: t('news.cta'), href: L('/whats-on/news') }}
         items={newsRows}
       />
 
       {/* Gallery — mosaic on the tinted band (one band per hub for rhythm) */}
       <MediaGallery
         tinted
-        header={{ eyebrow: t('gallery.eyebrow'), title: t('gallery.title'), cta: { label: t('gallery.cta'), href: L('/whats-on/media/gallery') } }}
+        header={{ eyebrow: t('gallery.eyebrow'), title: t('gallery.title'), cta: { label: t('gallery.cta'), href: L('/whats-on/gallery') } }}
         items={galleryItems}
         prevAriaLabel={tGallery('lightbox.prevAria')}
         nextAriaLabel={tGallery('lightbox.nextAria')}
@@ -119,7 +119,7 @@ export default async function MediaRoomPage({ params }: { params: Promise<{ loca
 
       {/* Publications & Reports — cover row (shape change: portrait covers) */}
       <CoverCardGrid
-        header={{ eyebrow: t('library.eyebrow'), title: t('library.title'), body: t('library.body'), cta: { label: t('library.cta'), href: L('/whats-on/media/publications') } }}
+        header={{ eyebrow: t('library.eyebrow'), title: t('library.title'), body: t('library.body'), cta: { label: t('library.cta'), href: L('/whats-on/publications') } }}
         items={covers}
         readLinkLabel={tPub('card.readLink')}
       />

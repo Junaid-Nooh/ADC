@@ -68,7 +68,7 @@ export default async function HomePage({
             title: t("about.tab0Title"),
             body: t("about.tab0Body"),
             ctaLabel: t("about.tab0Cta"),
-            ctaHref: `/${locale}/explore/about-us`,
+            ctaHref: `/${locale}/explore/about`,
             imageSrc: "/images/about/about-page-01.png",
             imageAlt: t("about.tab0Label"),
           },
@@ -188,28 +188,28 @@ export default async function HomePage({
       <HomeImpactStoriesSection
         title={t("impact.title")}
         cta={t("impact.cta")}
-        ctaHref={`/${locale}/whats-on/media/news`}
+        ctaHref={`/${locale}/whats-on/news`}
         items={[
           {
             id: "s0",
             category: t("impact.s0Category"),
             headline: t("impact.s0Title"),
             imageSrc: "/images/home/event-summit-01.png",
-            href: `/${locale}/whats-on/media/news`,
+            href: `/${locale}/whats-on/news`,
           },
           {
             id: "s1",
             category: t("impact.s1Category"),
             headline: t("impact.s1Title"),
             imageSrc: "/images/home/event-summit-02.png",
-            href: `/${locale}/whats-on/media/news`,
+            href: `/${locale}/whats-on/news`,
           },
           {
             id: "s2",
             category: t("impact.s2Category"),
             headline: t("impact.s2Title"),
             imageSrc: "/images/home/event-summit-03.png",
-            href: `/${locale}/whats-on/media/news`,
+            href: `/${locale}/whats-on/news`,
           },
         ]}
       />

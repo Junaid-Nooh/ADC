@@ -23,13 +23,13 @@ export default async function MarketIntelligencePage({ params }: { params: Promi
         body: t('hero.body'),
         // Interim atmospheric stand-in — see HUMAN-TASKS (Market Intelligence hero image).
         imageSrc: '/images/home/economic-outlook-bg.png',
-        cta: { label: t('cta.reportsCta'), href: `/${locale}/whats-on/media/reports` },
+        cta: { label: t('cta.reportsCta'), href: `/${locale}/whats-on/reports` },
       }}
       closingCta={{
         title: t('cta.title'),
         body: t('cta.body'),
         primaryCta: { label: t('cta.joinCta'), href: `/${locale}/membership` },
-        secondaryCta: { label: t('cta.reportsCta'), href: `/${locale}/whats-on/media/reports` },
+        secondaryCta: { label: t('cta.reportsCta'), href: `/${locale}/whats-on/reports` },
         images: [
           '/images/placeholders/membership-closing-1.png',
           '/images/placeholders/membership-closing-2.png',
@@ -59,7 +59,7 @@ export default async function MarketIntelligencePage({ params }: { params: Promi
             features: [t(`offerings.o${i}F0`), t(`offerings.o${i}F1`), t(`offerings.o${i}F2`)],
             image: OFFERING_IMAGES[i],
             ctaLabel: t(`offerings.o${i}Cta`),
-            ctaHref: `/${locale}/whats-on/media/reports`,
+            ctaHref: `/${locale}/whats-on/reports`,
           }))}
         />
 

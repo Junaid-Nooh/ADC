@@ -88,7 +88,7 @@
       },
       "join": {
         "membershipOverview": "Membership Overview",
-        "joinOrApply": "Join or Apply",
+        "joinOrApply": "Become a Member",
         "membershipOverviewDesc": "Benefits and tiers",
         "railKicker": "Membership",
         "railTitle": "Become a Member",
@@ -156,9 +156,8 @@
       },
       "services": {
         "sectionLabel": "What We Offer",
-        "servicesOverview": "Services Overview",
-        "servicesOverviewBlurb": "Everything the chamber offers.",
-        "browseAllServices": "Browse All Services"
+        "servicesOverview": "View Services",
+        "servicesOverviewBlurb": "Everything the chamber offers."
       },
       "whatsOn": {
         "sectionLabel": "What's On",
@@ -178,7 +177,7 @@
         "sectionLabel": "Join the Chamber",
         "membershipOverview": "Membership Overview",
         "membershipOverviewBlurb": "Benefits and tiers.",
-        "joinOrApply": "Join or Apply"
+        "joinOrApply": "Become a Member"
       },
       "network": {
         "sectionLabel": "Meet Our Network",
@@ -238,7 +237,7 @@
     },
     "join": {
       "overview": "Membership Overview",
-      "apply": "Join or Apply"
+      "apply": "Become a Member"
     },
     "network": {
       "hub": "Affiliates Hub",
@@ -512,6 +511,7 @@
   "about": {
     "hero": {
       "eyebrow": "About Us",
+      "imageLabel": "Abu Dhabi Chamber — About",
       "title": "The Abu Dhabi Chamber serves as an advocate, delivering the private sector's present and future aspirations to the concerned authorities",
       "body": "Since 1969, Abu Dhabi Chamber has been the institutional voice of the emirate's private sector — connecting businesses to policy, markets, and capability."
     },
@@ -815,6 +815,7 @@
   },
   "gallery": {
     "hero": {
+      "imageLabel": "ADCCI Gallery",
       "title": "A visual archive of the moments that define the Chamber",
       "body": "Photo highlights from forums, signings, delegations, and member gatherings across the year."
     },
@@ -1326,7 +1327,7 @@
       "eyebrow": "Get Started",
       "title": "Ready to Join?",
       "body": "Become part of Abu Dhabi's most influential business community. Applications take around 10 minutes.",
-      "primaryCta": "Join or Apply",
+      "primaryCta": "Become a Member",
       "secondaryCta": "Have questions? Contact us"
     }
   },
@@ -1655,6 +1656,7 @@
   "news": {
     "hero": {
       "eyebrow": "News & Insights",
+      "imageLabel": "News & Insights",
       "title": "Insights from Abu Dhabi's Business Community",
       "body": "Chamber news, member stories, market analysis, and policy updates — straight from ADCCI."
     },
@@ -1694,6 +1696,7 @@
       "yearLabel": "Year"
     },
     "article": {
+      "imageLabel": "Press Release",
       "kicker": "Press Release · 20 May 2025",
       "byline": "ADCCI Newsroom · 4 min read",
       "standfirst": "Abu Dhabi Chamber of Commerce and Industry has signed a Memorandum of Understanding with the Singapore Business Federation, opening new trade corridors between the UAE and Singapore.",
@@ -1767,24 +1770,25 @@
     "hero": {
       "eyebrow": "Business Directory",
       "title": "Abu Dhabi's Commercial Directory",
-      "body": "Search, discover, and connect with thousands of businesses across Abu Dhabi's private sector."
+      "body": "Search, discover, and connect with thousands of businesses across Abu Dhabi's private sector.",
+      "imageLabel": "Business Directory"
     },
     "search": {
       "placeholder": "Search by company name, industry, or sector...",
       "filterSector": "All Sectors",
       "filterSize": "All Sizes",
       "filterArea": "All Areas",
-      "submit": "Search →"
+      "submit": "Search"
     },
     "results": {
       "showing": "Showing {count} results",
       "noResults": "No companies found. Try adjusting your search.",
-      "viewProfile": "View Profile →"
+      "viewProfile": "View Profile"
     },
     "cta": {
       "title": "List Your Business",
       "body": "ADCCI members are automatically listed in the Commercial Directory. Join to be discovered.",
-      "joinCta": "Become a Member →"
+      "joinCta": "Become a Member"
     }
   },
   "search": {
@@ -1820,6 +1824,7 @@
   },
   "resources": {
     "hero": {
+      "imageLabel": "ADCCI Resources",
       "title": "Knowledge for Abu Dhabi's business community",
       "body": "Guides, templates, and tools to help you start, run, and grow your business in Abu Dhabi."
     },
@@ -1905,6 +1910,7 @@
   },
   "publications": {
     "hero": {
+      "imageLabel": "Publications",
       "title": "Research, policy, and sector studies from Abu Dhabi Chamber",
       "body": "Download economic bulletins, sector studies, and policy papers produced by the Chamber's research teams."
     },
@@ -1980,6 +1986,7 @@
     "p5Pages": "20 pages",
     "p5Body": "The chamber's position on the half-year's trade-policy developments and their implications for member businesses.",
     "detail": {
+      "imageLabel": "Publication",
       "kicker": "Economic Bulletin · May 2025",
       "backCta": "Back to Publications",
       "typeLabel": "Type",
@@ -2000,6 +2007,7 @@
   },
   "reports": {
     "hero": {
+      "imageLabel": "ADCCI Reports",
       "title": "Research and market intelligence for Abu Dhabi's economy",
       "body": "In-depth reports and data on Abu Dhabi's sectors, trade flows, and economic outlook — free to download."
     },
@@ -2058,6 +2066,7 @@
     "r4Pages": "88 pages",
     "r4Body": "The state of Abu Dhabi's digital economy — adoption, talent, and the infrastructure underpinning the next phase of diversification.",
     "detail": {
+      "imageLabel": "Report",
       "kicker": "Annual Report · 2025",
       "backCta": "Back to Reports",
       "typeLabel": "Type",
@@ -3961,6 +3970,23 @@
       "title": "On Deadline? Talk to the Newsroom",
       "body": "Request photography, press releases, interviews, or accreditation — our media team responds within one business day.",
       "cta": "Contact the media team"
+    }
+  },
+  "findBusinesses": {
+    "hero": {
+      "title": "Find Businesses",
+      "body": "Search and discover member businesses across Abu Dhabi's private sector.",
+      "imageLabel": "Find Businesses"
+    },
+    "placeholder": {
+      "body": "Member business directory coming soon."
+    }
+  },
+  "ecosystem": {
+    "hero": {
+      "title": "Ecosystem Building",
+      "body": "Connecting the right people and building the business ecosystem of Abu Dhabi.",
+      "imageLabel": "Ecosystem Building"
     }
   }
 }

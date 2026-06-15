@@ -315,6 +315,9 @@ export default function FullScreenNav({
     setDrillLevel(2);
   }, []);
 
+  // Matches the underline sweep direction: grows from start → end (left in LTR, right in AR)
+  const panelX = locale === 'ar' ? 16 : -16;
+
   const overlayCluterItemCls = "text-surface/60 hover:text-surface transition-colors text-body-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm min-h-[44px] flex items-center";
 
   return (
@@ -468,9 +471,9 @@ export default function FullScreenNav({
               {activeSection && (
                 <motion.div
                   key={activeSection.id}
-                  initial={reduced ? false : { opacity: 0, x: 16 }}
+                  initial={reduced ? false : { opacity: 0, x: panelX }}
                   animate={{ opacity: 1, x: 0, transition: reduced ? { duration: 0 } : transitions.modal }}
-                  exit={{ opacity: 0, x: -16, transition: reduced ? { duration: 0 } : transitions.base }}
+                  exit={{ opacity: 0, x: panelX, transition: reduced ? { duration: 0 } : transitions.base }}
                 >
                   <PanelCol
                     section={activeSection}
@@ -504,9 +507,9 @@ export default function FullScreenNav({
             <AnimatePresence mode="popLayout">
               <motion.div
                 key={`${activeSectionId}-${activeItemIndex}`}
-                initial={reduced ? false : { opacity: 0, x: 16 }}
+                initial={reduced ? false : { opacity: 0, x: panelX }}
                 animate={{ opacity: 1, x: 0, transition: reduced ? { duration: 0 } : transitions.modal }}
-                exit={{ opacity: 0, x: -16, transition: reduced ? { duration: 0 } : transitions.base }}
+                exit={{ opacity: 0, x: panelX, transition: reduced ? { duration: 0 } : transitions.base }}
               >
                 <DeepCol activeItem={activeItem} onClose={onClose} t={t} />
               </motion.div>

@@ -48,7 +48,7 @@ export default async function OurHistoryPage({ params }: Props) {
         leftTags={[t('intro.tag0'), t('intro.tag1')]}
         rightImage="/images/about/about-page-01.png"
         rightBody={t('intro.body2')}
-        primaryCta={{ label: t('cta.aboutLabel'), href: `/${locale}/explore/about-us` }}
+        primaryCta={{ label: t('cta.aboutLabel'), href: `/${locale}/explore/about` }}
       />
 
       {/* Timeline — milestone images pending (see HUMAN-TASKS.md); degrades to text-only */}
@@ -69,7 +69,7 @@ export default async function OurHistoryPage({ params }: Props) {
         title={t('legacy.title')}
         paragraphs={[t('legacy.body')]}
         ctaLabel={t('legacy.cta')}
-        ctaHref={`/${locale}/explore/about-us`}
+        ctaHref={`/${locale}/explore/about`}
       />
 
       {/* Impact stats */}

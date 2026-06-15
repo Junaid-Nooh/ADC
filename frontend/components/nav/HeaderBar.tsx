@@ -287,7 +287,7 @@ export default function HeaderBar({
           <motion.div
             className="absolute inset-0"
             aria-hidden="true"
-            animate={{ opacity: isTransparent ? 0 : 1 }}
+            animate={{ opacity: isGlass ? 0 : 1 }}
             transition={reduced ? { duration: 0 } : transitions.modal}
           >
             <Image src="/svg/logo-color.svg" alt="" width={160} height={40} className="h-9 nav-cluster:h-10 w-auto" priority />

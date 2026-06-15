@@ -23,7 +23,7 @@ interface HomeImpactStoriesSectionProps {
 export default function HomeImpactStoriesSection({
   title,
   cta,
-  ctaHref = "/whats-on/media/news",
+  ctaHref = "/whats-on/news",
   items,
 }: HomeImpactStoriesSectionProps) {
   return (

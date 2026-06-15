@@ -36,7 +36,7 @@ export default async function Footer() {
         {/* Sitemap: mirrors the nav — Explore / Grow / Services / What's On / Join / Network */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 mb-16">
           <FooterColumn heading={t("sections.explore")}>
-            <FooterLink href={p("/explore/about-us")}>{t("explore.about")}</FooterLink>
+            <FooterLink href={p("/explore/about")}>{t("explore.about")}</FooterLink>
             <FooterLink href={p("/explore/history")}>{t("explore.history")}</FooterLink>
             <FooterLink href={p("/explore/leadership")}>{t("explore.leadership")}</FooterLink>
             <FooterLink href={p("/explore/partners")}>{t("explore.partners")}</FooterLink>
@@ -57,9 +57,9 @@ export default async function Footer() {
 
           <FooterColumn heading={t("sections.whatsOn")}>
             <FooterLink href={p("/whats-on/events")}>{t("whatsOn.events")}</FooterLink>
-            <FooterLink href={p("/whats-on/media/news")}>{t("whatsOn.news")}</FooterLink>
-            <FooterLink href={p("/whats-on/media/publications")}>{t("whatsOn.publications")}</FooterLink>
-            <FooterLink href={p("/whats-on/media/gallery")}>{t("whatsOn.gallery")}</FooterLink>
+            <FooterLink href={p("/whats-on/news")}>{t("whatsOn.news")}</FooterLink>
+            <FooterLink href={p("/whats-on/publications")}>{t("whatsOn.publications")}</FooterLink>
+            <FooterLink href={p("/whats-on/gallery")}>{t("whatsOn.gallery")}</FooterLink>
           </FooterColumn>
 
           <FooterColumn heading={t("sections.join")}>

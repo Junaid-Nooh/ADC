@@ -151,7 +151,7 @@ export default async function LeadershipPage({ params }: Props) {
               <Button variant="outline-dark" size="sm" href={`/${locale}/membership/join`}>
                 {t('legacy.cta')}
               </Button>
-              <TextLink href={`/${locale}/explore/about-us`} size="sm" direction="end">
+              <TextLink href={`/${locale}/explore/about`} size="sm" direction="end">
                 {t('legacy.backCta')}
               </TextLink>
             </div>
