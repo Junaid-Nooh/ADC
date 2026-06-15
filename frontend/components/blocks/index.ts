@@ -14,6 +14,8 @@ export { default as FeatureGrid } from './FeatureGrid';
 export type { FeatureItem } from './FeatureGrid';
 export { default as EditorialIndex } from './EditorialIndex';
 export type { EditorialIndexItem } from './EditorialIndex';
+export { default as ServiceCardGrid } from './ServiceCardGrid';
+export type { ServiceItem } from './ServiceCardGrid';
 export { default as MasonryCardGrid } from './MasonryCardGrid';
 export type { MasonryCard } from './MasonryCardGrid';
 export { default as EditorialCard } from './EditorialCard';

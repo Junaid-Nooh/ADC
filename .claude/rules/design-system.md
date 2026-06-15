@@ -419,6 +419,15 @@ Every carousel section on this site follows the same three-zone structure. Do no
 </CrosshairSplitLayout>
 ```
 
+## Carousel nav hides when nothing scrolls
+
+**Nav arrows only render when the rail actually overflows its container.** If every item fits on screen there is nothing to scroll, so the prev/next buttons must not appear — dead controls that move nothing are a bug.
+
+- The `<Carousel>` component (`frontend/components/Carousel.tsx`) enforces this for its **built-in** nav automatically: it measures `scrollWidth` vs `clientWidth` (via `ResizeObserver`, re-measured on resize and content change) and renders the nav only when content overflows. Anything using `<Carousel>` gets this for free — no prop needed.
+- For **externally-controlled** carousels (`hideNav` + a separate `<CarouselNav>` / `<CarouselRail>`), the *caller* owns visibility: don't render the nav when the content can't scroll, or pass `prevDisabled`/`nextDisabled` so the buttons read as inert at the ends. Never show an always-enabled nav over a rail that fits.
+
+This is why a 3-item process flow shows no arrows on a wide desktop (all cards fit) but reveals them once the viewport narrows enough to clip a card.
+
 ## Carousel rail — the framing column beside a carousel
 
 When a carousel/spotlight has a **dedicated side column** that frames the content (an asymmetric "rail beside the stage" layout — `TestimonialSpotlight`, `SectorReportsSection`), that rail is **`<CarouselRail>`** (`frontend/components/primitives/CarouselRail.tsx`). Never hand-roll the eyebrow/title/body + nav stack.

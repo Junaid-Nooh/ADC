@@ -1,6 +1,13 @@
 "use client";
 
-import { forwardRef, useImperativeHandle, useRef, type ReactNode } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import CarouselNav from "./primitives/CarouselNav";
 
 export interface CarouselHandle {
@@ -42,6 +49,20 @@ const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carousel(
   ref,
 ) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Nav is only meaningful when the rail actually overflows its container. When
+  // every item fits, there's nothing to scroll — so the arrows are hidden (they
+  // would be dead controls otherwise). Re-measured on resize and content change.
+  const [canScroll, setCanScroll] = useState(false);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const measure = () => setCanScroll(el.scrollWidth - el.clientWidth > 4);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [children]);
 
   const scroll = (direction: "start" | "end") => {
     const el = scrollRef.current;
@@ -73,7 +94,7 @@ const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carousel(
         {bleed && <div className="carousel-trail" aria-hidden="true" />}
       </div>
 
-      {!hideNav && (
+      {!hideNav && canScroll && (
         <div className="mt-8">
           <CarouselNav
             onPrev={() => scroll("start")}

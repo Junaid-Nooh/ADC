@@ -15,6 +15,8 @@ export interface SpotlightTestimonial {
 }
 
 interface TestimonialSpotlightProps {
+  /** Kicker above the title (e.g. "Member Experience"). */
+  eyebrow?: string;
   title: string;
   /** Supporting line under the title that frames the quotes. */
   body?: string;
@@ -32,6 +34,7 @@ interface TestimonialSpotlightProps {
  * reduced-motion guarded.
  */
 export default function TestimonialSpotlight({
+  eyebrow,
   title,
   body,
   items,
@@ -73,6 +76,7 @@ export default function TestimonialSpotlight({
         <div className="lg:col-span-4">
           <FadeUp as="div">
             <CarouselRail
+              eyebrow={eyebrow}
               title={title}
               body={body}
               titleSize="lg"

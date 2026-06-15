@@ -364,6 +364,12 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Owner:** Brand / content.
 - **Once available:** Swap the files in place (same filenames) — see "Atmospheric imagery for the membership pages" above.
 
+### Services "Access Services in 3 Steps" imagery (added 2026-06-16)
+- **What:** The services `ProcessStepsSection` is now the **image variant** (each step shows a photo). All three steps currently reuse arbitrateAD process shots as placeholders: `arbitratead-process-01.png`, `arbitratead-process-02.png`, `arbitratead-process-03.png`.
+- **Why:** The steps (Log in / Select service / Receive & track) want their own on-brand imagery; the arbitrateAD shots are a consistent interim stand-in, not final art.
+- **Owner:** Design/brand (photography) + Frontend dev (swap).
+- **Once available:** Replace the `processImages` paths in `frontend/app/[locale]/services/page.tsx`.
+
 ### Wire real hero imagery on the remaining grey-hero pages
 - **What:** Surfaced while fixing membership (the canary). These pages render `PageHero` / a template hero **without** an `imageSrc` or `videoSrc`, so they fall back to the grey diagonal-stripe placeholder — the prime wireframe signal (see the cookbook's wireframe test). Fix per page by passing a real `imageSrc` (reuse an existing atmospheric asset as a placeholder + log it here, exactly like membership):
   - `affiliates/adfbc`, `affiliates/adsm`
@@ -549,4 +555,32 @@ These are **separate builds** (different interaction, not just different fields)
 
 ### Arabic translations — Slice 06 additions
 - **What:** New `[TRANSLATE]` keys in `messages/ar.json`: the whole `media.*` hub namespace; `common.filters.*` (all / empty); `events.*` (hero.cta, featured.label, archive.spineAria, upcoming events e4–e7, past events pe6–pe11); `news.*` (n4–n7); `publications.*` (list, sectors/pages pN, p3–p5, detail); `reports.*` (featured, grid, filters.typeLabel, rN pages, r3–r4, detail); `resources.*` (download/open labels, list, res0–res7).
+- **Owner:** Translation vendor.
+
+---
+
+## Services page (editorial rebuild — 2026-06-16)
+
+### Confirm/replace service-card external destinations
+- **What:** Each service card on `/services` opens an **external portal link in a new tab**. Exact deep links are unknown, so cards point at best-known public roots: arbitrateAD → `https://www.arbitratead.ae`, TAMM Services → `https://www.tamm.abudhabi`, all other seven services → `https://www.adcci.gov.ae`.
+- **Action:** Supply the real per-service portal/application URLs (Certificate of Origin, Commercial Attestation, Document Legalisations, Chamber Membership, Business Advisory, Sustainability Label, Market Access) and replace the `href`s in `frontend/app/[locale]/services/page.tsx` (`SERVICES` array).
+- **Owner:** ADCCI digital / portal team.
+
+### Bespoke services hero image
+- **What:** The `/services` hero reuses `/images/home/services-bg.png` (the home services-section image) — real atmospheric imagery, not grey, but shared.
+- **Action:** Supply a bespoke Gulf-register hero photograph for the Services page and swap `imageSrc` in `frontend/app/[locale]/services/page.tsx`.
+- **Owner:** ADCCI brand / content + design.
+
+### Verify processing-time claim ("most within 24–48 hours")
+- **What:** The featured Certificate-of-Origin treatment and `services.howItWorks.s1Body` state most services are processed "within 24–48 hours"; `services.faqs.a1` separately says "1–2 business days" (and 4-hour urgent). These are real promises to businesses and must be consistent + accurate.
+- **Action:** Confirm the true SLA per service and reconcile the two copy lines (`messages/{en,ar}.json → services.howItWorks.s1Body` and `services.faqs.a1`).
+- **Owner:** ADCCI services / operations.
+
+### Real member testimonials (Services)
+- **What:** The three member quotes on `/services` (`services.testimonials.t0–t2`) are pre-existing **placeholder** quotes with plausible names — not verified, attributed members.
+- **Action:** Replace with real, attributed member testimonials (with consent), or mark the section as illustrative. Never invent quotes.
+- **Owner:** ADCCI marketing / content.
+
+### Arabic translations — Services additions
+- **What:** New `[TRANSLATE]` keys in `messages/ar.json`: `services.catalogue.categoryLabel`, `services.catalogue.featuredTag`, `services.catalogue.applyCta`, `services.catalogue.s0Cat–s8Cat`, `services.testimonials.title`, and `common.opensNewTab`. Note: each `s{i}Cat` value must stay **identical** to its matching category label (`catTrade`/`catMembership`/`catLegal`/`catBusiness`) in Arabic, or the live category filter won't match.
 - **Owner:** Translation vendor.

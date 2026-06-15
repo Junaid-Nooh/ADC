@@ -1,0 +1,108 @@
+<!--
+  MOCKUP — Services page, editorial riff.
+  Fixes: grey hero -> real atmospheric hero; grey image boxes -> icon-led cards (services are abstract);
+  uniform grid -> a featured service + icon grid; SaaS 1-2-3 circles -> editorial numbered process;
+  hairline testimonial boxes -> editorial pull-quotes on surfaces; flat grey CTA band -> composed close.
+  Imagery is placeholder; icons are real inline SVG. Study layout, not styling.
+-->
+<style>
+  :root{--page:#FAFAFA;--card:#FFFFFF;--elev:#FCFCFC;--ink:#14171A;--muted:#5B6270;--faint:#9AA0A8;--blue:#2E7DF6;--rule:rgba(0,0,0,.08);--shadow:0 18px 44px -22px rgba(10,15,25,.26);--ease:cubic-bezier(.16,1,.3,1);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--page);color:var(--ink)}
+  .note{background:#11151b;color:#aeb6c0;font-size:12px;padding:8px 20px}.note b{color:#fff}
+  .hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+  .hero .img{position:absolute;inset:0;background:linear-gradient(120deg,#3a4a59,#0e151d 72%)}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.2),rgba(8,12,20,.72))}
+  .hero .inner{position:relative;max-width:1180px;margin:0 auto;width:100%;padding:0 48px 46px}
+  .hero .eb{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .hero h1{font-size:52px;letter-spacing:-.035em;font-weight:600;line-height:1;margin-top:12px}
+  .hero p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.5;margin-top:14px;max-width:46ch}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 48px}
+  section.blk{padding:70px 0}
+  .band{background:var(--elev);box-shadow:inset 0 1px 0 var(--rule),inset 0 -1px 0 var(--rule)}
+  .eb{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .h2{font-size:38px;letter-spacing:-.03em;font-weight:600;line-height:1.04;margin-top:8px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 30px}
+  .chip{font:inherit;font-size:13px;color:var(--muted);background:rgba(0,0,0,.04);border:0;border-radius:999px;padding:8px 15px;cursor:pointer}
+  .chip.on{background:var(--ink);color:#fff}
+  /* icon-led service cards */
+  .feat{display:grid;grid-template-columns:1.3fr 1fr;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:var(--card);margin-bottom:18px}
+  .feat .vis{background:linear-gradient(135deg,#2E7DF6,#1b4f9e);display:flex;align-items:center;justify-content:center;color:#fff;min-height:240px}
+  .feat .vis svg{width:74px;height:74px;opacity:.95}
+  .feat .body{padding:40px}
+  .feat .tag{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+  .feat h3{font-size:30px;letter-spacing:-.025em;font-weight:600;margin:10px 0 12px}
+  .feat p{color:var(--muted);font-size:15.5px;line-height:1.55;max-width:46ch}
+  .feat .cta{display:inline-block;margin-top:22px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:10px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .scard{background:var(--card);border-radius:16px;padding:28px;box-shadow:0 1px 0 var(--rule);transition:box-shadow .2s var(--ease),transform .2s var(--ease);cursor:pointer}
+  .scard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .scard .ic{width:46px;height:46px;border-radius:12px;background:rgba(46,125,246,.1);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .scard .ic svg{width:24px;height:24px}
+  .scard .tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .scard h4{font-size:19px;letter-spacing:-.015em;font-weight:600;margin:6px 0 8px}
+  .scard p{color:var(--muted);font-size:14px;line-height:1.5}
+  .scard .arrow{color:var(--blue);font-weight:600;font-size:14px;margin-top:16px;display:inline-block}
+  /* editorial process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:30px}
+  .step{padding-inline-end:40px;position:relative}
+  .step .n{font-size:46px;font-weight:600;letter-spacing:-.03em;color:var(--blue);line-height:1}
+  .step h4{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:14px 0 8px}
+  .step p{color:var(--muted);font-size:14.5px;line-height:1.55;max-width:34ch}
+  .step:not(:last-child)::after{content:"";position:absolute;top:22px;inset-inline-start:64px;inset-inline-end:24px;height:1px;background:var(--rule)}
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
+  .q .mark{font-size:46px;line-height:.6;color:var(--blue);font-weight:700}
+  .q blockquote{font-size:17px;line-height:1.5;letter-spacing:-.01em;margin:14px 0 18px}
+  .q .who{font-size:14px;font-weight:600}.q .role{font-size:13px;color:var(--faint);margin-top:2px}
+  /* faq */
+  .faq{display:grid;grid-template-columns:300px 1fr;gap:48px}
+  .faq .list{display:flex;flex-direction:column}
+  .faq .item{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-top:1px solid var(--rule);font-size:17px;letter-spacing:-.01em;cursor:pointer}
+  .faq .item .pl{color:var(--faint);font-size:20px}
+  /* close */
+  .close{border-radius:20px;background:linear-gradient(120deg,#14171A,#23303f);color:#fff;padding:54px 48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .close .eb{color:rgba(255,255,255,.6)}
+  .close h2{font-size:30px;letter-spacing:-.03em;font-weight:600;margin-top:8px}
+  .close p{color:rgba(255,255,255,.75);margin-top:10px;max-width:44ch;font-size:15px}
+  .close .btns{display:flex;gap:14px;align-items:center}
+  .close .b1{background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;padding:13px 22px;border-radius:11px;text-decoration:none}
+  .close .b2{color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+  @media(max-width:900px){.feat,.faq{grid-template-columns:1fr}.grid,.steps,.quotes{grid-template-columns:1fr}.hero h1{font-size:38px}}
+</style>
+
+
+<div class="hero"><div class="img"></div><div class="scrim"></div><div class="inner"><div class="eb">What We Offer</div><h1>Services Built for Business</h1><p>From trade documentation to advisory, the Chamber's services power Abu Dhabi's private sector.</p></div></div>
+
+<section class="blk"><div class="wrap"><div class="eb">Our Services</div><div class="h2">Services tailored to you</div>
+<div class="pills"><span class="chip on">All Services</span><span class="chip">Trade &amp; Documentation</span><span class="chip">Membership</span><span class="chip">Legal &amp; Dispute Resolution</span><span class="chip">Business Development</span></div>
+
+<div class="feat"><div class="vis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h7l5 5v13a0 0 0 0 1 0 0H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></div>
+<div class="body"><div class="tag">Trade &amp; Documentation · Most used</div><h3>Certificate of Origin</h3><p>Facilitate international trade with certified documentation for exports, issued and tracked entirely online, most within 24 to 48 hours.</p><span class="cta">Apply now</span></div></div>
+
+<div class="grid">
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div class="tag">Trade &amp; Documentation</div><h4>Commercial Attestation</h4><p>Authenticate business documents for government and trade purposes.</p><span class="arrow">→</span></div>
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div><div class="tag">Trade &amp; Documentation</div><h4>Document Legalisations</h4><p>Legalise commercial documents for international legal and business use.</p><span class="arrow">→</span></div>
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div><div class="tag">Membership</div><h4>Chamber Membership</h4><p>Access exclusive programmes and market intelligence.</p><span class="arrow">→</span></div>
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><div class="tag">Membership</div><h4>TAMM Services</h4><p>Integrated government services through the TAMM Abu Dhabi platform.</p><span class="arrow">→</span></div>
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg></div><div class="tag">Legal &amp; Dispute Resolution</div><h4>arbitrateAD — Dispute Resolution</h4><p>Abu Dhabi's international arbitration centre: mediation, conciliation, dispute resolution.</p><span class="arrow">→</span></div>
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10c-.7.7-1 1.3-1 2H9c0-.7-.3-1.3-1-2a6 6 0 0 1 4-10z"/></svg></div><div class="tag">Business Development</div><h4>Business Advisory</h4><p>Expert guidance on sustainability, digital transformation, and growth.</p><span class="arrow">→</span></div>
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4-7-10a7 7 0 0 1 7-7 7 7 0 0 1 7 7c0 6-7 10-7 10z"/><path d="M9 11c2 2 4 2 6 0"/></svg></div><div class="tag">Business Development</div><h4>Sustainability Label</h4><p>Certify your sustainability practices and unlock government procurement access.</p><span class="arrow">→</span></div>
+<div class="scard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div class="tag">Business Development</div><h4>Market Access</h4><p>Open new markets via trade corridors, missions, and global B2B matching.</p><span class="arrow">→</span></div>
+<div class="scard" style="display:flex;flex-direction:column;justify-content:center;background:var(--elev)"><h4 style="margin:0 0 6px">Looking for something else?</h4><p>Browse the full catalogue of chamber services.</p><span class="arrow">View all services →</span></div>
+</div></div></section>
+
+<section class="blk band"><div class="wrap"><div class="eb">How it works</div><div class="h2">Access services in three steps</div>
+<div class="steps"><div class="step"><div class="n">01</div><h4>Log in or register</h4><p>Sign in to the ADCCI Member Portal or create a new account to get started.</p></div>
+<div class="step"><div class="n">02</div><h4>Select your service</h4><p>Browse the catalogue and apply online. Most services are processed within 24 to 48 hours.</p></div>
+<div class="step"><div class="n">03</div><h4>Receive &amp; track</h4><p>Track your application status in real time and receive digital or physical delivery.</p></div></div></div></section>
+
+<section class="blk"><div class="wrap"><div class="eb">Member experience</div><div class="h2">What members say</div>
+<div class="quotes"><div class="q"><div class="mark">&ldquo;</div><blockquote>The Certificate of Origin process used to take days. Through ADCCI's portal it's done in a few hours, and the team is always on hand.</blockquote><div class="who">Sarah Al Hashimi</div><div class="role">Export Manager, Al Noor Trading</div></div>
+<div class="q"><div class="mark">&ldquo;</div><blockquote>ADCCI's advisory team helped us navigate the sustainability label process from scratch. The access it opened to government tenders has been significant.</blockquote><div class="who">Khalid Al Mansouri</div><div class="role">CEO, Al Mansouri Group</div></div>
+<div class="q"><div class="mark">&ldquo;</div><blockquote>The Chamber's market intelligence reports are the most reliable data we have on Abu Dhabi's economy. We use them in every board presentation.</blockquote><div class="who">Fatima Al Hameli</div><div class="role">Director, Al Hameli Consulting</div></div></div></div></section>
+
+<section class="blk band"><div class="wrap"><div class="faq"><div><div class="eb">Common questions</div><div class="h2">Frequently asked</div></div>
+<div class="list"><div class="item">Who can access ADCCI services? <span class="pl">+</span></div><div class="item">How long does document processing take? <span class="pl">+</span></div><div class="item">Can I apply for services online? <span class="pl">+</span></div><div class="item">What documents do I need for attestation? <span class="pl">+</span></div><div class="item">Is the Sustainability Label mandatory? <span class="pl">+</span></div></div></div></div></section>
+
+<section class="blk"><div class="wrap"><div class="close"><div><div class="eb">Get started</div><h2>Ready to access ADCCI services?</h2><p>Join the chamber to unlock full service access and exclusive member rates.</p></div><div class="btns"><a class="b1" href="#">Become a Member →</a><a class="b2" href="#">View service catalogue →</a></div></div></div></section>

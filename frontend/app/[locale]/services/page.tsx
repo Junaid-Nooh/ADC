@@ -1,119 +1,132 @@
 import { getTranslations } from 'next-intl/server';
+import {
+  FileBadge,
+  Stamp,
+  FileCheck2,
+  IdCard,
+  LayoutGrid,
+  Scale,
+  Lightbulb,
+  Leaf,
+  Globe,
+} from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/blocks/PageHero';
-import SectionHeader from '@/components/SectionHeader';
-import CTABanner from '@/components/blocks/CTABanner';
-import Card from '@/components/Card';
-import Accordion from '@/components/Accordion';
-import Button from '@/components/Button';
-import ServicesFilterSection from './ServicesFilterSection';
+import ServiceCardGrid from '@/components/blocks/ServiceCardGrid';
+import ProcessStepsSection from '@/components/blocks/ProcessStepsSection';
+import TestimonialSpotlight from '@/components/blocks/TestimonialSpotlight';
+import FAQSection from '@/components/blocks/FAQSection';
+import ClosingCTASection from '@/components/blocks/ClosingCTASection';
 
-export default async function ServicesPage() {
-  const t = await getTranslations('services');
+/**
+ * Service catalogue — index per service. Icon (decorative, lucide), category
+ * (= filter facet value via `s{i}Cat`), and an external portal `href`.
+ * `href`s point at the best-known public destinations; exact deep links are a
+ * HUMAN-TASK (see HUMAN-TASKS.md). Icons are chosen here, not in i18n.
+ */
+const SERVICES = [
+  { key: 0, icon: <FileBadge />, href: 'https://www.adcci.gov.ae' },
+  { key: 1, icon: <Stamp />, href: 'https://www.adcci.gov.ae' },
+  { key: 2, icon: <FileCheck2 />, href: 'https://www.adcci.gov.ae' },
+  { key: 3, icon: <IdCard />, href: 'https://www.adcci.gov.ae' },
+  { key: 4, icon: <LayoutGrid />, href: 'https://www.tamm.abudhabi' },
+  { key: 5, icon: <Scale />, href: 'https://www.arbitratead.ae' },
+  { key: 6, icon: <Lightbulb />, href: 'https://www.adcci.gov.ae' },
+  { key: 7, icon: <Leaf />, href: 'https://www.adcci.gov.ae' },
+  { key: 8, icon: <Globe />, href: 'https://www.adcci.gov.ae' },
+] as const;
 
-  const faqItems = [
-    { question: t('faqs.q0'), answer: t('faqs.a0') },
-    { question: t('faqs.q1'), answer: t('faqs.a1') },
-    { question: t('faqs.q2'), answer: t('faqs.a2') },
-    { question: t('faqs.q3'), answer: t('faqs.a3') },
-    { question: t('faqs.q4'), answer: t('faqs.a4') },
-  ];
+export default async function ServicesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'services' });
+  const tc = await getTranslations({ locale, namespace: 'common' });
+
+  const serviceItems = SERVICES.map((s) => ({
+    icon: s.icon,
+    category: t(`catalogue.s${s.key}Cat` as Parameters<typeof t>[0]),
+    title: t(`catalogue.s${s.key}Title` as Parameters<typeof t>[0]),
+    body: t(`catalogue.s${s.key}Body` as Parameters<typeof t>[0]),
+    href: s.href,
+  }));
+
+  // Placeholder step imagery (arbitrateAD process shots) — real services-process
+  // images are a HUMAN-TASK. Text + image cards read identically in the block.
+  const processImages = [
+    '/images/arbitratead-process-01.png',
+    '/images/arbitratead-process-02.png',
+    '/images/arbitratead-process-03.png',
+  ] as const;
+  const processItems = ([0, 1, 2] as const).map((i) => ({
+    image: processImages[i],
+    title: t(`howItWorks.s${i}Title`),
+    body: t(`howItWorks.s${i}Body`),
+  }));
+
+  const testimonialItems = ([0, 1, 2] as const).map((i) => ({
+    quote: t(`testimonials.t${i}Quote`),
+    name: t(`testimonials.t${i}Name`),
+    role: t(`testimonials.t${i}Title`),
+  }));
+
+  const faqItems = ([0, 1, 2, 3, 4] as const).map((i) => ({
+    question: t(`faqs.q${i}`),
+    answer: t(`faqs.a${i}`),
+  }));
 
   return (
     <>
       <Navbar />
 
       <PageHero
-        eyebrow={t('hero.eyebrow')}
+        size="full"
         title={t('hero.title')}
-        body={t('hero.body')}
-        size="md"
-        imageLabel="ADCCI Services"
+        imageSrc="/images/home/services-bg.png"
+        imageLabel={t('hero.title')}
       />
 
-      {/* Services catalogue */}
-      <ServicesFilterSection
-        eyebrow={t('catalogue.eyebrow')}
-        title={t('catalogue.title')}
-        cats={[
-          t('catalogue.catAll'),
-          t('catalogue.catTrade'),
-          t('catalogue.catMembership'),
-          t('catalogue.catLegal'),
-          t('catalogue.catBusiness'),
-        ]}
-        services={[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({
-          badge: t(`catalogue.s${i}Badge` as Parameters<typeof t>[0]),
-          title: t(`catalogue.s${i}Title` as Parameters<typeof t>[0]),
-          body: t(`catalogue.s${i}Body` as Parameters<typeof t>[0]),
-        }))}
-      />
+      {/* Post-hero: bg-surface + z-[20] paints over the global line track (depth rule). */}
+      <div className="relative z-[20] bg-surface">
+        <ServiceCardGrid
+          id="services"
+          header={{ eyebrow: t('catalogue.eyebrow'), title: t('catalogue.title') }}
+          allLabel={t('catalogue.catAll')}
+          categoryLabel={t('catalogue.categoryLabel')}
+          newTabLabel={tc('opensNewTab')}
+          items={serviceItems}
+        />
 
-      {/* How it works */}
-      <section className="relative page-x py-24 border-t border-black/8 bg-black/[0.02]">
-        <SectionHeader
+        <ProcessStepsSection
           eyebrow={t('howItWorks.eyebrow')}
           title={t('howItWorks.title')}
-          className="mb-12"
+          steps={processItems}
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {([0, 1, 2] as const).map((i) => (
-            <div key={i}>
-              <div className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center text-[14px] text-black/40 mb-5">
-                {i + 1}
-              </div>
-              <h3 className="text-[22px] font-medium mb-3">{t(`howItWorks.s${i}Title`)}</h3>
-              <p className="text-[16px] font-light text-black/55 leading-relaxed">{t(`howItWorks.s${i}Body`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Testimonials */}
-      <section className="relative page-x py-24 border-t border-black/8">
-        <p className="text-[13px] uppercase tracking-[.14em] text-black/40 mb-10">
-          {t('testimonials.eyebrow')}
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {([0, 1, 2] as const).map((i) => (
-            <blockquote key={i} className="border border-black/8 rounded-lg p-6">
-              <p className="text-[15px] font-light text-black/70 leading-relaxed mb-6">
-                &ldquo;{t(`testimonials.t${i}Quote`)}&rdquo;
-              </p>
-              <footer>
-                <p className="text-[15px] font-medium">{t(`testimonials.t${i}Name`)}</p>
-                <p className="text-[13px] text-black/40">{t(`testimonials.t${i}Title`)}</p>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
+        <TestimonialSpotlight
+          eyebrow={t('testimonials.eyebrow')}
+          title={t('testimonials.title')}
+          body={t('testimonials.body')}
+          items={testimonialItems}
+          prevAriaLabel={tc('carousel.prev')}
+          nextAriaLabel={tc('carousel.next')}
+        />
 
-      {/* FAQs */}
-      <section className="relative page-x py-24 border-t border-black/8">
-        <div className="grid grid-cols-1 md:grid-cols-[360px_1fr] gap-20">
-          <div>
-            <SectionHeader
-              eyebrow={t('faqs.eyebrow')}
-              title={t('faqs.title')}
-            />
-          </div>
-          <Accordion items={faqItems} />
-        </div>
-      </section>
+        <FAQSection eyebrow={t('faqs.eyebrow')} title={t('faqs.title')} items={faqItems} />
 
-      {/* CTA */}
-      <CTABanner
-        eyebrow={t('cta.eyebrow')}
-        title={t('cta.title')}
-        body={t('cta.body')}
-        variant="light"
-        primaryCta={{ label: t('cta.joinCta'), href: '/membership' }}
-        secondaryCta={{ label: t('cta.catalogueCta'), href: '#services' }}
-      />
+        <ClosingCTASection
+          eyebrow={t('cta.eyebrow')}
+          title={t('cta.title')}
+          body={t('cta.body')}
+          primaryCta={{ label: t('cta.joinCta'), href: `/${locale}/membership` }}
+          secondaryCta={{ label: t('cta.catalogueCta'), href: '#services' }}
+        />
 
-      <Footer />
+        <Footer />
+      </div>
     </>
   );
 }

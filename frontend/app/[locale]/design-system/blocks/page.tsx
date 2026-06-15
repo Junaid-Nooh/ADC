@@ -1,3 +1,4 @@
+import { FileBadge, Stamp, Scale, Globe } from 'lucide-react';
 import { Section } from '../_helpers';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHeader from '@/components/SectionHeader';
@@ -32,6 +33,7 @@ import {
   HubOfferingsSection,
   FeatureGrid,
   EditorialIndex,
+  ServiceCardGrid,
   TestimonialGrid,
   TestimonialSpotlight,
   ReceiptPanel,
@@ -506,7 +508,24 @@ export default function BlocksPage() {
         />
       </Section>
 
-      <Section title="TestimonialGrid" description="Quote grid with honest monogram avatars (derived initials, never a stock face). Optional note surfaces the placeholder disclosure in-UI.">
+      <Section title="ServiceCardGrid" description="Icon-led service catalogue with a featured lead and live, in-column category filtering (try the pills — no Apply button). Abstract services get a consistent icon + category tag + title + description on a surface (no grey image box, no hairline edge); each tile is one external click target, the featured service leads in a larger two-column card. One filter axis → a single pill row, per the editorial-filter rule. Consumed by the Services page.">
+        <ServiceCardGrid
+          header={{ eyebrow: 'Our services', title: 'Services tailored to you' }}
+          allLabel="All services"
+          categoryLabel="Service category"
+          applyCtaLabel="Apply now"
+          featuredTag="Most used"
+          newTabLabel="(opens in a new tab)"
+          items={[
+            { icon: <FileBadge />, category: 'Trade & Documentation', title: 'Certificate of Origin', body: 'Certified documentation for exports, issued and tracked online.', href: 'https://www.adcci.gov.ae', featured: true },
+            { icon: <Stamp />, category: 'Trade & Documentation', title: 'Commercial Attestation', body: 'Authenticate business documents for government and trade.', href: 'https://www.adcci.gov.ae' },
+            { icon: <Scale />, category: 'Legal & Dispute Resolution', title: 'Dispute Resolution', body: 'Mediation, conciliation, and arbitration through arbitrateAD.', href: 'https://www.arbitratead.ae' },
+            { icon: <Globe />, category: 'Business Development', title: 'Market Access', body: 'Open new markets via trade corridors and global B2B matching.', href: 'https://www.adcci.gov.ae' },
+          ]}
+        />
+      </Section>
+
+      <Section title="TestimonialGrid" description="Quote grid in two registers. Default (`card`): honest monogram avatars on lifted surfaces — note surfaces the placeholder disclosure in-UI. `variant='bare'`: unboxed editorial pull-quotes straight on the page (big quote mark, larger quote, attribution), no box.">
         <TestimonialGrid
           header={{ eyebrow: 'Member voices', title: 'What members say' }}
           note="Placeholder quotes — real member testimonials are a HUMAN-TASK."
@@ -514,6 +533,15 @@ export default function BlocksPage() {
             { quote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.', name: 'Lorem Ipsum', role: 'Founder, Demo Co.', sector: 'Manufacturing' },
             { quote: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.', name: 'Dolor Sit', role: 'CEO, Example Group', sector: 'Logistics' },
             { quote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse.', name: 'Amet Consectetur', role: 'Director, Sample LLC', sector: 'Technology' },
+          ]}
+        />
+        <TestimonialGrid
+          variant="bare"
+          header={{ eyebrow: 'Member voices', title: 'Unboxed pull-quotes (variant="bare")' }}
+          items={[
+            { quote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.', name: 'Lorem Ipsum', role: 'Founder, Demo Co.' },
+            { quote: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.', name: 'Dolor Sit', role: 'CEO, Example Group' },
+            { quote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse.', name: 'Amet Consectetur', role: 'Director, Sample LLC' },
           ]}
         />
       </Section>
