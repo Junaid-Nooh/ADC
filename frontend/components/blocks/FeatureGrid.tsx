@@ -2,12 +2,10 @@
 
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import SectionHeader from '../SectionHeader';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 const LG_COLS = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' } as const;
 
@@ -52,7 +50,7 @@ export default function FeatureGrid({
       {header && <SectionHeader {...header} className="mb-12" />}
       <motion.div
         className={`grid grid-cols-1 sm:grid-cols-2 ${LG_COLS[columns]} gap-6`}
-        variants={listV}
+        variants={staggerContainer.grid}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
@@ -60,7 +58,7 @@ export default function FeatureGrid({
         {items.map((item, i) => (
           <motion.div
             key={i}
-            variants={reduced ? {} : itemV}
+            variants={reduced ? {} : staggerItem.card}
             className="flex flex-col rounded-card bg-surface shadow-card p-8 transition-shadow hover:shadow-card-hover"
           >
             {numbered ? (

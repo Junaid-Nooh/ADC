@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import Button from '@/components/Button';
 import IconArrow from '@/components/IconArrow';
 import SectionHeader from '../SectionHeader';
@@ -9,8 +9,6 @@ import CoverCard from './CoverCard';
 import type { CoverCardItem } from './CoverCard';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface CoverCardGridProps {
   /** Rendered as a sticky left rail beside the grid. Omit → grid spans full width. */
@@ -50,13 +48,13 @@ export default function CoverCardGrid({
   const grid = (
     <motion.div
       className={`grid ${cols} gap-x-6 gap-y-10`}
-      variants={listV}
+      variants={staggerContainer.grid}
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}
     >
       {items.map((item) => (
-        <motion.div key={item.id} variants={reduced ? {} : itemV}>
+        <motion.div key={item.id} variants={reduced ? {} : staggerItem.block}>
           <CoverCard item={item} readLinkLabel={readLinkLabel} />
         </motion.div>
       ))}

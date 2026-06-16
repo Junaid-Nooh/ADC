@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, staggerContainer, staggerItem } from '@/lib/motion';
+import FadeUp from '@/components/primitives/FadeUp';
+import SpotlightCard from '@/components/primitives/SpotlightCard';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 
@@ -40,27 +42,33 @@ export default function KeyStrengthsSection({
         aria-hidden="true"
       />
 
-      <motion.div
-        className="relative z-10 flex items-stretch section-h-ks"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={reduced ? { duration: 0 } : transitions.modal}
-        viewport={VIEWPORT}
-      >
+      <div className="relative z-10 flex items-stretch section-h-ks">
         {/* Left column: eyebrow + title on dark background */}
-        <div className="flex flex-col justify-center shrink-0 w-full lg:w-2/5 py-16 page-x pe-12">
+        <FadeUp
+          as="div"
+          className="flex flex-col justify-center shrink-0 w-full lg:w-2/5 py-16 page-x pe-12"
+          delay={0}
+        >
           <p className="text-body-md font-light text-surface/40 mb-5">{eyebrow}</p>
           <h2 className="text-display-0 text-surface">{title}</h2>
-        </div>
+        </FadeUp>
 
-        {/* Right column: glassmorphic accordion panel */}
+        {/* Right column: glassmorphic accordion panel with spotlight hover */}
         <div className="flex-1 py-10 pe-10">
-          <div className="bg-glass-30 backdrop-blur-heavy rounded-card px-10 py-10 h-full overflow-hidden">
+          <SpotlightCard className="bg-glass-30 backdrop-blur-heavy rounded-card px-10 py-10 h-full overflow-hidden">
+            <motion.div
+              className="relative z-[2]"
+              variants={staggerContainer.grid}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT}
+            >
             {items.map((item, i) => {
               const isOpen = active === i;
               return (
-                <div
+                <motion.div
                   key={i}
+                  variants={reduced ? {} : staggerItem.card}
                   className={`border-b last:border-0 ${isOpen ? 'border-surface/15' : 'border-surface/10'}`}
                 >
                   <button
@@ -121,12 +129,13 @@ export default function KeyStrengthsSection({
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+            </motion.div>
+          </SpotlightCard>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

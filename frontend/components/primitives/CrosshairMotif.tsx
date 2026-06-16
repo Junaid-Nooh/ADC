@@ -1,5 +1,6 @@
 import MotionBeam from "./MotionBeam";
 import StarMotif, { STAR_ON_DARK } from "./StarMotif";
+import { BEAM_DURATION } from "@/lib/motion";
 import {
   CROSSHAIR_END_OFFSET,
   CROSSHAIR_STAR_SIZE,
@@ -160,12 +161,8 @@ export default function CrosshairMotif({
             axis="x"
             from={-200}
             to="calc(100vw + 200px)"
-            duration={1.5}
-            className="top-0 h-full w-15"
-            style={{
-              background:
-                "linear-gradient(to right, transparent, white 50%, transparent)",
-            }}
+            duration={BEAM_DURATION.global}
+            className="top-0 h-full w-15 bg-beam-h"
           />
         </div>
       )}
@@ -212,12 +209,8 @@ export default function CrosshairMotif({
               axis="y"
               from={-200}
               to={beamVTo}
-              duration={1.5}
-              className="start-0 w-full h-15"
-              style={{
-                background:
-                  "linear-gradient(to bottom, transparent, white 50%, transparent)",
-              }}
+              duration={BEAM_DURATION.global}
+              className="start-0 w-full h-15 bg-beam-v"
             />
           </div>
 

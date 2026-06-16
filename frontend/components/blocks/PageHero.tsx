@@ -8,7 +8,7 @@ import Button from "../Button";
 import TextLink from "../TextLink";
 import Breadcrumb from "../Breadcrumb";
 import CrosshairMotif from "../primitives/CrosshairMotif";
-import { EASING, transitions } from '@/lib/motion';
+import { transitions } from '@/lib/motion';
 
 type HeroSize = "md" | "lg" | "full";
 
@@ -25,7 +25,7 @@ const mediaV = {
   hidden: { scale: 1.08 },
   visible: {
     scale: 1,
-    transition: { type: 'tween' as const, ease: EASING.smooth, duration: 2.2 },
+    transition: transitions.kenBurns,
   },
 };
 
@@ -36,7 +36,7 @@ const blockV = {
     opacity: 1,
     y: 0,
     rotateX: 0,
-    transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.95, delay: 0.1 },
+    transition: { ...transitions.tilt, delay: 0.1 },
   },
 };
 

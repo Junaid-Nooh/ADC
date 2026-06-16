@@ -1,6 +1,7 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, staggerContainer } from '@/lib/motion';
+import ShinyText from '@/components/primitives/ShinyText';
 
 type Align = 'start' | 'center';
 type Size  = 'xl' | 'lg' | 'md';
@@ -12,6 +13,8 @@ interface SectionHeaderProps {
   align?: Align;
   size?: Size;
   light?: boolean;
+  /** Opt-in metallic shine sweep on the eyebrow label. */
+  shinyEyebrow?: boolean;
   className?: string;
   titleClassName?: string;
 }
@@ -24,10 +27,6 @@ const headingClass: Record<Size, string> = {
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 
-const containerV = {
-  hidden:  {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
 const eyebrowV = {
   hidden:  { opacity: 0, y: 12 },
   visible: { opacity: 1, y: 0, transition: transitions.modal },
@@ -48,6 +47,7 @@ export default function SectionHeader({
   align = 'start',
   size = 'lg',
   light = false,
+  shinyEyebrow = false,
   className = '',
   titleClassName = '',
 }: SectionHeaderProps) {
@@ -57,21 +57,35 @@ export default function SectionHeader({
   const eyebrowColor = light ? 'text-surface/80'   : 'text-foreground-muted';
   const bodyColor    = light ? 'text-surface/80'   : 'text-foreground-muted';
 
+  // ShinyText colors shift with surface (dark vs light background)
+  const shinyColor      = light ? 'var(--color-glass-60)' : 'var(--color-foreground-muted)';
+  const shinyShineColor = light ? 'var(--color-surface)'  : 'var(--color-foreground)';
+
   return (
     <motion.div
       className={`${alignClass} ${className}`}
-      variants={containerV}
+      variants={staggerContainer.type}
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}
     >
       {eyebrow && (
-        <motion.p
+        <motion.div
           className={`text-body-md font-light ${eyebrowColor} mb-3`}
           variants={reduced ? {} : eyebrowV}
         >
-          {eyebrow}
-        </motion.p>
+          {shinyEyebrow && !reduced ? (
+            <ShinyText
+              text={eyebrow}
+              color={shinyColor}
+              shineColor={shinyShineColor}
+              speed={3}
+              delay={0.6}
+            />
+          ) : (
+            eyebrow
+          )}
+        </motion.div>
       )}
       {title && (
         <motion.div variants={reduced ? {} : titleV}>

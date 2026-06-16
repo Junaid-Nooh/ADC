@@ -2,6 +2,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSyncExternalStore } from 'react';
 import type { CSSProperties } from 'react';
+import { BEAM_DURATION } from '@/lib/motion';
 // continuous loop — linear easing exception per animation rules (@/lib/motion)
 
 interface MotionBeamProps {
@@ -27,7 +28,7 @@ export default function MotionBeam({
   axis,
   from,
   to,
-  duration = 6,
+  duration = BEAM_DURATION.local,
   delay = 0,
   className = '',
   style,

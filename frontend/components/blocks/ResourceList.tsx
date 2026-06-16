@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { Download } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, staggerContainer } from '@/lib/motion';
 import IconArrow from '@/components/IconArrow';
 import Badge from '@/components/Badge';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
+// y:14 has no staggerItem token equivalent — keep inline
 const rowV = { hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface ResourceListItem {
@@ -52,7 +52,7 @@ export default function ResourceList({
   return (
     <motion.ul
       className={`border-t border-divider ${className}`.trim()}
-      variants={listV}
+      variants={staggerContainer.dense}
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}

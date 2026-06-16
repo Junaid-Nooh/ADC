@@ -1,6 +1,6 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, BEAM_DURATION } from '@/lib/motion';
 import Image from 'next/image';
 import Button from '@/components/Button';
 import InfoPill from '@/components/InfoPill';
@@ -61,8 +61,8 @@ export default function EditorialAboutSection({
     <section className="relative page-x section-y-lg">
       {/* Decorative L-border with scanning lines (top-right corner) */}
       <div className="absolute z-10 pointer-events-none start-[85%] end-0 top-0 h-[230px] border border-divider/60 border-t-0 border-e-0 rounded-es-feature overflow-hidden">
-        <MotionBeam axis="y" from={-75} to={250} duration={5} className="start-[-1px] top-0 w-0.5 h-[75px] bg-beam-v" />
-        <MotionBeam axis="x" from={-75} to={300} duration={5} className="bottom-[-1px] start-0 w-[75px] h-0.5 bg-beam-h" />
+        <MotionBeam axis="y" from={-75} to={250} duration={BEAM_DURATION.local} className="start-[-1px] top-0 w-0.5 h-[75px] bg-beam-v" />
+        <MotionBeam axis="x" from={-75} to={300} duration={BEAM_DURATION.local} className="bottom-[-1px] start-0 w-[75px] h-0.5 bg-beam-h" />
       </div>
 
       <SectionHeader

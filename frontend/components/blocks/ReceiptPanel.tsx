@@ -2,11 +2,9 @@
 
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface ReceiptStep {
   label: string;
@@ -56,13 +54,13 @@ export default function ReceiptPanel({
   return (
     <motion.div
       className={`relative rounded-card bg-surface-raised shadow-card-hover p-8 ${className}`.trim()}
-      variants={listV}
+      variants={staggerContainer.grid}
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}
     >
       {/* Selection */}
-      <motion.div variants={reduced ? {} : itemV}>
+      <motion.div variants={reduced ? {} : staggerItem.item}>
         {eyebrow && <p className="text-ui-md text-foreground-subtle mb-4">{eyebrow}</p>}
         <div className="flex items-center gap-3">
           {badge && (
@@ -88,7 +86,7 @@ export default function ReceiptPanel({
 
       {/* Sequence */}
       {steps && steps.length > 0 && (
-        <motion.div variants={reduced ? {} : itemV}>
+        <motion.div variants={reduced ? {} : staggerItem.item}>
           {stepsTitle && <p className="text-ui-md text-foreground-subtle mb-4">{stepsTitle}</p>}
           <ol className="relative flex flex-col gap-4">
             {/* Connective line behind the node circles */}
@@ -106,7 +104,7 @@ export default function ReceiptPanel({
       )}
 
       {footerSlot && (
-        <motion.div variants={reduced ? {} : itemV} className="mt-6">
+        <motion.div variants={reduced ? {} : staggerItem.item} className="mt-6">
           {footerSlot}
         </motion.div>
       )}

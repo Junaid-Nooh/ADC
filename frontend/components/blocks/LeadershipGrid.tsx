@@ -4,11 +4,9 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import PersonCard from "../PersonCard";
 import Grid from "../primitives/Grid";
-import { transitions } from "@/lib/motion";
+import { transitions, staggerContainer, staggerItem } from "@/lib/motion";
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const headerListV = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
-const headerItemV = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 interface Person {
   id: string;
@@ -56,18 +54,18 @@ export default function LeadershipGrid({
       {header && (
         <motion.div
           className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 mb-16"
-          variants={headerListV}
+          variants={staggerContainer.type}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
         >
-          <motion.div variants={reduced ? {} : headerItemV} className="flex flex-col gap-3">
+          <motion.div variants={reduced ? {} : staggerItem.block} className="flex flex-col gap-3">
             {header.eyebrow && (
               <p className="text-body-md font-light text-foreground-muted">{header.eyebrow}</p>
             )}
             <h2 className="text-display-1 text-foreground">{header.title}</h2>
           </motion.div>
-          <motion.div variants={reduced ? {} : headerItemV}>
+          <motion.div variants={reduced ? {} : staggerItem.block}>
             {header.body && (
               <p className="text-body-lg font-light text-foreground-muted lg:self-end">
                 {header.body}

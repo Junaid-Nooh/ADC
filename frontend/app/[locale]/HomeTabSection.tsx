@@ -5,7 +5,7 @@ import Image from "next/image";
 import StarMotif, { STAR_ON_LIGHT } from "@/components/primitives/StarMotif";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { transitions, spring, EASING } from "@/lib/motion";
+import { transitions, spring, EASING, DURATION } from "@/lib/motion";
 
 const TABS = [0, 1, 2, 3] as const;
 
@@ -18,19 +18,20 @@ const TAB_IMAGES: Record<number, string> = {
 
 const CHIPS = ["chip0", "chip1"] as const;
 
+// y:30 + EASING.smooth + DURATION.slow is intentionally distinct from transitions.reveal (apple easing) — exception per animation rules (@/lib/motion)
 const headingV = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.75 } },
+  visible: { opacity: 1, y: 0, transition: { type: 'tween' as const, ease: EASING.smooth, duration: DURATION.slow } },
 };
 
 const leftV = {
   hidden: { opacity: 0, x: -44 },
-  visible: { opacity: 1, x: 0, transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.8, delay: 0.15 } },
+  visible: { opacity: 1, x: 0, transition: { ...transitions.sectionSlide, delay: 0.15 } },
 };
 
 const rightV = {
   hidden: { opacity: 0, scale: 0.97 },
-  visible: { opacity: 1, scale: 1, transition: { type: 'tween' as const, ease: EASING.smooth, duration: 0.9, delay: 0.25 } },
+  visible: { opacity: 1, scale: 1, transition: { ...transitions.slideIn, delay: 0.25 } },
 };
 
 const chipsV = {
@@ -95,12 +96,13 @@ function SectionExitLine({
         initial={{ pathLength: 0, opacity: 0 }}
         whileInView={{ pathLength: 1, opacity: 1 }}
         viewport={VIEWPORT}
+        // SVG path-draw: per-property transitions required; no named token covers pathLength; exception per animation rules (@/lib/motion)
         transition={
           reduced
             ? { duration: 0 }
             : {
-                pathLength: { type: 'tween', ease: EASING.smooth, duration: 1.8, delay: 0.4 },
-                opacity: { duration: 0.3, delay: 0.3 },
+                pathLength: { type: 'tween', ease: EASING.smooth, duration: DURATION.pathDraw, delay: 0.4 },
+                opacity: { duration: DURATION.base, delay: 0.3 },
               }
         }
       />

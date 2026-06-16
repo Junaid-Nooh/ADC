@@ -1,17 +1,16 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import Button from '@/components/Button';
 import IconArrow from '@/components/IconArrow';
 import SectionHeader from '../SectionHeader';
+import SpotlightCard from '@/components/primitives/SpotlightCard';
 import EditorialCard from './EditorialCard';
 import type { EditorialCardItem } from './EditorialCard';
 import type { EditorialCardFields } from '@/lib/editorial-variants';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface EditorialCardGridProps {
   /** Rendered as a sticky left rail beside the grid. Omit → grid spans full width. */
@@ -63,20 +62,24 @@ export default function EditorialCardGrid({
   const grid = (
     <motion.div
       className={`grid ${cols} gap-x-8 gap-y-12`}
-      variants={listV}
+      variants={staggerContainer.grid}
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}
     >
       {items.map((item) => (
-        <motion.div key={item.id} variants={reduced ? {} : itemV}>
-          <EditorialCard
-            item={item}
-            fields={fields}
-            authorLabel={authorLabel}
-            readLinkLabel={readLinkLabel}
-            size={size}
-          />
+        <motion.div key={item.id} variants={reduced ? {} : staggerItem.block}>
+          <SpotlightCard spotlightColor="rgba(0,130,240,0.06)" className="rounded-media">
+            <div className="relative z-[2]">
+              <EditorialCard
+                item={item}
+                fields={fields}
+                authorLabel={authorLabel}
+                readLinkLabel={readLinkLabel}
+                size={size}
+              />
+            </div>
+          </SpotlightCard>
         </motion.div>
       ))}
     </motion.div>

@@ -5,15 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { MapPin } from 'lucide-react';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import Button from '@/components/Button';
 import Badge from '@/components/Badge';
 import IconArrow from '@/components/IconArrow';
 import SectionHeader from '../SectionHeader';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 // Varied image aspect ratios cycle by position → true masonry stagger even when
 // every card carries the same amount of copy. Literal strings so Tailwind JIT sees them.
@@ -238,13 +236,13 @@ export default function MasonryCardGrid({ header, items, className = '' }: Mason
             key={c}
             className={`flex flex-1 flex-col gap-6 ${colCount === 3 ? COL_OFFSET[c] : ''}`.trim()}
             style={isMiddleParallax ? { y: middleY } : undefined}
-            variants={listV}
+            variants={staggerContainer.grid}
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
           >
             {columnCards.map((card) => (
-              <motion.div key={card.id} variants={reduced ? {} : itemV}>
+              <motion.div key={card.id} variants={reduced ? {} : staggerItem.block}>
                 <MasonryCardItem card={card} aspect={card.aspect} />
               </motion.div>
             ))}

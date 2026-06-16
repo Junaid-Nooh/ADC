@@ -13,12 +13,24 @@ export const EASING = {
 } as const;
 
 export const DURATION = {
-  instant: 0.08,  // immediate state changes (selection, toggle)
-  quick:   0.14,  // hover, focus, micro-interactions
-  base:    0.2,   // default UI changes
-  medium:  0.28,  // panels, sheets, popovers
-  slow:    0.75,  // accordion/panel reveals — deliberate physical weight
-  count:   1.2,   // numeric count-up (StatsBar) — long enough to read the tally rising
+  instant:   0.08,  // immediate state changes (selection, toggle)
+  quick:     0.14,  // hover, focus, micro-interactions
+  base:      0.2,   // default UI changes
+  medium:    0.28,  // panels, sheets, popovers
+  slow:      0.75,  // accordion/panel reveals — deliberate physical weight
+  count:     1.2,   // numeric count-up (StatsBar) — long enough to read the tally rising
+  cinematic: 2.2,   // Ken Burns depth zoom — PageHero background scale
+  pathDraw:  1.8,   // SVG path-length reveal (HomeTabSection exit line)
+} as const;
+
+/**
+ * Beam sweep durations — three tiers based on physical travel distance.
+ * All beam animations use linear easing (continuous loop exception per animation rules).
+ */
+export const BEAM_DURATION = {
+  local:   6,   // ≤ ~400px travel — corner beams, short fixed tracks
+  section: 10,  // section-width / section-height sweeps
+  global:  14,  // full-viewport crossing beams
 } as const;
 
 export const transitions = {
@@ -48,7 +60,13 @@ export const transitions = {
   // Cinematic SVG line-draw (pathLength) for signature section beams — slow, monotonic.
   draw:    { type: 'tween', ease: EASING.smooth, duration: 1.6 },
   // Cinematic column / panel slide-in for signature sections — heavier travel than modal.
-  slideIn: { type: 'tween', ease: EASING.smooth, duration: 0.9 },
+  slideIn:      { type: 'tween', ease: EASING.smooth, duration: 0.9 },
+  // 3-D perspective tilt entrance — content block over hero media. Heavier than modal.
+  tilt:         { type: 'tween', ease: EASING.smooth, duration: 0.95 },
+  // Ken Burns background scale — hero background depth zoom; imperceptibly slow.
+  kenBurns:     { type: 'tween', ease: EASING.smooth, duration: DURATION.cinematic },
+  // Section block slide-in — columns/panels with moderate horizontal/vertical travel.
+  sectionSlide: { type: 'tween', ease: EASING.smooth, duration: 0.8 },
 } as const;
 
 // Use only when a physical interaction genuinely warrants spring (drag, swipe).
@@ -59,3 +77,47 @@ export const spring = {
   damping: 40,
   mass: 0.8,
 } as const;
+
+/**
+ * Stagger interval tokens — use as staggerChildren values.
+ * nav: overlay items already in motion; dense: compact lists; grid: card/section lists; type: large type.
+ * navExit is used with staggerDirection: -1 for the reverse cascade on nav close.
+ */
+export const STAGGER = {
+  nav:     0.04,
+  dense:   0.05,
+  grid:    0.06,
+  type:    0.08,
+  navExit: 0.025,
+} as const;
+
+/**
+ * delayChildren — head-start before first staggered child appears.
+ * enter: items waiting for a parent to partially enter view (nav overlay, section fade-in).
+ * panel: nested content inside a just-mounted panel (feature bullets inside accordion).
+ */
+export const STAGGER_DELAY = {
+  enter: 0.12,
+  panel: 0.20,
+} as const;
+
+/**
+ * Pre-built stagger container variants — pass to variants= on the list wrapper.
+ * Always pair with a staggerItem variant on each child.
+ */
+export const staggerContainer = {
+  dense: { hidden: {}, visible: { transition: { staggerChildren: STAGGER.dense } } },
+  grid:  { hidden: {}, visible: { transition: { staggerChildren: STAGGER.grid  } } },
+  type:  { hidden: {}, visible: { transition: { staggerChildren: STAGGER.type  } } },
+} as const;
+
+/**
+ * Pre-built stagger item variants — pass to variants= on each child element.
+ * item: tight list items (12px rise) | card: card-grid items (18px) | block: large block entrances (20px).
+ * All use transitions.modal for the visible transition.
+ */
+export const staggerItem = {
+  item:  { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: transitions.modal } },
+  card:  { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } },
+  block: { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: transitions.modal } },
+};

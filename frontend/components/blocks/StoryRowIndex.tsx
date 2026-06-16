@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Button from "@/components/Button";
 import IconArrow from "@/components/IconArrow";
 import FadeUp from "@/components/primitives/FadeUp";
-import { spring, transitions } from "@/lib/motion";
+import { spring, transitions, staggerContainer } from "@/lib/motion";
 
 export interface StoryRowItem {
   id: string;
@@ -41,7 +41,7 @@ const IMG_W_DEFAULT = 288;
 const IMG_W_HOVER = 420;
 
 // Stagger-container reveal — mandated pattern (see .claude/rules/animation.md).
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
+// y:24 has no staggerItem token equivalent — keep inline
 const itemV = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: transitions.modal },
@@ -133,7 +133,7 @@ export default function StoryRowIndex({ header, cta, items, bare = false, classN
   const reduced = useReducedMotion();
 
   const rows = (
-    <motion.div variants={listV} initial="hidden" whileInView="visible" viewport={VIEWPORT}>
+    <motion.div variants={staggerContainer.type} initial="hidden" whileInView="visible" viewport={VIEWPORT}>
       {items.map((item, i) => (
         <StoryRow key={item.id} item={item} isLast={i === items.length - 1} reduced={reduced} />
       ))}

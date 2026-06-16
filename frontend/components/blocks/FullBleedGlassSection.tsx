@@ -1,6 +1,6 @@
 'use client';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, STAGGER, STAGGER_DELAY } from '@/lib/motion';
 import Image from 'next/image';
 import Button from '@/components/Button';
 import IconArrow from '@/components/IconArrow';
@@ -22,7 +22,7 @@ const panelV = {
 };
 const containerV = {
   hidden:  {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.12 } },
+  visible: { transition: { staggerChildren: STAGGER.type, delayChildren: STAGGER_DELAY.enter } },
 };
 const itemV = {
   hidden:  { opacity: 0, y: 12 },

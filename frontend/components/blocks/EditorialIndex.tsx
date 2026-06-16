@@ -4,13 +4,11 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import IconArrow from '@/components/IconArrow';
 import SectionHeader from '../SectionHeader';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
-const rowV = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface EditorialIndexItem {
   title: string;
@@ -176,13 +174,13 @@ export default function EditorialIndex({
   const list = (
     <motion.ol
       className="border-t border-divider"
-      variants={listV}
+      variants={staggerContainer.type}
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}
     >
       {items.map((item, i) => (
-          <motion.li key={i} variants={reduced ? {} : rowV} className="border-b border-divider">
+          <motion.li key={i} variants={reduced ? {} : staggerItem.card} className="border-b border-divider">
             {isAgenda ? (
               item.href ? (
                 <Link

@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import SectionHeader from '../SectionHeader';
 import Button from '../Button';
 import IconArrow from '../IconArrow';
@@ -9,8 +9,6 @@ import ServiceCard, { type ServiceCardItem } from '../ServiceCard';
 import FilterBar, { deriveFacets, useFacetFilter } from './FilterBar';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface ServiceItem extends ServiceCardItem {
   /** Promote to the larger lead card at the top of the grid. */
@@ -91,7 +89,7 @@ export default function ServiceCardGrid({
           initial={reduced ? undefined : 'hidden'}
           whileInView={reduced ? undefined : 'visible'}
           viewport={VIEWPORT}
-          variants={reduced ? undefined : { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } }}
+          variants={reduced ? undefined : staggerItem.card}
           className="mb-6 grid grid-cols-1 overflow-hidden rounded-card bg-surface shadow-card lg:grid-cols-[1.2fr_1fr]"
         >
           {/* Brand visual panel — the page's deliberate accent moment. */}
@@ -115,13 +113,13 @@ export default function ServiceCardGrid({
 
       <motion.ul
         className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        variants={listV}
+        variants={staggerContainer.grid}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
       >
         {rest.map((item) => (
-          <motion.li key={item.title} variants={reduced ? {} : itemV} className="flex">
+          <motion.li key={item.title} variants={reduced ? {} : staggerItem.card} className="flex">
             <ServiceCard
               icon={item.icon}
               category={item.category}

@@ -1,23 +1,26 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
+import AccordionItem from '@/components/primitives/AccordionItem';
 
-interface AccordionItem {
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
+interface AccordionItemData {
   question: string;
   answer: string;
 }
 
 interface AccordionProps {
-  items: AccordionItem[];
+  items: AccordionItemData[];
   /** Allow multiple items open simultaneously. Default: false (single-open). */
   multi?: boolean;
 }
 
 export default function Accordion({ items, multi = false }: AccordionProps) {
   const [open, setOpen] = useState<Set<number>>(new Set());
-  const shouldReduceMotion = useReducedMotion();
+  const reduced = useReducedMotion();
 
   function toggle(i: number) {
     setOpen((prev) => {
@@ -33,54 +36,25 @@ export default function Accordion({ items, multi = false }: AccordionProps) {
   }
 
   return (
-    <div className="divide-y divide-divider">
-      {items.map((item, i) => {
-        const isOpen = open.has(i);
-        return (
-          <div key={i}>
-            <button
-              type="button"
-              onClick={() => toggle(i)}
-              aria-expanded={isOpen}
-              aria-controls={`accordion-panel-${i}`}
-              className="w-full flex items-center justify-between gap-4 py-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            >
-              <span className={`text-heading-1 transition-colors ${isOpen ? 'font-bold text-foreground' : 'font-medium text-foreground-muted'}`}>
-                {item.question}
-              </span>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={isOpen ? 'open' : 'closed'}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={shouldReduceMotion ? { duration: 0 } : transitions.hover}
-                  aria-hidden="true"
-                  className={`text-display-3 shrink-0 transition-colors ${isOpen ? 'text-foreground-muted' : 'text-foreground-subtle'}`}
-                >
-                  {isOpen ? '−' : '+'}
-                </motion.span>
-              </AnimatePresence>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`accordion-panel-${i}`}
-                  initial={{ height: 0 }}
-                  animate={{ height: 'auto', transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap }}
-                  exit={{ height: 0, transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap }}
-                  className="overflow-hidden"
-                >
-                  <p className="pb-5 text-body-md font-light text-foreground-muted">
-                    {item.answer}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        );
-      })}
-    </div>
+    <motion.div
+      className="divide-y divide-divider"
+      variants={staggerContainer.dense}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
+    >
+      {items.map((item, i) => (
+        <motion.div key={i} variants={reduced ? {} : staggerItem.item}>
+          <AccordionItem
+            id={`accordion-panel-${i}`}
+            title={item.question}
+            isOpen={open.has(i)}
+            onToggle={() => toggle(i)}
+          >
+            <p className="pb-5 text-body-md font-light text-foreground-muted">{item.answer}</p>
+          </AccordionItem>
+        </motion.div>
+      ))}
+    </motion.div>
   );
 }

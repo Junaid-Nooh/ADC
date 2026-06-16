@@ -1,13 +1,11 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import SectionHeader from '../SectionHeader';
 import Monogram from '../primitives/Monogram';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface Testimonial {
   quote: string;
@@ -53,7 +51,7 @@ export default function TestimonialGrid({
       {note && <p className="text-body-sm text-foreground-subtle mb-12">{note}</p>}
       <motion.div
         className={`grid grid-cols-1 md:grid-cols-3 ${bare ? 'gap-x-10 gap-y-12' : 'gap-6'}`}
-        variants={listV}
+        variants={staggerContainer.grid}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
@@ -61,7 +59,7 @@ export default function TestimonialGrid({
         {items.map((item, i) => (
           <motion.figure
             key={i}
-            variants={reduced ? {} : itemV}
+            variants={reduced ? {} : staggerItem.card}
             className={
               bare
                 ? 'flex flex-col'

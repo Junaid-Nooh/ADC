@@ -1,14 +1,13 @@
 'use client';
-import { motion, useReducedMotion } from 'framer-motion';
-// continuous loop — linear easing exception per animation rules (@/lib/motion)
 import Image from 'next/image';
 import Link from 'next/link';
+import LogoLoop from '@/components/primitives/LogoLoop';
+import type { NodeLogoItem } from '@/components/primitives/LogoLoop';
 
 interface LogoItem {
   id: string;
   label: string;
   href?: string;
-  /** Real logo asset. When present the tile renders the mark; otherwise the label renders as a bare wordmark. */
   imageSrc?: string;
   imageLabel?: string;
 }
@@ -20,11 +19,9 @@ interface LogoMarqueeProps {
   fade?: boolean;
 }
 
-// Bare editorial treatment — no cards, no shadows. Marks rest in muted ink and
-// lift to full strength when the rail is hovered (group-hover), so the strip
-// reads as a quiet directory rather than a boxed SaaS logo wall.
-const TILE =
-  'flex shrink-0 items-center opacity-60 grayscale transition-[opacity,filter] duration-300 group-hover:opacity-100 group-hover:grayscale-0';
+// Per-item hover: each logo lifts to full opacity/colour independently.
+// (The previous group-hover trick doesn't survive inside LogoLoop's internal wrapper.)
+const TILE = 'flex shrink-0 items-center opacity-60 grayscale transition-[opacity,filter] duration-300 hover:opacity-100 hover:grayscale-0';
 
 function LogoTile({ item }: { item: LogoItem }) {
   const mark = item.imageSrc ? (
@@ -55,32 +52,39 @@ export default function LogoMarquee({
   animated = true,
   fade = true,
 }: LogoMarqueeProps) {
-  const reducedMotion = useReducedMotion();
-  const shouldAnimate = animated && !reducedMotion;
-  const doubled = shouldAnimate ? [...items, ...items] : items;
+  // Map our LogoItem to LogoLoop's node-item format so we keep full control
+  // over rendering (Image optimisation, Link, aria, hover styles).
+  const loopItems: NodeLogoItem[] = items.map(item => ({
+    node: <LogoTile item={item} />,
+    title: item.label,
+    href: undefined, // href is handled inside LogoTile; LogoLoop must not double-wrap
+  }));
 
-  return (
-    <section className="group page-x section-y-sm" aria-label={ariaLabel}>
-      {shouldAnimate ? (
-        <div className={`relative overflow-hidden ${fade ? 'marquee-fade-x' : ''}`.trim()}>
-          <motion.div
-            className="flex w-max items-center gap-16"
-            initial={{ x: 0 }}
-            animate={{ x: '-50%' }}
-            transition={{ duration: 40, ease: 'linear', repeat: Infinity }}
-          >
-            {doubled.map((item, i) => (
-              <LogoTile key={`${item.id}-${i}`} item={item} />
-            ))}
-          </motion.div>
-        </div>
-      ) : (
+  if (!animated) {
+    return (
+      <section className="page-x section-y-sm" aria-label={ariaLabel}>
         <div className="flex flex-wrap items-center justify-center gap-16">
-          {items.map((item) => (
+          {items.map(item => (
             <LogoTile key={item.id} item={item} />
           ))}
         </div>
-      )}
+      </section>
+    );
+  }
+
+  return (
+    <section className="page-x section-y-sm overflow-hidden" aria-label={ariaLabel}>
+      <LogoLoop
+        logos={loopItems}
+        speed={120}
+        direction="left"
+        logoHeight={40}
+        gap={64}
+        hoverSpeed={20}
+        fadeOut={fade}
+        fadeOutColor="var(--color-surface)"
+        ariaLabel={ariaLabel}
+      />
     </section>
   );
 }

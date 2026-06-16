@@ -6,12 +6,10 @@ import Button from '@/components/Button';
 import TextLink from '@/components/TextLink';
 import SectionHeader from '@/components/SectionHeader';
 import IconCheck from '@/components/IconCheck';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import type { MembershipTierId } from '@/lib/membership-tiers';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
-const itemV = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface ComparisonTier {
   id: MembershipTierId;
@@ -92,7 +90,7 @@ export default function MembershipComparison({
         initial={reduced ? undefined : 'hidden'}
         whileInView={reduced ? undefined : 'visible'}
         viewport={VIEWPORT}
-        variants={reduced ? undefined : itemV}
+        variants={reduced ? undefined : staggerItem.card}
       >
         <table className="w-full border-separate border-spacing-0">
           <caption className="sr-only">{caption}</caption>
@@ -174,7 +172,7 @@ export default function MembershipComparison({
       {/* Mobile — stacked per-tier panels */}
       <motion.div
         className="flex flex-col gap-6 md:hidden"
-        variants={reduced ? undefined : listV}
+        variants={reduced ? undefined : staggerContainer.type}
         initial={reduced ? undefined : 'hidden'}
         whileInView={reduced ? undefined : 'visible'}
         viewport={VIEWPORT}
@@ -182,7 +180,7 @@ export default function MembershipComparison({
         {tiers.map((tier) => (
           <motion.div
             key={tier.id}
-            variants={reduced ? undefined : itemV}
+            variants={reduced ? undefined : staggerItem.card}
             className={`relative flex flex-col rounded-card p-8 ${
               tier.recommended ? 'bg-surface-raised border border-brand shadow-card-hover' : 'bg-surface shadow-card'
             }`}

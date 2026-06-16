@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
-import { DURATION, EASING, transitions } from '@/lib/motion';
+import { DURATION, EASING, staggerContainer, staggerItem } from '@/lib/motion';
 
 type Variant = 'dark' | 'brand' | 'light';
 
@@ -43,6 +43,8 @@ interface Stat {
   label: string;
   value: string;
   desc?: string;
+  /** Opt-in animated count-up. Use only for numbers ≥ 3 digits that convey scale (not years). */
+  animated?: boolean;
 }
 
 interface StatsBarProps {
@@ -78,14 +80,6 @@ const DESC: Record<Variant, string> = {
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 
-const listV = {
-  hidden:  {},
-  visible: { transition: { staggerChildren: 0.05 } },
-};
-const statV = {
-  hidden:  { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: transitions.modal },
-};
 
 export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ariaLabel }: StatsBarProps) {
   const reduced = useReducedMotion();
@@ -95,7 +89,7 @@ export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ari
       <section className="page-x section-y-md" aria-label={ariaLabel}>
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-8 text-center"
-          variants={listV}
+          variants={staggerContainer.dense}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
@@ -104,7 +98,7 @@ export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ari
             <motion.div
               key={i}
               className="flex flex-col items-center"
-              variants={reduced ? {} : statV}
+              variants={reduced ? {} : staggerItem.card}
             >
               <CountUpValue
                 value={stat.value}
@@ -126,7 +120,7 @@ export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ari
       <section className="page-x section-y-md" aria-label={ariaLabel}>
         <motion.div
           className="border-b border-divider"
-          variants={listV}
+          variants={staggerContainer.dense}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
@@ -135,11 +129,15 @@ export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ari
             <motion.div
               key={i}
               className="grid grid-cols-3 gap-40 py-8 items-center border-t border-divider"
-              variants={reduced ? {} : statV}
+              variants={reduced ? {} : staggerItem.card}
             >
               <p className="text-body-md text-foreground-subtle">{stat.label}</p>
               <div className="col-span-2">
-                <p className="text-display-jumbo font-light whitespace-pre-line text-foreground">{stat.value}</p>
+                {stat.animated ? (
+                  <CountUpValue value={stat.value} className="text-display-jumbo font-light whitespace-pre-line text-foreground" />
+                ) : (
+                  <p className="text-display-jumbo font-light whitespace-pre-line text-foreground">{stat.value}</p>
+                )}
                 {stat.desc && <p className="text-body-sm text-foreground-muted mt-2">{stat.desc}</p>}
               </div>
             </motion.div>
@@ -153,7 +151,7 @@ export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ari
     <section className={`relative page-x py-16 ${BG[variant]}`} aria-label={ariaLabel}>
       <motion.div
         className={`grid grid-cols-2 md:grid-cols-4 divide-x ${DIVIDER[variant]}`}
-        variants={listV}
+        variants={staggerContainer.dense}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
@@ -162,7 +160,7 @@ export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ari
           <motion.div
             key={i}
             className="px-8 first:ps-0 last:pe-0"
-            variants={reduced ? {} : statV}
+            variants={reduced ? {} : staggerItem.card}
           >
             <p className={`text-ui-md uppercase tracking-widest ${LABEL[variant]} mb-2`}>{stat.label}</p>
             <p className="text-display-1 font-medium whitespace-pre-line">{stat.value}</p>

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import MotionBeam from "@/components/primitives/MotionBeam";
 import { CROSSHAIR_TRACK_INSET } from "@/lib/crosshair";
+import { BEAM_DURATION } from "@/lib/motion";
 
 // Fixed animated beam that sweeps through the viewport continuously.
 // Applies a scroll-aware mask that cuts transparent gaps at every
@@ -81,12 +82,8 @@ export default function GlobalLineBeam() {
         axis="y"
         from={-200}
         to="calc(100vh + 200px)"
-        duration={1.5}
-        className="start-0 w-full h-15"
-        style={{
-          background:
-            "linear-gradient(to bottom, transparent, white 50%, transparent)",
-        }}
+        duration={BEAM_DURATION.global}
+        className="start-0 w-full h-15 bg-beam-v"
       />
     </div>
   );

@@ -7,7 +7,7 @@ import SectionHeader from '@/components/SectionHeader';
 import ImagePlaceholder from '@/components/ImagePlaceholder';
 import TextLink from '@/components/TextLink';
 import Grid from '@/components/primitives/Grid';
-import { transitions, spring } from '@/lib/motion';
+import { transitions, spring, staggerContainer, staggerItem } from '@/lib/motion';
 
 export interface Person {
   id: string;
@@ -42,11 +42,6 @@ export interface PeopleGridProps {
 }
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: transitions.modal },
-};
 
 /**
  * Editorial placeholder for a confirmed role whose appointee isn't named yet.
@@ -81,7 +76,7 @@ function PersonGridCard({
 
   return (
     <motion.article
-      variants={reduced ? undefined : itemV}
+      variants={reduced ? undefined : staggerItem.card}
       whileHover={reduced ? undefined : { y: -4 }}
       transition={transitions.base}
       aria-label={pending ? `${role} — ${pendingLabel}` : undefined}
@@ -140,7 +135,7 @@ function GroupCards({
 
   return (
     <>
-      <motion.div variants={reduced ? undefined : listV} {...motionProps}>
+      <motion.div variants={reduced ? undefined : staggerContainer.grid} {...motionProps}>
         <Grid cols={1} mdCols={2} lgCols={3} gap={8}>
           {group.people.map((person) => (
             <PersonGridCard

@@ -1,14 +1,14 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, staggerContainer } from '@/lib/motion';
 import Card from '../Card';
 import Button from '../Button';
 import IconArrow from '../IconArrow';
 import SectionHeader from '../SectionHeader';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
+// y:16 has no staggerItem token equivalent — keep inline
 const itemV = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 const LG_COLS = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' } as const;
 
@@ -63,7 +63,7 @@ export default function CardGrid({
         ))}
       <motion.div
         className={`grid grid-cols-1 md:grid-cols-2 ${LG_COLS[columns]} gap-8`}
-        variants={listV}
+        variants={staggerContainer.dense}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}

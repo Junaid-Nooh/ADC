@@ -115,7 +115,7 @@ export default function TokensPage() {
 
       <Section title="Motion" description="Animation tokens replace the per-page <style> tags. Reload to replay.">
         <div className="space-y-4">
-          {(['fade-in', 'scan-h', 'scan-v', 'scan-left', 'scan-bottom', 'marquee'] as const).map((name) => (
+          {(['fade-in', 'scan-h', 'scan-v', 'scan-left', 'scan-bottom'] as const).map((name) => (
             <div key={name} className="border border-divider rounded-card p-4">
               <Label>animate-{name}</Label>
               <div className="h-8 w-32 bg-brand rounded-btn animate-fade-in" />

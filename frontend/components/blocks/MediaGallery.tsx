@@ -4,15 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { transitions } from '@/lib/motion';
+import { transitions, staggerContainer, staggerItem } from '@/lib/motion';
 import IconArrow from '@/components/IconArrow';
 import Button from '@/components/Button';
 import SectionHeader from '../SectionHeader';
 import FilterBar, { deriveFacets, useFacetFilter } from './FilterBar';
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
-const listV = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
-const itemV = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 // Varied aspect ratios cycle by position → true masonry stagger. Literal strings for JIT.
 const ASPECTS = ['aspect-[4/5]', 'aspect-[3/2]', 'aspect-[3/4]', 'aspect-[1/1]'] as const;
@@ -182,19 +180,24 @@ function Lightbox({
 
 // ── Single thumbnail ─────────────────────────────────────────────────────────────
 function Thumb({ item, aspect, onOpen }: { item: MediaGalleryItem; aspect: string; onOpen: () => void }) {
+  const reduced = useReducedMotion();
   return (
     <button
       type="button"
       onClick={onOpen}
       className="group relative block w-full overflow-hidden rounded-media focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
     >
-      <div className={`relative ${aspect}`}>
+      <motion.div
+        className={`relative ${aspect}`}
+        whileHover={reduced ? undefined : { scale: 1.01 }}
+        transition={transitions.hover}
+      >
         <Image
           src={item.src}
           alt={item.alt}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="object-cover object-center"
         />
         {/* Hover caption — gradient scrim from the foot; category sits above the title */}
         {(item.caption || item.date) && (
@@ -203,7 +206,7 @@ function Thumb({ item, aspect, onOpen }: { item: MediaGalleryItem; aspect: strin
             {item.caption && <p className="text-body-lg font-semibold leading-snug text-surface">{item.caption}</p>}
           </div>
         )}
-      </div>
+      </motion.div>
     </button>
   );
 }
@@ -279,13 +282,13 @@ export default function MediaGallery({
           <motion.div
             key={c}
             className={`flex flex-1 flex-col gap-6 ${colCount === 3 ? COL_OFFSET[c] : ''}`.trim()}
-            variants={listV}
+            variants={staggerContainer.grid}
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT}
           >
             {columnItems.map(({ item, aspect, i }) => (
-              <motion.div key={i} variants={reduced ? {} : itemV}>
+              <motion.div key={i} variants={reduced ? {} : staggerItem.block}>
                 <Thumb item={item} aspect={aspect} onOpen={() => open(i)} />
               </motion.div>
             ))}

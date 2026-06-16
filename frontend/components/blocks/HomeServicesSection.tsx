@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { transitions, EASING } from "@/lib/motion";
+import { transitions, EASING, BEAM_DURATION } from "@/lib/motion";
 import {
   CROSSHAIR_CONTENT_INSET,
   CROSSHAIR_END_OFFSET,
@@ -197,12 +197,8 @@ export default function HomeServicesSection({
               axis="x"
               from={-200}
               to="calc(100% + 200px)"
-              duration={1.5}
-              className="top-0 h-full w-15"
-              style={{
-                background:
-                  "linear-gradient(to right, transparent, white 50%, transparent)",
-              }}
+              duration={BEAM_DURATION.local}
+              className="top-0 h-full w-15 bg-beam-h"
             />
           </div>
         </div>

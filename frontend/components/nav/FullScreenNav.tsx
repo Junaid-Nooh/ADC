@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { transitions } from "@/lib/motion";
+import { transitions, STAGGER, STAGGER_DELAY } from "@/lib/motion";
 import { useTranslations } from "next-intl";
 import IconArrow from "@/components/IconArrow";
 import { buildNavConfig, NavSection, NavPanelItem } from "./nav.config";
@@ -70,8 +70,8 @@ function SearchIcon() {
 
 const sectionsListV = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.12 } },
-  exit:   { transition: { staggerChildren: 0.025, staggerDirection: -1 } },
+  visible: { transition: { staggerChildren: STAGGER.nav, delayChildren: STAGGER_DELAY.enter } },
+  exit:   { transition: { staggerChildren: STAGGER.navExit, staggerDirection: -1 } },
 };
 
 const sectionItemV = {
@@ -339,8 +339,8 @@ export default function FullScreenNav({
             key={activeSection.id}
             className="absolute inset-0 pointer-events-none z-0"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: reduced ? { duration: 0 } : transitions.dissolve }}
-            exit={{ opacity: 0, transition: reduced ? { duration: 0 } : transitions.exit }}
+            animate={{ opacity: 1, transition: reduced ? { duration: 0 } : transitions.modal }}
+            exit={{ opacity: 0, transition: reduced ? { duration: 0 } : transitions.dissolve }}
           >
             <Image src={activeSection.imageSrc} alt="" fill className="object-cover opacity-[0.18]" />
           </motion.div>

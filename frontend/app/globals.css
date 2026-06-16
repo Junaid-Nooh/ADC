@@ -173,11 +173,10 @@
      Animation tokens — generates animate-* utilities + named keyframes
      Replaces per-page <style> blocks and duplicated @keyframes.
      -------------------------------------------------------------------------- */
-  --animate-scan-h: scan-h 6s linear infinite;
-  --animate-scan-v: scan-v 6s linear infinite;
-  --animate-scan-left: scan-left 5s linear infinite;
-  --animate-scan-bottom: scan-bottom 5s linear infinite;
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-scan-h: scan-h 10s linear infinite;
+  --animate-scan-v: scan-v 10s linear infinite;
+  --animate-scan-left: scan-left 6s linear infinite;
+  --animate-scan-bottom: scan-bottom 6s linear infinite;
   --animate-fade-in: fade-in 600ms ease-out both;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
@@ -239,10 +238,6 @@
 @keyframes scan-bottom {
   0%   { transform: translateX(-75px); }
   100% { transform: translateX(300px); }
-}
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
 }
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(8px); }
@@ -348,13 +343,6 @@
 }
 @utility bg-fade-v {
   background-image: linear-gradient(180deg, transparent 0%, var(--color-surface) 10%, var(--color-surface) 90%, transparent 100%);
-}
-/* Marquee edge fade — masks both horizontal ends to transparent so looping
-   content dissolves at the edges. Background-agnostic (no painted colour), so
-   it sits cleanly on any surface. Symmetric, so it needs no RTL flip. */
-@utility marquee-fade-x {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 @utility bg-radial-brand {
   background-image: radial-gradient(circle at 50% 50%, rgba(3, 8, 125, 1) 0%, rgba(3, 8, 125, 0) 100%);
@@ -560,4 +548,34 @@ html[dir='rtl'] body,
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* =============================================================================
+   SpotlightCard — ReactBits cursor-following radial light.
+   CSS custom properties set by SpotlightCard.tsx via onMouseMove.
+   ============================================================================= */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    var(--spotlight-color, rgba(255, 255, 255, 0.12)),
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before {
+    display: none;
+  }
 }

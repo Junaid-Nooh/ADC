@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { staggerContainer, staggerItem } from '@/lib/motion';
 import SectionHeader from '@/components/SectionHeader';
 import Monogram from '@/components/primitives/Monogram';
 
@@ -28,14 +28,6 @@ export interface DirectoryGridProps {
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
 
-const listV = {
-  hidden:  {},
-  visible: { transition: { staggerChildren: 0.05 } },
-};
-const itemV = {
-  hidden:  { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: transitions.modal },
-};
 
 const TILE =
   'flex items-center gap-4 rounded-card bg-surface shadow-card p-6 transition-shadow hover:shadow-card-hover';
@@ -64,7 +56,7 @@ export default function DirectoryGrid({ header, items, note, className = '' }: D
 
       <motion.ul
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
-        variants={listV}
+        variants={staggerContainer.dense}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
@@ -90,7 +82,7 @@ export default function DirectoryGrid({ header, items, note, className = '' }: D
           );
 
           return (
-            <motion.li key={item.id} variants={reduced ? {} : itemV}>
+            <motion.li key={item.id} variants={reduced ? {} : staggerItem.card}>
               {item.href ? (
                 <Link
                   href={item.href}

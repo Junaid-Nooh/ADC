@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, BEAM_DURATION } from '@/lib/motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import MotionBeam from '@/components/primitives/MotionBeam';
@@ -106,7 +106,7 @@ export default function NetworkAffiliatesStrip({
             axis="x"
             from={-80}
             to="calc(100% + 80px)"
-            duration={5}
+            duration={BEAM_DURATION.section}
             className="top-0 start-0 w-24 h-0.5 bg-beam-h shadow-brand-glow"
           />
         </div>
@@ -115,7 +115,7 @@ export default function NetworkAffiliatesStrip({
             axis="x"
             from={-80}
             to="calc(100% + 80px)"
-            duration={5}
+            duration={BEAM_DURATION.section}
             delay={2.5}
             className="top-0 start-0 w-24 h-0.5 bg-beam-h shadow-brand-glow"
           />

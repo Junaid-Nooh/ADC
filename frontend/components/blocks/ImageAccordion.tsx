@@ -3,12 +3,17 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { transitions } from '@/lib/motion';
+import { transitions, staggerContainer, staggerItem, STAGGER, STAGGER_DELAY } from '@/lib/motion';
 import IconStar from '../IconStar';
-
-const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+import FadeUp from '@/components/primitives/FadeUp';
+import AccordionItem from '@/components/primitives/AccordionItem';
 import Button from '@/components/Button';
 import TextLink from '@/components/TextLink';
+
+const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
+
+// Mount-based stagger for feature bullets inside an open panel — y:8 has no token equivalent
+const featureItemV = { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: transitions.modal } };
 
 export interface ImageAccordionItem {
   title: string;
@@ -33,24 +38,18 @@ export default function ImageAccordion({
   className,
 }: ImageAccordionProps) {
   const [active, setActive] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+  const reduced = useReducedMotion();
 
   return (
-    <motion.div
-      className={`grid grid-cols-1 md:grid-cols-2 gap-16 items-start${className ? ` ${className}` : ''}`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={shouldReduceMotion ? { duration: 0 } : transitions.modal}
-      viewport={VIEWPORT}
-    >
-      {/* Image panel — simultaneous crossfade; both divs are absolute so they overlap cleanly */}
-      <div className={`relative overflow-hidden rounded-card ${imageHeight}`}>
+    <div className={`grid grid-cols-1 md:grid-cols-2 gap-16 items-start${className ? ` ${className}` : ''}`}>
+      {/* Image panel */}
+      <FadeUp as="div" className={`relative overflow-hidden rounded-card ${imageHeight}`}>
         <AnimatePresence>
           <motion.div
             key={active}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: shouldReduceMotion ? { duration: 0 } : transitions.reveal }}
-            exit={{ opacity: 0, transition: shouldReduceMotion ? { duration: 0 } : transitions.dissolve }}
+            animate={{ opacity: 1, transition: reduced ? { duration: 0 } : transitions.modal }}
+            exit={{ opacity: 0, transition: reduced ? { duration: 0 } : transitions.dissolve }}
             className="absolute inset-0"
           >
             <Image
@@ -63,94 +62,71 @@ export default function ImageAccordion({
             />
           </motion.div>
         </AnimatePresence>
-      </div>
+      </FadeUp>
 
       {/* Accordion */}
-      <div className="flex flex-col gap-6">
-        {items.map((item, i) => {
-          const isOpen = active === i;
-          return (
-            <div key={i} className="border-b border-divider">
-              <button
-                type="button"
-                onClick={() => setActive(i)}
-                aria-expanded={isOpen}
-                aria-controls={`ia-panel-${i}`}
-                className="w-full flex items-center justify-between pb-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <span
-                  className={`text-heading-1 transition-colors ${
-                    isOpen ? 'font-bold text-foreground' : 'font-medium text-foreground-muted'
-                  }`}
-                >
-                  {item.title}
-                </span>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={isOpen ? 'open' : 'closed'}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={shouldReduceMotion ? { duration: 0 } : transitions.hover}
-                    aria-hidden="true"
-                    className={`text-display-3 ms-4 shrink-0 ${
-                      isOpen ? 'text-foreground-muted' : 'text-foreground-subtle'
-                    }`}
-                  >
-                    {isOpen ? '−' : '+'}
-                  </motion.span>
-                </AnimatePresence>
-              </button>
+      <motion.div
+        className="flex flex-col gap-6"
+        variants={staggerContainer.dense}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+      >
+        {items.map((item, i) => (
+          <motion.div key={i} variants={reduced ? {} : staggerItem.item} className="border-b border-divider">
+            <AccordionItem
+              id={`ia-panel-${i}`}
+              title={item.title}
+              isOpen={active === i}
+              onToggle={() => setActive(i)}
+              triggerPadding="pb-4"
+            >
+              <div className="pb-8">
+                <p className="text-body-lg text-foreground-muted mb-6">{item.body}</p>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
+                {item.features && item.features.length > 0 && (
                   <motion.div
-                    id={`ia-panel-${i}`}
-                    initial={{ height: 0 }}
-                    animate={{ height: 'auto', transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap }}
-                    exit={{ height: 0, transition: shouldReduceMotion ? { duration: 0 } : transitions.accordionSwap }}
-                    className="overflow-hidden"
+                    className="space-y-3 mb-8"
+                    variants={reduced ? {} : { hidden: {}, visible: { transition: { staggerChildren: STAGGER.grid, delayChildren: STAGGER_DELAY.panel } } }}
+                    initial="hidden"
+                    animate="visible"
                   >
-                    <div className="pb-8">
-                      <p className="text-body-lg text-foreground-muted mb-6">{item.body}</p>
-
-                      {item.features && item.features.length > 0 && (
-                        <div className="space-y-3 mb-8">
-                          {item.features.map((feature, f) => (
-                            <div key={f} className="flex items-start gap-3">
-                              <IconStar size={12} className="shrink-0 mt-1 text-brand" />
-                              <span className="text-body-md text-foreground-muted">{feature}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      {(item.ctaLabel || item.secondaryLabel) && (
-                        <div className="flex items-center gap-4 flex-wrap">
-                          {item.ctaLabel && (
-                            <Button
-                              variant="outline-dark"
-                              size="sm"
-                              {...(item.ctaHref ? { href: item.ctaHref } : {})}
-                            >
-                              {item.ctaLabel}
-                            </Button>
-                          )}
-                          {item.secondaryLabel && (
-                            <TextLink href={item.secondaryHref ?? '#'} size="md">
-                              {item.secondaryLabel}
-                            </TextLink>
-                          )}
-                        </div>
-                      )}
-                    </div>
+                    {item.features.map((feature, f) => (
+                      <motion.div
+                        key={f}
+                        variants={reduced ? {} : featureItemV}
+                        className="flex items-start gap-3"
+                      >
+                        <IconStar size={12} className="shrink-0 mt-1 text-brand" />
+                        <span className="text-body-md text-foreground-muted">{feature}</span>
+                      </motion.div>
+                    ))}
                   </motion.div>
                 )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
-      </div>
-    </motion.div>
+
+                {(item.ctaLabel || item.secondaryLabel) && (
+                  <div className="flex items-center gap-4 flex-wrap">
+                    {item.ctaLabel && (
+                      <Button
+                        variant="outline-dark"
+                        size="sm"
+                        {...(item.ctaHref ? { href: item.ctaHref } : {})}
+                      >
+                        {item.ctaLabel}
+                      </Button>
+                    )}
+                    {item.secondaryLabel && (
+                      <TextLink href={item.secondaryHref ?? '#'} size="md">
+                        {item.secondaryLabel}
+                      </TextLink>
+                    )}
+                  </div>
+                )}
+              </div>
+            </AccordionItem>
+          </motion.div>
+        ))}
+      </motion.div>
+    </div>
   );
 }
