@@ -192,17 +192,20 @@ interface DeepColProps {
 
 function DeepCol({ activeItem, onClose, t }: DeepColProps) {
   if (!activeItem || activeItem.nodeType !== "Hub") {
-    return (
-      <p className="text-body-sm text-surface/35 italic">{t("deepEmpty" as Parameters<typeof t>[0])}</p>
-    );
+    return null;
   }
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center gap-2 mb-4 text-body-sm font-semibold text-surface">
+      {/* Hub overview link — navigates to the hub landing page */}
+      <Link
+        href={activeItem.href}
+        onClick={onClose}
+        className="group flex items-center justify-between gap-3 pb-4 mb-2 border-b border-surface/10 text-heading-1 font-semibold text-surface hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-nav-overlay rounded-sm"
+      >
         {t(activeItem.labelKey as Parameters<typeof t>[0])}
-        <IconArrow direction="end" size={12} className="text-brand" />
-      </div>
+        <IconArrow direction="end" size={12} className="shrink-0 text-brand" />
+      </Link>
       {(!activeItem.deepItems || activeItem.deepItems.length === 0) ? (
         <p className="text-body-sm text-surface/35 italic">{t("deepEmpty" as Parameters<typeof t>[0])}</p>
       ) : (
@@ -303,6 +306,7 @@ export default function FullScreenNav({
 
   const activeSection = sections.find((s) => s.id === activeSectionId) ?? null;
   const activeItem = activeSection && activeItemIndex !== null ? activeSection.items[activeItemIndex] ?? null : null;
+  const hasDeepContent = activeItem?.nodeType === "Hub" && (activeItem.deepItems?.length ?? 0) > 0;
 
   const handleSectionClick = useCallback((id: string) => {
     setActiveSectionId(id);
@@ -499,10 +503,12 @@ export default function FullScreenNav({
               {t("backPrev" as Parameters<typeof t>[0])}
             </button>
 
-            {/* Col label — desktop only */}
-            <p className="hidden nav-split:block text-ui-sm tracking-widest text-surface/50 mb-6 uppercase font-medium">
-              {t("colDeepLabel" as Parameters<typeof t>[0])}
-            </p>
+            {/* Col label — desktop only; hidden until a hub with deep items is active */}
+            {hasDeepContent && (
+              <p className="hidden nav-split:block text-ui-sm tracking-widest text-surface/50 mb-6 uppercase font-medium">
+                {t("colDeepLabel" as Parameters<typeof t>[0])}
+              </p>
+            )}
 
             <AnimatePresence mode="popLayout">
               <motion.div
