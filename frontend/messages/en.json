@@ -492,20 +492,13 @@
       "s2Title": "Export delegation opens 15 new MENA partnerships."
     },
     "aiSearch": {
-      "eyebrow": "Ask the Chamber",
-      "title": "Know your market before you make your move",
-      "searchPlaceholder": "Search for anything...",
-      "searchAriaLabel": "Search sector intelligence",
-      "sendAriaLabel": "Ask",
-      "suggestion0": "What is my company's export readiness score?",
-      "suggestion1": "What is driving F&B licence growth in Abu Dhabi?",
-      "suggestion2": "How will UAE corporate tax affect my business?",
-      "suggestion3": "Which sectors are growing fastest in Abu Dhabi?",
-      "suggestion4": "How do I register a business in Abu Dhabi?",
+      "searchPlaceholder": "What is driving F&B licence growth in Abu Dhabi?",
+      "searchAriaLabel": "Ask the Abu Dhabi Chamber",
+      "enterHint": "to ask",
       "chip0": "UAE corporate tax",
       "chip1": "Fastest-growing sectors",
       "chip2": "Register a company",
-      "chip3": "Export & trade support"
+      "submitLabel": "Ask"
     }
   },
   "about": {

@@ -37,21 +37,14 @@ export default async function HomePage({
         locale={locale}
         searchBar={
           <AISearchBar
-            searchPlaceholder={t("aiSearch.searchPlaceholder")}
-            searchAriaLabel={t("aiSearch.searchAriaLabel")}
-            sendAriaLabel={t("aiSearch.sendAriaLabel")}
-            suggestions={[
-              { id: "s0", label: t("aiSearch.suggestion0") },
-              { id: "s1", label: t("aiSearch.suggestion1") },
-              { id: "s2", label: t("aiSearch.suggestion2") },
-              { id: "s3", label: t("aiSearch.suggestion3") },
-              { id: "s4", label: t("aiSearch.suggestion4") },
-            ]}
-            chips={[
+            placeholder={t("aiSearch.searchPlaceholder")}
+            inputLabel={t("aiSearch.searchAriaLabel")}
+            enterHint={t("aiSearch.enterHint")}
+            submitLabel={t("aiSearch.submitLabel")}
+            examples={[
               { id: "c0", label: t("aiSearch.chip0") },
               { id: "c1", label: t("aiSearch.chip1") },
               { id: "c2", label: t("aiSearch.chip2") },
-              { id: "c3", label: t("aiSearch.chip3") },
             ]}
           />
         }

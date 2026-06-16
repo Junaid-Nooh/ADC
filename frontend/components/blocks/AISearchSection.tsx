@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { transitions } from "@/lib/motion";
 import AISearchBar from "./AISearchBar";
@@ -15,31 +14,27 @@ interface Item {
 interface AISearchSectionProps {
   eyebrow: string;
   title: string;
-  searchPlaceholder: string;
-  searchAriaLabel: string;
-  sendAriaLabel: string;
-  suggestions: Item[];
-  chips: Item[];
-  locale?: string;
+  placeholder: string;
+  inputLabel: string;
+  enterHint: string;
+  examples: Item[];
+  submitLabel?: string;
 }
 
-const VIEWPORT = { once: true, margin: "-80px" as const };
+const VIEWPORT = { once: true, margin: "-80px 0px" as const };
 
 // ── Component ──────────────────────────────────────────────────────────────
 
 export default function AISearchSection({
   eyebrow,
   title,
-  searchPlaceholder,
-  searchAriaLabel,
-  sendAriaLabel,
-  suggestions,
-  chips,
+  placeholder,
+  inputLabel,
+  enterHint,
+  examples,
+  submitLabel,
 }: AISearchSectionProps) {
   const reduced = useReducedMotion();
-
-  const stableSuggestions = useMemo(() => suggestions, [suggestions]);
-  const stableChips = useMemo(() => chips, [chips]);
 
   return (
     <section className="relative z-[20] bg-surface page-x section-y-lg">
@@ -78,11 +73,11 @@ export default function AISearchSection({
           }
         >
           <AISearchBar
-            searchPlaceholder={searchPlaceholder}
-            searchAriaLabel={searchAriaLabel}
-            sendAriaLabel={sendAriaLabel}
-            suggestions={stableSuggestions}
-            chips={stableChips}
+            placeholder={placeholder}
+            inputLabel={inputLabel}
+            enterHint={enterHint}
+            examples={examples}
+            submitLabel={submitLabel}
           />
         </motion.div>
 
