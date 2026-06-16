@@ -116,8 +116,13 @@ export default function BlurText({
   // Static render under reduced motion
   if (reduced) return <p className={className}>{text}</p>;
 
+  // flex + columnGap provides word spacing reliably — CSS collapses text-node spaces in flex containers
+  const gapStyle = animateBy === 'words'
+    ? { display: 'flex' as const, flexWrap: 'wrap' as const, columnGap: '0.3em', rowGap: '0.15em' }
+    : { display: 'flex' as const, flexWrap: 'wrap' as const };
+
   return (
-    <p ref={ref} className={className} style={{ display: 'flex', flexWrap: 'wrap' }}>
+    <p ref={ref} className={className} style={gapStyle}>
       {elements.map((segment, index) => {
         const animateKeyframes = inView ? buildKeyframes(from, to) : undefined;
         return (
@@ -136,8 +141,7 @@ export default function BlurText({
             }}
             onAnimationComplete={index === elements.length - 1 ? onAnimationComplete : undefined}
           >
-            {segment === ' ' ? ' ' : segment}
-            {animateBy === 'words' && index < elements.length - 1 && ' '}
+            {segment}
           </motion.span>
         );
       })}

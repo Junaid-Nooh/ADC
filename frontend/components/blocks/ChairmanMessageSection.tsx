@@ -18,6 +18,8 @@ export interface ChairmanMessageSectionProps {
   imageSrc: string;
 }
 
+const PARA_STAGGER_S = 0.35;
+
 export default function ChairmanMessageSection({
   eyebrow,
   title,
@@ -30,6 +32,9 @@ export default function ChairmanMessageSection({
   ctaHref,
   imageSrc,
 }: ChairmanMessageSectionProps) {
+  const paragraphs = body.split('\n\n');
+  const allParas = highlight ? [...paragraphs, highlight] : paragraphs;
+
   return (
     <section className="page-x section-y-lg min-h-screen" aria-label={eyebrow}>
       <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-16 items-stretch">
@@ -67,21 +72,14 @@ export default function ChairmanMessageSection({
             <p className="text-body-lg text-foreground">{greeting}</p>
 
             <div className="flex flex-col gap-6">
-              {body.split('\n\n').map((para, i) => (
+              {allParas.map((para, i) => (
                 <AnimatedParagraph
                   key={i}
                   text={para}
-                  startDelay={i * 0.3}
+                  startDelay={i * PARA_STAGGER_S}
                   className="text-body-lg font-light text-foreground-muted"
                 />
               ))}
-              {highlight && (
-                <AnimatedParagraph
-                  text={highlight}
-                  startDelay={body.split('\n\n').length * 0.3}
-                  className="text-body-lg font-light text-foreground-muted"
-                />
-              )}
             </div>
 
             {ctaLabel && ctaHref && (
