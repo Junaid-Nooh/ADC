@@ -3655,6 +3655,9 @@
       "cta": "[TRANSLATE] Explore the Network"
     },
     "intro": "[TRANSLATE] Promoting common goals that will bring progress and solidarity in Abu Dhabi's business sector",
+    "showcase": {
+      "ariaLabel": "[TRANSLATE] Affiliated institutions"
+    },
     "anchorNav": {
       "arbitratead": "[TRANSLATE] arbitrateAD",
       "skea": "[TRANSLATE] SKEA",

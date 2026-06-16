@@ -1,4 +1,5 @@
 'use client';
+import type React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import LogoLoop from '@/components/primitives/LogoLoop';
@@ -17,23 +18,29 @@ interface LogoMarqueeProps {
   ariaLabel: string;
   animated?: boolean;
   fade?: boolean;
+  /** 'light' (default) — white bg, grayscale logos. 'dark' — foreground bg, inverted logos, editorial strip. */
+  tone?: 'light' | 'dark';
 }
 
-// Per-item hover: each logo lifts to full opacity/colour independently.
-// (The previous group-hover trick doesn't survive inside LogoLoop's internal wrapper.)
-const TILE = 'flex shrink-0 items-center opacity-60 grayscale transition-[opacity,filter] duration-300 hover:opacity-100 hover:grayscale-0';
+function LogoTile({ item, dark }: { item: LogoItem; dark: boolean }) {
+  // On dark bg: white/inverted logos — brightness-0 + invert makes any PNG/SVG white.
+  // On light bg: grayscale treatment.
+  const TILE = dark
+    ? 'flex shrink-0 items-center opacity-50 transition-opacity duration-300 hover:opacity-100'
+    : 'flex shrink-0 items-center opacity-60 grayscale transition-[opacity,filter] duration-300 hover:opacity-100 hover:grayscale-0';
 
-function LogoTile({ item }: { item: LogoItem }) {
   const mark = item.imageSrc ? (
     <Image
       src={item.imageSrc}
       alt={item.label}
       width={180}
       height={40}
-      className="h-10 w-auto object-contain"
+      className={`h-10 w-auto object-contain${dark ? ' brightness-0 invert' : ''}`}
     />
   ) : (
-    <span className="text-heading-1 text-foreground whitespace-nowrap">{item.label}</span>
+    <span className={`text-heading-1 whitespace-nowrap ${dark ? 'text-surface' : 'text-foreground'}`}>
+      {item.label}
+    </span>
   );
 
   if (item.href) {
@@ -51,21 +58,24 @@ export default function LogoMarquee({
   ariaLabel,
   animated = true,
   fade = true,
+  tone = 'light',
 }: LogoMarqueeProps) {
-  // Map our LogoItem to LogoLoop's node-item format so we keep full control
-  // over rendering (Image optimisation, Link, aria, hover styles).
+  const dark = tone === 'dark';
+  const fadeColor = dark ? 'var(--color-foreground)' : 'var(--color-surface)';
+  const sectionBg = dark ? 'bg-foreground' : '';
+
   const loopItems: NodeLogoItem[] = items.map(item => ({
-    node: <LogoTile item={item} />,
+    node: <LogoTile item={item} dark={dark} />,
     title: item.label,
-    href: undefined, // href is handled inside LogoTile; LogoLoop must not double-wrap
+    href: undefined,
   }));
 
   if (!animated) {
     return (
-      <section className="page-x section-y-sm" aria-label={ariaLabel}>
+      <section className={`page-x section-y-sm ${sectionBg}`} aria-label={ariaLabel}>
         <div className="flex flex-wrap items-center justify-center gap-16">
           {items.map(item => (
-            <LogoTile key={item.id} item={item} />
+            <LogoTile key={item.id} item={item} dark={dark} />
           ))}
         </div>
       </section>
@@ -73,7 +83,7 @@ export default function LogoMarquee({
   }
 
   return (
-    <section className="page-x section-y-sm overflow-hidden" aria-label={ariaLabel}>
+    <section className={`section-y-sm overflow-hidden ${sectionBg}`} aria-label={ariaLabel}>
       <LogoLoop
         logos={loopItems}
         speed={120}
@@ -82,7 +92,8 @@ export default function LogoMarquee({
         gap={64}
         hoverSpeed={20}
         fadeOut={fade}
-        fadeOutColor="var(--color-surface)"
+        fadeOutColor={fadeColor}
+        style={!dark ? { '--logoloop-fadeColorEnd': 'rgba(255,255,255,0)' } as React.CSSProperties : undefined}
         ariaLabel={ariaLabel}
       />
     </section>

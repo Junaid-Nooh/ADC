@@ -61,10 +61,25 @@ Items that need a person (not Claude) to act on, with enough context that the ri
 - **Path convention:** `/images/{slug}-bg.png` (e.g. `/images/skea-bg.png`)
 - **Owner:** Design team
 
+### [AFFILIATES HUB] Supply showcase background images (feat/affiliates-hub-redesign)
+- **Affects:** `AffiliateShowcaseSection` on the Affiliates Hub (`/affiliates`) — 7 slides each need a full-bleed atmospheric photo. All 7 currently use arbitrateAD placeholder images.
+- **Paths needed (one per affiliate, any dimensions ≥ 1920 × 1080):**
+  - `/images/affiliates/arbitratead-showcase.jpg` (or reuse `/images/arbitratead-bg.png`)
+  - `/images/affiliates/skea-showcase.jpg`
+  - `/images/affiliates/adybc-showcase.jpg`
+  - `/images/affiliates/adbwc-showcase.jpg`
+  - `/images/affiliates/efa-showcase.jpg`
+  - `/images/affiliates/adsm-showcase.jpg`
+  - `/images/affiliates/adfbc-showcase.jpg`
+- **Once supplied:** Update `bgImage` in each slide in `frontend/app/[locale]/affiliates/page.tsx`
+- **Owner:** Design team
+
 ### Supply per-affiliate logo files
-- **Affects:** SKEA, ADYBC, ADBWC pages — currently using `/svg/logo.svg` (ADCCI placeholder)
-- **EFA is done** — `/images/affiliates/emirates-franchise.png` already exists
-- **Path convention:** `/svg/{slug}-logo.svg` or `/images/affiliates/{slug}.png`
+- **Affects:** SKEA, ADYBC, ADBWC, ADFBC — text name shown in both the Affiliates Hub marquee and showcase glass panel. Logo image would replace text.
+- **Available:** arbitrateAD ✓, EFA ✓, ADSM ✓, UAE Academy ✓ (all in `/images/affiliates/`)
+- **Missing:** `skea.png`, `adybc.png`, `adbwc.png`, `adfbc.png` → place in `/images/affiliates/`
+- **Path convention:** `/images/affiliates/{slug}.png`
+- **Once supplied:** Add `logoSrc` to the matching slide in `frontend/app/[locale]/affiliates/page.tsx` and to the marquee item.
 - **Owner:** Design team / affiliate brand contacts
 
 ### Supply affiliate-specific about images
