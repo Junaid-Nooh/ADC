@@ -3563,7 +3563,7 @@
       "eyebrow": "[TRANSLATE] Education & Training",
       "title": "[TRANSLATE] ADSM & UAE Academy",
       "description": "[TRANSLATE] Executive education, professional development, and vocational training aligned to Abu Dhabi's economic priorities.",
-      "learnCta": "[TRANSLATE] Explore Programmes →"
+      "learnCta": "[TRANSLATE] Explore Programmes"
     },
     "about": {
       "eyebrow": "[TRANSLATE] About ADSM & UAE Academy",
@@ -3574,7 +3574,7 @@
       "tag1": "[TRANSLATE] MBA Programmes",
       "tag2": "[TRANSLATE] Vocational Training",
       "tag3": "[TRANSLATE] Corporate Upskilling",
-      "exploreCta": "[TRANSLATE] Explore Programmes →"
+      "exploreCta": "[TRANSLATE] Explore Programmes"
     },
     "stats": {
       "s0Label": "[TRANSLATE] Status",
@@ -3584,13 +3584,80 @@
       "s2Label": "[TRANSLATE] Programmes",
       "s2Value": "[TRANSLATE] MBA & Exec",
       "s3Label": "[TRANSLATE] Vocational",
-      "s3Value": "[TRANSLATE] UAE Academy"
+      "s3Value": "[TRANSLATE] UAE Academy",
+      "sectionLabel": "[TRANSLATE] Key Facts"
     },
     "cta": {
       "title": "[TRANSLATE] Invest in Your Capability",
       "body": "[TRANSLATE] Sharpen your team's edge with accredited programmes from the academy — built for Abu Dhabi's businesses and the people who run them.",
       "exploreCta": "[TRANSLATE] Explore Programmes →",
       "backCta": "[TRANSLATE] ← Back to Our Network"
+    },
+    "visionMission": {
+      "eyebrow": "[TRANSLATE] Our Direction",
+      "visionLabel": "[TRANSLATE] Vision",
+      "missionLabel": "[TRANSLATE] Mission",
+      "visionTitle": "[TRANSLATE] A Centre of Excellence for Entrepreneurship, Leadership and Management",
+      "visionBody": "[TRANSLATE] To be a centre of excellence through the discovery and dissemination of knowledge — building a distinctive business school rooted in Abu Dhabi where academic rigour and entrepreneurial thinking develop the region's next generation of business leaders.",
+      "missionTitle": "[TRANSLATE] Producing Entrepreneurial Managers Ready to Lead Change",
+      "missionBody": "[TRANSLATE] To produce a new cadre of entrepreneurial managers — highly talented graduates equipped with the science of management who take the lead in innovating, improving, and enhancing their environments."
+    },
+    "offerings": {
+      "eyebrow": "[TRANSLATE] What We Offer",
+      "title": "[TRANSLATE] Programmes Across Education and Training",
+      "item0Title": "[TRANSLATE] MBA Programme",
+      "item0Body": "[TRANSLATE] A rigorous, practice-oriented MBA designed for working professionals in Abu Dhabi — combining strategic management, finance, and leadership development with real-world business application.",
+      "item0Feature0": "[TRANSLATE] Full and part-time study options",
+      "item0Feature1": "[TRANSLATE] Strategic management and leadership focus",
+      "item0Feature2": "[TRANSLATE] MOHESR-accredited degree programme",
+      "item0Cta": "[TRANSLATE] Learn More",
+      "item1Title": "[TRANSLATE] Executive Education",
+      "item1Body": "[TRANSLATE] Short executive programmes and leadership development courses for senior professionals — addressing the skills most critical to leading organisations in Abu Dhabi's evolving economy.",
+      "item1Feature0": "[TRANSLATE] Senior executive and leadership programmes",
+      "item1Feature1": "[TRANSLATE] Tailored delivery for Abu Dhabi organisations",
+      "item1Feature2": "[TRANSLATE] Practical, application-focused curriculum",
+      "item1Cta": "[TRANSLATE] Learn More",
+      "item2Title": "[TRANSLATE] Business Management Programmes",
+      "item2Body": "[TRANSLATE] Undergraduate and postgraduate management programmes building core business fundamentals — strategy, operations, marketing, finance, and organisational behaviour.",
+      "item2Feature0": "[TRANSLATE] Undergraduate and postgraduate pathways",
+      "item2Feature1": "[TRANSLATE] Core business and management disciplines",
+      "item2Feature2": "[TRANSLATE] Licensed by the UAE Ministry of Higher Education",
+      "item2Cta": "[TRANSLATE] Learn More",
+      "item3Title": "[TRANSLATE] UAE Academy — Vocational Training",
+      "item3Body": "[TRANSLATE] Vocational training and professional certification programmes delivered through UAE Academy — aligned to the workforce skills most in demand across Abu Dhabi's growing economy.",
+      "item3Feature0": "[TRANSLATE] Professional certifications and skills training",
+      "item3Feature1": "[TRANSLATE] Aligned to Abu Dhabi workforce priorities",
+      "item3Feature2": "[TRANSLATE] Expanding programme catalogue",
+      "item3Cta": "[TRANSLATE] Learn More"
+    },
+    "events": {
+      "eyebrow": "[TRANSLATE] From ADSM"
+    },
+    "ecosystem": {
+      "eyebrow": "[TRANSLATE] Part of the ADCCI Network",
+      "title": "[TRANSLATE] ADSM's Role Within Abu Dhabi Chamber",
+      "body1": "[TRANSLATE] ADSM is ADCCI's education and capability-building affiliate — providing the MBA programmes, executive education, and vocational training that help Abu Dhabi's business community grow in knowledge and leadership.",
+      "body2": "[TRANSLATE] ADCCI members can access ADSM's programmes to develop their workforce and leadership pipeline — connecting Chamber membership directly to Abu Dhabi's most business-focused academic institution.",
+      "networkCta": "[TRANSLATE] Explore Our Full Network"
+    },
+    "ctaBanner": {
+      "eyebrow": "[TRANSLATE] Get Started",
+      "title": "[TRANSLATE] Develop Your Business Capability",
+      "description": "[TRANSLATE] Explore ADSM's MBA, executive education, and vocational programmes — designed for Abu Dhabi's professionals and business leaders. Contact ADSM directly to learn about intake dates and admission requirements.",
+      "visitCta": "[TRANSLATE] Visit adsm.ac.ae",
+      "backCta": "[TRANSLATE] Our Network"
+    },
+    "otherAffiliates": {
+      "eyebrow": "[TRANSLATE] Our Network",
+      "title": "[TRANSLATE] Explore the Other Affiliates",
+      "item0Name": "[TRANSLATE] arbitrateAD",
+      "item0Desc": "[TRANSLATE] International Arbitration Centre",
+      "item1Name": "[TRANSLATE] SKEA",
+      "item1Desc": "[TRANSLATE] Business Excellence Award",
+      "item2Name": "[TRANSLATE] ADYBC",
+      "item2Desc": "[TRANSLATE] Youth Business Council",
+      "item3Name": "[TRANSLATE] ADFBC",
+      "item3Desc": "[TRANSLATE] Family Business Council"
     }
   },
   "adfbc": {
@@ -3603,7 +3670,7 @@
       "eyebrow": "[TRANSLATE] Family Enterprise · Launched Dec 2024",
       "title": "[TRANSLATE] Abu Dhabi Family Business Council",
       "description": "[TRANSLATE] Supporting the continuity, governance, and strategic development of family-owned enterprises across Abu Dhabi.",
-      "learnCta": "[TRANSLATE] Join ADFBC →"
+      "learnCta": "[TRANSLATE] Join ADFBC"
     },
     "about": {
       "eyebrow": "[TRANSLATE] About ADFBC",
@@ -3614,7 +3681,7 @@
       "tag1": "[TRANSLATE] Legal Continuity",
       "tag2": "[TRANSLATE] Succession Planning",
       "tag3": "[TRANSLATE] Strategic Development",
-      "joinCta": "[TRANSLATE] Join ADFBC →"
+      "joinCta": "[TRANSLATE] Join ADFBC"
     },
     "stats": {
       "s0Label": "[TRANSLATE] Launched",
@@ -3624,13 +3691,71 @@
       "s2Label": "[TRANSLATE] Focus Areas",
       "s2Value": "[TRANSLATE] 4",
       "s3Label": "[TRANSLATE] Key Partners",
-      "s3Value": "[TRANSLATE] 3"
+      "s3Value": "[TRANSLATE] 3",
+      "sectionLabel": "[TRANSLATE] Key Facts"
     },
     "cta": {
       "title": "[TRANSLATE] Join the Council",
       "body": "[TRANSLATE] Connect with the family businesses shaping Abu Dhabi's private sector and tap into the council's programmes, networks, and advocacy.",
       "joinCta": "[TRANSLATE] Apply Now →",
       "backCta": "[TRANSLATE] ← Back to Our Network"
+    },
+    "offerings": {
+      "eyebrow": "[TRANSLATE] What We Do",
+      "title": "[TRANSLATE] Four Focus Areas for Family Business",
+      "item0Title": "[TRANSLATE] Family Business Governance",
+      "item0Body": "[TRANSLATE] Structured support for establishing and strengthening governance frameworks — covering board structure, decision-making processes, and the policies that enable effective multi-generational family leadership.",
+      "item0Feature0": "[TRANSLATE] Board structure and governance frameworks",
+      "item0Feature1": "[TRANSLATE] Family constitution development",
+      "item0Feature2": "[TRANSLATE] Decision-making and accountability structures",
+      "item0Cta": "[TRANSLATE] Learn More",
+      "item1Title": "[TRANSLATE] Legal Continuity",
+      "item1Body": "[TRANSLATE] Guidance on the legal mechanisms that protect family businesses across ownership transitions — including succession structures, inheritance planning, and the regulatory frameworks governing family enterprise in Abu Dhabi.",
+      "item1Feature0": "[TRANSLATE] Succession and inheritance planning",
+      "item1Feature1": "[TRANSLATE] Ownership transition structures",
+      "item1Feature2": "[TRANSLATE] Regulatory guidance for family enterprises",
+      "item1Cta": "[TRANSLATE] Learn More",
+      "item2Title": "[TRANSLATE] Succession Planning",
+      "item2Body": "[TRANSLATE] Practical support for managing leadership and ownership transitions across generations — helping family businesses develop clear succession roadmaps that preserve legacy while enabling evolution.",
+      "item2Feature0": "[TRANSLATE] Next-generation leadership readiness",
+      "item2Feature1": "[TRANSLATE] Succession roadmap development",
+      "item2Feature2": "[TRANSLATE] Cross-generational transition management",
+      "item2Cta": "[TRANSLATE] Learn More",
+      "item3Title": "[TRANSLATE] Strategic Development",
+      "item3Body": "[TRANSLATE] Strategic advisory and peer network access for family businesses pursuing growth, diversification, or expansion — connecting Abu Dhabi's family enterprises to the wider ADCCI ecosystem.",
+      "item3Feature0": "[TRANSLATE] Growth and diversification advisory",
+      "item3Feature1": "[TRANSLATE] International and regional expansion support",
+      "item3Feature2": "[TRANSLATE] Access to ADCCI's business ecosystem",
+      "item3Cta": "[TRANSLATE] Learn More"
+    },
+    "events": {
+      "eyebrow": "[TRANSLATE] From ADFBC"
+    },
+    "ecosystem": {
+      "eyebrow": "[TRANSLATE] Part of the ADCCI Network",
+      "title": "[TRANSLATE] ADFBC's Role Within Abu Dhabi Chamber",
+      "body1": "[TRANSLATE] ADFBC is ADCCI's dedicated platform for family-owned enterprises — extending the Chamber's mandate to address the unique governance, continuity, and generational transition challenges that family businesses face.",
+      "body2": "[TRANSLATE] Working in coordination with DED, ADIO, and ADGM, ADFBC connects family businesses to the institutional support and regulatory frameworks they need to thrive across generations.",
+      "networkCta": "[TRANSLATE] Explore Our Full Network"
+    },
+    "ctaBanner": {
+      "eyebrow": "[TRANSLATE] Get Involved",
+      "title": "[TRANSLATE] Strengthen Your Family Business",
+      "description": "[TRANSLATE] ADFBC works with family-owned enterprises across Abu Dhabi to build governance frameworks, plan succession, and access strategic support. Connect with the council to find out how it can support your business.",
+      "visitCta": "[TRANSLATE] Join ADFBC",
+      "backCta": "[TRANSLATE] Our Network"
+    },
+    "otherAffiliates": {
+      "eyebrow": "[TRANSLATE] Our Network",
+      "title": "[TRANSLATE] Explore the Other Affiliates",
+      "item0Name": "[TRANSLATE] arbitrateAD",
+      "item0Desc": "[TRANSLATE] International Arbitration Centre",
+      "item1Name": "[TRANSLATE] SKEA",
+      "item1Desc": "[TRANSLATE] Business Excellence Award",
+      "item2Name": "[TRANSLATE] ADYBC",
+      "item2Desc": "[TRANSLATE] Youth Business Council",
+      "item3Name": "[TRANSLATE] ADSM & UAE Academy",
+      "item3Desc": "[TRANSLATE] Education and Training"
     }
   },
   "notFound": {
