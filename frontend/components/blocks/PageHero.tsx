@@ -222,7 +222,11 @@ export default function PageHero({
         />
       )}
 
-      {hasCrosshair && <CrosshairMotif locale={locale} showVertical={showVerticalLine} />}
+      {hasCrosshair && (
+        <div className="hidden md:block">
+          <CrosshairMotif locale={locale} showVertical={showVerticalLine} />
+        </div>
+      )}
 
       {/* ── Content — 3-D perspective entrance ────────────── */}
       {/* Outer div supplies the perspective frustum; child rotates inside it */}

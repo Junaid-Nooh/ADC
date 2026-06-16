@@ -52,9 +52,7 @@ export default async function HomePage({
       />
 
       <HomeAboutSection
-        eyebrow={t("about.eyebrow")}
-        sectionTitle={t("about.sectionTitle")}
-        sectionBody={t("about.sectionBody")}
+        tabsAriaLabel={t("about.sectionTitle")}
         tabs={[
           {
             id: "policy",

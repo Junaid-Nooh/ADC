@@ -24,9 +24,10 @@ interface HomeAboutSectionProps {
   eyebrow?: string;
   sectionTitle?: string;
   sectionBody?: string;
+  tabsAriaLabel?: string;
 }
 
-export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionBody }: HomeAboutSectionProps) {
+export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionBody, tabsAriaLabel }: HomeAboutSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
   const active = tabs[activeIndex];
@@ -38,8 +39,8 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
   } as const;
 
   return (
-    <section className="page-x section-y-md min-h-screen flex flex-col justify-center relative">
-      <LocalLineTrack />
+    <section className="page-x section-y-md lg:min-h-screen flex flex-col justify-center relative">
+      <LocalLineTrack className="hidden md:block" />
       {(eyebrow || sectionTitle || sectionBody) && (
         <div className="mb-16 max-w-2xl">
           {eyebrow && (
@@ -53,6 +54,29 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
           )}
         </div>
       )}
+      {/* Mobile tab pill row — hidden on lg+ where the absolute right col handles tabs */}
+      <div
+        className="lg:hidden flex overflow-x-auto gap-2 pb-4 mb-8 -mx-[var(--spacing-page-x)] px-[var(--spacing-page-x)] scrollbar-none"
+        role="tablist"
+        aria-label={tabsAriaLabel}
+      >
+        {tabs.map((tab, i) => (
+          <button
+            key={tab.id}
+            role="tab"
+            aria-selected={i === activeIndex}
+            onClick={() => setActiveIndex(i)}
+            className={`shrink-0 whitespace-nowrap text-body-sm py-2 px-4 rounded-full border transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+              i === activeIndex
+                ? "border-brand text-brand bg-brand/5"
+                : "border-divider text-foreground-muted"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-0 sm:pe-28">
         {/* ── Left: animated content per tab ─────────────────── */}
         <div>
@@ -127,7 +151,7 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
         </div>
 
         {/* ── Center: all images pre-rendered; active slides up, others wait below ── */}
-        <div className="relative overflow-hidden rounded-pill h-175 z-[-1]">
+        <div className="hidden lg:block relative overflow-hidden rounded-pill h-175 z-[-1]">
           {tabs.map((tab, i) => (
             <motion.div
               key={tab.id}
@@ -153,7 +177,7 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
         {/* ── Right: tab selector + moving star — aligned to global vertical line ── */}
         {/* insetInlineEnd: calc(CROSSHAIR_END_OFFSET - 22.5px) where 22.5px = half of the 45px about-star */}
         <div
-          className="absolute flex flex-col gap-4 justify-center h-full"
+          className="hidden lg:absolute lg:flex flex-col gap-4 justify-center h-full"
           style={{ insetInlineEnd: "calc(15% - 22.5px)" }}
         >
           {tabs.map((tab, i) => {

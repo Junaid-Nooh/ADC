@@ -13,6 +13,7 @@ import {
 import CrosshairMotif from "@/components/primitives/CrosshairMotif";
 import CarouselNav from "@/components/primitives/CarouselNav";
 import MotionBeam from "@/components/primitives/MotionBeam";
+import MobileScrollStrip from "@/components/primitives/MobileScrollStrip";
 
 const AUTO_MS = 5000;
 const SERVICE_IMAGE = "/images/home/services-bg.png";
@@ -64,9 +65,10 @@ export default function HomeServicesSection({
   const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
-  // Auto-advance
+  // Auto-advance — desktop only; native snap-scroll drives mobile interaction
   useEffect(() => {
     if (reduced) return;
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) return;
     const id = setTimeout(() => {
       setActiveIndex((i) => (i + 1) % items.length);
       setTick((t) => t + 1);
@@ -75,7 +77,7 @@ export default function HomeServicesSection({
   }, [tick, reduced, items.length]);
 
   return (
-    <section className="relative overflow-hidden section-y-md min-h-screen">
+    <section className="relative overflow-hidden section-y-md md:min-h-screen">
       {/* Background separated from motion element — framer-motion serialises inline styles
           as kebab-case in SSR (background-image) but React expects camelCase (backgroundImage),
           causing an attribute hydration mismatch. Plain elements have no such issue. */}
@@ -84,8 +86,48 @@ export default function HomeServicesSection({
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/images/home/economic-outlook-bg.png')" }}
       />
-    {/* Perspective frustum — wraps all content so rotateX renders in 3-D */}
-    <div style={{ perspective: '1000px' }}>
+
+      {/* ── MOBILE layout (< md): header + snap-scroll service cards ── */}
+      <div className="md:hidden relative z-10">
+        <div className="page-x mb-8">
+          {eyebrow && (
+            <p className="text-body-md font-light text-surface/60 mb-2">{eyebrow}</p>
+          )}
+          <h2 className="text-display-2 text-surface max-w-sm text-balance">{sectionTitle}</h2>
+        </div>
+
+        <MobileScrollStrip
+          ariaLabel={sectionTitle}
+          prevAriaLabel={prevAriaLabel}
+          nextAriaLabel={nextAriaLabel}
+          onPrev={prev}
+          onNext={next}
+          navVariant="ghost-dark"
+        >
+          {items.map((item, i) => {
+            const isActive = i === activeIndex;
+            return (
+              <motion.button
+                key={item.id}
+                onClick={() => goTo(i)}
+                animate={{ opacity: isActive ? 1 : 0.45 }}
+                transition={reduced ? { duration: 0 } : transitions.base}
+                aria-current={isActive ? "true" : undefined}
+                className="snap-start shrink-0 w-64 rounded-card bg-surface/10 p-6 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              >
+                <span className="text-badge text-surface/60 uppercase tracking-widest mb-3 block">
+                  {item.badge}
+                </span>
+                <h3 className="text-heading-1 text-surface mb-3">{item.title}</h3>
+                <p className="text-body-sm text-surface/60 leading-relaxed">{item.body}</p>
+              </motion.button>
+            );
+          })}
+        </MobileScrollStrip>
+      </div>
+
+    {/* Perspective frustum — wraps all content so rotateX renders in 3-D; desktop only */}
+    <div className="hidden md:block" style={{ perspective: '1000px' }}>
     <motion.div
       initial={{ opacity: 0, y: 60, rotateX: reduced ? 0 : 12 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
@@ -255,7 +297,7 @@ export default function HomeServicesSection({
         </div>
       </div>
     </motion.div>
-    </div>{/* /perspective */}
+    </div>{/* /perspective + desktop wrapper */}
     </section>
   );
 }

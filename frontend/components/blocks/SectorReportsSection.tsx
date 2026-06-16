@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { transitions, spring } from "@/lib/motion";
 import CarouselRail from "@/components/primitives/CarouselRail";
+import MobileScrollStrip from "@/components/primitives/MobileScrollStrip";
 import ReportCard from "@/components/ReportCard";
 
 // ── Card dimensions — CARD_W must stay in sync with w-110 (440px); CARD_GAP with gap-6 (24px)
@@ -183,69 +184,46 @@ export default function SectorReportsSection({
         {slides[activeIndex].title}
       </div>
 
-      {/* ── MOBILE layout (< lg): full-width header → pager row → snap-scroll strip ── */}
+      {/* ── MOBILE layout (< lg): header + MobileScrollStrip ── */}
       <div className="lg:hidden flex flex-col gap-8">
-        {/* Static section header */}
-        <motion.div
-          className="page-x z-20"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={reduced ? { duration: 0 } : transitions.modal}
-        >
-          <CarouselRail
-            tone="light"
-            eyebrow={eyebrow}
-            title={sectionTitle}
-            body={sectionBody}
-            titleSize="md"
-            counter={{ current: activeIndex + 1, total }}
-            onPrev={prev}
-            onNext={next}
-            prevAriaLabel={prevAriaLabel}
-            nextAriaLabel={nextAriaLabel}
-            prevDisabled={atStart}
-            nextDisabled={atEnd}
-          />
-        </motion.div>
-
-        {/* Native snap-scroll card strip */}
-        <div
-          className="overflow-x-auto snap-x snap-mandatory ps-4 sm:ps-6 pb-2"
-          role="region"
-          aria-label={regionLabel}
-        >
-          <div className="flex gap-4 pe-4">
-            {slides.map((slide, i) => {
-              const isActive = i === activeIndex;
-              const iconSrc = slide.iconSrc ?? GLASS_ICONS[i % GLASS_ICONS.length];
-              return (
-                <motion.button
-                  key={slide.id}
-                  onClick={() => goTo(i)}
-                  animate={{ opacity: isActive ? 1 : 0.4 }}
-                  transition={reduced ? { duration: 0 } : transitions.modal}
-                  aria-current={isActive ? "true" : undefined}
-                  aria-label={slide.title}
-                  className="snap-center shrink-0 relative overflow-hidden rounded-feature w-64 h-80 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-                >
-                  <ReportCard
-                    size="sm"
-                    showCta={showCardCta && isActive}
-                    title={slide.title}
-                    body={slide.body}
-                    meta={slide.meta}
-                    reportTag={reportTag}
-                    icon={slide.icon}
-                    iconSrc={iconSrc}
-                    readCtaLabel={readCtaLabel}
-                    ctaArrow={ctaArrow}
-                  />
-                </motion.button>
-              );
-            })}
-          </div>
+        <div className="page-x z-20">
+          {eyebrow && (
+            <p className="text-body-md font-light text-surface/60 mb-2">{eyebrow}</p>
+          )}
+          {sectionTitle && (
+            <h2 className="text-display-1 text-surface">{sectionTitle}</h2>
+          )}
         </div>
+
+        <MobileScrollStrip
+          ariaLabel={regionLabel}
+          prevAriaLabel={prevAriaLabel}
+          nextAriaLabel={nextAriaLabel}
+          navVariant="ghost-dark"
+        >
+          {slides.map((slide, i) => {
+            const iconSrc = slide.iconSrc ?? GLASS_ICONS[i % GLASS_ICONS.length];
+            return (
+              <div
+                key={slide.id}
+                className="snap-start shrink-0 w-64 h-80 relative overflow-hidden rounded-card"
+              >
+                <ReportCard
+                  size="sm"
+                  showCta={showCardCta}
+                  title={slide.title}
+                  body={slide.body}
+                  meta={slide.meta}
+                  reportTag={reportTag}
+                  icon={slide.icon}
+                  iconSrc={iconSrc}
+                  readCtaLabel={readCtaLabel}
+                  ctaArrow={ctaArrow}
+                />
+              </div>
+            );
+          })}
+        </MobileScrollStrip>
       </div>
 
       {/* ── DESKTOP layout (≥ lg): left column + SectionLine + spring carousel ── */}

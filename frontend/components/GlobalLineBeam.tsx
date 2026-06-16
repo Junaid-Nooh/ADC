@@ -75,7 +75,7 @@ export default function GlobalLineBeam() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="fixed top-0 h-screen w-0.5 overflow-hidden pointer-events-none z-[15]"
+      className="hidden md:block fixed top-0 h-screen w-0.5 overflow-hidden pointer-events-none z-[15]"
       style={{ insetInlineEnd: CROSSHAIR_TRACK_INSET }}
     >
       <MotionBeam

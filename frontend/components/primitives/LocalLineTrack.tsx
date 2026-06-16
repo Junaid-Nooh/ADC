@@ -10,6 +10,8 @@ interface LocalLineTrackProps {
    * Pass a different class for tinted or dark sections.
    */
   colorClass?: string;
+  /** Extra utility classes applied to the root div (e.g. "hidden md:block" for responsive visibility). */
+  className?: string;
 }
 
 /**
@@ -23,6 +25,7 @@ interface LocalLineTrackProps {
  */
 export default function LocalLineTrack({
   colorClass = "bg-foreground/[0.12]",
+  className = "",
 }: LocalLineTrackProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [mask, setMask] = useState<string | undefined>(undefined);
@@ -126,7 +129,7 @@ export default function LocalLineTrack({
     <div
       ref={ref}
       aria-hidden="true"
-      className={`absolute top-0 bottom-0 w-0.5 pointer-events-none z-[5] ${colorClass}`}
+      className={`absolute top-0 bottom-0 w-0.5 pointer-events-none z-[5] ${colorClass} ${className}`.trim()}
       style={{
         insetInlineEnd: CROSSHAIR_TRACK_INSET,
         maskImage: mask,

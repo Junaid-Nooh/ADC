@@ -135,7 +135,7 @@ export default function GlobalLineTrack() {
       <div
         ref={trackRef}
         aria-hidden="true"
-        className={`absolute top-0 bottom-0 w-0.5 pointer-events-none z-[15] ${CROSSHAIR_TRACK_CLASS}`}
+        className={`hidden md:block absolute top-0 bottom-0 w-0.5 pointer-events-none z-[15] ${CROSSHAIR_TRACK_CLASS}`}
         style={trackStyle}
       />
       {/* Light-section layer — pure black at 12% with multiply blend.
@@ -143,7 +143,7 @@ export default function GlobalLineTrack() {
           On white: 12% black = subtle gray line. Avoids the navy-tint of bg-foreground. */}
       <div
         aria-hidden="true"
-        className="absolute top-0 bottom-0 w-0.5 pointer-events-none z-[15] bg-black/12 mix-blend-multiply"
+        className="hidden md:block absolute top-0 bottom-0 w-0.5 pointer-events-none z-[15] bg-black/12 mix-blend-multiply"
         style={trackStyle}
       />
     </>
