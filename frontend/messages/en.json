@@ -2916,7 +2916,7 @@
       "eyebrow": "About SKEA",
       "title": "Setting the Standard for Business Excellence",
       "body1": "Established in 1999 under the patronage of the late Sheikh Khalifa bin Zayed Al Nahyan, SKEA is Abu Dhabi's highest business recognition award — given to organisations that demonstrate exceptional performance, operational excellence, and sustainable impact.",
-      "body2": "SKEA operates across public and private sector organisations, assessing performance across nine criteria including leadership, strategy, operations, and results — modelled on internationally recognised excellence frameworks.",
+      "body2": "SKEA operates across public and private sector organisations, measuring impact across seven key areas and five target audiences — modelled on an impact-driven assessment framework unique to Abu Dhabi's business landscape.",
       "tag0": "Est. 1999",
       "tag1": "Public & Private Sector",
       "tag2": "Impact-Based Assessment",
@@ -2926,7 +2926,7 @@
     "assessment": {
       "eyebrow": "How It Works",
       "title": "The SKEA Assessment Framework",
-      "body": "SKEA assesses organisations across nine criteria — evaluating both the approach to excellence and the results it delivers.",
+      "body": "SKEA measures impact across seven key areas and five target audiences — evaluating both the approach to excellence and the results it delivers.",
       "c0Title": "Leadership",
       "c1Title": "Strategy",
       "c2Title": "People",
@@ -2945,12 +2945,12 @@
       "s1Label": "Frequency",
       "s1Value": "Annual",
       "s1Desc": "Awards ceremony every year",
-      "s2Label": "Assessment Criteria",
-      "s2Value": "8",
-      "s2Desc": "Rigorous evaluation dimensions",
-      "s3Label": "Scope",
-      "s3Value": "Cross-Sector",
-      "s3Desc": "Private & government sectors"
+      "s2Label": "Impact Areas",
+      "s2Value": "7",
+      "s2Desc": "Measured across 5 target audiences",
+      "s3Label": "Winners to Date",
+      "s3Value": "200+",
+      "s3Desc": "Since programme inception in 1999"
     },
     "cta": {
       "title": "Apply for SKEA",
@@ -2961,17 +2961,17 @@
       "eyebrow": "Our Direction",
       "visionLabel": "Vision",
       "missionLabel": "Mission",
-      "visionTitle": "To be the leading platform for business excellence recognition in Abu Dhabi and beyond.",
+      "visionTitle": "Where business impact in Abu Dhabi is realized, measured and celebrated.",
       "visionBody": "Setting the standard for what outstanding business performance looks like — inspiring organisations across Abu Dhabi's public and private sectors to continuously raise the bar.",
-      "missionTitle": "To recognise, celebrate and inspire organisations that demonstrate exceptional performance, innovation, and positive impact.",
+      "missionTitle": "To recognize leaders and organizations that create tangible, transformative impact, drive sustainable growth, and position Abu Dhabi as a leading global hub for innovation.",
       "missionBody": "Running a rigorous, transparent assessment and recognition process that drives lasting improvement across Abu Dhabi's business community."
     },
     "offerings": {
       "eyebrow": "What We Offer",
       "title": "Four Pillars of the SKEA Programme",
       "item0Title": "Application & Assessment",
-      "item0Body": "A structured assessment process spanning 8 criteria including strategy, leadership, customer focus, and results — benchmarked against international excellence frameworks and evaluated by a panel of expert assessors.",
-      "item0Feature0": "8-criteria assessment framework",
+      "item0Body": "A structured assessment process measuring impact across 7 key areas and 5 target audiences — evaluated by independent third-party assessors for objectivity, with benchmarking against Abu Dhabi's national priority areas.",
+      "item0Feature0": "7 impact areas across 5 target audiences",
       "item0Feature1": "Expert panel evaluation process",
       "item0Feature2": "International standards alignment",
       "item0Cta": "Begin Application",
@@ -3000,7 +3000,7 @@
       "card0Title": "Government-Backed Recognition",
       "card0Body": "SKEA recognition carries the endorsement of Abu Dhabi's government leadership — delivering credibility and commercial advantage that private awards cannot match.",
       "card1Title": "Rigorous Assessment Criteria",
-      "card1Body": "Eight structured assessment criteria ensure that SKEA recognition reflects genuine, evidenced excellence — not self-reported achievement.",
+      "card1Body": "Seven impact areas assessed across five target audiences ensure that SKEA recognition reflects genuine, measurable economic and eco-social impact — not self-reported achievement.",
       "card2Title": "Cross-Sector Scope",
       "card2Body": "SKEA is open to both private sector businesses and government entities — making it the only Abu Dhabi recognition programme that spans the full breadth of the economy.",
       "card3Title": "International Standards Alignment",
@@ -3039,7 +3039,7 @@
       "member0Bio": "Leads SKEA's strategic direction and ensures the programme maintains its role as Abu Dhabi's premier business excellence recognition platform.",
       "member1Name": "TBC",
       "member1Role": "Head of Assessments",
-      "member1Bio": "Manages the 8-criteria assessment framework, assessor panel, and applicant evaluation process from submission to site visit.",
+      "member1Bio": "Manages the 7-impact-area assessment framework, independent assessor panel, and applicant evaluation process from submission to site visit.",
       "member2Name": "TBC",
       "member2Role": "Head of Awards & Ceremonies",
       "member2Bio": "Oversees the annual SKEA Awards Ceremony and manages the recognition experience for winners and participants."
@@ -3078,17 +3078,17 @@
       "current": "ADYBC"
     },
     "hero": {
-      "eyebrow": "Youth Entrepreneurship",
+      "eyebrow": "Youth Entrepreneurship · Est. 2025",
       "title": "Abu Dhabi Youth Business Council",
-      "description": "Empowering young Emirati entrepreneurs at every stage — from first-time starters to growth-stage businesses targeting global markets.",
+      "description": "Empowering young entrepreneurs and Emirati founders at every stage — from first-time starters to growth-stage businesses targeting global markets.",
       "learnCta": "Join ADYBC",
       "website": "adybc.ae ↗"
     },
     "about": {
       "eyebrow": "About ADYBC",
       "title": "A Structured Path for Young Entrepreneurs",
-      "body1": "Abu Dhabi Youth Business Council (ADYBC) provides a structured three-stage framework for young Emirati entrepreneurs — meeting them where they are and providing the right support for their stage of growth.",
-      "body2": "From first-time founders exploring their first business idea to growth-stage companies targeting regional and global markets, ADYBC's programmes are designed to unlock capability, access, and ambition.",
+      "body1": "Abu Dhabi Youth Business Council (ADYBC) provides a structured three-stage framework for young Emiratis and residents — meeting entrepreneurs where they are and providing the right support for their stage of growth.",
+      "body2": "From first-time founders exploring their first business idea to growth-stage companies targeting regional and global markets, ADYBC's programmes are designed to unlock capability, access, and ambition — contributing to Abu Dhabi's private sector and economic diversification agenda.",
       "s1Label": "Stage 1",
       "s1Title": "Starters",
       "s2Label": "Stage 2",
@@ -3108,9 +3108,9 @@
       "s2Label": "Market Access",
       "s2Value": "Local & Global",
       "s2Desc": "Abu Dhabi to international markets",
-      "s3Label": "Ambition",
-      "s3Value": "Global Aspirations",
-      "s3Desc": "International expansion support"
+      "s3Label": "YoY Growth",
+      "s3Value": "170%",
+      "s3Desc": "Youth entrepreneur registrations 2024–2025"
     },
     "cta": {
       "title": "Join ADYBC",
@@ -3121,10 +3121,10 @@
       "eyebrow": "Our Direction",
       "visionLabel": "Vision",
       "missionLabel": "Mission",
-      "visionTitle": "To be the leading platform for Emirati youth entrepreneurship — developing the next generation of Abu Dhabi business leaders.",
-      "visionBody": "Building an ecosystem where young Emiratis have the support, connections, and resources to build ambitious, lasting businesses that contribute to Abu Dhabi's diversified economy.",
-      "missionTitle": "To support young Emirati entrepreneurs at every stage through structured programmes, mentorship, funding access, and market connectivity.",
-      "missionBody": "Providing stage-appropriate support across a three-stage journey — from idea validation through market growth to international expansion."
+      "visionTitle": "To cultivate a generation of young professionals and entrepreneurs who will be vital contributors to the private sector and key drivers of Abu Dhabi's prosperous economic future.",
+      "visionBody": "Building an ecosystem where young Emiratis and residents have the support, connections, and resources to build ambitious, lasting businesses — aligned with the UAE Centennial Plan 2071 and Abu Dhabi's long-term economic vision.",
+      "missionTitle": "To empower and integrate young individuals into the private sector, strengthening their engagement with Abu Dhabi's business community and beyond.",
+      "missionBody": "Providing a platform that promotes innovation and creativity across local and global markets — equipping young entrepreneurs with essential skills to drive enterprise and build a sustainable economic future."
     },
     "offerings": {
       "eyebrow": "What We Offer",
@@ -3159,8 +3159,8 @@
       "title": "What Sets ADYBC Apart for Young Emirati Entrepreneurs",
       "card0Title": "Structured Multi-Stage Journey",
       "card0Body": "ADYBC's three-stage model means support evolves with the entrepreneur — addressing the specific needs of starters, growers, and exporters rather than applying a one-size-fits-all programme.",
-      "card1Title": "Dedicated Emirati Focus",
-      "card1Body": "ADYBC is built specifically for young Emirati entrepreneurs — aligning with Abu Dhabi's national economic priorities and ensuring relevance to the Emirati business context.",
+      "card1Title": "Youth & Entrepreneurship Focus",
+      "card1Body": "ADYBC serves young Emiratis and residents — aligning with Abu Dhabi's national economic priorities and ensuring support is relevant to the entrepreneurial journey in this market.",
       "card2Title": "Mentorship Network",
       "card2Body": "Access to a curated network of experienced mentors matched to each entrepreneur's sector, stage, and specific business challenges — providing real-world guidance that programmes alone cannot deliver.",
       "card3Title": "Funding Access Support",
@@ -3262,12 +3262,12 @@
       "s1Label": "Programme Pillars",
       "s1Value": "4",
       "s1Desc": "Capability · Market · Partnerships · Network",
-      "s2Label": "Members",
-      "s2Value": "1,200+",
-      "s2Desc": "Women business leaders",
-      "s3Label": "Annual Events",
-      "s3Value": "20+",
-      "s3Desc": "Forums, workshops and roundtables"
+      "s2Label": "Sectors Represented",
+      "s2Value": "All",
+      "s2Desc": "Women from every sector of Abu Dhabi's economy",
+      "s3Label": "Partnerships",
+      "s3Value": "MOU-Based",
+      "s3Desc": "Government and institutional partners"
     },
     "cta": {
       "title": "Join ADBWC",
@@ -3280,7 +3280,7 @@
       "missionLabel": "Mission",
       "visionTitle": "To be the leading voice for women in business in Abu Dhabi — enabling women to contribute fully to the emirate's economic success.",
       "visionBody": "Creating an Abu Dhabi where women business leaders have equal access to opportunities, networks, and support — and where their contributions to the economy are fully recognised and amplified.",
-      "missionTitle": "To empower women entrepreneurs and business professionals through capability development, market opportunities, strategic partnerships, and community.",
+      "missionTitle": "To support, represent and connect women entrepreneurs and professionals in Abu Dhabi through innovative programmes, strategic partnerships, and platforms for growth and visibility.",
       "missionBody": "Delivering a four-pillar programme that addresses the specific challenges and opportunities facing women in Abu Dhabi's business environment."
     },
     "offerings": {
@@ -3404,7 +3404,7 @@
       "eyebrow": "About EFA",
       "title": "Building the UAE's Franchise Sector",
       "body1": "Launched in 2014, the Emirates Franchise Association (EFA) is the UAE's official franchise sector body — providing standards, legal frameworks, business matchmaking, and events that serve both franchisors expanding their brands and franchisees seeking proven business models.",
-      "body2": "EFA serves as a bridge between international franchise brands seeking UAE market entry and local entrepreneurs seeking structured business opportunities.",
+      "body2": "EFA serves as a bridge between international franchise brands seeking UAE market entry and local entrepreneurs seeking structured business opportunities. In 2017, EFA became the first franchise body in the Gulf to obtain full membership in the World Franchise Council (WFC) — positioning the UAE as a fully recognised global franchise market.",
       "forFranchisors": "For Franchisors",
       "forFranchisees": "For Franchisees",
       "joinCta": "Join EFA"
@@ -3414,15 +3414,15 @@
       "s0Label": "Launched",
       "s0Value": "2014",
       "s0Desc": "UAE's national franchise body",
-      "s1Label": "Members",
-      "s1Value": "300+",
-      "s1Desc": "Franchisors and franchisees",
-      "s2Label": "Franchised Brands",
-      "s2Value": "150+",
-      "s2Desc": "Active UAE franchise opportunities",
-      "s3Label": "Events/Year",
-      "s3Value": "10+",
-      "s3Desc": "Expos, forums and masterclasses"
+      "s1Label": "WFC Member Since",
+      "s1Value": "2017",
+      "s1Desc": "World Franchise Council — full member",
+      "s2Label": "Gulf First",
+      "s2Value": "1st in Gulf",
+      "s2Desc": "First Gulf body to join the WFC",
+      "s3Label": "Stakeholders",
+      "s3Value": "Both Sides",
+      "s3Desc": "Franchisors and franchisees served"
     },
     "cta": {
       "title": "Join the EFA",
@@ -3486,7 +3486,7 @@
       "card2Title": "Legal Framework Development",
       "card2Body": "EFA has developed the legal and regulatory frameworks that underpin the UAE franchise sector — providing a level of stakeholder protection and contractual clarity that the market previously lacked.",
       "card3Title": "International Franchise Connections",
-      "card3Body": "EFA maintains relationships with international franchise associations and global brands — giving UAE franchisees access to global proven models and giving international franchisors a structured market entry route.",
+      "card3Body": "EFA holds full membership in the World Franchise Council (WFC) — the first Gulf body to achieve this. It maintains active relationships with international franchise associations and global brands, giving both UAE franchisees and incoming franchisors a credible, connected market entry route.",
       "card4Title": "Annual Sector Events",
       "card4Body": "EFA hosts the UAE's premier annual franchise events — from the UAE Franchise Expo to sector masterclasses — creating the industry calendar that drives connections, deals, and growth across the sector."
     },
@@ -3563,34 +3563,101 @@
       "eyebrow": "Education & Training",
       "title": "ADSM & UAE Academy",
       "description": "Executive education, professional development, and vocational training aligned to Abu Dhabi's economic priorities.",
-      "learnCta": "Explore Programmes →"
+      "learnCta": "Explore Programmes"
     },
     "about": {
       "eyebrow": "About ADSM & UAE Academy",
       "title": "Building Abu Dhabi's Business Talent",
       "body1": "Abu Dhabi School of Management (ADSM) delivers executive education and MBA programmes designed for Abu Dhabi's business leaders — combining academic rigour with real-world application.",
-      "body2": "UAE Academy provides vocational training and professional certification programmes, aligned to the skills most needed by Abu Dhabi's growing economy.",
+      "body2": "UAE Academy provides vocational training and professional certification programmes aligned to Abu Dhabi's growing economy — currently expanding its programme catalogue to meet the skills most in demand.",
       "tag0": "Executive Education",
       "tag1": "MBA Programmes",
       "tag2": "Vocational Training",
       "tag3": "Corporate Upskilling",
-      "exploreCta": "Explore Programmes →"
+      "exploreCta": "Explore Programmes"
     },
     "stats": {
-      "s0Label": "Programmes",
-      "s0Value": "40+",
-      "s1Label": "Graduates",
-      "s1Value": "2,000+",
-      "s2Label": "Corporate Partners",
-      "s2Value": "100+",
-      "s3Label": "Faculty",
-      "s3Value": "60+"
+      "s0Label": "Status",
+      "s0Value": "Accredited",
+      "s1Label": "Licence Valid To",
+      "s1Value": "2029",
+      "s2Label": "Programmes",
+      "s2Value": "MBA & Exec",
+      "s3Label": "Vocational",
+      "s3Value": "UAE Academy",
+      "sectionLabel": "Key Facts"
     },
     "cta": {
       "title": "Invest in Your Capability",
       "body": "Sharpen your team's edge with accredited programmes from the academy — built for Abu Dhabi's businesses and the people who run them.",
       "exploreCta": "Explore Programmes →",
       "backCta": "← Back to Our Network"
+    },
+    "visionMission": {
+      "eyebrow": "Our Direction",
+      "visionLabel": "Vision",
+      "missionLabel": "Mission",
+      "visionTitle": "A Centre of Excellence for Entrepreneurship, Leadership and Management",
+      "visionBody": "To be a centre of excellence through the discovery and dissemination of knowledge — building a distinctive business school rooted in Abu Dhabi where academic rigour and entrepreneurial thinking develop the region's next generation of business leaders.",
+      "missionTitle": "Producing Entrepreneurial Managers Ready to Lead Change",
+      "missionBody": "To produce a new cadre of entrepreneurial managers — highly talented graduates equipped with the science of management who take the lead in innovating, improving, and enhancing their environments."
+    },
+    "offerings": {
+      "eyebrow": "What We Offer",
+      "title": "Programmes Across Education and Training",
+      "item0Title": "MBA Programme",
+      "item0Body": "A rigorous, practice-oriented MBA designed for working professionals in Abu Dhabi — combining strategic management, finance, and leadership development with real-world business application.",
+      "item0Feature0": "Full and part-time study options",
+      "item0Feature1": "Strategic management and leadership focus",
+      "item0Feature2": "MOHESR-accredited degree programme",
+      "item0Cta": "Learn More",
+      "item1Title": "Executive Education",
+      "item1Body": "Short executive programmes and leadership development courses for senior professionals — addressing the skills most critical to leading organisations in Abu Dhabi's evolving economy.",
+      "item1Feature0": "Senior executive and leadership programmes",
+      "item1Feature1": "Tailored delivery for Abu Dhabi organisations",
+      "item1Feature2": "Practical, application-focused curriculum",
+      "item1Cta": "Learn More",
+      "item2Title": "Business Management Programmes",
+      "item2Body": "Undergraduate and postgraduate management programmes building core business fundamentals — strategy, operations, marketing, finance, and organisational behaviour.",
+      "item2Feature0": "Undergraduate and postgraduate pathways",
+      "item2Feature1": "Core business and management disciplines",
+      "item2Feature2": "Licensed by the UAE Ministry of Higher Education",
+      "item2Cta": "Learn More",
+      "item3Title": "UAE Academy — Vocational Training",
+      "item3Body": "Vocational training and professional certification programmes delivered through UAE Academy — aligned to the workforce skills most in demand across Abu Dhabi's growing economy.",
+      "item3Feature0": "Professional certifications and skills training",
+      "item3Feature1": "Aligned to Abu Dhabi workforce priorities",
+      "item3Feature2": "Expanding programme catalogue",
+      "item3Cta": "Learn More"
+    },
+    "events": {
+      "eyebrow": "From ADSM"
+    },
+    "ecosystem": {
+      "eyebrow": "Part of the ADCCI Network",
+      "title": "ADSM's Role Within Abu Dhabi Chamber",
+      "body1": "ADSM is ADCCI's education and capability-building affiliate — providing the MBA programmes, executive education, and vocational training that help Abu Dhabi's business community grow in knowledge and leadership.",
+      "body2": "ADCCI members can access ADSM's programmes to develop their workforce and leadership pipeline — connecting Chamber membership directly to Abu Dhabi's most business-focused academic institution.",
+      "networkCta": "Explore Our Full Network"
+    },
+    "ctaBanner": {
+      "eyebrow": "Get Started",
+      "title": "Develop Your Business Capability",
+      "description": "Explore ADSM's MBA, executive education, and vocational programmes — designed for Abu Dhabi's professionals and business leaders. Contact ADSM directly to learn about intake dates and admission requirements.",
+      "visitCta": "Visit adsm.ac.ae",
+      "backCta": "Our Network"
+    },
+    "otherAffiliates": {
+      "eyebrow": "Our Network",
+      "title": "Explore the Other Affiliates",
+      "item0Name": "arbitrateAD",
+      "item0Desc": "International Arbitration Centre",
+      "item1Name": "SKEA",
+      "item1Desc": "Business Excellence Award",
+      "item2Name": "ADYBC",
+      "item2Desc": "Youth Business Council",
+      "item3Name": "ADFBC",
+      "item3Desc": "Family Business Council"
     }
   },
   "adfbc": {
@@ -3603,18 +3670,18 @@
       "eyebrow": "Family Enterprise · Launched Dec 2024",
       "title": "Abu Dhabi Family Business Council",
       "description": "Supporting the continuity, governance, and strategic development of family-owned enterprises across Abu Dhabi.",
-      "learnCta": "Join ADFBC →"
+      "learnCta": "Join ADFBC"
     },
     "about": {
       "eyebrow": "About ADFBC",
       "title": "Strengthening Family Enterprise",
-      "body1": "Launched in December 2024, the Abu Dhabi Family Business Council (ADFBC) addresses the unique challenges of family-owned enterprises — from succession planning and governance frameworks to legal continuity and cross-generational leadership transition.",
+      "body1": "Launched in December 2024, the Abu Dhabi Family Business Council (ADFBC) addresses the unique challenges of family-owned enterprises — from succession planning and governance frameworks to legal continuity and cross-generational leadership transition. ADFBC works in close coordination with the Department of Economic Development (DED), Abu Dhabi Investment Office (ADIO), and Abu Dhabi Global Market (ADGM).",
       "body2": "Family businesses represent a significant portion of Abu Dhabi's private sector. ADFBC provides them with the structured institutional support, peer networks, and expert guidance they need to thrive across generations.",
       "tag0": "Family Governance",
       "tag1": "Legal Continuity",
       "tag2": "Succession Planning",
       "tag3": "Strategic Development",
-      "joinCta": "Join ADFBC →"
+      "joinCta": "Join ADFBC"
     },
     "stats": {
       "s0Label": "Launched",
@@ -3623,14 +3690,72 @@
       "s1Value": "Growing",
       "s2Label": "Focus Areas",
       "s2Value": "4",
-      "s3Label": "Annual Events",
-      "s3Value": "8+"
+      "s3Label": "Key Partners",
+      "s3Value": "3",
+      "sectionLabel": "Key Facts"
     },
     "cta": {
       "title": "Join the Council",
       "body": "Connect with the family businesses shaping Abu Dhabi's private sector and tap into the council's programmes, networks, and advocacy.",
       "joinCta": "Apply Now →",
       "backCta": "← Back to Our Network"
+    },
+    "offerings": {
+      "eyebrow": "What We Do",
+      "title": "Four Focus Areas for Family Business",
+      "item0Title": "Family Business Governance",
+      "item0Body": "Structured support for establishing and strengthening governance frameworks — covering board structure, decision-making processes, and the policies that enable effective multi-generational family leadership.",
+      "item0Feature0": "Board structure and governance frameworks",
+      "item0Feature1": "Family constitution development",
+      "item0Feature2": "Decision-making and accountability structures",
+      "item0Cta": "Learn More",
+      "item1Title": "Legal Continuity",
+      "item1Body": "Guidance on the legal mechanisms that protect family businesses across ownership transitions — including succession structures, inheritance planning, and the regulatory frameworks governing family enterprise in Abu Dhabi.",
+      "item1Feature0": "Succession and inheritance planning",
+      "item1Feature1": "Ownership transition structures",
+      "item1Feature2": "Regulatory guidance for family enterprises",
+      "item1Cta": "Learn More",
+      "item2Title": "Succession Planning",
+      "item2Body": "Practical support for managing leadership and ownership transitions across generations — helping family businesses develop clear succession roadmaps that preserve legacy while enabling evolution.",
+      "item2Feature0": "Next-generation leadership readiness",
+      "item2Feature1": "Succession roadmap development",
+      "item2Feature2": "Cross-generational transition management",
+      "item2Cta": "Learn More",
+      "item3Title": "Strategic Development",
+      "item3Body": "Strategic advisory and peer network access for family businesses pursuing growth, diversification, or expansion — connecting Abu Dhabi's family enterprises to the wider ADCCI ecosystem.",
+      "item3Feature0": "Growth and diversification advisory",
+      "item3Feature1": "International and regional expansion support",
+      "item3Feature2": "Access to ADCCI's business ecosystem",
+      "item3Cta": "Learn More"
+    },
+    "events": {
+      "eyebrow": "From ADFBC"
+    },
+    "ecosystem": {
+      "eyebrow": "Part of the ADCCI Network",
+      "title": "ADFBC's Role Within Abu Dhabi Chamber",
+      "body1": "ADFBC is ADCCI's dedicated platform for family-owned enterprises — extending the Chamber's mandate to address the unique governance, continuity, and generational transition challenges that family businesses face.",
+      "body2": "Working in coordination with DED, ADIO, and ADGM, ADFBC connects family businesses to the institutional support and regulatory frameworks they need to thrive across generations.",
+      "networkCta": "Explore Our Full Network"
+    },
+    "ctaBanner": {
+      "eyebrow": "Get Involved",
+      "title": "Strengthen Your Family Business",
+      "description": "ADFBC works with family-owned enterprises across Abu Dhabi to build governance frameworks, plan succession, and access strategic support. Connect with the council to find out how it can support your business.",
+      "visitCta": "Join ADFBC",
+      "backCta": "Our Network"
+    },
+    "otherAffiliates": {
+      "eyebrow": "Our Network",
+      "title": "Explore the Other Affiliates",
+      "item0Name": "arbitrateAD",
+      "item0Desc": "International Arbitration Centre",
+      "item1Name": "SKEA",
+      "item1Desc": "Business Excellence Award",
+      "item2Name": "ADYBC",
+      "item2Desc": "Youth Business Council",
+      "item3Name": "ADSM & UAE Academy",
+      "item3Desc": "Education and Training"
     }
   },
   "notFound": {
@@ -3680,7 +3805,7 @@
       "description": "Abu Dhabi's premier dispute resolution institution, offering internationally-recognised arbitration, mediation and hybrid services for commercial disputes of all scales — local and cross-border.",
       "tag0": "Institutional Arbitration",
       "tag1": "Ad-hoc Arbitration",
-      "tag2": "Mediation (Sharaka)",
+      "tag2": "Mediation",
       "tag3": "Hearing Room Rental",
       "learnMore": "Learn More",
       "website": "arbitratead.ae"
@@ -3786,14 +3911,14 @@
       "visionBody": "Creating an ideal environment where businesses can resolve commercial disputes professionally, efficiently, and with international recognition — onshore and offshore from Abu Dhabi.",
       "missionLabel": "Our Mission",
       "missionTitle": "To provide neutral, impartial, and expert-led dispute resolution services for businesses of all scales.",
-      "missionBody": "Offering institutional arbitration, ad-hoc arbitration, mediation, and hearing facilities that meet international standards — helping businesses resolve disputes without litigation."
+      "missionBody": "Offering institutional arbitration, ad-hoc arbitration, adjudicator appointment, mediation, and hearing facilities that meet international standards — helping businesses resolve disputes without litigation."
     },
     "offerings": {
       "eyebrow": "What We Offer",
       "title": "Four Pathways to Resolution",
       "tab0": "Institutional Arbitration",
       "tab1": "Ad-hoc Arbitration",
-      "tab2": "Mediation (Sharaka)",
+      "tab2": "Mediation",
       "tab3": "Hearing Room Rental",
       "panel0Eyebrow": "Service 01",
       "panel0Title": "Institutional Arbitration",
@@ -3810,8 +3935,8 @@
       "panel1Feature2": "Administrative support available on request",
       "panel1Cta": "Learn More",
       "panel2Eyebrow": "Service 03",
-      "panel2Title": "Mediation — Sharaka",
-      "panel2Body": "Structured commercial mediation for faster, lower-cost dispute resolution. The Sharaka programme brings parties to a mutually agreed outcome without the formality and cost of full arbitration proceedings.",
+      "panel2Title": "Mediation",
+      "panel2Body": "Structured commercial mediation for faster, lower-cost dispute resolution — bringing parties to a mutually agreed outcome without the formality and cost of full arbitration proceedings.",
       "panel2Feature0": "Faster resolution than arbitration",
       "panel2Feature1": "Confidential, non-adversarial process",
       "panel2Feature2": "Certified commercial mediators",
@@ -3836,7 +3961,7 @@
       "step2Title": "Proceedings",
       "step2Body": "The dispute resolution process takes place — in-person at arbitrateAD's hearing facilities, virtually, or hybrid. Both parties present evidence and arguments.",
       "step3Title": "Resolution",
-      "step3Body": "A binding award or agreed settlement is issued. Awards are internationally enforceable under the New York Convention in 172 countries."
+      "step3Body": "A binding award or agreed settlement is issued. Awards are internationally enforceable under the New York Convention in over 160 countries."
     },
     "strengths": {
       "eyebrow": "Why arbitrateAD",
@@ -3850,7 +3975,7 @@
       "item3Title": "Cost-Effectiveness",
       "item3Body": "Faster resolution and predictable fee structures reduce the total cost of dispute management compared to prolonged court litigation.",
       "item4Title": "International Enforceability",
-      "item4Body": "Awards issued under arbitrateAD are enforceable in 172 countries under the New York Convention — providing genuine cross-border resolution."
+      "item4Body": "Awards issued under arbitrateAD are enforceable in over 160 countries under the New York Convention — providing genuine cross-border resolution."
     },
     "stats": {
       "sectionLabel": "Key Facts",
@@ -3861,7 +3986,7 @@
       "stat1Value": "04",
       "stat1Desc": "Pathways to resolution",
       "stat2Label": "Enforcement",
-      "stat2Value": "172",
+      "stat2Value": "160+",
       "stat2Desc": "Countries — New York Convention",
       "stat3Label": "Jurisdiction",
       "stat3Value": "Onshore & Offshore",
@@ -3918,7 +4043,7 @@
       "member1Bio": "Oversees institutional and ad-hoc arbitration proceedings, managing the panel of international arbitrators.",
       "member2Role": "Chairman",
       "member2Name": "H.E Shamis Ali Khalfan Al Dhaheri",
-      "member2Bio": "Directs the Sharaka commercial mediation programme and manages the certified mediator network."
+      "member2Bio": "Directs the commercial mediation programme and manages the certified mediator network."
     },
     "ecosystem": {
       "eyebrow": "Part of ADCCI Group",
