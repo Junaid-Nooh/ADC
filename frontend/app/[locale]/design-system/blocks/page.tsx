@@ -10,6 +10,8 @@ import {
   NewsletterBlock,
   FAQSection,
   LogoMarquee,
+  PartnerLogoWall,
+  EcosystemSection,
   CardGrid,
   MasonryCardGrid,
   EditorialCardGrid,
@@ -115,6 +117,44 @@ export default function BlocksPage() {
             label: `Affiliate ${i + 1}`,
             imageLabel: `Logo ${i + 1}`,
           }))}
+        />
+      </Section>
+
+      <Section title="PartnerLogoWall" description="Static grouped logo wall for partner pages. Tiles show logo images or text monogram placeholders. No animation, no looping. Groups by partner type with a category label.">
+        <PartnerLogoWall
+          eyebrow="Global Partners"
+          title="International Chambers & Trade Bodies"
+          ariaLabel="ADCCI partner organisations"
+          groups={[
+            {
+              label: 'Bilateral Council Partners',
+              items: ['German–Arab Chamber', 'British–Arab Chamber', 'US–UAE Business Council', 'French–Arab Chamber', 'India–UAE Business Council'].map((label, i) => ({ id: `bc-${i}`, label })),
+            },
+            {
+              label: 'Financial & Trade Bodies',
+              items: ['ICC', 'World Bank Group', 'IFC', 'WTO', 'UNCTAD', 'OECD'].map((label, i) => ({ id: `ft-${i}`, label })),
+            },
+          ]}
+        />
+      </Section>
+
+      <Section title="EcosystemSection" description="Two-column full-bleed dark section: left = editorial content + mini-stats, right = frosted-glass partner list. Uses bg-glass-35 backdrop-blur-overlay token — no inline backdrop-filter. For Abu Dhabi institutional ecosystem context.">
+        <EcosystemSection
+          bgImage="/images/about/about-page-bg.png"
+          eyebrow="Government & Institutional Network"
+          title="Abu Dhabi's Strategic Ecosystem"
+          body="Abu Dhabi's business landscape is shaped by a coordinated network of government agencies, free zones, and national institutions. ADCCI sits at the centre — formally linked to each."
+          miniStats={[
+            { value: '12+', label: 'Government bodies' },
+            { value: '6', label: 'Strategic authorities' },
+          ]}
+          partners={[
+            { name: 'Abu Dhabi Department of Economic Development', desc: 'Primary authority for economic planning, licensing, and business registration.', type: 'Government' },
+            { name: 'Abu Dhabi Investment Office', desc: 'Attracting and enabling foreign direct investment into Abu Dhabi.', type: 'Government' },
+            { name: 'Khalifa Fund for Enterprise Development', desc: 'Supporting SME growth through financing, training, and advisory.', type: 'Financial' },
+            { name: 'Hub71', desc: "Abu Dhabi's global technology ecosystem connecting startups to capital.", type: 'Innovation' },
+            { name: 'Abu Dhabi Global Market', desc: 'International financial centre with world-class regulatory environment.', type: 'Financial' },
+          ]}
         />
       </Section>
 

@@ -54,28 +54,11 @@ interface StatsBarProps {
   ariaLabel?: string;
 }
 
-const BG: Record<Variant, string> = {
-  dark: 'bg-foreground text-surface',
-  brand: 'bg-brand text-surface',
-  light: 'bg-scrim-5 border-y border-divider text-foreground',
-};
-
-const DIVIDER: Record<Variant, string> = {
-  dark: 'divide-surface/10',
-  brand: 'divide-surface/20',
-  light: 'divide-divider',
-};
-
-const LABEL: Record<Variant, string> = {
-  dark: 'text-surface/40',
-  brand: 'text-surface/60',
-  light: 'text-foreground-subtle',
-};
-
-const DESC: Record<Variant, string> = {
-  dark: 'text-surface/40',
-  brand: 'text-surface/60',
-  light: 'text-foreground-subtle',
+// Accent cell background for the grid layout (first stat gets this treatment)
+const ACCENT_BG: Record<Variant, string> = {
+  dark:  'bg-foreground',
+  brand: 'bg-brand',
+  light: 'bg-scrim-5',
 };
 
 const VIEWPORT = { once: true, margin: '-80px 0px' } as const;
@@ -147,26 +130,53 @@ export default function StatsBar({ stats, variant = 'dark', layout = 'grid', ari
     );
   }
 
+  // grid layout — ruled horizontal band: dark/brand accent on the first stat, light cells for the rest.
+  // Mobile: stacks vertically with border-t separators.
+  // Desktop: N equal columns with border-s separators between cells.
+  const COLS: Record<number, string> = {
+    2: 'lg:grid-cols-2',
+    3: 'lg:grid-cols-3',
+    4: 'lg:grid-cols-4',
+    5: 'lg:grid-cols-5',
+  };
+  const gridCols = COLS[stats.length] ?? 'lg:grid-cols-4';
+
   return (
-    <section className={`relative page-x py-16 ${BG[variant]}`} aria-label={ariaLabel}>
+    <section className="page-x section-y-sm" aria-label={ariaLabel}>
       <motion.div
-        className={`grid grid-cols-2 md:grid-cols-4 divide-x ${DIVIDER[variant]}`}
+        className={`grid grid-cols-1 ${gridCols} border-t border-divider`}
         variants={staggerContainer.dense}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
       >
-        {stats.map((stat, i) => (
-          <motion.div
-            key={i}
-            className="px-8 first:ps-0 last:pe-0"
-            variants={reduced ? {} : staggerItem.card}
-          >
-            <p className={`text-ui-md uppercase tracking-widest ${LABEL[variant]} mb-2`}>{stat.label}</p>
-            <p className="text-display-1 font-medium whitespace-pre-line">{stat.value}</p>
-            {stat.desc && <p className={`text-body-sm ${DESC[variant]} mt-1`}>{stat.desc}</p>}
-          </motion.div>
-        ))}
+        {stats.map((stat, i) => {
+          const isAccent = i === 0;
+          const accentDark = isAccent && variant !== 'light';
+          const numColor  = accentDark ? 'text-surface'         : 'text-foreground';
+          const descColor = accentDark ? 'text-surface/70'      : 'text-foreground-muted';
+          const description = stat.desc ?? stat.label;
+
+          return (
+            <motion.div
+              key={i}
+              className={[
+                'flex flex-col gap-4 p-8 lg:p-10',
+                isAccent ? ACCENT_BG[variant] : '',
+                i > 0 ? 'border-t border-divider lg:border-t-0 lg:border-s' : '',
+              ].filter(Boolean).join(' ')}
+              variants={reduced ? {} : staggerItem.card}
+            >
+              <CountUpValue
+                value={stat.value}
+                className={`text-display-0 lg:text-display-jumbo font-bold leading-none ${numColor}`}
+              />
+              {description && (
+                <p className={`text-body-md font-light ${descColor}`}>{description}</p>
+              )}
+            </motion.div>
+          );
+        })}
       </motion.div>
     </section>
   );

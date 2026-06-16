@@ -67,7 +67,11 @@ export type { KeyStrengthItem, KeyStrengthsSectionProps } from './KeyStrengthsSe
 export { default as GlobalLatestNewsEvents } from './GlobalLatestNewsEvents';
 export { default as LatestNewsEventsSection } from './LatestNewsEventsSection';
 export { default as LeadershipGrid } from './LeadershipGrid';
+export { default as EcosystemSection } from './EcosystemSection';
+export type { EcosystemSectionProps, EcosystemPartner } from './EcosystemSection';
 export { default as LogoMarquee } from './LogoMarquee';
+export { default as PartnerLogoWall } from './PartnerLogoWall';
+export type { PartnerLogoWallProps, LogoGroup, LogoItem } from './PartnerLogoWall';
 export { default as NetworkAffiliatesStrip } from './NetworkAffiliatesStrip';
 export type { NetworkAffiliateItem } from './NetworkAffiliatesStrip';
 export { default as NewsletterBlock } from './NewsletterBlock';

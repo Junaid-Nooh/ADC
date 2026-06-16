@@ -1,0 +1,255 @@
+<!--
+  MOCKUP — Our Network hub (partners page), editorial riff.
+  Audit fixes applied:
+  - Dead-void intro -> full-width editorial intro with stats inline, no empty quadrant
+  - Floating stats rows -> bold editorial stat grid, four numbers with human anchors
+  - Partner name text strip -> composed static logo wall, grouped by type, no looping marquee
+  - Glass ecosystem panel -> full contrast, no fade-out, left column filled
+  - Missing affiliates -> ADCCI's own affiliate network shown as a distinct section
+  - Repeated collage CTA -> one composed close, network-specific, no image collage duplication
+  All imagery and logos are CSS placeholders. Study layout, not styling.
+-->
+<style>
+  :root{
+    --page:#FAFAFA;--card:#FFFFFF;--elev:#FCFCFC;--ink:#14171A;--muted:#5B6270;--faint:#9AA0A8;
+    --blue:#2E7DF6;--rule:rgba(0,0,0,.08);--shadow:0 18px 44px -22px rgba(10,15,25,.26);
+    --ease:cubic-bezier(.16,1,.3,1);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--page);color:var(--ink)}
+  .note{background:#11151b;color:#aeb6c0;font-size:12px;padding:8px 20px}.note b{color:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 48px}
+  .eb{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .h2{font-size:38px;letter-spacing:-.03em;font-weight:600;line-height:1.04;margin-top:10px}
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero{position:relative;min-height:480px;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+  .hero .img{position:absolute;inset:0;background:linear-gradient(120deg,#2e3d4d,#0d141c 72%)}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.2),rgba(8,12,20,.75))}
+  .hero .inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%;padding:0 48px 52px}
+  .hero .eb{color:rgba(255,255,255,.7)}
+  .hero h1{font-size:58px;letter-spacing:-.04em;font-weight:600;line-height:.97;margin-top:14px;max-width:14ch}
+  .hero p{color:rgba(255,255,255,.78);font-size:17.5px;line-height:1.5;margin-top:18px;max-width:50ch}
+
+  /* ── EDITORIAL INTRO + STAT GRID ──────────────── */
+  .intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:80px 0 90px}
+  .intro .left h2{font-size:44px;letter-spacing:-.03em;font-weight:600;line-height:1.05}
+  .intro .left p{color:var(--muted);font-size:17px;line-height:1.6;margin-top:18px;max-width:46ch}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .stat{padding:28px 24px;border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--rule)}
+  .stat .n{font-size:52px;letter-spacing:-.04em;font-weight:600;line-height:1;color:var(--ink)}
+  .stat .l{font-size:14px;color:var(--muted);line-height:1.45;margin-top:8px}
+  .stat .l b{color:var(--ink);font-weight:600}
+
+  /* ── LOGO WALL ────────────────────────────────── */
+  .logowall{padding:70px 0 80px}
+  .lwhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:34px}
+  .grphead{font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+  .logogroup{margin-bottom:36px}
+  .logogrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .logogrid.sm{grid-template-columns:repeat(7,1fr);gap:10px}
+  .logo-tile{height:58px;background:var(--card);border-radius:12px;box-shadow:0 1px 0 var(--rule);display:flex;align-items:center;justify-content:center;padding:0 16px;cursor:pointer;transition:box-shadow .18s var(--ease)}
+  .logo-tile:hover{box-shadow:var(--shadow)}
+  .logo-tile .lname{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;text-align:center}
+  .logogrid.sm .logo-tile{height:46px}
+  .logogrid.sm .logo-tile .lname{font-size:11px}
+  .divider{height:1px;background:var(--rule);margin:10px 0 34px}
+
+  /* ── ECOSYSTEM (DARK + GLASS) ─────────────────── */
+  .ecosystem{position:relative;overflow:hidden;color:#fff;border-radius:22px;margin:0 48px 80px;
+    background:linear-gradient(130deg,#1a2a3a,#0d141c 60%)}
+  .ecosystem .glow{position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(46,125,246,.25),transparent 60%);pointer-events:none}
+  .eco-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.2fr;gap:0;min-height:460px}
+  .eco-left{padding:54px 48px;border-inline-end:1px solid rgba(255,255,255,.1)}
+  .eco-left .eb{color:rgba(255,255,255,.55)}
+  .eco-left h2{font-size:40px;letter-spacing:-.03em;font-weight:600;line-height:1.04;margin-top:12px}
+  .eco-left p{color:rgba(255,255,255,.7);font-size:15.5px;line-height:1.55;margin-top:16px;max-width:38ch}
+  .eco-left .stats-row{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+  .eco-left .mini-stat .n{font-size:32px;font-weight:600;letter-spacing:-.03em}
+  .eco-left .mini-stat .l{font-size:12px;color:rgba(255,255,255,.6);margin-top:3px}
+  .eco-right{padding:54px 48px;position:relative;backdrop-filter:blur(18px);
+    background:rgba(255,255,255,.08)}
+  .eco-right .eb{color:rgba(255,255,255,.55)}
+  .eco-right h3{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:14px 0 22px;color:#fff}
+  .eco-item{display:flex;align-items:start;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}
+  .eco-item:first-of-type{border-top:0;padding-top:0}
+  .eco-item .im{width:52px;height:38px;border-radius:8px;flex:0 0 auto;
+    background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+  .eco-item .im .dot{width:10px;height:10px;border-radius:50%;background:rgba(46,125,246,.8)}
+  .eco-item .name{font-size:16px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .eco-item .desc{font-size:13px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.4}
+  .eco-item .arr{color:rgba(255,255,255,.4);font-size:16px;margin-top:2px;margin-inline-start:auto;flex:0 0 auto;transition:transform .18s var(--ease)}
+  .eco-item:hover .arr{transform:translateX(4px);color:#fff}
+
+  /* ── AFFILIATES ────────────────────────────────── */
+  .affiliates{padding:70px 0 80px;background:var(--elev);
+    box-shadow:inset 0 1px 0 var(--rule),inset 0 -1px 0 var(--rule)}
+  .aff-inner{display:grid;grid-template-columns:360px 1fr;gap:72px;align-items:center}
+  .aff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .aff-card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 1px 0 var(--rule);cursor:pointer;transition:box-shadow .2s var(--ease)}
+  .aff-card:hover{box-shadow:var(--shadow)}
+  .aff-card .mark{width:36px;height:36px;border-radius:9px;background:rgba(46,125,246,.1);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .aff-card .mark .dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+  .aff-card h4{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+  .aff-card p{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+
+  /* ── CLOSE ─────────────────────────────────────── */
+  .close-wrap{padding:30px 0 80px}
+  .close{border-radius:20px;background:linear-gradient(120deg,#14171A,#1e2d3d);color:#fff;
+    padding:60px 56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .close .eb{color:rgba(255,255,255,.6)}
+  .close h2{font-size:32px;letter-spacing:-.03em;font-weight:600;margin-top:10px}
+  .close p{color:rgba(255,255,255,.72);margin-top:12px;font-size:15.5px;max-width:52ch;line-height:1.55}
+  .close .btns{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .close .b1{background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;padding:14px 22px;border-radius:11px;text-decoration:none;white-space:nowrap}
+  .close .b2{color:rgba(255,255,255,.85);font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap}
+  .close .b2 .ar{color:var(--blue)}
+
+  @media(max-width:960px){
+    .intro,.aff-inner{grid-template-columns:1fr;gap:36px}
+    .eco-inner{grid-template-columns:1fr}.eco-left{border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .logogrid{grid-template-columns:repeat(3,1fr)}.logogrid.sm{grid-template-columns:repeat(4,1fr)}
+    .hero h1{font-size:42px}.close{grid-template-columns:1fr}.ecosystem{margin:0 20px 60px}
+    .aff-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="img"></div><div class="scrim"></div>
+  <div class="inner">
+    <div class="eb">Our Partners</div>
+    <h1>Our Network Is Yours.</h1>
+    <p>Through 23 bilateral councils and formal partnerships with international chambers, government entities, and trade bodies across 5 continents, Abu Dhabi Chamber connects your business to the world.</p>
+  </div>
+</div>
+
+<!-- INTRO + STATS -->
+<section><div class="wrap"><div class="intro">
+  <div class="left">
+    <h2>A network no single institution can match.</h2>
+    <p>Built over 55 years of formal bilateral agreements, ADCCI's global relationships span government entities, sovereign institutions, international chambers, financial bodies, and multilateral trade organisations. When you join the Chamber, you plug into all of it.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">23</div><div class="l"><b>Bilateral councils</b> active across key trade markets</div></div>
+    <div class="stat"><div class="n">5</div><div class="l"><b>Continents</b> spanning Asia, Europe, Americas, Africa &amp; MENA</div></div>
+    <div class="stat"><div class="n">1</div><div class="l"><b>Overseas office</b> in Warsaw, Poland</div></div>
+    <div class="stat"><div class="n">150K+</div><div class="l"><b>Member businesses</b> connected to the global network</div></div>
+  </div>
+</div></div></section>
+
+<!-- LOGO WALL -->
+<section class="logowall"><div class="wrap">
+  <div class="lwhead"><div><div class="eb">Global Partners</div><div class="h2">International Chambers</div></div></div>
+  <div class="logogroup">
+    <div class="grphead">Bilateral Council Partners</div>
+    <div class="logogrid">
+      <div class="logo-tile"><div class="lname">Germany Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">UK Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">US Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">France Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">Japan Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">India Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">China Council<br>for Promotion</div></div>
+      <div class="logo-tile"><div class="lname">Korea Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">Poland Chamber<br>of Commerce</div></div>
+      <div class="logo-tile"><div class="lname">Singapore Chamber<br>of Commerce</div></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="logogroup">
+    <div class="grphead">Financial &amp; Trade Bodies</div>
+    <div class="logogrid sm">
+      <div class="logo-tile"><div class="lname">ICC</div></div>
+      <div class="logo-tile"><div class="lname">World Bank</div></div>
+      <div class="logo-tile"><div class="lname">IFC</div></div>
+      <div class="logo-tile"><div class="lname">WTO</div></div>
+      <div class="logo-tile"><div class="lname">UNCTAD</div></div>
+      <div class="logo-tile"><div class="lname">OECD</div></div>
+      <div class="logo-tile"><div class="lname">Arab League</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ECOSYSTEM (dark + glass) -->
+<div class="ecosystem">
+  <div class="glow"></div>
+  <div class="eco-inner">
+    <div class="eco-left">
+      <div class="eb">Government &amp; Institutional</div>
+      <h2>Abu Dhabi's Strategic Ecosystem</h2>
+      <p>The Chamber sits at the centre of Abu Dhabi's institutional fabric, with direct working relationships across every body that shapes the emirate's economic agenda.</p>
+      <div class="stats-row">
+        <div class="mini-stat"><div class="n">12+</div><div class="l">Government bodies</div></div>
+        <div class="mini-stat"><div class="n">6</div><div class="l">Strategic authorities</div></div>
+      </div>
+    </div>
+    <div class="eco-right">
+      <div class="eb">Key Partners</div>
+      <h3>Abu Dhabi's Strategic Ecosystem</h3>
+      <div class="eco-item">
+        <div class="im"><div class="dot"></div></div>
+        <div><div class="name">Abu Dhabi Dept. of Economic Development</div><div class="desc">Primary authority for economic planning, licensing, and business registration</div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="eco-item">
+        <div class="im"><div class="dot"></div></div>
+        <div><div class="name">Abu Dhabi Investment Office</div><div class="desc">Foreign direct investment attraction and facilitation</div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="eco-item">
+        <div class="im"><div class="dot"></div></div>
+        <div><div class="name">Khalifa Fund for Enterprise Development</div><div class="desc">SME financing and national entrepreneurship support</div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="eco-item">
+        <div class="im"><div class="dot"></div></div>
+        <div><div class="name">Hub71</div><div class="desc">Abu Dhabi's global tech ecosystem and startup platform</div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="eco-item">
+        <div class="im"><div class="dot"></div></div>
+        <div><div class="name">Abu Dhabi Global Market</div><div class="desc">International financial centre and regulatory free zone</div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="eco-item">
+        <div class="im"><div class="dot"></div></div>
+        <div><div class="name">Federal Competitiveness &amp; Statistics Centre</div><div class="desc">National data and competitiveness benchmarking</div></div>
+        <span class="arr">→</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AFFILIATES -->
+<section class="affiliates"><div class="wrap"><div class="aff-inner">
+  <div>
+    <div class="eb">ADCCI Network</div>
+    <div class="h2">Our Affiliates</div>
+    <p style="color:var(--muted);font-size:16px;line-height:1.55;margin-top:16px;max-width:36ch">Specialist bodies under the ADCCI umbrella, each serving a distinct segment of Abu Dhabi's private sector.</p>
+  </div>
+  <div class="aff-grid">
+    <div class="aff-card"><div class="mark"><div class="dot"></div></div><h4>arbitrateAD</h4><p>International arbitration and dispute resolution</p></div>
+    <div class="aff-card"><div class="mark"><div class="dot"></div></div><h4>SKEA</h4><p>Sheikh Khalifa Excellence Award</p></div>
+    <div class="aff-card"><div class="mark"><div class="dot"></div></div><h4>ADYBC</h4><p>Young business leaders programme</p></div>
+    <div class="aff-card"><div class="mark"><div class="dot"></div></div><h4>ADBWC</h4><p>Abu Dhabi Business Women's Council</p></div>
+    <div class="aff-card"><div class="mark"><div class="dot"></div></div><h4>EFA</h4><p>Emirates Facilitators Association</p></div>
+    <div class="aff-card"><div class="mark"><div class="dot"></div></div><h4>ADSM &amp; UAE Academy</h4><p>Business education and professional development</p></div>
+  </div>
+</div></div></section>
+
+<!-- CLOSE -->
+<section class="close-wrap"><div class="wrap"><div class="close">
+  <div>
+    <div class="eb">Grow Together</div>
+    <h2>Expand through ADCCI's global network</h2>
+    <p>Whether you are seeking market access, institutional partnerships, or bilateral business introductions, ADCCI's network opens doors across five continents. Get in touch to explore how your organisation can engage.</p>
+  </div>
+  <div class="btns">
+    <a class="b1" href="#">Contact Us</a>
+    <a class="b2" href="#">Become a Member <span class="ar">→</span></a>
+  </div>
+</div></div></section>
