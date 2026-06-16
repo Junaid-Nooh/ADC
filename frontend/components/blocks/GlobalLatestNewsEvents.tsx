@@ -42,6 +42,8 @@ export default async function GlobalLatestNewsEvents({
       nextAriaLabel={t('carousel.next')}
       viewAllHref={viewAllHref}
       viewAllLabel={viewAllLabel}
+      showCrosshair={false}
+      fullHeight={false}
       items={Array.from({ length: ITEM_COUNT }, (_, i) => ({
         type: t(`latestEvents.item${i}Type`),
         title: t(`latestEvents.item${i}Title`),
