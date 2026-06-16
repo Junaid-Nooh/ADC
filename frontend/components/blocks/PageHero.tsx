@@ -148,16 +148,14 @@ export default function PageHero({
   const reduced = useReducedMotion();
   const isPanel = !!panel;
   const isFull = size === 'full';
-  // A standard (non-panel) md hero is deliberately quiet: title + description only —
-  // no eyebrow, no crosshair, no star, no vertical/horizontal lines. This is enforced
-  // at the primitive so every md hero across the site stays consistent.
+  // Standard md heroes suppress the crosshair/lines — not the eyebrow or body.
   const isStandardMd = !isPanel && size === 'md';
   // Full heroes always carry the complete star-motif crosshair — vertical +
   // horizontal tracks, animated beams and the star — so the pattern reads
   // consistently wherever a full hero is used. Standard heroes keep the opt-in.
   const hasCrosshair = isStandardMd ? false : (showCrosshair ?? (isFull || !!videoSrc));
   const showVerticalLine = isPanel || crosshairVertical || isFull;
-  const showEyebrow = !!eyebrow && !isStandardMd;
+  const showEyebrow = !!eyebrow;
 
   const noMotion = { hidden: {}, visible: {} };
 

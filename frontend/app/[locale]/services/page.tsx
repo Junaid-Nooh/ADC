@@ -83,10 +83,13 @@ export default async function ServicesPage({
       <Navbar />
 
       <PageHero
-        size="full"
+        eyebrow={t('hero.eyebrow')}
         title={t('hero.title')}
+        body={t('hero.body')}
+        size="full"
         imageSrc="/images/home/services-bg.png"
         imageLabel={t('hero.title')}
+        locale={locale}
       />
 
       {/* Post-hero: bg-surface + z-[20] paints over the global line track (depth rule). */}

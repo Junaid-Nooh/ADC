@@ -67,14 +67,18 @@ export default function ChairmanMessageSection({
             <p className="text-body-lg text-foreground">{greeting}</p>
 
             <div className="flex flex-col gap-6">
-              <AnimatedParagraph
-                text={body}
-                className="text-body-lg font-light text-foreground-muted"
-              />
+              {body.split('\n\n').map((para, i) => (
+                <AnimatedParagraph
+                  key={i}
+                  text={para}
+                  startDelay={i * 0.3}
+                  className="text-body-lg font-light text-foreground-muted"
+                />
+              ))}
               {highlight && (
                 <AnimatedParagraph
                   text={highlight}
-                  startDelay={0.1}
+                  startDelay={body.split('\n\n').length * 0.3}
                   className="text-body-lg font-light text-foreground-muted"
                 />
               )}
@@ -87,7 +91,7 @@ export default function ChairmanMessageSection({
             )}
           </div>
 
-          <div className="flex justify-between flex-wrap mt-8">
+          <div className="border-t border-divider/60 pt-6 mt-8 flex justify-between flex-wrap">
             <p className="text-display-3 font-medium text-foreground mb-1">
               {name}
             </p>

@@ -3,8 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/blocks/PageHero";
 import ChairmanMessageSection from "@/components/blocks/ChairmanMessageSection";
-import AboutPageVisionComponent from "@/components/blocks/AboutPageVisionComponent";
-import OurJourneySection from "@/components/blocks/OurJourneySection";
+import VisionMissionPanel from "@/components/blocks/VisionMissionPanel";
+import KeyStrengthsSection from "@/components/blocks/KeyStrengthsSection";
 import LeadershipGrid from "@/components/blocks/LeadershipGrid";
 import GlobalLineTrack from "@/components/GlobalLineTrack";
 import GlobalLineBeam from "@/components/GlobalLineBeam";
@@ -101,9 +101,11 @@ export default async function AboutPage({ params }: Props) {
 
       {/* Hero */}
       <PageHero
+        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
+        body={t("hero.body")}
         size="full"
-        imageLabel="Abu Dhabi Chamber — About"
+        imageLabel={t("hero.imageLabel")}
         imageSrc="/images/about/about-page-bg.png"
         showCrosshair
         locale={locale}
@@ -127,21 +129,37 @@ export default async function AboutPage({ params }: Props) {
         imageSrc="/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png"
       />
 
-      {/* Vision */}
-      <AboutPageVisionComponent
-        eyebrow={t("vision.eyebrow")}
-        body={t("vision.body")}
+      {/* Vision / Mission / Values */}
+      <VisionMissionPanel
+        eyebrow={t("vmPanel.eyebrow")}
+        visionLabel={t("vmPanel.visionLabel")}
+        missionLabel={t("vmPanel.missionLabel")}
+        valuesLabel={t("vmPanel.valuesLabel")}
+        vision={{ title: t("vmPanel.visionTitle"), body: t("vmPanel.visionBody") }}
+        mission={{ title: t("vmPanel.missionTitle"), body: t("vmPanel.missionBody") }}
+        values={{
+          intro: t("vmPanel.valuesIntro"),
+          items: [
+            { label: t("vmPanel.v0Label"), body: t("vmPanel.v0Body") },
+            { label: t("vmPanel.v1Label"), body: t("vmPanel.v1Body") },
+            { label: t("vmPanel.v2Label"), body: t("vmPanel.v2Body") },
+            { label: t("vmPanel.v3Label"), body: t("vmPanel.v3Body") },
+          ],
+        }}
         bgImage="/images/about/about-vision.png"
-        contentBgImage="/images/about/about-vision-content-bg.png"
       />
 
-      {/* Our Journey */}
-      <OurJourneySection
-        eyebrow={t("journey.eyebrow")}
-        title={t("journey.title")}
-        body={t("journey.body")}
-        image1Src="/images/about/about-page-02.png"
-        image2Src="/images/arbitrateAD/arbitrate-about-2.png"
+      {/* Strategic Objectives */}
+      <KeyStrengthsSection
+        eyebrow={t("objectives.eyebrow")}
+        title={t("objectives.title")}
+        items={[
+          { title: t("objectives.i0Title"), body: t("objectives.i0Body"), image: "/images/about/about-page-01.png" },
+          { title: t("objectives.i1Title"), body: t("objectives.i1Body"), image: "/images/about/about-page-02.png" },
+          { title: t("objectives.i2Title"), body: t("objectives.i2Body"), image: "/images/about/about-vision.png" },
+          { title: t("objectives.i3Title"), body: t("objectives.i3Body"), image: "/images/arbitrateAD/arbitrate-about-1.png" },
+          { title: t("objectives.i4Title"), body: t("objectives.i4Body"), image: "/images/arbitrateAD/arbitrate-about-2.png" },
+        ]}
       />
 
       {/* Leadership */}

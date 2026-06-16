@@ -512,8 +512,8 @@
     "hero": {
       "eyebrow": "[TRANSLATE] About Us",
       "imageLabel": "[TRANSLATE] Abu Dhabi Chamber — About",
-      "title": "[TRANSLATE] The Abu Dhabi Chamber serves as an advocate, delivering the private sector's present and future aspirations to the concerned authorities",
-      "body": "[TRANSLATE] Since 1969, Abu Dhabi Chamber has been the institutional voice of the emirate's private sector — connecting businesses to policy, markets, and capability."
+      "title": "[TRANSLATE] 55 Years In. And Just Getting Started.",
+      "body": "[TRANSLATE] Abu Dhabi Chamber has been the private sector's most trusted institution since 1969. The policies shaped. The businesses backed. The economy built. This is what five decades of purpose looks like."
     },
     "history": {
       "eyebrow": "[TRANSLATE] Our Story",
@@ -549,7 +549,7 @@
     },
     "network": {
       "eyebrow": "[TRANSLATE] Our Network",
-      "title": "[TRANSLATE] Stronger Together",
+      "title": "[TRANSLATE] Our Network Is Yours.",
       "body": "[TRANSLATE] Seven affiliated institutions — each a specialist in their domain. Together, covering every dimension of Abu Dhabi's business landscape.",
       "cta": "[TRANSLATE] Explore All Affiliates →",
       "aff0Name": "[TRANSLATE] ArbitrateAD",
@@ -567,28 +567,28 @@
       "servicesCta": "[TRANSLATE] Explore Services →"
     },
     "intro": {
-      "body1": "[TRANSLATE] Abu Dhabi Chamber is committed to supporting the growth of the business sector and promoting its competitiveness — introducing forward-thinking initiatives and services that align with the highest international standards to meet the evolving needs of the private sector.",
-      "body2": "[TRANSLATE] The Chamber plays a central role in advancing economic collaboration, promoting trade exchange, and attracting foreign direct investment — guided by an ambitious vision that adapts to global shifts and contributes to building a sustainable, knowledge-based economy in Abu Dhabi."
+      "body1": "[TRANSLATE] Abu Dhabi Chamber has been the private sector's most trusted institution since 1969.",
+      "body2": "[TRANSLATE] The policies shaped. The businesses backed. The economy built. This is what five decades of purpose looks like."
     },
     "chairman": {
       "eyebrow": "[TRANSLATE] From Our Chairman",
       "greeting": "[TRANSLATE] Members and Partners of the Abu Dhabi Chamber of Commerce and Industry,",
-      "body": "[TRANSLATE] In line with our role in orchestrating efforts and initiatives to empower the private sector in Abu Dhabi, we remain committed to build on the achievements of the Abu Dhabi Chamber of Commerce and Industry (ADCCI) during its journey, which began in 1969, and reinforce its position and contributions to socio-economic development.",
-      "highlight": "[TRANSLATE] Reflecting our role as the voice of the private sector, we are proactively developing plans to enable our members enhance their resilience and adapt to mega shifts and challenges in the global economic and business landscape.",
+      "body": "[TRANSLATE] Abu Dhabi Chamber has, since its establishment in 1969, served as the institutional cornerstone of the emirate's private sector: advocating for business, shaping economic policy, and building the foundations upon which a generation of enterprise has flourished. That responsibility remains as consequential today as it has ever been.\n\nThe global economy is undergoing a period of profound structural transformation. Supply chains are being redrawn, technologies are redefining entire industries, and the expectations placed upon businesses – by markets, by governments, and by society – are evolving at pace and scale. It is precisely in this environment that the Chamber's role becomes most critical: to ensure that Abu Dhabi's private sector is not merely responsive to change, but strategically positioned to lead it.\n\nTo that end, we are deepening our engagement across three strategic priorities. First, the cultivation of cross-border partnerships that extend the reach and influence of our members into new markets and new opportunities. Second, the active championing of policies that create the conditions for sustainable growth, developed in close consultation with the businesses they are designed to serve. And third, the delivery of rigorous economic intelligence that enables our members to make decisions with clarity and confidence.\n\nUnderpinning all of this is our commitment to innovation and entrepreneurship as the engines of Abu Dhabi's long-term prosperity. We are supporting businesses in their transition towards more digitally advanced, more sustainable, and more resilient operating models, aligned with the emirate's vision for a diversified and future-ready economy.\n\nThe Abu Dhabi Chamber enters this period from a position of considerable institutional strength. Our membership base, our affiliate network, and our international partnerships provide a platform that few comparable bodies in the region can match. It is a platform we intend to deploy with ambition and purpose.\n\nWe look forward to working alongside our members, partners, and the wider business community as we pursue the shared objective of cementing Abu Dhabi's standing as one of the world's foremost destinations for talent, investment, and enterprise.",
+      "highlight": "[TRANSLATE] Abu Dhabi's private sector is the engine of our economic diversification. The Chamber's role is to ensure that every business, of every size, has the conditions, connections, and capabilities to succeed.",
       "name": "Ahmed Jasim Al Zaabi",
       "role": "[TRANSLATE] Chairman of the Abu Dhabi Chamber of Commerce and Industry",
       "readMoreCta": "[TRANSLATE] Read Full Message",
-      "title": "[TRANSLATE] From Our Chairman"
+      "title": "[TRANSLATE] Every Business. Every Size. Every Ambition."
     },
     "journey": {
       "eyebrow": "[TRANSLATE] Our Journey",
-      "title": "[TRANSLATE] Serving the Business Community Since 1969",
-      "body": "[TRANSLATE] The Abu Dhabi Chamber stands as a testament to the visions of the late Sheikh Zayed, embodying his legacy and aspirations for a prosperous future.\n\nSince its establishment in 1969, the Chamber has been able to position itself as the voice of the private sector, playing a crucial role in drawing policies and strategies that have promoted the business environment, and its instrumental role in supporting the growth of the private sector and bolstering its competitiveness globally."
+      "title": "[TRANSLATE] Built On A Founding Vision. Still Building.",
+      "body": "[TRANSLATE] 1969. The late Sheikh Zayed bin Sultan Al Nahyan set out to build not just a nation, but an economy fit to sustain it. An economy built on self-determination, private sector vitality, and a prosperity built to endure across generations. The Abu Dhabi Chamber was part of that plan from the beginning. Five decades on, it still is.\n\nFor more than five decades, the Chamber has been the authoritative voice of Abu Dhabi's business community. Shaping policy. Setting regulatory frameworks. Fighting for the conditions in which enterprise can do what it does best: grow, compete, and create.\n\nThe mandate has not narrowed with time. It has only expanded. Today, the Chamber drives sustainable business growth, raises institutional standards, and helps build the kind of economy that does not just perform today but compounds over decades. Innovative. Diversified. Built for resilience."
     },
     "board": {
       "eyebrow": "[TRANSLATE] Leadership",
-      "title": "[TRANSLATE] Fueled by Conviction",
-      "body": "[TRANSLATE] Our leadership brings together Abu Dhabi's most experienced business minds — united by a shared commitment to champion the private sector, shape economic policy, and build the institutions that will define the emirate's next chapter.",
+      "title": "[TRANSLATE] Vision At The Top. Execution At Every Level.",
+      "body": "[TRANSLATE] Guided by the vision of His Highness Sheikh Mohamed bin Zayed Al Nahyan, the Chamber's Board sets a private sector agenda comprehensively aligned with Abu Dhabi's national priorities. Strategy without execution is just intention — the Executive Leadership Team converts the Board's direction into programmes, services, and outcomes that members experience every day. Accurately, consistently, at scale.",
       "leadershipLabel": "[TRANSLATE] Leadership",
       "boardLabel": "[TRANSLATE] Board Members",
       "viewProfile": "[TRANSLATE] View Profile",
@@ -618,13 +618,46 @@
     "vision": {
       "eyebrow": "[TRANSLATE] Our Vision",
       "body": "[TRANSLATE] To be the leading force advocating and cultivating a thriving and connected business community."
+    },
+    "vmPanel": {
+      "eyebrow": "[TRANSLATE] What We Stand For",
+      "visionLabel": "[TRANSLATE] Our Vision",
+      "missionLabel": "[TRANSLATE] Our Mission",
+      "valuesLabel": "[TRANSLATE] Our Values",
+      "visionTitle": "[TRANSLATE] To be the leading force advocating and cultivating a thriving and connected business community.",
+      "visionBody": "[TRANSLATE] The Chamber advocates for Abu Dhabi's private sector at home and internationally — creating the conditions in which businesses can thrive for the long term.",
+      "missionTitle": "[TRANSLATE] To facilitate business growth by acting as the voice of business challenges — involving companies in policymaking, and enabling access to wider markets and best-in-class capabilities.",
+      "missionBody": "[TRANSLATE] From policy advocacy to market access and international partnerships, we give our members the tools, intelligence, and connections to grow, compete, and lead.",
+      "valuesIntro": "[TRANSLATE] Not just words on the wall.",
+      "v0Label": "[TRANSLATE] Teamwork",
+      "v0Body": "[TRANSLATE] No single team builds an economy. The Chamber works as one — pooling expertise, aligning capabilities, and moving in concert towards a single objective: the sustained prosperity of Abu Dhabi's private sector.",
+      "v1Label": "[TRANSLATE] Creativity & Innovation",
+      "v1Body": "[TRANSLATE] The expected answer is rarely the right one. We challenge convention and build the space for bold thinking to become real solutions. Standing still is not an option. Neither is aiming small.",
+      "v2Label": "[TRANSLATE] Empowerment",
+      "v2Body": "[TRANSLATE] We are not here to do business for you. We are here to make sure you can do it better, faster, and further than before. Equipped with the right tools, our members don't just compete — they lead.",
+      "v3Label": "[TRANSLATE] Customer Satisfaction",
+      "v3Body": "[TRANSLATE] Every business that walks through our door deserves a response worthy of their trust. No bureaucracy. No delays. Just expert service, delivered to the standard Abu Dhabi's private sector has every right to expect."
+    },
+    "objectives": {
+      "eyebrow": "[TRANSLATE] Strategic Objectives",
+      "title": "[TRANSLATE] Five Objectives. One Direction.",
+      "i0Title": "[TRANSLATE] Represent & Influence",
+      "i0Body": "[TRANSLATE] Policy made without the private sector's voice misses the mark. The Chamber is in the room: at every table where regulation is written, legislation is shaped, and the rules of commerce are set. Your challenges become the agenda. Your ambitions become the plan.",
+      "i1Title": "[TRANSLATE] Connect & Promote",
+      "i1Body": "[TRANSLATE] Abu Dhabi's greatest commercial asset is its connectivity. We extend that reach on behalf of our members: building relationships, opening markets, and forging partnerships that no single business could access alone. Locally grounded. Globally oriented.",
+      "i2Title": "[TRANSLATE] Drive Operational Excellence",
+      "i2Body": "[TRANSLATE] Competitive advantage is built, not inherited. We give businesses the frameworks, benchmarks, and expertise to raise their performance and stay on top. Because in the markets Abu Dhabi competes in, good enough never is.",
+      "i3Title": "[TRANSLATE] Enable Innovation & Sustainability",
+      "i3Body": "[TRANSLATE] Digital transformation. The green economy. AI adoption. These are not trending buzzwords — they are current requirements. The Chamber helps businesses make the transition on their terms: with clarity, with support, and without being left behind.",
+      "i4Title": "[TRANSLATE] Deliver Member Value",
+      "i4Body": "[TRANSLATE] 150,000+ businesses trust the Chamber. That number is not a statistic — it is a responsibility. Every programme, service, and engagement exists to earn that trust and turn it into something tangible. If it does not deliver, it does not belong."
     }
   },
   "ourHistory": {
     "hero": {
       "eyebrow": "[TRANSLATE] Our Heritage",
-      "title": "[TRANSLATE] The Story of Abu Dhabi Chamber",
-      "body": "[TRANSLATE] From a founding mandate to represent trade interests to today's integrated business ecosystem — five decades of purpose."
+      "title": "[TRANSLATE] Built On A Founding Vision. Still Building.",
+      "body": "[TRANSLATE] 1969. The late Sheikh Zayed bin Sultan Al Nahyan set out to build not just a nation, but an economy fit to sustain it. An economy built on self-determination, private sector vitality, and a prosperity built to endure across generations. The Abu Dhabi Chamber was part of that plan from the beginning. Five decades on, it still is."
     },
     "intro": {
       "eyebrow": "[TRANSLATE] How It Began",
@@ -693,7 +726,7 @@
     "pendingLabel": "[TRANSLATE] To be announced",
     "hero": {
       "eyebrow": "[TRANSLATE] Our Leadership",
-      "title": "[TRANSLATE] Guided by Vision. Driven by Purpose.",
+      "title": "[TRANSLATE] Vision At The Top. Execution At Every Level.",
       "body": "[TRANSLATE] Guided by the vision of His Highness Sheikh Mohamed bin Zayed Al Nahyan, the Chamber's Board is driving forward a private sector agenda aligned with national priorities."
     },
     "board": {
@@ -707,8 +740,36 @@
       "m1Role": "[TRANSLATE] First Vice Chairman",
       "m2Name": "[TRANSLATE] H.E Shamis Ali Khalfan Al Dhaheri",
       "m2Role": "[TRANSLATE] Second Vice Chairman",
-      "m3Role": "[TRANSLATE] Board Member",
-      "m4Role": "[TRANSLATE] Board Member"
+      "m3Role": "[TRANSLATE] Treasurer",
+      "m4Role": "[TRANSLATE] Vice-Treasurer",
+      "m3Name": "[TRANSLATE] Masood Rahma Al Masaood",
+      "m4Name": "[TRANSLATE] Humaid Matar Al Dhaheri",
+      "m5Name": "[TRANSLATE] Badr Al-Olama",
+      "m5Role": "[TRANSLATE] Board Member",
+      "m6Name": "[TRANSLATE] Khaled Abdul Karim Al Fahim",
+      "m6Role": "[TRANSLATE] Board Member",
+      "m7Name": "[TRANSLATE] Amer Fayez Kakish",
+      "m7Role": "[TRANSLATE] Board Member",
+      "m8Name": "[TRANSLATE] Yussuf Ali Musalim Abdul Kader",
+      "m8Role": "[TRANSLATE] Board Member",
+      "m9Name": "[TRANSLATE] Marwa Abdulla Jumaa Al Mansoori",
+      "m9Role": "[TRANSLATE] Board Member",
+      "m10Name": "[TRANSLATE] Syed Basar Shueb",
+      "m10Role": "[TRANSLATE] Board Member",
+      "m11Name": "[TRANSLATE] Noor Altamimi",
+      "m11Role": "[TRANSLATE] Board Member",
+      "m12Name": "[TRANSLATE] Karl Magnus Olsson",
+      "m12Role": "[TRANSLATE] Board Member",
+      "m13Name": "[TRANSLATE] Khalid Mehdar bin Hadi",
+      "m13Role": "[TRANSLATE] Board Member",
+      "m14Name": "[TRANSLATE] Antonoaldo Grangeon Trancoso Neves",
+      "m14Role": "[TRANSLATE] Board Member",
+      "m15Name": "[TRANSLATE] Ahmad Al Mosa",
+      "m15Role": "[TRANSLATE] Board Member",
+      "m16Name": "[TRANSLATE] Tarek Abdulaziz Sultan Al Essa",
+      "m16Role": "[TRANSLATE] Board Member",
+      "m17Name": "[TRANSLATE] Low Ping",
+      "m17Role": "[TRANSLATE] Board Member"
     },
     "executive": {
       "eyebrow": "[TRANSLATE] Executive Team",
@@ -887,8 +948,8 @@
   "partners": {
     "hero": {
       "eyebrow": "[TRANSLATE] Our Partners",
-      "title": "[TRANSLATE] Built on Strategic Partnerships",
-      "body": "[TRANSLATE] ADCCI's global reach is built on formal partnerships with chambers, trade bodies, and government institutions across the world."
+      "title": "[TRANSLATE] Our Network Is Yours.",
+      "body": "[TRANSLATE] Through partnerships with government entities, international chambers, financial institutions, and global trade organisations, we have built a network that reaches further than any single institution can. When you join the Chamber, you plug into all of it."
     },
     "intro": {
       "body1": "[TRANSLATE] ADCCI's global network is built on formal partnerships with government entities, international chambers, financial institutions, and trade organisations across the world.",
@@ -977,7 +1038,8 @@
       "eyebrow": "[TRANSLATE] Grow Together",
       "title": "[TRANSLATE] Expand Through ADCCI's Global Network",
       "body": "[TRANSLATE] Whether you are seeking market access, institutional partnerships, or bilateral business introductions — ADCCI's network opens doors across five continents. Get in touch to explore how your organisation can engage.",
-      "cta": "[TRANSLATE] Contact Us"
+      "cta": "[TRANSLATE] Contact Us",
+      "backCta": "[TRANSLATE] Become a Member"
     },
     "cta": {
       "title": "[TRANSLATE] Partner with ADCCI",
@@ -990,7 +1052,8 @@
   "services": {
     "hero": {
       "eyebrow": "[TRANSLATE] What We Offer",
-      "title": "[TRANSLATE] Services that power Abu Dhabi's private sector — from trade documentation to advisory."
+      "title": "[TRANSLATE] Services that power Abu Dhabi's private sector — from trade documentation to advisory.",
+      "body": "[TRANSLATE] From certifications and attestations to legal advisory and economic intelligence — everything your business needs to operate and grow in Abu Dhabi, in one place."
     },
     "catalogue": {
       "eyebrow": "[TRANSLATE] Our Services",

@@ -3,13 +3,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/blocks/PageHero";
 import ChairmanMessageSection from "@/components/blocks/ChairmanMessageSection";
-import AboutPageVisionComponent from "@/components/blocks/AboutPageVisionComponent";
-import OurJourneySection from "@/components/blocks/OurJourneySection";
-import LeadershipGrid from "@/components/blocks/LeadershipGrid";
+import EditorialPullQuoteSection from "@/components/blocks/EditorialPullQuoteSection";
+import VisionMissionPanel from "@/components/blocks/VisionMissionPanel";
+import KeyStrengthsSection from "@/components/blocks/KeyStrengthsSection";
 import GlobalLineTrack from "@/components/GlobalLineTrack";
 import GlobalLineBeam from "@/components/GlobalLineBeam";
 import { NetworkAffiliatesStrip } from "@/components/blocks";
-import TwoColumnBodySection from "@/components/blocks/TwoColumnBodySection";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -19,80 +18,6 @@ export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
 
-  const leadershipGroup = {
-    id: "leadership",
-    label: t("board.leadershipLabel"),
-    people: [
-      {
-        id: "m0",
-        name: t("board.m0Name"),
-        role: t("board.m0Role"),
-        href: `/${locale}/explore/leadership`,
-        imageSrc:
-          "/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png",
-      },
-      {
-        id: "m1",
-        name: t("board.m1Name"),
-        role: t("board.m1Role"),
-        href: `/${locale}/explore/leadership`,
-        imageSrc:
-          "/images/arbitrateAD/leadership/leadership-ali-saeed-al-dhaheri-35bc12.png",
-      },
-      {
-        id: "m2",
-        name: t("board.m2Name"),
-        role: t("board.m2Role"),
-        href: `/${locale}/explore/leadership`,
-        imageSrc:
-          "/images/arbitrateAD/leadership/leadership-shamis-ali-al-dhaheri-35bc12.png",
-      },
-    ],
-  };
-
-  const boardGroup = {
-    id: "board",
-    label: t("board.boardLabel"),
-    people: [
-      {
-        id: "m3",
-        name: t("board.m3Name"),
-        role: t("board.m3Role"),
-        href: `/${locale}/explore/leadership`,
-      },
-      {
-        id: "m4",
-        name: t("board.m4Name"),
-        role: t("board.m4Role"),
-        href: `/${locale}/explore/leadership`,
-      },
-      {
-        id: "m5",
-        name: t("board.m5Name"),
-        role: t("board.m5Role"),
-        href: `/${locale}/explore/leadership`,
-      },
-      {
-        id: "m6",
-        name: t("board.m6Name"),
-        role: t("board.m6Role"),
-        href: `/${locale}/explore/leadership`,
-      },
-      {
-        id: "m7",
-        name: t("board.m7Name"),
-        role: t("board.m7Role"),
-        href: `/${locale}/explore/leadership`,
-      },
-      {
-        id: "m8",
-        name: t("board.m8Name"),
-        role: t("board.m8Role"),
-        href: `/${locale}/explore/leadership`,
-      },
-    ],
-  };
-
   return (
     <div className="relative overflow-x-clip">
       <GlobalLineTrack />
@@ -101,7 +26,9 @@ export default async function AboutPage({ params }: Props) {
 
       {/* Hero */}
       <PageHero
+        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
+        body={t("hero.body")}
         size="full"
         imageLabel={t("hero.imageLabel")}
         imageSrc="/images/about/about-page-bg.png"
@@ -112,8 +39,12 @@ export default async function AboutPage({ params }: Props) {
       {/* Post-hero: bg-surface + z-[20] makes this layer opaque, covering the global line (z-[15]) */}
       <div className="relative z-[20] bg-surface">
 
-      {/* Intro — animated two-column body text */}
-      <TwoColumnBodySection body1={t("intro.body1")} body2={t("intro.body2")} />
+      {/* Chairman pull quote — single focused line before the full letter */}
+      <EditorialPullQuoteSection
+        quote={t("chairman.highlight")}
+        name={t("chairman.name")}
+        role={t("chairman.role")}
+      />
 
       {/* From Our Chairman */}
       <ChairmanMessageSection
@@ -127,32 +58,37 @@ export default async function AboutPage({ params }: Props) {
         imageSrc="/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png"
       />
 
-      {/* Vision */}
-      <AboutPageVisionComponent
-        eyebrow={t("vision.eyebrow")}
-        body={t("vision.body")}
-        bgImage="/images/about/about-vision.png"
-        contentBgImage="/images/about/about-vision-content-bg.png"
-      />
-
-      {/* Our Journey */}
-      <OurJourneySection
-        eyebrow={t("journey.eyebrow")}
-        title={t("journey.title")}
-        body={t("journey.body")}
-        image1Src="/images/about/about-page-02.png"
-        image2Src="/images/arbitrateAD/arbitrate-about-2.png"
-      />
-
-      {/* Leadership */}
-      <LeadershipGrid
-        header={{
-          eyebrow: t("board.eyebrow"),
-          title: t("board.title"),
-          body: t("board.body"),
+      {/* Vision / Mission / Values */}
+      <VisionMissionPanel
+        eyebrow={t("vmPanel.eyebrow")}
+        visionLabel={t("vmPanel.visionLabel")}
+        missionLabel={t("vmPanel.missionLabel")}
+        valuesLabel={t("vmPanel.valuesLabel")}
+        vision={{ title: t("vmPanel.visionTitle"), body: t("vmPanel.visionBody") }}
+        mission={{ title: t("vmPanel.missionTitle"), body: t("vmPanel.missionBody") }}
+        values={{
+          intro: t("vmPanel.valuesIntro"),
+          items: [
+            { label: t("vmPanel.v0Label"), body: t("vmPanel.v0Body") },
+            { label: t("vmPanel.v1Label"), body: t("vmPanel.v1Body") },
+            { label: t("vmPanel.v2Label"), body: t("vmPanel.v2Body") },
+            { label: t("vmPanel.v3Label"), body: t("vmPanel.v3Body") },
+          ],
         }}
-        groups={[leadershipGroup, boardGroup]}
-        ctaLabel={t("board.viewProfile")}
+        bgImage="/images/about/about-vision.png"
+      />
+
+      {/* Strategic Objectives */}
+      <KeyStrengthsSection
+        eyebrow={t("objectives.eyebrow")}
+        title={t("objectives.title")}
+        items={[
+          { title: t("objectives.i0Title"), body: t("objectives.i0Body"), image: "/images/about/about-page-01.png" },
+          { title: t("objectives.i1Title"), body: t("objectives.i1Body"), image: "/images/about/about-page-02.png" },
+          { title: t("objectives.i2Title"), body: t("objectives.i2Body"), image: "/images/about/about-vision.png" },
+          { title: t("objectives.i3Title"), body: t("objectives.i3Body"), image: "/images/arbitrateAD/arbitrate-about-1.png" },
+          { title: t("objectives.i4Title"), body: t("objectives.i4Body"), image: "/images/arbitrateAD/arbitrate-about-2.png" },
+        ]}
       />
 
       {/* Affiliates & Partners */}

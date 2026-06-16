@@ -33,24 +33,110 @@ export default async function LeadershipPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'leadership' });
 
   // Board directors (beyond the Chairman) — peer grid below the Chairman feature.
-  // PREVIEW DATA: m1/m2 are the two confirmed Vice Chairmen (real photos); the trailing
-  // entries have a role but no name, so they render as elegant "appointee pending"
-  // placeholder cards. Confirm the full roster + photos before launch (HUMAN-TASKS.md).
+  // Full roster sourced from abudhabichamber.ae/en/who-we-are/board-of-directors (2024).
   const boardDirectors: { id: string; name?: string; role: string; imageSrc?: string }[] = [
     {
       id: 'm1',
       name: t('board.m1Name'),
       role: t('board.m1Role'),
-      imageSrc: '/images/arbitrateAD/leadership/leadership-ali-saeed-al-dhaheri-35bc12.png',
+      imageSrc: '/images/leadership/board/ali-aldhaheri.jpg',
     },
     {
       id: 'm2',
       name: t('board.m2Name'),
       role: t('board.m2Role'),
-      imageSrc: '/images/arbitrateAD/leadership/leadership-shamis-ali-al-dhaheri-35bc12.png',
+      imageSrc: '/images/leadership/board/shams-aldhaheri.jpg',
     },
-    { id: 'm3', role: t('board.m3Role') },
-    { id: 'm4', role: t('board.m4Role') },
+    {
+      id: 'm3',
+      name: t('board.m3Name'),
+      role: t('board.m3Role'),
+      imageSrc: '/images/leadership/board/masood-almasood.jpg',
+    },
+    {
+      id: 'm4',
+      name: t('board.m4Name'),
+      role: t('board.m4Role'),
+      imageSrc: '/images/leadership/board/humaid-al-dhaheri.jpg',
+    },
+    {
+      id: 'm5',
+      name: t('board.m5Name'),
+      role: t('board.m5Role'),
+      imageSrc: '/images/leadership/board/badr-alolama.jpg',
+    },
+    {
+      id: 'm6',
+      name: t('board.m6Name'),
+      role: t('board.m6Role'),
+      imageSrc: '/images/leadership/board/khaled-alfahim.jpg',
+    },
+    {
+      id: 'm7',
+      name: t('board.m7Name'),
+      role: t('board.m7Role'),
+      imageSrc: '/images/leadership/board/amer-kakish.jpg',
+    },
+    {
+      id: 'm8',
+      name: t('board.m8Name'),
+      role: t('board.m8Role'),
+      imageSrc: '/images/leadership/board/yussuf-ali.jpg',
+    },
+    {
+      id: 'm9',
+      name: t('board.m9Name'),
+      role: t('board.m9Role'),
+      imageSrc: '/images/leadership/board/marwa-almansoori.jpg',
+    },
+    {
+      id: 'm10',
+      name: t('board.m10Name'),
+      role: t('board.m10Role'),
+      imageSrc: '/images/leadership/board/syed-shueb.jpg',
+    },
+    {
+      id: 'm11',
+      name: t('board.m11Name'),
+      role: t('board.m11Role'),
+      imageSrc: '/images/leadership/board/noor-altamimi.jpg',
+    },
+    {
+      id: 'm12',
+      name: t('board.m12Name'),
+      role: t('board.m12Role'),
+      imageSrc: '/images/leadership/board/karl-magnus.jpg',
+    },
+    {
+      id: 'm13',
+      name: t('board.m13Name'),
+      role: t('board.m13Role'),
+      imageSrc: '/images/leadership/board/khalid-bin-hadi.jpg',
+    },
+    {
+      id: 'm14',
+      name: t('board.m14Name'),
+      role: t('board.m14Role'),
+      imageSrc: '/images/leadership/board/antonoaldo-neves.jpg',
+    },
+    {
+      id: 'm15',
+      name: t('board.m15Name'),
+      role: t('board.m15Role'),
+      imageSrc: '/images/leadership/board/ahmad-almosa.jpg',
+    },
+    {
+      id: 'm16',
+      name: t('board.m16Name'),
+      role: t('board.m16Role'),
+      imageSrc: '/images/leadership/board/tarek-sultan.jpg',
+    },
+    {
+      id: 'm17',
+      name: t('board.m17Name'),
+      role: t('board.m17Role'),
+      imageSrc: '/images/leadership/board/low-ping.jpg',
+    },
   ];
 
   // Executive: rendered as portfolio cards via the site-standard LeadershipGrid (same
@@ -103,12 +189,11 @@ export default async function LeadershipPage({ params }: Props) {
         role={t('board.chairmanRole')}
         body={t('board.body')}
         imageSrc="/images/arbitrateAD/leadership/leadership-ahmed-jasim-al-zaabi-5021f2.png"
-        note={boardDirectors.length === 0 ? t('board.pendingNote') : undefined}
       />
       {boardDirectors.length > 0 && (
         <PeopleGrid
           ariaLabel={t('board.eyebrow')}
-          groups={[{ id: 'board-directors', label: t('board.eyebrow'), people: boardDirectors, note: t('board.pendingNote') }]}
+          groups={[{ id: 'board-directors', label: t('board.eyebrow'), people: boardDirectors }]}
           ctaLabel={t('board.viewProfile')}
           pendingLabel={t('pendingLabel')}
         />
