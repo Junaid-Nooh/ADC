@@ -38,6 +38,22 @@ Items that need a person (not Claude) to act on, with enough context that the ri
 
 ---
 
+## Home hero ask zone — content sign-off
+
+### Confirm placeholder copy for "I'm looking for" input
+- **What:** The input placeholder is currently `"information on UAE corporate tax"` (a sentence completion for the "I'm looking for …" prefix). This is a suggested value, not approved copy.
+- **Why it matters:** The placeholder sets the conversational register for the AI search feature. Content owner should confirm the final string (and provide 2–3 rotating alternatives if desired).
+- **Files:** `frontend/messages/en.json` → `home.aiSearch.searchPlaceholder`
+- **Owner:** Content lead / ADCCI communications.
+
+### Confirm Arabic prefix "أبحث عن"
+- **What:** Arabic "I'm looking for" prefix is `"أبحث عن"` — set without a native-speaker review.
+- **Why it matters:** Formal vs informal register, gender agreement, and natural phrasing must be verified for a public-facing hero.
+- **Files:** `frontend/messages/ar.json` → `home.aiSearch.prefix`
+- **Owner:** Arabic content reviewer / translator.
+
+---
+
 ## Affiliate pages — placeholder assets (feat/affiliate-pages-sprint)
 
 ### Supply per-affiliate hero background images

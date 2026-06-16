@@ -143,6 +143,19 @@
   --text-badge--font-weight: 600;
 
   /* --------------------------------------------------------------------------
+     Tracking (letter-spacing) tokens — generates tracking-* utilities.
+     Formalises the project's spacing intent as named utilities rather than
+     inline arbitrary values. The cascade-add rules below (.text-display-*)
+     auto-apply tracking when a text utility class is used; these tokens are
+     for cases where tracking must be applied independently of font-size.
+     -------------------------------------------------------------------------- */
+  --tracking-display: -0.038em;   /* display-jumbo and other large display type */
+  --tracking-tight:   -0.025em;   /* display-0 through display-1 */
+  --tracking-normal:   0em;
+  --tracking-wide:     0.04em;    /* eyebrows, uppercase labels */
+  --tracking-widest:   0.13em;    /* utility labels, badges */
+
+  /* --------------------------------------------------------------------------
      Radius
      -------------------------------------------------------------------------- */
   --radius-card: 4px;

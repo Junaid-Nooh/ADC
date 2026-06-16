@@ -11,14 +11,20 @@ interface Item {
 export interface AISearchBarProps {
   placeholder: string;
   inputLabel: string;
-  examples: Item[];
-  enterHint: string;
+  /** When provided, renders the hero prefix-mode row. */
+  prefix?: string;
+  /** Strings to cycle through in the typewriter placeholder (prefix mode only). */
+  typewriterStrings?: string[];
+  examples?: Item[];
+  enterHint?: string;
   submitLabel?: string;
 }
 
 export default function AISearchBar({
   placeholder,
   inputLabel,
+  prefix,
+  typewriterStrings,
   examples,
   enterHint,
   submitLabel,
@@ -41,6 +47,8 @@ export default function AISearchBar({
       onSubmit={handleSubmit}
       placeholder={placeholder}
       inputLabel={inputLabel}
+      prefix={prefix}
+      typewriterStrings={typewriterStrings}
       examples={examples}
       enterHint={enterHint}
       submitLabel={submitLabel}

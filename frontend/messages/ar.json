@@ -492,7 +492,12 @@
       "s2Title": "[TRANSLATE] Export delegation opens 15 new MENA partnerships."
     },
     "aiSearch": {
-      "searchPlaceholder": "[TRANSLATE] What is driving F&B licence growth in Abu Dhabi?",
+      "prefix": "أبحث عن",
+      "searchPlaceholder": "[TRANSLATE] information on UAE corporate tax",
+      "tw0": "[TRANSLATE] information on UAE corporate tax",
+      "tw1": "[TRANSLATE] the latest sector reports",
+      "tw2": "[TRANSLATE] upcoming chamber events",
+      "tw3": "[TRANSLATE] export opportunities in MENA",
       "searchAriaLabel": "[TRANSLATE] Ask the Abu Dhabi Chamber",
       "enterHint": "[TRANSLATE] to ask",
       "chip0": "[TRANSLATE] UAE corporate tax",

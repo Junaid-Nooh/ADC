@@ -305,10 +305,12 @@ export default function PageHero({
             <p className="text-body-md font-light text-surface/60 mb-4">{eyebrow}</p>
           )}
 
-          {/* Title — stagger via variant propagation through titleV → wordV */}
+          {/* Title — stagger via variant propagation through titleV → wordV.
+              Full-bleed heroes (size="full") get the jumbo display scale; standard
+              md heroes keep display-1 so the title stays proportional to the panel. */}
           <motion.h1
             variants={reduced ? noMotion : titleV}
-            className="text-display-1 text-surface mb-6"
+            className={`${isFull ? 'text-display-0 lg:text-display-jumbo' : 'text-display-1'} text-surface mb-6`}
           >
             {title.split(' ').map((word, i) => (
               <Fragment key={i}>
@@ -363,7 +365,7 @@ export default function PageHero({
           {searchBar && (
             <motion.div
               variants={reduced ? noMotion : searchBarV}
-              className="mt-8 w-full"
+              className="mt-12 w-full"
             >
               {searchBar}
             </motion.div>

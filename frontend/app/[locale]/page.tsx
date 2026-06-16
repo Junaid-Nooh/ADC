@@ -37,14 +37,15 @@ export default async function HomePage({
         locale={locale}
         searchBar={
           <AISearchBar
+            prefix={t("aiSearch.prefix")}
             placeholder={t("aiSearch.searchPlaceholder")}
             inputLabel={t("aiSearch.searchAriaLabel")}
-            enterHint={t("aiSearch.enterHint")}
             submitLabel={t("aiSearch.submitLabel")}
-            examples={[
-              { id: "c0", label: t("aiSearch.chip0") },
-              { id: "c1", label: t("aiSearch.chip1") },
-              { id: "c2", label: t("aiSearch.chip2") },
+            typewriterStrings={[
+              t("aiSearch.tw0"),
+              t("aiSearch.tw1"),
+              t("aiSearch.tw2"),
+              t("aiSearch.tw3"),
             ]}
           />
         }
