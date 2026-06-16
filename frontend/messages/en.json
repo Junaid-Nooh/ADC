@@ -945,12 +945,15 @@
       "body": "Through partnerships with government entities, international chambers, financial institutions, and global trade organisations, we have built a network that reaches further than any single institution can. When you join the Chamber, you plug into all of it."
     },
     "intro": {
+      "heading": "A network no single institution can match.",
+      "subheading": "Over five decades of bilateral agreements, formal MOUs, and institutional partnerships — spanning five continents, 23 active business councils, and a member base no single chamber can replicate.",
       "body1": "ADCCI's global network is built on formal partnerships with government entities, international chambers, financial institutions, and trade organisations across the world.",
       "body2": "When you join the Chamber, you plug into everything we are connected to. And that network is called The World."
     },
     "govPartners": {
       "eyebrow": "Government & Institutional Network",
       "title": "Abu Dhabi's Strategic Ecosystem",
+      "bodyCol": "Abu Dhabi's business landscape is shaped by a coordinated network of government agencies, free zones, and national institutions. ADCCI sits at the centre — formally linked to each.",
       "p0Name": "Abu Dhabi Department of Economic Development",
       "p0Type": "Government",
       "p0Desc": "The emirate's primary authority for economic planning, licensing, and business registration.",
@@ -982,7 +985,7 @@
       "s2Value": "1",
       "s2Desc": "Abu Dhabi Chamber representation in Warsaw, Poland",
       "s3Label": "Member Businesses",
-      "s3Value": "173K+",
+      "s3Value": "150K+",
       "s3Desc": "Connected to ADCCI's global partner network"
     },
     "network": {
@@ -1040,6 +1043,62 @@
       "memberCta": "Become a Member →",
       "partnerLabel": "Explore Partnerships",
       "memberLabel": "Become a Member"
+    },
+    "ecosystem": {
+      "miniStat0Value": "12+",
+      "miniStat0Label": "Government bodies",
+      "miniStat1Value": "6",
+      "miniStat1Label": "Strategic authorities"
+    },
+    "logoWall": {
+      "eyebrow": "Global Partners",
+      "title": "International Chambers & Trade Bodies",
+      "ariaLabel": "ADCCI partner organisations",
+      "group0Label": "Bilateral Council Partners",
+      "group0Item0Label": "German–Arab Chamber of Commerce",
+      "group0Item1Label": "British–Arab Chamber of Commerce",
+      "group0Item2Label": "US–UAE Business Council",
+      "group0Item3Label": "French–Arab Chamber of Commerce",
+      "group0Item4Label": "Japan–Arab Business Council",
+      "group0Item5Label": "India–UAE Business Council",
+      "group0Item6Label": "China–Arab Business Council",
+      "group0Item7Label": "Korea–Arab Society",
+      "group0Item8Label": "Polish–Arab Chamber of Commerce",
+      "group0Item9Label": "Singapore Business Council",
+      "group1Label": "Financial & Trade Bodies",
+      "group1Item0Label": "International Chamber of Commerce",
+      "group1Item1Label": "World Bank Group",
+      "group1Item2Label": "International Finance Corporation",
+      "group1Item3Label": "World Trade Organization",
+      "group1Item4Label": "UNCTAD",
+      "group1Item5Label": "OECD",
+      "group1Item6Label": "League of Arab States"
+    },
+    "affiliates": {
+      "eyebrow": "ADCCI Network",
+      "title": "Our Affiliates",
+      "body": "Specialist bodies under the ADCCI umbrella, each serving a distinct segment of Abu Dhabi's private sector.",
+      "aff0Name": "arbitrateAD",
+      "aff0Desc": "International arbitration and commercial dispute resolution.",
+      "aff0Slug": "arbitratead",
+      "aff1Name": "SKEA",
+      "aff1Desc": "Sheikh Khalifa Excellence Award — business quality recognition.",
+      "aff1Slug": "skea",
+      "aff2Name": "ADYBC",
+      "aff2Desc": "Young business leaders programme and entrepreneurship.",
+      "aff2Slug": "adybc",
+      "aff3Name": "ADBWC",
+      "aff3Desc": "Abu Dhabi Business Women's Council.",
+      "aff3Slug": "adbwc",
+      "aff4Name": "EFA",
+      "aff4Desc": "Emirates Franchise Association — franchise sector development.",
+      "aff4Slug": "efa",
+      "aff5Name": "ADSM & UAE Academy",
+      "aff5Desc": "Business education and professional development.",
+      "aff5Slug": "adsm",
+      "aff6Name": "ADFBC",
+      "aff6Desc": "Abu Dhabi Family Business Council — governance and continuity.",
+      "aff6Slug": "adfbc"
     }
   },
   "services": {

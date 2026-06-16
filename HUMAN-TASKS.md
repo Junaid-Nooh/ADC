@@ -219,10 +219,35 @@ Surfaced by the full audit of `docs/wireframes/v2/` against sitemap v2.1, the Ro
 - **Affects:** `frontend/app/[locale]/explore/partners/page.tsx` — PageHero `imageSrc`.
 - **Owner:** ADCCI design / brand.
 
-### [PARTNERS] Partner logo images for marquee
-- **What:** `LogoMarquee` shows honest placeholder chips for 14 partner organisations (ADDED, ADIO, Khalifa Fund, Hub71, ADGM, FCSC, plus 8 international chamber logos). Once real SVG/PNG logos are provided, update the marquee items with actual `imageSrc` paths (and extend `LogoMarquee.tsx` to render `<Image>` if needed).
-- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx` — `marqueeItems` array; `frontend/components/blocks/LogoMarquee.tsx` if direct image rendering is needed.
-- **Owner:** Muna Al Ghafri (per wireframe data note).
+### [PARTNERS] Partner logo images for logo wall
+- **What:** `PartnerLogoWall` shows text-label tiles for all 17 partner organisations (10 bilateral council partners + 7 financial & trade bodies). Real SVG/PNG logos needed for each tile. Once delivered, add `logoSrc` to the tile items in `partners/page.tsx` (`bilateralItems` and `financialItems` arrays).
+- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx`; `frontend/components/blocks/PartnerLogoWall.tsx`.
+- **Owner:** Muna Al Ghafri.
+
+### [PARTNERS] Ecosystem background image
+- **What:** `EcosystemSection` uses `/images/about/about-page-bg.png` as placeholder. Replace with a licensed Abu Dhabi institutional atmospheric image.
+- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx` — `EcosystemSection bgImage`.
+- **Owner:** ADCCI design / brand.
+
+### [PARTNERS] ClosingCTASection — network atmospheric images
+- **What:** `ClosingCTASection` uses default arbitrateAD images. Replace with 3 network-specific Abu Dhabi atmospheric images via the `images` prop.
+- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx` — `ClosingCTASection images` prop.
+- **Owner:** ADCCI design / brand.
+
+### [PARTNERS] Affiliate logo images for affiliates grid
+- **What:** SKEA, ADYBC, ADBWC, ADFBC have no logo files in `/images/affiliates/`. Text monogram placeholders are shown until real logos are provided. Add to `AFFILIATE_LOGOS` map in `partners/page.tsx`.
+- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx`.
+- **Owner:** ADCCI design / brand.
+
+### [PARTNERS] ADFBC affiliate page
+- **What:** No internal `/affiliates/adfbc/` page exists. The ADFBC card on the Partners page links to the affiliates hub as a fallback. Create a dedicated affiliate page or supply the ADFBC website URL for an external link.
+- **Affects:** `frontend/app/[locale]/explore/partners/page.tsx` (`affiliateItems` href for adfbc).
+- **Owner:** ADCCI digital team.
+
+### [PARTNERS] Canonical member count — reconcile across surfaces
+- **What:** `partners.stats.s3Value` was "173K+" (wireframe), home hero body says "150,000+". Temporarily set to "150K+" to match home hero. Official authoritative figure needed — update `en.json` + `ar.json` `partners.stats.s3Value` and `home.hero.body` to use the same number.
+- **Affects:** `frontend/messages/en.json`, `frontend/messages/ar.json`.
+- **Owner:** ADCCI communications / membership team.
 
 ### [PARTNERS] Business Councils — full verified list by region
 - **What:** The 5 regional lists in the Global Chamber Network section (now a numbered editorial list) are sourced from the wireframe and may be incomplete. Full verified lists per region needed.
