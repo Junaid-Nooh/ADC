@@ -7,12 +7,18 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EASING, DURATION } from "@/lib/motion";
 import HeaderBar from "./nav/HeaderBar";
 import FullScreenNav from "./nav/FullScreenNav";
+import NavbarMegamenu from "./NavbarMegamenu";
+
+// ← flip to true to use the pre-PR#41 megamenu nav
+const USE_MEGAMENU_NAV = true;
 
 const HIDE_THRESHOLD  = 120; // px — full-nav hide/reveal kicks in past this point
 const STRIP_THRESHOLD = 40;  // px — utility cluster collapses (isCondensed) past this point
 const DELTA = 5;             // directional dead-zone to suppress micro-scroll jitter
 
 export default function Navbar() {
+  if (USE_MEGAMENU_NAV) return <NavbarMegamenu />;
+
   const locale = useLocale();
   const pathname = usePathname();
   const reduced = useReducedMotion();
