@@ -1,4 +1,4 @@
-type NavIconButtonVariant = "bordered" | "ghost-dark" | "ghost";
+type NavIconButtonVariant = "bordered" | "ghost-dark" | "ghost" | "ghost-light";
 
 interface NavIconButtonProps {
   onClick: () => void;
@@ -16,6 +16,8 @@ const VARIANTS: Record<NavIconButtonVariant, string> = {
     "w-11 h-11 bg-surface/10 hover:bg-surface/20 text-surface border-transparent",
   ghost:
     "w-11 h-11 text-foreground-subtle hover:text-foreground border-transparent hover:bg-scrim-5",
+  "ghost-light":
+    "w-11 h-11 bg-foreground/8 hover:bg-foreground/12 text-foreground border-transparent",
 };
 
 export default function NavIconButton({

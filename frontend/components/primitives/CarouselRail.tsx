@@ -1,7 +1,7 @@
 import CarouselNav from './CarouselNav';
 
 type Tone = 'default' | 'light';
-type TitleSize = 'md' | 'lg';
+type TitleSize = 'md' | 'lg' | 'xl';
 
 interface CarouselRailProps {
   /** Small kicker above the title (e.g. "Market Intelligence"). */
@@ -11,7 +11,7 @@ interface CarouselRailProps {
   body?: string;
   /** Hanging gutter counter (e.g. testimonial 01/03). Sits in a start gutter beside the stack. */
   counter?: { current: number; total: number };
-  /** `md` → text-display-2 · `lg` → text-display-1. */
+  /** `md` → text-display-2 · `lg` → text-display-1 · `xl` → text-display-0 font-normal. */
   titleSize?: TitleSize;
   /** `light` for dark backgrounds — light text + ghost-dark nav. */
   tone?: Tone;
@@ -27,6 +27,7 @@ interface CarouselRailProps {
 const TITLE_CLASS: Record<TitleSize, string> = {
   md: 'text-display-2',
   lg: 'text-display-1',
+  xl: 'text-display-0 font-medium',
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -75,8 +76,8 @@ export default function CarouselRail({
       )}
       <div className="flex flex-col gap-12">
         <div>
-          {eyebrow && <p className={`text-body-md font-light ${mutedColor} mb-3`}>{eyebrow}</p>}
-          <h2 className={`${TITLE_CLASS[titleSize]} ${titleColor} text-balance`}>{title}</h2>
+          {eyebrow && <p className={`text-badge uppercase tracking-widest font-medium ${mutedColor} mb-3`}>{eyebrow}</p>}
+          <h2 className={`${TITLE_CLASS[titleSize]} ${titleColor} text-pretty`}>{title}</h2>
           {body && <p className={`text-body-lg font-light ${mutedColor} mt-4 text-pretty`}>{body}</p>}
         </div>
         <CarouselNav

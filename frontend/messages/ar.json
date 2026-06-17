@@ -1,9 +1,9 @@
 {
   "nav": {
-    "explore": "استكشف",
+    "explore": "اكتشف",
     "grow": "نمِّ أعمالك",
-    "services": "ما نقدمه",
-    "whatsOn": "الفعاليات والأخبار",
+    "services": "[TRANSLATE] Services for You",
+    "whatsOn": "[TRANSLATE] Connect & Learn",
     "join": "انضم إلى الغرفة",
     "network": "شبكتنا",
     "directory": "الدليل",
@@ -11,8 +11,10 @@
     "faqs": "الأسئلة الشائعة",
     "becomeMember": "كن عضواً",
     "joinShort": "انضم",
-    "login": "تسجيل الدخول",
+    "login": "[TRANSLATE] Login / Sign Up",
     "findBusinesses": "ابحث عن أعمال",
+    "commercialDirectory": "[TRANSLATE] Commercial Directory",
+    "membership": "[TRANSLATE] Membership",
     "searchAriaLabel": "بحث",
     "searchPlaceholder": "ابحث في الغرفة…",
     "searchClose": "إغلاق البحث",
@@ -337,7 +339,7 @@
   },
   "home": {
     "hero": {
-      "title": "[TRANSLATE] Abu Dhabi Does Business Differently.",
+      "title": "[TRANSLATE] Abu Dhabi Does Business Differently",
       "body": "[TRANSLATE] 150,000+ businesses. One Chamber. We connect you to the policies, intelligence, insights, and networks that move Abu Dhabi forward. And move your business with it.",
       "cta": "[TRANSLATE] Start Here"
     },
@@ -386,11 +388,12 @@
       "s3Badge": "[TRANSLATE] Market Intelligence",
       "s3Title": "[TRANSLATE] BEI Sector Reports",
       "s3Body": "[TRANSLATE] Business Economic Intelligence reports covering Construction, F&B, Energy, Retail and more. Know what matters — lead the conversation.",
+      "learnMore": "[TRANSLATE] Learn More",
       "prevAriaLabel": "الخدمة السابقة",
       "nextAriaLabel": "الخدمة التالية"
     },
     "support": {
-      "eyebrow": "[TRANSLATE] Grow With A Tailored Ecosystem",
+      "eyebrow": "[TRANSLATE] Our Programs",
       "tab0": "[TRANSLATE] One Hub",
       "tab1": "[TRANSLATE] Advocacy",
       "tab2": "[TRANSLATE] Insights",
@@ -473,15 +476,16 @@
       "slide2Title": "[TRANSLATE] Abu Dhabi's Food & Beverage Sector 2026",
       "slide2Body": "[TRANSLATE] Consumer spending patterns are shifting. Footfall data, expansion signals, and category performance give you the intelligence to position your business before the trend becomes consensus.",
       "slide2Meta": "[TRANSLATE] May 2026 · 36 pages",
-      "eyebrow": "[TRANSLATE] Market Intelligence",
-      "sectionTitle": "[TRANSLATE] Sector Reports",
-      "sectionBody": "[TRANSLATE] The Chamber's Business Economic Intelligence reports track the sectors shaping Abu Dhabi's economy.",
+      "eyebrow": "[TRANSLATE] Sector Reports",
+      "sectionTitle": "[TRANSLATE] Track the sectors shaping Abu Dhabi's economy",
+      "sectionBody": "",
       "reportTag": "[TRANSLATE] Sectoral",
       "readCta": "[TRANSLATE] View Report",
       "prevAriaLabel": "الشريحة السابقة",
       "nextAriaLabel": "الشريحة التالية"
     },
     "impact": {
+      "eyebrow": "[TRANSLATE] Member Stories",
       "title": "[TRANSLATE] Real Business. Real Results.",
       "cta": "[TRANSLATE] View More Stories",
       "s0Category": "[TRANSLATE] Policy",

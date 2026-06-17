@@ -60,7 +60,7 @@ export default async function HomePage({
             title: t("about.tab0Title"),
             body: t("about.tab0Body"),
             ctaLabel: t("about.tab0Cta"),
-            ctaHref: `/${locale}/explore/about`,
+            ctaHref: "#",
             imageSrc: "/images/about/about-page-01.png",
             imageAlt: t("about.tab0Label"),
           },
@@ -70,7 +70,7 @@ export default async function HomePage({
             title: t("about.tab1Title"),
             body: t("about.tab1Body"),
             ctaLabel: t("about.tab1Cta"),
-            ctaHref: `/${locale}/services`,
+            ctaHref: "#",
             imageSrc: "/images/home/event-summit-01.png",
             imageAlt: t("about.tab1Label"),
           },
@@ -80,7 +80,7 @@ export default async function HomePage({
             title: t("about.tab2Title"),
             body: t("about.tab2Body"),
             ctaLabel: t("about.tab2Cta"),
-            ctaHref: `/${locale}/affiliates`,
+            ctaHref: "#",
             imageSrc: "/images/home/event-summit-02.png",
             imageAlt: t("about.tab2Label"),
           },
@@ -90,7 +90,7 @@ export default async function HomePage({
             title: t("about.tab4Title"),
             body: t("about.tab4Body"),
             ctaLabel: t("about.tab4Cta"),
-            ctaHref: `/${locale}/affiliates`,
+            ctaHref: "#",
             imageSrc: "/images/home/event-summit-01.png",
             imageAlt: t("about.tab4Label"),
           },
@@ -100,7 +100,7 @@ export default async function HomePage({
             title: t("about.tab5Title"),
             body: t("about.tab5Body"),
             ctaLabel: t("about.tab5Cta"),
-            ctaHref: `/${locale}/grow`,
+            ctaHref: "#",
             imageSrc: "/images/home/event-summit-02.png",
             imageAlt: t("about.tab5Label"),
           },
@@ -110,7 +110,7 @@ export default async function HomePage({
             title: t("about.tab3Title"),
             body: t("about.tab3Body"),
             ctaLabel: t("about.tab3Cta"),
-            ctaHref: `/${locale}/grow`,
+            ctaHref: "#",
             imageSrc: "/images/home/event-summit-03.png",
             imageAlt: t("about.tab3Label"),
           },
@@ -154,8 +154,7 @@ export default async function HomePage({
       <GlobalLatestNewsEvents
         locale={locale}
         eyebrow={t("events.eyebrow")}
-        viewAllHref={`/${locale}/whats-on/events`}
-        viewAllLabel={t("events.cta")}
+        sectionTitle={t("events.sectionTitle")}
       />
 
       {/* Editorial card: title + 3D glass icon + one line of copy + View Report pill. No tag/meta —
@@ -178,9 +177,8 @@ export default async function HomePage({
       <HomeTabSection />
 
       <HomeImpactStoriesSection
+        eyebrow={t("impact.eyebrow")}
         title={t("impact.title")}
-        cta={t("impact.cta")}
-        ctaHref={`/${locale}/whats-on/news`}
         items={[
           {
             id: "s0",
@@ -213,7 +211,7 @@ export default async function HomePage({
         items={[
           {
             key: "arbitratead",
-            href: `/${locale}/affiliates/arbitratead`,
+            href: "#",
             name: t("network.aff0Name"),
             logoSrc: "/images/affiliates/arbitratead.png",
             logoAlt: t("network.aff0Alt"),
@@ -222,13 +220,13 @@ export default async function HomePage({
           },
           {
             key: "skea",
-            href: `/${locale}/affiliates/skea`,
+            href: "#",
             name: t("network.aff1Name"),
             desc: t("network.aff1Desc"),
           },
           {
             key: "efa",
-            href: `/${locale}/affiliates/efa`,
+            href: "#",
             name: t("network.aff2Name"),
             logoSrc: "/images/affiliates/emirates-franchise.png",
             logoAlt: t("network.aff2Alt"),
@@ -237,7 +235,7 @@ export default async function HomePage({
           },
           {
             key: "adsm",
-            href: `/${locale}/affiliates/adsm`,
+            href: "#",
             name: t("network.aff3Name"),
             logoSrc: "/images/affiliates/adsm.png",
             logoAlt: t("network.aff3Alt"),

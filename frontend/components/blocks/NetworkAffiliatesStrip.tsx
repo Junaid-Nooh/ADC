@@ -74,9 +74,9 @@ export default function NetworkAffiliatesStrip({
         viewport={VIEWPORT}
       >
         {eyebrow && (
-          <p className="text-body-md font-light text-foreground-muted mb-3">{eyebrow}</p>
+          <p className="text-badge uppercase tracking-widest font-medium text-foreground-muted mb-3">{eyebrow}</p>
         )}
-        <h2 id="affiliates-strip-heading" className="text-display-0 text-foreground">
+        <h2 id="affiliates-strip-heading" className="text-display-0 font-medium text-foreground">
           {title}
         </h2>
       </motion.div>

@@ -9,8 +9,9 @@ export interface ImpactStoryItem {
 }
 
 interface HomeImpactStoriesSectionProps {
+  eyebrow?: string;
   title: string;
-  cta: string;
+  cta?: string;
   ctaHref?: string;
   items: ImpactStoryItem[];
 }
@@ -21,16 +22,17 @@ interface HomeImpactStoriesSectionProps {
  * label and paints `bg-surface z-[20]` so the strip covers the global line track.
  */
 export default function HomeImpactStoriesSection({
+  eyebrow,
   title,
   cta,
-  ctaHref = "/whats-on/news",
+  ctaHref,
   items,
 }: HomeImpactStoriesSectionProps) {
   return (
     <StoryRowIndex
       className="relative z-[20] bg-surface"
-      header={{ title }}
-      cta={{ label: cta, href: ctaHref }}
+      header={{ eyebrow, title }}
+      cta={cta ? { label: cta, href: ctaHref } : undefined}
       items={items.map((i) => ({
         id: i.id,
         label: i.category,

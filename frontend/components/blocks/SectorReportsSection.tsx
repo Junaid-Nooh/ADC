@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect, type ReactNode } from "react";
+import { useState, useCallback, useRef, useEffect, useMemo, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { transitions, spring } from "@/lib/motion";
@@ -12,7 +12,14 @@ import ReportCard from "@/components/ReportCard";
 const CARD_W = 440;
 const CARD_GAP = 24;
 const CARD_STEP = CARD_W + CARD_GAP;
-const PEEK = 250; // px — positions active card 250px from the carousel container start
+
+// Flat card colours — cycling per slide index (matches v6 reference)
+const CARD_COLORS = [
+  { bg: "#0a1628", isLight: false },
+  { bg: "#1b4d7a", isLight: false },
+  { bg: "#2979ff", isLight: false },
+  { bg: "#d0e4ff", isLight: true  },
+] as const;
 
 // 3D glass report icons — 4 unique shapes; cycling for >4 slides
 const GLASS_ICONS = [
@@ -144,11 +151,29 @@ export default function SectorReportsSection({
   hideCustomLine = false,
 }: SectorReportsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [containerW, setContainerW] = useState(0);
+  const cardsContainerRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const router = useRouter();
   // Framer's animate.x operates in physical space — RTL requires inverting the offset.
   const isRTL = locale === "ar";
   const total = slides.length;
+
+  // Measure the cards container so the active card lands at 50% of its width.
+  // Mask fade zone is 150px — PEEK is clamped above 160px so the card's left edge clears it.
+  useEffect(() => {
+    const el = cardsContainerRef.current;
+    if (!el) return;
+    const update = () => setContainerW(el.offsetWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const PEEK = useMemo(
+    () => (containerW > 0 ? Math.max(160, Math.round((containerW - CARD_W) / 2)) : 250),
+    [containerW],
+  );
 
   const goTo = useCallback(
     // Clamped (not circular) — nav buttons disable at boundaries; wrap would skip the disabled UX.
@@ -188,10 +213,10 @@ export default function SectorReportsSection({
       <div className="lg:hidden flex flex-col gap-8">
         <div className="page-x z-20">
           {eyebrow && (
-            <p className="text-body-md font-light text-surface/60 mb-2">{eyebrow}</p>
+            <p className="text-badge uppercase tracking-widest font-medium text-surface/60 mb-2">{eyebrow}</p>
           )}
           {sectionTitle && (
-            <h2 className="text-display-1 text-surface">{sectionTitle}</h2>
+            <h2 className="text-display-0 font-medium text-surface">{sectionTitle}</h2>
           )}
         </div>
 
@@ -230,7 +255,7 @@ export default function SectorReportsSection({
       <div className="hidden lg:flex page-x-start items-start">
         {/* Left column: framing rail (eyebrow + title + body + nav). No slide content here. */}
         <motion.div
-          className="w-90 shrink-0 z-20"
+          className="w-[520px] shrink-0 z-20"
           initial={{ opacity: 0, x: reduced ? 0 : -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -241,8 +266,7 @@ export default function SectorReportsSection({
             eyebrow={eyebrow}
             title={sectionTitle}
             body={sectionBody}
-            titleSize="md"
-            counter={{ current: activeIndex + 1, total }}
+            titleSize="xl"
             onPrev={prev}
             onNext={next}
             prevAriaLabel={prevAriaLabel}
@@ -255,15 +279,24 @@ export default function SectorReportsSection({
         {/* Curved-top vertical beam separator */}
         {!hideCustomLine && <SectionLine reduced={reduced} />}
 
-        {/* Card carousel */}
+        {/* Card carousel — overflow-hidden + mask create the left-edge fade as cards slide under */}
         <motion.div
-          className="flex-1 min-w-0 z-10 self-start"
+          ref={cardsContainerRef}
+          className="flex-1 min-w-0 z-10 self-start overflow-hidden"
           initial={{ opacity: 0, x: reduced ? 0 : 80 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={reduced ? { duration: 0 } : { ...transitions.slideIn, delay: 0.2 }}
           role="region"
           aria-label={regionLabel}
+          style={{
+            maskImage: isRTL
+              ? "linear-gradient(to left, transparent 0px, black 150px)"
+              : "linear-gradient(to right, transparent 0px, black 150px)",
+            WebkitMaskImage: isRTL
+              ? "linear-gradient(to left, transparent 0px, black 150px)"
+              : "linear-gradient(to right, transparent 0px, black 150px)",
+          }}
         >
           <motion.div
             className="flex gap-6 z-20"
@@ -273,26 +306,18 @@ export default function SectorReportsSection({
             {slides.map((slide, i) => {
               const offset = i - activeIndex;
               const isActive = offset === 0;
-              const opacity =
-                isActive ? 1
-                : offset === 1 ? 0.55
-                : offset === 2 ? 0.35
-                : offset === -1 ? 0.12
-                : offset > 2 ? 0.2
-                : 0;
-              const blur = offset < 0 ? 'blur(2.5px)' : 'blur(0px)';
               const iconSrc = slide.iconSrc ?? GLASS_ICONS[i % GLASS_ICONS.length];
+              const color = CARD_COLORS[i % CARD_COLORS.length];
 
               return (
                 <motion.button
                   key={slide.id}
                   onClick={() => { if (!isActive) { goTo(i); return; } if (slide.href) router.push(slide.href); }}
-                  animate={{ opacity, filter: reduced ? 'blur(0px)' : blur }}
-                  transition={reduced ? { duration: 0 } : transitions.modal}
                   aria-current={isActive ? "true" : undefined}
-                  aria-hidden={opacity === 0 ? "true" : undefined}
+                  aria-hidden={offset < -1 ? "true" : undefined}
                   aria-label={isActive && slide.href ? `${readCtaLabel}: ${slide.title}` : slide.title}
-                  className={`group relative overflow-hidden rounded-feature w-110 h-110 shrink-0 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20 ${isActive && slide.href ? 'cursor-pointer' : 'cursor-default'}`}
+                  style={{ backgroundColor: color.bg }}
+                  className={`group relative overflow-hidden rounded-feature w-110 h-[520px] shrink-0 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 z-20 ${isActive && slide.href ? 'cursor-pointer' : 'cursor-default'}`}
                 >
                   <ReportCard
                     size="lg"
@@ -305,6 +330,8 @@ export default function SectorReportsSection({
                     iconSrc={iconSrc}
                     readCtaLabel={readCtaLabel}
                     ctaArrow={ctaArrow}
+                    isLight={color.isLight}
+                    counter={{ current: i + 1, total }}
                   />
                 </motion.button>
               );

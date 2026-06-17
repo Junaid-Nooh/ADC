@@ -21,6 +21,7 @@ const MAX_ITEMS = 8;
 interface LatestNewsEventsSectionProps {
   eyebrow: string;
   title: string;
+  sectionTitle?: string;
   prevAriaLabel: string;
   nextAriaLabel: string;
   viewAllHref?: string;
@@ -43,6 +44,7 @@ interface LatestNewsEventsSectionProps {
 export default function LatestNewsEventsSection({
   eyebrow,
   title,
+  sectionTitle,
   prevAriaLabel,
   nextAriaLabel,
   viewAllHref,
@@ -52,7 +54,10 @@ export default function LatestNewsEventsSection({
   showCrosshair = true,
 }: LatestNewsEventsSectionProps) {
   const reduced = useReducedMotion();
+  // crosshair variant: external Carousel handle
   const carouselRef = useRef<CarouselHandle>(null);
+  // home-page bleed variant: raw scroll container
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
 
@@ -63,6 +68,16 @@ export default function LatestNewsEventsSection({
   const endPad = showCrosshair
     ? { paddingInlineEnd: CROSSHAIR_CONTENT_INSET }
     : undefined;
+
+  // Read the rendered card width at scroll time so the arrow step matches exactly.
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("[data-news-card]");
+    const gap = 32; // gap-8 = 32px
+    const cardW = card ? card.offsetWidth + gap : 300;
+    el.scrollBy({ left: dir * cardW, behavior: "smooth" });
+  };
 
   return (
     <section
@@ -88,14 +103,9 @@ export default function LatestNewsEventsSection({
 
       {/* ── MOBILE layout (< md) ── */}
       <div className="md:hidden">
-        {/* Header — stacked on mobile so the large display-1 heading doesn't crowd the CTA */}
-        <div className="page-x flex flex-col gap-6 mb-12">
-          <h2 className="text-display-1 font-bold">{eyebrow}</h2>
-          {viewAllHref && (
-            <Button variant="outline-dark" size="sm" href={viewAllHref}>
-              {viewAllLabel}
-            </Button>
-          )}
+        <div className="page-x flex flex-col gap-3 mb-12">
+          <p className="text-badge uppercase tracking-widest font-medium text-foreground-muted">{eyebrow}</p>
+          {sectionTitle && <h2 className="text-display-0 font-medium">{sectionTitle}</h2>}
         </div>
 
         <MobileScrollStrip
@@ -109,65 +119,114 @@ export default function LatestNewsEventsSection({
             </div>
           ))}
         </MobileScrollStrip>
+
+        {viewAllHref && (
+          <div className="page-x mt-8">
+            <Button variant="outline-dark" size="sm" href={viewAllHref}>
+              {viewAllLabel}
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* ── DESKTOP layout (≥ md) ── */}
       <div className="hidden md:block">
-        {/* Header — capped to the line in the crosshair variant */}
+        {/* Header */}
+        <div className={`relative z-30 ${padClass} mb-12`} style={endPad}>
+          <p className="text-badge uppercase tracking-widest font-medium text-foreground-muted">{eyebrow}</p>
+          {sectionTitle && <h2 className="text-display-0 font-medium mt-3">{sectionTitle}</h2>}
+        </div>
+
+        {/* Cards */}
+        {showCrosshair ? (
+          /* Crosshair variant — padded wrapper contains the Carousel */
+          <div ref={sectionRef} className={`relative z-30 ${padClass}`} style={endPad}>
+            <Carousel
+              ref={carouselRef}
+              ariaLabel={title}
+              prevAriaLabel={prevAriaLabel}
+              nextAriaLabel={nextAriaLabel}
+              itemWidth={256}
+              gap="gap-8"
+              hideNav
+              bleed={false}
+            >
+              {cards.map((item, i) => (
+                <motion.div
+                  key={i}
+                  data-news-card
+                  className="shrink-0 w-64 snap-start"
+                  initial={{ y: reduced ? 0 : 40, opacity: 0 }}
+                  animate={isInView ? { y: 0, opacity: 1 } : { y: reduced ? 0 : 40, opacity: 0 }}
+                  transition={reduced ? { duration: 0 } : { ...transitions.modal, delay: i * 0.07 }}
+                >
+                  <NewsEventCard {...item} />
+                </motion.div>
+              ))}
+            </Carousel>
+          </div>
+        ) : (
+          /*
+           * Home-page bleed variant — 4.5 cards visible initially, flush left at page-x.
+           * page-x on the wrapper gives the negative margins something to cancel so the
+           * scroll container can span full viewport width while keeping the first card
+           * aligned with the section title above.
+           *
+           * card-w  = (100vw - page-x - 3.5×gap) / 4.5
+           * snap-pad = card-w / 2  →  (100vw - page-x - 112px) / 9
+           */
+          <div ref={sectionRef} className={`relative z-30 ${padClass}`}>
+            <div
+              ref={scrollContainerRef}
+              role="region"
+              aria-label={title}
+              className="flex gap-8 overflow-x-auto snap-x snap-mandatory scrollbar-none"
+              style={{
+                marginInlineStart: "calc(var(--spacing-page-x) * -1)",
+                marginInlineEnd: "calc(var(--spacing-page-x) * -1)",
+                paddingInlineStart: "var(--spacing-page-x)",
+                scrollPaddingInlineStart:
+                  "calc((100vw - var(--spacing-page-x) - 112px) / 9)",
+              }}
+            >
+              {cards.map((item, i) => (
+                <motion.div
+                  key={i}
+                  data-news-card
+                  className="shrink-0 snap-start"
+                  style={{
+                    width: "calc((100vw - var(--spacing-page-x) - 112px) / 4.5)",
+                  }}
+                  initial={{ y: reduced ? 0 : 40, opacity: 0 }}
+                  animate={isInView ? { y: 0, opacity: 1 } : { y: reduced ? 0 : 40, opacity: 0 }}
+                  transition={reduced ? { duration: 0 } : { ...transitions.modal, delay: i * 0.07 }}
+                >
+                  <NewsEventCard {...item} />
+                </motion.div>
+              ))}
+              {/* trailing spacer keeps the last card from sitting at the hard edge */}
+              <div style={{ width: "var(--spacing-page-x)", flexShrink: 0 }} aria-hidden="true" />
+            </div>
+          </div>
+        )}
+
+        {/* Nav row — arrows start, view-all 24px inside the global line */}
         <div
-          className={`relative z-30 ${padClass} flex items-center justify-between mb-12`}
+          className={`relative z-30 ${padClass} pe-[calc(15%+24px)] mt-4 flex items-center justify-between`}
           style={endPad}
         >
-          <h2 className="text-display-1 font-bold">{eyebrow}</h2>
+          <CarouselNav
+            onPrev={showCrosshair ? () => carouselRef.current?.scrollPrev() : () => scrollByCard(-1)}
+            onNext={showCrosshair ? () => carouselRef.current?.scrollNext() : () => scrollByCard(1)}
+            prevAriaLabel={prevAriaLabel}
+            nextAriaLabel={nextAriaLabel}
+            variant="ghost-light"
+          />
           {viewAllHref && (
             <Button variant="outline-dark" size="sm" href={viewAllHref}>
               {viewAllLabel}
             </Button>
           )}
-        </div>
-
-        {/* Cards */}
-        <div ref={sectionRef} className={`relative z-30 ${padClass}`} style={endPad}>
-          <Carousel
-            ref={carouselRef}
-            ariaLabel={title}
-            prevAriaLabel={prevAriaLabel}
-            nextAriaLabel={nextAriaLabel}
-            itemWidth={256}
-            gap="gap-8"
-            hideNav
-            bleed={!showCrosshair}
-          >
-            {cards.map((item, i) => (
-              <motion.div
-                key={i}
-                className="shrink-0 w-64 snap-start"
-                initial={{ y: reduced ? 0 : 40, opacity: 0 }}
-                animate={
-                  isInView
-                    ? { y: 0, opacity: 1 }
-                    : { y: reduced ? 0 : 40, opacity: 0 }
-                }
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { ...transitions.modal, delay: i * 0.07 }
-                }
-              >
-                <NewsEventCard {...item} />
-              </motion.div>
-            ))}
-          </Carousel>
-        </div>
-
-        {/* Nav — bottom start */}
-        <div className={`relative z-30 ${padClass} mt-8`} style={endPad}>
-          <CarouselNav
-            onPrev={() => carouselRef.current?.scrollPrev()}
-            onNext={() => carouselRef.current?.scrollNext()}
-            prevAriaLabel={prevAriaLabel}
-            nextAriaLabel={nextAriaLabel}
-          />
         </div>
       </div>
     </section>

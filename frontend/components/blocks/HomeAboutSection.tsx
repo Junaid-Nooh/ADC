@@ -13,8 +13,8 @@ export interface HomeAboutTab {
   label: string;
   title: string;
   body: string;
-  ctaLabel: string;
-  ctaHref: string;
+  ctaLabel?: string;
+  ctaHref?: string;
   imageSrc: string;
   imageAlt: string;
 }
@@ -77,7 +77,7 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-16 items-center pe-0 sm:pe-28">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr_1fr] gap-16 items-center pe-0 sm:pe-28">
         {/* ── Left: animated content per tab ─────────────────── */}
         <div>
           <AnimatePresence mode="wait" initial={false}>
@@ -92,7 +92,7 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
               className="flex flex-col"
             >
               {/* Title — word-by-word stagger for typing feel */}
-              <h2 className="text-display-2 text-foreground mb-6">
+              <h2 className="text-display-0 font-medium text-foreground mb-6">
                 {active.title.split(" ").map((word, i) => (
                   <Fragment key={`${activeIndex}-${i}`}>
                     <motion.span
@@ -133,25 +133,28 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
                 {active.body}
               </motion.p>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{
-                  opacity: 1,
-                  transition: reduced
-                    ? { duration: 0 }
-                    : { ...transitions.base, delay: 0.35 },
-                }}
-              >
-                <Button variant="outline-dark" size="md" href={active.ctaHref}>
-                  {active.ctaLabel}
-                </Button>
-              </motion.div>
+              {active.ctaLabel && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    opacity: 1,
+                    transition: reduced
+                      ? { duration: 0 }
+                      : { ...transitions.base, delay: 0.35 },
+                  }}
+                  className="self-start"
+                >
+                  <Button variant="outline-dark" size="sm" href={active.ctaHref}>
+                    {active.ctaLabel}
+                  </Button>
+                </motion.div>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
 
         {/* ── Center: all images pre-rendered; active slides up, others wait below ── */}
-        <div className="hidden lg:block relative overflow-hidden rounded-pill h-175 z-[-1]">
+        <div className="hidden lg:block relative overflow-hidden rounded-lg aspect-[3/4] z-[-1]">
           {tabs.map((tab, i) => (
             <motion.div
               key={tab.id}
@@ -177,7 +180,7 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
         {/* ── Right: tab selector + moving star — aligned to global vertical line ── */}
         {/* insetInlineEnd: calc(CROSSHAIR_END_OFFSET - 22.5px) where 22.5px = half of the 45px about-star */}
         <div
-          className="hidden lg:absolute lg:flex flex-col gap-4 justify-center h-full"
+          className="hidden lg:absolute lg:flex flex-col gap-1 justify-center h-full"
           style={{ insetInlineEnd: "calc(15% - 22.5px)" }}
         >
           {tabs.map((tab, i) => {
@@ -187,13 +190,13 @@ export default function HomeAboutSection({ tabs, eyebrow, sectionTitle, sectionB
                 key={tab.id}
                 onClick={() => setActiveIndex(i)}
                 aria-current={isActive ? "page" : undefined}
-                className="flex items-center justify-end gap-4 w-full min-h-11 group text-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
+                className="flex items-center justify-end gap-4 min-h-11 group text-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
               >
                 <span
-                  className={`text-body-md transition-colors duration-200 pe-3 ${
+                  className={`text-badge uppercase tracking-widest transition-colors duration-200 pe-3 ${
                     isActive
-                      ? "text-brand font-medium"
-                      : "text-foreground-muted group-hover:text-foreground"
+                      ? "text-brand font-bold"
+                      : "text-foreground-muted font-medium group-hover:text-foreground"
                   }`}
                 >
                   {tab.label}

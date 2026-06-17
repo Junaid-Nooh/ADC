@@ -69,7 +69,9 @@ function StoryRow({
       {/* ── Leading label (category / date) ─────────────── */}
       {item.label && (
         <div className="w-36 shrink-0">
-          <p className="text-body-sm text-foreground-muted leading-snug">{item.label}</p>
+          <span className="inline-flex px-3 py-1 rounded-full bg-scrim-5 text-badge uppercase tracking-widest font-medium text-foreground-subtle">
+            {item.label}
+          </span>
         </div>
       )}
 
@@ -147,8 +149,8 @@ export default function StoryRowIndex({ header, cta, items, bare = false, classN
       {(header || cta) && (
         <FadeUp className="flex items-start justify-between gap-6 mb-12">
           <div className="flex flex-col gap-4">
-            {header?.eyebrow && <p className="text-body-md font-light text-foreground-muted">{header.eyebrow}</p>}
-            {header && <h2 className="text-display-0 text-foreground">{header.title}</h2>}
+            {header?.eyebrow && <p className="text-badge uppercase tracking-widest font-medium text-foreground-muted">{header.eyebrow}</p>}
+            {header && <h2 className="text-display-0 font-medium text-foreground">{header.title}</h2>}
             {header?.body && (
               <p className="text-body-lg font-light text-foreground-muted max-w-2xl">{header.body}</p>
             )}

@@ -29,11 +29,6 @@ const leftV = {
   visible: { opacity: 1, x: 0, transition: { ...transitions.sectionSlide, delay: 0.15 } },
 };
 
-const rightV = {
-  hidden: { opacity: 0, scale: 0.97 },
-  visible: { opacity: 1, scale: 1, transition: { ...transitions.slideIn, delay: 0.25 } },
-};
-
 const chipsV = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.07, delayChildren: 0.55 } },
@@ -122,126 +117,135 @@ export default function HomeTabSection() {
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLDivElement>(null);
+
   return (
     <div ref={sectionRef} className="relative z-[20] bg-surface page-x section-y-md min-h-screen flex flex-col justify-center">
       <SectionExitLine sectionRef={sectionRef} reduced={reduced} />
 
-      <motion.h2
-        className="mb-12 text-display-2 sm:text-display-0"
+      <motion.div
+        className="mb-12"
         variants={headingV}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
       >
-        {t("title")}
-      </motion.h2>
+        <p className="text-badge uppercase tracking-widest font-medium text-foreground-muted mb-3">{t("eyebrow")}</p>
+        <h2 className="text-display-2 sm:text-display-0 font-medium">{t("title")}</h2>
+      </motion.div>
 
-      <section className="relative z-[20] flex flex-col sm:flex-row min-h-[60vh] overflow-hidden w-full">
+      {/* Image box — 60% width on desktop, leaves the right 40% clear for the absolute nav */}
+      <section className="relative z-[20] flex flex-col w-full lg:w-[60%] rounded-lg overflow-hidden min-h-[60vh]">
         <motion.div
-          className="relative page-x flex items-center shrink-0"
+          className="flex-1 relative min-h-[400px]"
           variants={leftV}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
-          style={{
-            backgroundImage: "url('/images/home/support-left-side-bg.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
         >
-          <div className="px-0 sm:px-8 py-8">
-            <nav aria-label={t("eyebrow")}>
-              <ul className="flex flex-col gap-1" role="list">
-                {TABS.map((i) => {
-                  const isActive = i === active;
-                  return (
-                    <li key={i}>
-                      <button
-                        onClick={() => setActive(i)}
-                        aria-current={isActive ? "page" : undefined}
-                        className="flex items-center gap-3 text-start w-full min-h-[44px] py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-                      >
-                        <span className="w-7 h-7 shrink-0 flex items-center justify-center">
-                          {isActive && (
-                            <motion.span
-                              layoutId="support-tab-star"
-                              data-global-line-star="true"
-                              transition={reduced ? { duration: 0 } : spring}
-                              className="block w-7 h-7"
-                            >
-                              <StarMotif size={28} {...STAR_ON_LIGHT} />
-                            </motion.span>
-                          )}
-                        </span>
+          {/* Image fills motion.div with 16px margin on all sides, maintaining inner rounding */}
+          <div className="absolute inset-4 rounded-lg overflow-hidden">
+            <AnimatePresence mode="sync" initial={false}>
+              <motion.div
+                key={active}
+                className="absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={reduced ? { duration: 0 } : transitions.dissolve}
+              >
+                <Image
+                  src={TAB_IMAGES[active]}
+                  alt={t(`tab${active}`)}
+                  fill
+                  className="object-cover object-center"
+                  priority={active === 0}
+                />
+              </motion.div>
+            </AnimatePresence>
 
-                        <motion.span
-                          animate={{ opacity: tabOpacity(i, active) }}
-                          transition={reduced ? { duration: 0 } : transitions.base}
-                          className={`text-display-2 leading-tight ${
-                            isActive ? "text-brand font-semibold" : "text-foreground"
-                          }`}
-                        >
-                          {t(`tab${i}`)}
-                        </motion.span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+            <motion.div
+              className="absolute bottom-4 inset-e-4 flex gap-2 flex-wrap z-10"
+              variants={chipsV}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT}
+            >
+              {CHIPS.map((key) => (
+                <motion.span
+                  key={key}
+                  variants={chipV}
+                  className="px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-badge text-surface text-body-sm"
+                >
+                  {t(key)}
+                </motion.span>
+              ))}
+            </motion.div>
           </div>
         </motion.div>
 
-        <motion.div
-          className="flex-1 relative min-w-0"
-          variants={rightV}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT}
-        >
-          <AnimatePresence mode="sync" initial={false}>
-            <motion.div
-              key={active}
-              className="absolute inset-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={reduced ? { duration: 0 } : transitions.dissolve}
-            >
-              <Image
-                src={TAB_IMAGES[active]}
-                alt={t(`tab${active}`)}
-                fill
-                className="object-cover object-center"
-                priority={active === 0}
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          <div
-            className="absolute inset-y-0 start-0 w-16 bg-gradient-to-e from-white/25 to-transparent pointer-events-none z-10"
-            aria-hidden="true"
-          />
-
-          <motion.div
-            className="absolute bottom-6 inset-e-6 flex gap-2 flex-wrap z-10"
-            variants={chipsV}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-          >
-            {CHIPS.map((key) => (
-              <motion.span
-                key={key}
-                variants={chipV}
-                className="px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-badge text-surface text-body-sm"
-              >
-                {t(key)}
-              </motion.span>
+        {/* MOBILE ONLY: pill tab row below image */}
+        <nav aria-label={t("eyebrow")} className="lg:hidden px-4 pb-4 pt-2">
+          <ul className="flex flex-wrap gap-2" role="list">
+            {TABS.map((i) => (
+              <li key={i}>
+                <button
+                  onClick={() => setActive(i)}
+                  aria-current={i === active ? "page" : undefined}
+                  className={`px-4 py-2 rounded-full text-badge uppercase tracking-widest font-medium min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${
+                    i === active ? "bg-brand text-surface" : "bg-foreground/8 text-foreground-muted"
+                  }`}
+                >
+                  {t(`tab${i}`)}
+                </button>
+              </li>
             ))}
-          </motion.div>
-        </motion.div>
+          </ul>
+        </nav>
       </section>
+
+      {/* DESKTOP: Tab nav — absolutely positioned on the section line (same as HomeAboutSection).
+          insetInlineEnd: calc(15% - 22.5px) places the 45px star centred at 85% of the outer div width,
+          which is exactly where SectionExitLine draws cX = dims.w * 0.85. */}
+      <div
+        className="hidden lg:absolute lg:flex flex-col gap-1 justify-center h-full"
+        style={{ insetInlineEnd: "calc(15% - 22.5px)" }}
+      >
+        {TABS.map((i) => {
+          const isActive = i === active;
+          return (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              aria-current={isActive ? "page" : undefined}
+              className="flex items-center justify-end gap-4 min-h-11 group text-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded-sm"
+            >
+              <motion.span
+                animate={{ opacity: tabOpacity(i, active) }}
+                transition={reduced ? { duration: 0 } : transitions.base}
+                className={`text-badge uppercase tracking-widest transition-colors duration-200 pe-3 ${
+                  isActive ? "text-brand font-bold" : "text-foreground-muted font-medium group-hover:text-foreground"
+                }`}
+              >
+                {t(`tab${i}`)}
+              </motion.span>
+
+              {/* Fixed 45×45 slot — always present so layout never shifts; relative z-10 keeps it above the line. */}
+              <span className="relative z-10 shrink-0 w-[45px] h-[45px] flex items-center justify-center">
+                {isActive && (
+                  <motion.span
+                    layoutId="support-tab-star"
+                    data-global-line-star="true"
+                    transition={reduced ? { duration: 0 } : spring}
+                    className="flex items-center justify-center w-[45px] h-[45px] bg-surface"
+                  >
+                    <StarMotif size={45} {...STAR_ON_LIGHT} />
+                  </motion.span>
+                )}
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
